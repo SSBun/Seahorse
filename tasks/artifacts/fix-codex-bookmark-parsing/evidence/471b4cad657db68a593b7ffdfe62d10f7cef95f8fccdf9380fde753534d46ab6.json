@@ -1,0 +1,57 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "fix-codex-bookmark-parsing",
+  "files": [
+    {
+      "path": "MCPHelper/src/helperServer.ts",
+      "sha256": "2cac21d82c4d1ff827b5fc372fbf0642abe7c56cf688785fe0fa8885251122e2",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "5e8ec41743fc2195632fed36ab37ae1d48ec295a"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "5e8ec41743fc2195632fed36ab37ae1d48ec295a",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Services/AIManager.swift",
+      "sha256": "1629f65a721eb6850eb7e7eee046feded79ff70b99b1b1a56ffdad6e00f105ac",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "9c8b88d1c7dbe72d7fa64b077adee941ffd8f8fb"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "9c8b88d1c7dbe72d7fa64b077adee941ffd8f8fb",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Services/AgentService.swift",
+      "sha256": "684268655a7168e75b386265dd343f2a895a9ffff882802f4a9e8a84880f63fe",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "fc6932dcdf7a922f2d7598e45e512bc6f3e301df"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "fc6932dcdf7a922f2d7598e45e512bc6f3e301df",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}

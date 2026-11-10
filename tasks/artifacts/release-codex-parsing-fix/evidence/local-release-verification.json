@@ -1,0 +1,23 @@
+{
+  "版本": "1.15.1",
+  "构建号": 16,
+  "归档": "/Users/caishilin/Desktop/personal/Seahorse/dist/Seahorse-1.15.1_20261110_174915/Seahorse-1.15.1.dmg",
+  "字节数": 84158101,
+  "SHA256": "b736913f257e66f985280763b29ed823fc31776ac601b36ff554f592d8c46349",
+  "EdDSA签名": "8oXAY9ikObzCGyOEKCW6hBlrTT7g68BtuDvRzl7zyOgIKqqFOQjEGF3UDX0YS7YrXAYiNGYrqAGP2Y0+YUPdCA==",
+  "最低macOS": "15.2",
+  "架构": "arm64",
+  "挂载包版本与Helper": "已验证",
+  "代码签名": "Apple Development；deep strict 验证通过",
+  "公证": "未执行",
+  "get-task-allow": true,
+  "测试套件": "未运行；本轮无明确授权",
+  "生产依赖审计": {
+    "critical": 1,
+    "high": 5,
+    "moderate": 3
+  },
+  "npm发布": "登录E401，未发布",
+  "公开资产URL": "https://github.com/SSBun/Seahorse/releases/download/v1.15.1/Seahorse-1.15.1.dmg",
+  "更新源": "https://ssbun.github.io/Seahorse/appcast.xml"
+}
