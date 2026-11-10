@@ -4,7 +4,7 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { isInitializeRequest } from "@modelcontextprotocol/sdk/types.js";
 import { getBuiltinModels } from "@earendil-works/pi-ai/providers/all";
-import type { AgentPromptRequest, AgentPromptResponse } from "./agentRuntime.js";
+import { createPiAgent, type AgentPromptRequest, type AgentPromptResponse } from "./agentRuntime.js";
 import type { BridgeClient } from "./bridgeClient.js";
 import type { CodexAuthLike } from "./codexAuth.js";
 import type { CodexImageGeneratorLike } from "./codexImage.js";
@@ -87,6 +87,56 @@ export function createHelperServer(options: HelperServerOptions): http.Server {
     }
     const response = await options.agentRuntime.prompt(body);
     sendJSON(res, 200, response);
+  }
+
+  async function handleBookmarkParsing(req: http.IncomingMessage, res: http.ServerResponse): Promise<void> {
+    if (req.headers.authorization !== `Bearer ${options.internalToken}`) {
+      sendJSON(res, 401, { error: "Unauthorized" });
+      return;
+    }
+    if (req.method !== "POST") {
+      sendJSON(res, 405, { error: "Method not allowed" });
+      return;
+    }
+    const body = await readJSON(req);
+    if (!isAgentPromptRequest(body) ||
+        !("systemPrompt" in body) || typeof body.systemPrompt !== "string" ||
+        !body.systemPrompt.trim()) {
+      sendJSON(res, 400, { error: "Invalid bookmark parsing request" });
+      return;
+    }
+
+    // Each parse has its own transcript and no bookmark tools.
+    const agent = createPiAgent(body.configuration, [], randomUUID(), options.codexAuth);
+    agent.state.systemPrompt = body.systemPrompt;
+    if (body.configuration.provider === "openai-compatible") {
+      agent.onPayload = (payload) => ({
+        ...payload as Record<string, unknown>,
+        response_format: { type: "json_object" },
+        temperature: 0.2,
+      });
+    }
+    const abort = () => agent.abort();
+    const timeout = setTimeout(abort, 300_000);
+    res.once("close", abort);
+    try {
+      await agent.prompt(body.message);
+      const message = agent.state.messages.at(-1);
+      if (!message || message.role !== "assistant") {
+        throw new Error("Bookmark parsing returned no assistant response");
+      }
+      if (message.stopReason === "error" || message.stopReason === "aborted" ||
+          message.stopReason === "length") {
+        throw new Error(message.errorMessage ?? `Bookmark parsing stopped: ${message.stopReason}`);
+      }
+      const text = message.content.filter((block) => block.type === "text")
+        .map((block) => block.text).join("\n").trim();
+      if (!text) throw new Error("Bookmark parsing returned an empty response");
+      sendJSON(res, 200, { text });
+    } finally {
+      clearTimeout(timeout);
+      res.off("close", abort);
+    }
   }
 
   async function handleCodexAuth(req: http.IncomingMessage, res: http.ServerResponse): Promise<void> {
@@ -191,6 +241,10 @@ export function createHelperServer(options: HelperServerOptions): http.Server {
     try {
       if (req.url === "/agent") {
         await handleAgent(req, res);
+        return;
+      }
+      if (req.url === "/agent/parse") {
+        await handleBookmarkParsing(req, res);
         return;
       }
       if (req.url === "/agent/auth/codex") {

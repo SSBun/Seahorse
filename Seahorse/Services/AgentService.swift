@@ -133,6 +133,33 @@ actor AgentService {
         return try JSONDecoder().decode(AgentSearchResponse.self, from: data)
     }
 
+    /// 使用所选 Provider 生成书签解析所需的 JSON 文本。
+    func parseBookmark(prompt: String, systemPrompt: String) async throws -> String {
+        let configuration = try await configurationProvider()
+        var request = URLRequest(
+            url: configuration.endpoint.appendingPathComponent("parse")
+        )
+        request.httpMethod = "POST"
+        request.timeoutInterval = 330
+        request.setValue("Bearer \(configuration.internalToken)", forHTTPHeaderField: "Authorization")
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.httpBody = try JSONEncoder().encode(AgentPromptRequest(
+            sessionID: UUID(), message: prompt, configuration: configuration,
+            systemPrompt: systemPrompt
+        ))
+        let (data, response) = try await session.data(for: request)
+        guard let httpResponse = response as? HTTPURLResponse else {
+            throw AgentServiceError.invalidResponse
+        }
+        guard (200...299).contains(httpResponse.statusCode) else {
+            let error = try? JSONDecoder().decode(AgentErrorResponse.self, from: data)
+            throw AgentServiceError.helper(
+                error?.error ?? "Bookmark parsing failed with HTTP \(httpResponse.statusCode)."
+            )
+        }
+        return try JSONDecoder().decode(BookmarkParsingResponse.self, from: data).text
+    }
+
     func codexConnectionStatus() async throws -> CodexConnectionStatus {
         try await codexRequest(method: "GET", response: CodexConnectionStatus.self)
     }
@@ -290,10 +317,17 @@ private struct AgentPromptRequest: Encodable {
     let sessionId: String
     let message: String
     let configuration: AgentAPIConfiguration
+    let systemPrompt: String?
 
-    init(sessionID: UUID, message: String, configuration: AgentServiceConfiguration) {
+    init(
+        sessionID: UUID,
+        message: String,
+        configuration: AgentServiceConfiguration,
+        systemPrompt: String? = nil
+    ) {
         sessionId = sessionID.uuidString
         self.message = message
+        self.systemPrompt = systemPrompt
         self.configuration = AgentAPIConfiguration(
             provider: configuration.provider.rawValue,
             apiToken: configuration.apiToken,
@@ -301,6 +335,10 @@ private struct AgentPromptRequest: Encodable {
             model: configuration.model
         )
     }
+}
+
+private struct BookmarkParsingResponse: Decodable {
+    let text: String
 }
 
 private struct AgentAPIConfiguration: Encodable {

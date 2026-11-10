@@ -327,7 +327,6 @@ actor AIManager {
     /// Parses bookmark content in one structured AI request.
     func parseBookmarkContent(_ input: BookmarkParsingInput) async throws -> BookmarkParsingResolution {
         let settings = await getSettings()
-        let client = try await createClient()
         let additionalInstructions = settings.additionalParsingInstructions
             .trimmingCharacters(in: .whitespacesAndNewlines)
         let promptInput = BookmarkParsingPromptInput(
@@ -346,6 +345,13 @@ actor AIManager {
             throw AIError.invalidResponse
         }
 
+        #if os(macOS)
+        let response = try await AgentService().parseBookmark(
+            prompt: prompt,
+            systemPrompt: Self.bookmarkParsingSystemPrompt
+        )
+        #else
+        let client = try await createClient()
         let response = try await callAI(
             client: client,
             model: settings.model,
@@ -354,6 +360,7 @@ actor AIManager {
             responseFormat: .jsonObject,
             temperature: 0.2
         )
+        #endif
         guard let responseData = response.data(using: .utf8) else {
             throw AIError.invalidResponse
         }
