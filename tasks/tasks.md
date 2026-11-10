@@ -1,6 +1,6 @@
 # 任务索引
 
-- [提交本地改动并发布解析修复补丁版本](tasks/release-codex-parsing-fix.md) — In Progress (2026-11-10 17:44)
+- [提交本地改动并发布解析修复补丁版本](tasks/release-codex-parsing-fix.md) — Completed (2026-11-10 18:05)
 
 - [修复书签解析未使用 Codex](tasks/fix-codex-bookmark-parsing.md) — Completed (2026-11-10 15:51)
 

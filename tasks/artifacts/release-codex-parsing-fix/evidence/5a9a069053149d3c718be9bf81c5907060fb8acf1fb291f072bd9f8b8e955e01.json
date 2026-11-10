@@ -1,0 +1,210 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "release-codex-parsing-fix",
+  "files": [
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "b35bbbe759a243aae09143f4940795eeb23e33450521dec998d1b00c1104fc85",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "4a8aeee845db6b11d06ad1481a1c42d944cc23b8"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "4a8aeee845db6b11d06ad1481a1c42d944cc23b8",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse.xcodeproj/project.pbxproj",
+      "sha256": "1e23054abfe9852cd891e3f0324a37c07494f7cadbf01072bd24f9c802000f50",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "fb9daec9906ad1490b8b18475e269efc3048f273"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "fb9daec9906ad1490b8b18475e269efc3048f273",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Info.plist",
+      "sha256": "98cf0bf9243b8c9dd63ea23d7ab40b8df4b20eac84f730de99890714180cfd81",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "7d8decafda5c87803b4a9380b89735203334c99b"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "7d8decafda5c87803b4a9380b89735203334c99b",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/appcast.xml",
+      "sha256": "221e1825724ffe5ff93a9f501dfb67aaec5d507e30db551c4f06f78f604e45d2",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "2826debabcf86624a39781b3995f1e694606053d"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "2826debabcf86624a39781b3995f1e694606053d",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "2013e53e36c1550765dca81e9a2189841f72ae1905c61bc0ca6c65af55865e2e",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "7bc78ae1ea5e013028a1dd401277d36571b89a4c"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "7bc78ae1ea5e013028a1dd401277d36571b89a4c",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "package.json",
+      "sha256": "aceb827dd671725fb557bbd65d67374b032cc387398d9d34b12ef79d8709ec35",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "80ebdd40d0ac114798b8fef560b172d09c9321f5"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "80ebdd40d0ac114798b8fef560b172d09c9321f5",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "scripts/create-dmg.sh",
+      "sha256": "986700cc9ec8b2d462f63b15d1d6788953c4561f86b1df1efba78d5905368518",
+      "git": {
+        "head": {
+          "mode": "100755",
+          "object": "4d13ff9fec929457e1460631815aef06f2246352"
+        },
+        "index": [
+          {
+            "mode": "100755",
+            "object": "4d13ff9fec929457e1460631815aef06f2246352",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "scripts/generate-appcast.sh",
+      "sha256": "c7a6ec7dddf7ec093002921842a73e4800ddf6f79ed1d7a6a97d5108b698e1f8",
+      "git": {
+        "head": {
+          "mode": "100755",
+          "object": "bab45934d46694b2a4b5a8b44b9ac3d0947bb755"
+        },
+        "index": [
+          {
+            "mode": "100755",
+            "object": "bab45934d46694b2a4b5a8b44b9ac3d0947bb755",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "tasks/artifacts/release-codex-parsing-fix/evidence/local-release-verification.json",
+      "sha256": "86f85b2ca1e5c91618324c8173325e2578ab66705026b8fff669f7fd54b8ab9a",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "3317f3594b277ee3eaf1d1ee599fb527bb797fe3"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "3317f3594b277ee3eaf1d1ee599fb527bb797fe3",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "tasks/artifacts/release-codex-parsing-fix/evidence/public-appcast.xml",
+      "sha256": "221e1825724ffe5ff93a9f501dfb67aaec5d507e30db551c4f06f78f604e45d2",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "2826debabcf86624a39781b3995f1e694606053d"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "2826debabcf86624a39781b3995f1e694606053d",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "tasks/artifacts/release-codex-parsing-fix/evidence/remote-release-verification.json",
+      "sha256": "c7aa0d7f13dc748f2b87d43622c0e7260a1b473d8c2d6cff4002095f88fc3132",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "20964311c03a1c3f038eaa8046651253a062491d"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "20964311c03a1c3f038eaa8046651253a062491d",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "tasks/artifacts/release-codex-parsing-fix/reports/release-notes.md",
+      "sha256": "aabc5dd73f18118bfc0d9becd2c1d14261222919ee7d37ce9ee6367cc18acf69",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "733ef37fe755ae6b77fb78132be3991a4091adf3"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "733ef37fe755ae6b77fb78132be3991a4091adf3",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}

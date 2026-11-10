@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | In Progress (2026-11-10 17:44) |
+| Status | Completed (2026-11-10 18:05) |
 | Artifacts | [Artifacts](../artifacts/release-codex-parsing-fix/) |
 | Kind | Task |
 
@@ -59,6 +59,7 @@ T1：全部初始本地改动和 1.15.1 (16) 元数据已纳入 612d937，原解
 T2：GitHub 稳定 Release v1.15.1 已发布；资产独立下载后摘要和长度与本地一致，公开 DMG 和校验文件均为 HTTP 200。资产验证后才推送 main 发布 appcast；Pages 成功，公开 XML 与本地一致，远端 DMG 的 EdDSA 签名通过验证。详见本地和远端 evidence。签名、公证、测试和 npm 等限制已获明确接受，未宣称已验证真实 AI 服务或客户端升级。
 - T1: 612d937 提交初始全部18个文件并同步版本 1.15.1 (16)，tag包含95eaa89解析修复；生命周期及后台记忆通过后续记录提交纳入
 - T2: GitHub Release v1.15.1稳定公开；远端资产84,158,101 bytes及SHA256与本地一致、HTTP200；公开Sparkle首项1.15.1(16)逐字节匹配且远端EdDSA验证通过。见local/remote-release-verification.json；开发签名等限制已明确接受
+- Review gate: Passed — 独立只读 Reviewer eb292758-69b4-4dd7-9101-935fbcfc55b5 无发现及无Target阻断风险；round-01已保存；主Agent复核18个初始文件清单与后续记录提交，并完成快照、提交祖先、公开feed及Release资产新鲜度核验
 ## Task Summary
 
 **Xcode 应用版本**：[/Users/caishilin/Desktop/personal/Seahorse/Seahorse.xcodeproj](/Users/caishilin/Desktop/personal/Seahorse/Seahorse.xcodeproj) 将 Debug 与 Release 更新为 1.15.1，构建号递增至 16。
@@ -76,3 +77,25 @@ T2：GitHub 稳定 Release v1.15.1 已发布；资产独立下载后摘要和长
 | 简洁性 | S | 复用现有打包、签名和 Pages 发布流程，未新增发布基础设施或扩大功能修复 | 未发现范围内不必要变更 |
 | 稳定性 | A | Release 构建、DMG 及挂载包、签名、公钥匹配、远端独立下载与公开 feed 校验通过 | 已接受开发签名、get-task-allow、未公证及已知依赖漏洞；未运行测试套件或真实 AI/客户端升级 |
 | 完整性 | A | 已提交初始全部改动并公开 GitHub 1.15.1 和对应 Sparkle 更新，版本与摘要一致 | npm 因登录 E401 未发布，用户已接受；最后生命周期记录将在终验后追加提交 |
+
+## Review Assessment
+
+- Schema: task-review-assessment/v1
+- Level: R2
+- State: Current
+- Reason: 公开应用安装包和更新源发布，需独立核对资产、版本及已接受边界
+- Snapshot: snapshot:tasks/artifacts/release-codex-parsing-fix/evidence/5a9a069053149d3c718be9bf81c5907060fb8acf1fb291f072bd9f8b8e955e01.json#5a9a069053149d3c718be9bf81c5907060fb8acf1fb291f072bd9f8b8e955e01
+- Evidence: Execution Log 001-005、Result、local-release-verification.json、remote-release-verification.json及public-appcast.xml；真实命令验证远端下载摘要、公开feed和签名
+- Task fingerprint: 6dacf39925b2422370b47513b0eba0492c8bec84562f261f6ae080ea9bdd885c
+
+## Review Reports
+
+- Schema: task-review-reports/v1
+
+| Round | Report | Snapshot | Outcome | SHA256 |
+| --- | --- | --- | --- | --- |
+| 01 | [Round 01](../artifacts/release-codex-parsing-fix/reviews/round-01.md) | snapshot:tasks/artifacts/release-codex-parsing-fix/evidence/5a9a069053149d3c718be9bf81c5907060fb8acf1fb291f072bd9f8b8e955e01.json#5a9a069053149d3c718be9bf81c5907060fb8acf1fb291f072bd9f8b8e955e01 | no blocking findings | 68ec59029d2aba57c7eb0ccf19b49b4fef0a8eb8a04eb27c1554becac8a353f8 |
+
+## Verification
+
+- Passed: check-evidence确认12个文件快照及独立审查报告未漂移；终验公开feed仍逐字节匹配，稳定Release仍仅有已核对2个资产、DMG摘要与长度不变；tag包含95eaa89且HEAD包含发布提交612d937。后续仅提交生命周期/审查记录及后台记忆并推送main，不改变已发布资产和元数据；已接受的签名、公证、依赖、测试及npm限制不变。
