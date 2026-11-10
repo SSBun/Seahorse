@@ -1,0 +1,18 @@
+{
+  "版本": "1.15.1",
+  "构建号": 16,
+  "发布提交": "612d937b78303a92a1b9f8d4bcc84b507decccc2",
+  "标签": "v1.15.1",
+  "Release": "https://github.com/SSBun/Seahorse/releases/tag/v1.15.1",
+  "稳定发布": true,
+  "远端归档SHA256": "b736913f257e66f985280763b29ed823fc31776ac601b36ff554f592d8c46349",
+  "远端归档字节数": 84158101,
+  "两个公开资产HTTP": 200,
+  "公开feed逐字节一致": true,
+  "公开feedSHA256": "221e1825724ffe5ff93a9f501dfb67aaec5d507e30db551c4f06f78f604e45d2",
+  "EdDSA远端归档验签": "通过",
+  "Pages工作流": "42795412524，成功",
+  "main与tag一致": true,
+  "npm": "未发布，登录E401；用户已接受此范围",
+  "限制": "Apple Development/get-task-allow/未公证；已披露依赖漏洞；未运行测试套件或真实远端解析"
+}
