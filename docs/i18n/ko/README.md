@@ -7,6 +7,10 @@
     <a href="https://github.com/SSBun/Seahorse/releases/latest"><img src="https://img.shields.io/github/v/release/SSBun/Seahorse?style=flat-square&amp;color=178b91" alt="GitHub release"></a>
     <img src="https://img.shields.io/badge/macOS-15.2%2B-123b49?style=flat-square&amp;logo=apple" alt="macOS 15.2+">
     <img src="https://img.shields.io/badge/Apple_Silicon-arm64-123b49?style=flat-square" alt="Apple Silicon arm64">
+    <a href="https://www.swift.org/"><img src="https://img.shields.io/badge/Swift-5-F05138?style=flat-square&amp;logo=swift&amp;logoColor=white" alt="Swift 5"></a>
+    <a href="../../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-178b91?style=flat-square" alt="MIT 라이선스"></a>
+    <a href="https://github.com/SSBun/Seahorse/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/SSBun/Seahorse/build.yml?style=flat-square&amp;label=CI%20%28release%29" alt="릴리스 빌드 상태"></a>
+    <a href="#support"><img src="https://img.shields.io/badge/Sponsor-not%20open%20yet-ea4aaa?style=flat-square&amp;logo=githubsponsors&amp;logoColor=white" alt="GitHub Sponsors 미개설"></a>
   </p>
   <p><a href="https://github.com/SSBun/Seahorse/releases/latest"><strong>다운로드</strong></a> · <a href="https://ssbun.github.io/Seahorse">웹사이트</a> · <a href="#quick-start">시작하기</a></p>
   <p><a href="../../../README.md">English</a> · <a href="../../../README_ZH.md">简体中文</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../ja/README.md">日本語</a> · <a href="README.md">한국어</a> · <a href="../de/README.md">Deutsch</a> · <a href="../fr/README.md">Français</a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ru/README.md">Русский</a></p>
@@ -14,7 +18,7 @@
 
 ![링크, 이미지, 텍스트를 모으는 macOS 자료함.](../../assets/library.png)
 
-<sub>기존 프로젝트 화면에서 내부 파일명이 포함된 카드를 잘라냈습니다. 촬영 버전은 기록되어 있지 않으며, v1.15.1 화면으로 검증된 이미지는 아닙니다.</sub>
+<sub>북마크 미리보기, 카테고리, 태그를 한곳에서 보여 주는 Seahorse 자료함.</sub>
 
 <a id="quick-start"></a>
 
@@ -65,6 +69,14 @@ open Seahorse.xcodeproj
 ```
 
 아래 명령은 helper 의존성을 설치하고 TypeScript를 컴파일합니다. macOS 앱 설치나 DMG 생성은 하지 않습니다. 이번 문서 변경에서는 앱을 다시 빌드하지 않았습니다.
+
+<a id="support"></a>
+
+## Seahorse 지원하기
+
+프로젝트는 [SSBun](https://github.com/SSBun)의 **GitHub Sponsors**를 후원 대상으로 설정했습니다. 아직 계정의 Sponsors 페이지가 개설되지 않아 현재는 후원할 수 없습니다. 소유자가 설정을 마치면 후원 주소는 `https://github.com/sponsors/SSBun`이 됩니다. 그전에도 문제 보고, 개선 기여, 프로젝트 공유로 지원할 수 있습니다.
+
+CI 배지는 **Build and Release** 워크플로의 실제 상태를 표시합니다. 이 워크플로는 버전 태그 또는 수동 실행으로 시작되며, 모든 커밋이나 PR에서 테스트를 실행했다는 의미는 아닙니다.
 
 ## 라이선스와 브랜드
 

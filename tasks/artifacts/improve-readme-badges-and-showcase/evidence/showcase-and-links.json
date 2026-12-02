@@ -1,0 +1,62 @@
+{
+  "日期": "2026-12-02",
+  "版本": "1.15.1",
+  "构建号": "16",
+  "源应用": "dist/Seahorse-1.15.1_20261110_174915/Seahorse.app",
+  "源应用可执行文件SHA256": "1713cf258823588d90ae8ce27717650b36c859deca13bd046fcb816301de7cb1",
+  "截图方式": "临时独立bundle ID、CFFIXED_USER_HOME临时用户目录、复制检测关闭；只对副本本地ad hoc重签，不改产品源码或原应用。完整窗口原生screencapture，不改写UI；临时应用已退出，原用户进程仍运行。",
+  "资料库": {
+    "书签": 6,
+    "图片": 2,
+    "文本": 1,
+    "封面来源": "6张本次自制文字几何SVG封面，以及项目已有Minimal/Geometric示例图。不是网站自动提取结果。"
+  },
+  "文件": {
+    "docs/assets/app-window.png": {
+      "SHA256": "d68f2b405d7e042e6d68a83aee9f93ed7bddaa5e8308db5591a3dcf78082ad96",
+      "字节数": 1494299
+    },
+    "docs/assets/library.png": {
+      "SHA256": "e4571e56010b00c27e3ccaefcc50a17e0f51cad8667592d4d484cd3ed8d51d50",
+      "字节数": 1134061
+    },
+    "docs/assets/library.svg": {
+      "SHA256": "d758abcc392312a5bb6d61c9c80a557f512b114f43dbc6d080452886b2f06f10",
+      "字节数": 1442
+    }
+  },
+  "Sponsors": {
+    "login": "SSBun",
+    "hasSponsorsListing": false,
+    "sponsorsListing": null,
+    "来源": "GitHub GraphQL user lookup"
+  },
+  "徽章响应": {
+    "swift": {
+      "url": "https://img.shields.io/badge/Swift-5-F05138?style=flat-square&logo=swift&logoColor=white",
+      "status": 200,
+      "title": "Swift: 5"
+    },
+    "mit": {
+      "url": "https://img.shields.io/badge/license-MIT-178b91?style=flat-square",
+      "status": 200,
+      "title": "license: MIT"
+    },
+    "ci": {
+      "url": "https://img.shields.io/github/actions/workflow/status/SSBun/Seahorse/build.yml?style=flat-square&label=CI%20%28release%29",
+      "status": 200,
+      "title": "CI (release): failing"
+    },
+    "sponsor": {
+      "url": "https://img.shields.io/badge/Sponsor-not%20open%20yet-ea4aaa?style=flat-square&logo=githubsponsors&logoColor=white",
+      "status": 200,
+      "title": "Sponsor: not open yet"
+    }
+  },
+  "限制": "未开通GitHub Sponsors，实际收款不可用；仅配置仓库赞助目标并如实标注。未构建或测试应用，复用发布应用拍摄；未修改远程社交封面或推送。",
+  "发布包核对": {
+    "DMG_SHA256": "b736913f257e66f985280763b29ed823fc31776ac601b36ff554f592d8c46349",
+    "与已发布v1.15.1资产摘要一致": true,
+    "只读挂载包内可执行文件与截图源应用完整字节一致": true
+  }
+}

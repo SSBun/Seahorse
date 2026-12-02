@@ -1,5 +1,11 @@
 # 任务索引
 
+- [提交并推送全部 README 与展示素材改动](tasks/push-readme-updates.md) — In Progress (2026-12-02 14:42)
+
+- [使用用户提供的清晰图片替换 README 展示图](tasks/replace-readme-showcase-image.md) — Completed (2026-12-02 14:37)
+
+- [完善 README 徽章、赞助入口与应用展示图](tasks/improve-readme-badges-and-showcase.md) — Completed (2026-12-02 12:22)
+
 - [提交全部本地改动并推送远程](tasks/commit-and-push-local-changes.md) — Completed (2026-12-02 11:26)
 
 - [为 Seahorse 添加 MIT 许可证](tasks/add-mit-license.md) — Completed (2026-12-02 10:21)

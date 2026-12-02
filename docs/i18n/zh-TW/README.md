@@ -7,6 +7,10 @@
     <a href="https://github.com/SSBun/Seahorse/releases/latest"><img src="https://img.shields.io/github/v/release/SSBun/Seahorse?style=flat-square&amp;color=178b91" alt="GitHub release"></a>
     <img src="https://img.shields.io/badge/macOS-15.2%2B-123b49?style=flat-square&amp;logo=apple" alt="macOS 15.2+">
     <img src="https://img.shields.io/badge/Apple_Silicon-arm64-123b49?style=flat-square" alt="Apple Silicon arm64">
+    <a href="https://www.swift.org/"><img src="https://img.shields.io/badge/Swift-5-F05138?style=flat-square&amp;logo=swift&amp;logoColor=white" alt="Swift 5"></a>
+    <a href="../../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-178b91?style=flat-square" alt="MIT 授權條款"></a>
+    <a href="https://github.com/SSBun/Seahorse/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/SSBun/Seahorse/build.yml?style=flat-square&amp;label=CI%20%28release%29" alt="發布建置工作流程狀態"></a>
+    <a href="#support"><img src="https://img.shields.io/badge/Sponsor-not%20open%20yet-ea4aaa?style=flat-square&amp;logo=githubsponsors&amp;logoColor=white" alt="GitHub Sponsors 尚未開通"></a>
   </p>
   <p><a href="https://github.com/SSBun/Seahorse/releases/latest"><strong>下載</strong></a> · <a href="https://ssbun.github.io/Seahorse">官網</a> · <a href="#quick-start">快速開始</a></p>
   <p><a href="../../../README.md">English</a> · <a href="../../../README_ZH.md">简体中文</a> · <a href="README.md">繁體中文</a> · <a href="../ja/README.md">日本語</a> · <a href="../ko/README.md">한국어</a> · <a href="../de/README.md">Deutsch</a> · <a href="../fr/README.md">Français</a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ru/README.md">Русский</a></p>
@@ -14,7 +18,7 @@
 
 ![用於收集連結、圖片與文字的 macOS 素材庫。](../../assets/library.png)
 
-<sub>沿用專案既有截圖，已裁去含內部檔名的卡片。原截圖未記錄版本，不能視為經過驗證的 v1.15.1 介面。</sub>
+<sub>Seahorse 收藏庫：集中瀏覽書籤預覽、分類與標籤。</sub>
 
 <a id="quick-start"></a>
 
@@ -65,6 +69,14 @@ open Seahorse.xcodeproj
 ```
 
 以下命令安裝 helper 相依套件並編譯 TypeScript，不會安裝 macOS 應用程式或產生 DMG。本次文件修改沒有重新建置應用程式。
+
+<a id="support"></a>
+
+## 支持 Seahorse
+
+專案已設定使用 [SSBun](https://github.com/SSBun) 的 **GitHub Sponsors**。該帳號尚未開通 Sponsors 頁面，目前暫時無法贊助；擁有者完成開通後，目標網址為 `https://github.com/sponsors/SSBun`。在此之前，也歡迎透過回報問題、貢獻改進或分享專案來支持 Seahorse。
+
+CI 徽章顯示 **Build and Release** 工作流程的真實狀態。該流程由版本標籤或手動觸發，不代表每次提交或每個 PR 都已執行測試。
 
 ## 授權與品牌
 

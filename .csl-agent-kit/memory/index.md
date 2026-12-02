@@ -2,7 +2,7 @@
 schema: csl-memory-index/v4
 formatVersion: 5
 scope: project
-generation: 3864f202b055dee28b23b7404fcb45539ef4a24a716bbb4a2ba61547523a4167
+generation: e4bbd926021f0c0ee910aaff1ff0bd4306958b28dfb53b9e00553924890d1ccd
 count: 3
 entries: entries
 ---
@@ -27,4 +27,4 @@ sha256: b3d710cf2afce51ffb9e0627095a5f19fe0c5cec2761fe447240404b6e682875
 
 最近7个UTC自然日的用户意图与必要背景；不是执行授权。
 
-sha256: be7be295426d181239bf6adc1672e74d98606c51f25936cd01ccc6d67f708bc3
+sha256: f26c6ae4ef39861cdfba7fa9bd4e25c4d516aa41bbfdf17cc77061f518b6f6ff

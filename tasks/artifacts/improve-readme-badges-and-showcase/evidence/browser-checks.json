@@ -1,0 +1,104 @@
+{
+  "desktop": [
+    {
+      "lang": "en",
+      "theme": "light",
+      "headings": 7,
+      "loaded": 9,
+      "total": 9,
+      "overflow": false,
+      "support": true
+    },
+    {
+      "lang": "zh-CN",
+      "theme": "dark",
+      "headings": 7,
+      "loaded": 9,
+      "total": 9,
+      "overflow": false,
+      "support": true
+    }
+  ],
+  "mobile": [
+    {
+      "lang": "en",
+      "loadedImages": 9,
+      "images": 9,
+      "overflow": false,
+      "supportTarget": true,
+      "inactiveSponsorBadge": true
+    },
+    {
+      "lang": "zh-CN",
+      "loadedImages": 9,
+      "images": 9,
+      "overflow": false,
+      "supportTarget": true,
+      "inactiveSponsorBadge": true
+    },
+    {
+      "lang": "zh-TW",
+      "loadedImages": 9,
+      "images": 9,
+      "overflow": false,
+      "supportTarget": true,
+      "inactiveSponsorBadge": true
+    },
+    {
+      "lang": "ja",
+      "loadedImages": 9,
+      "images": 9,
+      "overflow": false,
+      "supportTarget": true,
+      "inactiveSponsorBadge": true
+    },
+    {
+      "lang": "ko",
+      "loadedImages": 9,
+      "images": 9,
+      "overflow": false,
+      "supportTarget": true,
+      "inactiveSponsorBadge": true
+    },
+    {
+      "lang": "de",
+      "loadedImages": 9,
+      "images": 9,
+      "overflow": false,
+      "supportTarget": true,
+      "inactiveSponsorBadge": true
+    },
+    {
+      "lang": "fr",
+      "loadedImages": 9,
+      "images": 9,
+      "overflow": false,
+      "supportTarget": true,
+      "inactiveSponsorBadge": true
+    },
+    {
+      "lang": "es",
+      "loadedImages": 9,
+      "images": 9,
+      "overflow": false,
+      "supportTarget": true,
+      "inactiveSponsorBadge": true
+    },
+    {
+      "lang": "pt-BR",
+      "loadedImages": 9,
+      "images": 9,
+      "overflow": false,
+      "supportTarget": true,
+      "inactiveSponsorBadge": true
+    },
+    {
+      "lang": "ru",
+      "loadedImages": 9,
+      "images": 9,
+      "overflow": false,
+      "supportTarget": true,
+      "inactiveSponsorBadge": true
+    }
+  ]
+}
