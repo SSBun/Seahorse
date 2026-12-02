@@ -8,7 +8,7 @@
 import Foundation
 import SwiftUI
 
-struct Tag: Identifiable, Hashable, Codable {
+struct Tag: Identifiable, Hashable, Codable, Sendable {
     let id: UUID
     var name: String
     var colorHex: String // Store color as hex string for persistence

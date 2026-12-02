@@ -10,13 +10,13 @@ import OSLog
 
 /// Centralized storage path management
 /// Provides unified access to all storage directories
-class StorageManager {
+final class StorageManager: Sendable {
     static let shared = StorageManager()
 
     private let storageRoot: URL
 
     // Security-scoped resource
-    private var securityScopedURL: URL?
+    private let securityScopedURL: URL?
 
     private convenience init() {
         self.init(resolveStorageDirectory: Self.resolveStorageDirectoryWithAccess)

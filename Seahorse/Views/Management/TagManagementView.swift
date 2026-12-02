@@ -31,7 +31,7 @@ struct TagManagementView: View {
                     Text("Add New Tag")
                         .font(.system(size: 13, weight: .semibold))
                     
-                    HStack(spacing: 12) {
+                    VStack(alignment: .leading, spacing: 12) {
                         TextField("Tag name", text: $newTagName)
                             .textFieldStyle(.roundedBorder)
                             .font(.system(size: 12))
@@ -109,8 +109,6 @@ struct TagManagementView: View {
                                     Text(tag.name)
                                         .font(.system(size: 13))
                                     
-                                    Spacer()
-                                    
                                     Button(action: {
                                         startEditing(tag)
                                     }) {
@@ -148,6 +146,7 @@ struct TagManagementView: View {
                 
                 Spacer()
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
             .padding(30)
         }
         .alert("Error", isPresented: $showingAlert) {

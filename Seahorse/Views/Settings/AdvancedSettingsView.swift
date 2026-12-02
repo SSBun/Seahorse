@@ -11,12 +11,10 @@ import SwiftUI
 struct AdvancedSettingsView: View {
     @EnvironmentObject var dataStorage: DataStorage
     @StateObject private var copyMonitor = CopyMonitor.shared
-    @StateObject private var updateManager = UpdateManager.shared
     @AppStorage("enableSystemNotifications") private var isNotificationEnabled: Bool = false
     @AppStorage(DataStorage.updateDuplicateBookmarkAddedDateKey) private var updateDuplicateBookmarkAddedDate = false
 
     @State private var showingPermissionAlert = false
-    @State private var showingChangelog = false
 
     var body: some View {
         ScrollView {
@@ -27,7 +25,7 @@ struct AdvancedSettingsView: View {
                         .font(.system(size: 16, weight: .semibold))
 
                     // Enable/Disable Switch
-                    HStack {
+                    VStack(alignment: .leading, spacing: 8) {
                         VStack(alignment: .leading, spacing: 4) {
                             Text("Enable Copy Detection")
                                 .font(.system(size: 13, weight: .medium))
@@ -37,10 +35,9 @@ struct AdvancedSettingsView: View {
                                 .foregroundStyle(.secondary)
                         }
 
-                        Spacer()
-
                         Toggle("", isOn: $copyMonitor.isEnabled)
-                            .toggleStyle(.switch)
+                            .accessibilityLabel("Enable Copy Detection")
+                            .toggleStyle(LeadingSettingsToggleStyle())
                             .disabled(!copyMonitor.hasAccessibilityPermission)
                     }
                     .padding(.vertical, 8)
@@ -94,7 +91,7 @@ struct AdvancedSettingsView: View {
                         .padding(.vertical, 8)
 
                         // Feedback Setting
-                        HStack {
+                        VStack(alignment: .leading, spacing: 8) {
                             VStack(alignment: .leading, spacing: 4) {
                                 Text("Success Feedback")
                                     .font(.system(size: 13, weight: .medium))
@@ -104,10 +101,9 @@ struct AdvancedSettingsView: View {
                                     .foregroundStyle(.secondary)
                             }
 
-                            Spacer()
-
                             Toggle("", isOn: $copyMonitor.enableFeedback)
-                                .toggleStyle(.switch)
+                                .accessibilityLabel("Success Feedback")
+                                .toggleStyle(LeadingSettingsToggleStyle())
                         }
                     }
                 }
@@ -147,7 +143,7 @@ struct AdvancedSettingsView: View {
                     Text("Duplicate Bookmarks")
                         .font(.system(size: 16, weight: .semibold))
 
-                    HStack {
+                    VStack(alignment: .leading, spacing: 8) {
                         VStack(alignment: .leading, spacing: 4) {
                             Text("Update Added Time When Collected Again")
                                 .font(.system(size: 13, weight: .medium))
@@ -157,10 +153,9 @@ struct AdvancedSettingsView: View {
                                 .foregroundStyle(.secondary)
                         }
 
-                        Spacer()
-
                         Toggle("", isOn: $updateDuplicateBookmarkAddedDate)
-                            .toggleStyle(.switch)
+                            .accessibilityLabel("Update Added Time When Collected Again")
+                            .toggleStyle(LeadingSettingsToggleStyle())
                     }
                     .padding(.vertical, 8)
                 }
@@ -172,7 +167,7 @@ struct AdvancedSettingsView: View {
                     Text("System Notifications")
                         .font(.system(size: 16, weight: .semibold))
 
-                    HStack {
+                    VStack(alignment: .leading, spacing: 8) {
                         VStack(alignment: .leading, spacing: 4) {
                             Text("Show Notification When Saving Items")
                                 .font(.system(size: 13, weight: .medium))
@@ -182,10 +177,9 @@ struct AdvancedSettingsView: View {
                                 .foregroundStyle(.secondary)
                         }
 
-                        Spacer()
-
                         Toggle("", isOn: $isNotificationEnabled)
-                            .toggleStyle(.switch)
+                            .accessibilityLabel("Show Notification When Saving Items")
+                            .toggleStyle(LeadingSettingsToggleStyle())
                             .onChange(of: isNotificationEnabled) { oldValue, newValue in
                                 if newValue {
                                     NotificationService.shared.requestAuthorization()
@@ -195,61 +189,10 @@ struct AdvancedSettingsView: View {
                     .padding(.vertical, 8)
                 }
 
-                Divider()
-
-                // Updates Section
-                updateSection
-
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
             .padding(30)
         }
-    }
-
-    private var updateSection: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            HStack(spacing: 6) {
-                Text("Updates")
-                    .font(.system(size: 16, weight: .semibold))
-
-                Button(action: showChangelog) {
-                    Label("Show Changelog", systemImage: "info.circle")
-                        .labelStyle(.iconOnly)
-                        .font(.body)
-                }
-                .buttonStyle(.plain)
-                .foregroundStyle(.secondary)
-                .frame(width: 20, height: 20)
-                .help("Show Changelog")
-            }
-
-            HStack {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("Current Version")
-                        .font(.system(size: 13, weight: .medium))
-
-                    Text("\(updateManager.currentVersion) (\(updateManager.buildNumber))")
-                        .font(.system(size: 11))
-                        .foregroundStyle(.secondary)
-                }
-
-                Spacer()
-
-                updateStatusView
-            }
-            .padding(.vertical, 8)
-        }
-        .sheet(isPresented: $showingChangelog) {
-            ChangelogPanelView(version: updateManager.currentVersion)
-        }
-    }
-
-    @ViewBuilder
-    private var updateStatusView: some View {
-        Button("Check for Updates") {
-            updateManager.checkForUpdates()
-        }
-        .buttonStyle(.bordered)
-        .controlSize(.small)
     }
 
     private var permissionWarningView: some View {
@@ -329,9 +272,6 @@ struct AdvancedSettingsView: View {
         }
     }
 
-    private func showChangelog() {
-        showingChangelog = true
-    }
 }
 
 #Preview {

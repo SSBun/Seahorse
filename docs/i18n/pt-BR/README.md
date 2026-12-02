@@ -7,10 +7,9 @@
     <a href="https://github.com/SSBun/Seahorse/releases/latest"><img src="https://img.shields.io/github/v/release/SSBun/Seahorse?style=flat-square&amp;color=178b91" alt="GitHub release"></a>
     <img src="https://img.shields.io/badge/macOS-15.2%2B-123b49?style=flat-square&amp;logo=apple" alt="macOS 15.2+">
     <img src="https://img.shields.io/badge/Apple_Silicon-arm64-123b49?style=flat-square" alt="Apple Silicon arm64">
-    <a href="https://www.swift.org/"><img src="https://img.shields.io/badge/Swift-5-F05138?style=flat-square&amp;logo=swift&amp;logoColor=white" alt="Swift 5"></a>
+    <a href="https://www.swift.org/"><img src="https://img.shields.io/badge/Swift-6-F05138?style=flat-square&amp;logo=swift&amp;logoColor=white" alt="Swift 6"></a>
     <a href="../../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-178b91?style=flat-square" alt="Licença MIT"></a>
     <a href="https://github.com/SSBun/Seahorse/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/SSBun/Seahorse/build.yml?style=flat-square&amp;label=CI%20%28release%29" alt="Estado do fluxo de compilação de versões"></a>
-    <a href="#support"><img src="https://img.shields.io/badge/Sponsor-not%20open%20yet-ea4aaa?style=flat-square&amp;logo=githubsponsors&amp;logoColor=white" alt="GitHub Sponsors ainda não está aberto"></a>
   </p>
   <p><a href="https://github.com/SSBun/Seahorse/releases/latest"><strong>Baixar</strong></a> · <a href="https://ssbun.github.io/Seahorse">Site</a> · <a href="#quick-start">Início rápido</a></p>
   <p><a href="../../../README.md">English</a> · <a href="../../../README_ZH.md">简体中文</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../ja/README.md">日本語</a> · <a href="../ko/README.md">한국어</a> · <a href="../de/README.md">Deutsch</a> · <a href="../fr/README.md">Français</a> · <a href="../es/README.md">Español</a> · <a href="README.md">Português (Brasil)</a> · <a href="../ru/README.md">Русский</a></p>
@@ -58,7 +57,7 @@ Traduções do README não garantem a localização completa do app ou dos guias
 
 [Histórico](../../../CHANGELOG.md) · [Arquitetura e código](../../analysis/SUMMARY.md) · [Configurar Raycast](../../../raycast-extension/README.md) · [Relatar problema](https://github.com/SSBun/Seahorse/issues)
 
-Use um Xcode compatível com SDK macOS 15.2 ou posterior. Compile o helper com Node.js 22.22.2 e npm, depois abra `Seahorse.xcodeproj`. Escolha o esquema Seahorse e My Mac, configure sua equipe de assinatura e compile. O empacotamento tem requisitos adicionais; leia `scripts/create-dmg.sh` antes de executar.
+Use Xcode 26 ou posterior com Swift 6.2 ou posterior. O projeto usa o modo de linguagem Swift 6 e suporta macOS 15.2 ou posterior. Compile o helper com Node.js 22.22.2 e npm, depois abra `Seahorse.xcodeproj`. Escolha o esquema Seahorse e My Mac, configure sua equipe de assinatura e compile. O empacotamento tem requisitos adicionais; leia `scripts/create-dmg.sh` antes de executar.
 
 ```bash
 cd MCPHelper
@@ -69,12 +68,6 @@ open Seahorse.xcodeproj
 ```
 
 Estes comandos instalam dependências do helper e compilam TypeScript. Não instalam o app macOS nem criam um DMG. O app não foi recompilado para esta alteração documental.
-
-<a id="support"></a>
-
-## Apoie o Seahorse
-
-O projeto está configurado para **GitHub Sponsors** de [SSBun](https://github.com/SSBun). A conta ainda não abriu sua página Sponsors, então o patrocínio está indisponível no momento. Quando o proprietário concluir a configuração, o destino será `https://github.com/sponsors/SSBun`. Enquanto isso, você pode relatar problemas, contribuir com melhorias ou compartilhar o projeto.
 
 O selo CI mostra o estado real do fluxo **Build and Release**. Esse fluxo roda por tags de versão ou acionamento manual; não significa que todo commit ou PR tenha sido testado.
 

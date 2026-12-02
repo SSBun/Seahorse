@@ -76,7 +76,7 @@ class PasteHandler: ObservableObject {
     
     private func handleURLPaste(_ provider: NSItemProvider) {
         Log.info("Handling URL paste", category: .paste)
-        provider.loadItem(forTypeIdentifier: UTType.url.identifier, options: nil) { [weak self] item, error in
+        provider.loadItem(forTypeIdentifier: UTType.url.identifier, options: nil) { @Sendable [weak self] item, error in
             guard let self = self else { return }
             
             if let error = error {
@@ -93,6 +93,13 @@ class PasteHandler: ObservableObject {
             }
             
             guard let url = urlObject else { return }
+            Task { @MainActor in
+                self.handleLoadedURL(url)
+            }
+        }
+    }
+
+    private func handleLoadedURL(_ url: URL) {
             let urlString = url.absoluteString
             
             // Check if it's a file URL (local image)
@@ -123,12 +130,11 @@ class PasteHandler: ObservableObject {
             
             // Fallback: Treat as text
             self.createTextItem(from: urlString)
-        }
     }
     
     private func handleTextPaste(_ provider: NSItemProvider) {
         Log.info("Handling Text paste", category: .paste)
-        provider.loadItem(forTypeIdentifier: UTType.plainText.identifier, options: nil) { [weak self] item, error in
+        provider.loadItem(forTypeIdentifier: UTType.plainText.identifier, options: nil) { @Sendable [weak self] item, error in
             guard let self = self else { return }
             
             if let error = error {
@@ -149,6 +155,13 @@ class PasteHandler: ObservableObject {
                 return
             }
             
+            Task { @MainActor in
+                self.handleLoadedText(text)
+            }
+        }
+    }
+
+    private func handleLoadedText(_ text: String) {
             Log.info("Loaded text: \(text.prefix(50))...", category: .paste)
             
             // Check if text is a URL
@@ -196,13 +209,12 @@ class PasteHandler: ObservableObject {
             } else {
                 self.createTextItem(from: text)
             }
-        }
     }
     
     private func handleImagePaste(_ provider: NSItemProvider) {
         Log.info("Handling Image paste", category: .paste)
         #if os(macOS)
-        provider.loadObject(ofClass: NSImage.self) { [weak self] object, error in
+        provider.loadObject(ofClass: NSImage.self) { @Sendable [weak self] object, error in
             if let error = error {
                 Log.error("Error loading image object: \(error)", category: .paste)
                 return
@@ -213,10 +225,12 @@ class PasteHandler: ObservableObject {
                 return
             }
             Log.info("Loaded image object", category: .paste)
-            self.createImageItem(from: image)
+            Task { @MainActor in
+                self.createImageItem(from: image)
+            }
         }
         #else
-        provider.loadObject(ofClass: UIImage.self) { [weak self] object, error in
+        provider.loadObject(ofClass: UIImage.self) { @Sendable [weak self] object, error in
             if let error = error {
                 Log.error("Error loading image object: \(error)", category: .paste)
                 return
@@ -227,7 +241,9 @@ class PasteHandler: ObservableObject {
                 return
             }
             Log.info("Loaded image object", category: .paste)
-            self.createImageItem(from: image)
+            Task { @MainActor in
+                self.createImageItem(from: image)
+            }
         }
         #endif
     }

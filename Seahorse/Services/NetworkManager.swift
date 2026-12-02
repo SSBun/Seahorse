@@ -7,7 +7,7 @@
 
 import Foundation
 
-class NetworkManager {
+final class NetworkManager: Sendable {
     static let shared = NetworkManager()
     
     let session: URLSession

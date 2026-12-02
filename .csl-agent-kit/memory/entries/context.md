@@ -1,7 +1,7 @@
 ---
 title: 项目基础信息
-summary: Seahorse 的 MIT 授权、Codex 集成、书签解析与滚动渲染要求、Provider 请求隔离、macOS
-  设置、本地存储、Raycast 搜索及 Firebase 配置。
+summary: Seahorse 的 MIT 授权、Swift 语言模式与 README 徽章、Codex 集成、书签解析与滚动渲染、Provider
+  隔离、macOS 设置、本地存储、Raycast 及 Firebase 配置。
 ---
 
 - [2026-11-10] Seahorse 的 Codex 集成涉及 Agent 调用、授权连接状态及图片模型选择；`MCPHelper/src/helperServer.ts` 提供模型能力信息，`MCPHelper/src/codexAuth.ts` 处理授权状态、登录及断开连接。
@@ -17,3 +17,4 @@ summary: Seahorse 的 MIT 授权、Codex 集成、书签解析与滚动渲染要
 - [2026-11-28] Seahorse 的 Raycast 书签搜索结果使用 `Grid.Item` 卡片，将网址作为副标题显示在标题下方。长网址可被界面截断，复制动作使用完整网址。`raycast-extension/src/bookmarks.ts` 优先选用已保存的 HTTP(S) `icon`，其次为 HTTP(S) `metadata.faviconURL`，两者均无可用地址时才从 HTTP(S) 书签网址构造站点根目录的 `/favicon.ico`。`src/search-bookmarks.tsx` 将选中的图片地址传给卡片并配置 `Icon.Bookmark` 作为回退，无图片地址时直接使用该图标。
 - [2026-11-30] 用户要求 Seahorse macOS 书签网格 MUST 在滚动过程中渲染图片，MUST NOT 采用等待滚动结束才渲染的逻辑。会话报告已在 `Seahorse/Views/Lists/ItemCollectionView.swift` 取消书签网格等待停滚的加载条件，`Seahorse/Views/Cards/StandardCardView.swift` 对本地与远程海报使用异步磁盘读取和后台解码；卡片进入视野后开始加载，图片就绪后显示。会话实测覆盖主动滚动，惯性阶段仅确认共用代码路径、尚未实测；本批未独立核验源码或运行结果。
 - [2026-12-02] Seahorse 根目录 `LICENSE` 采用 MIT，版权声明为 `Copyright (c) 2026 Silas (SSBun)`，根 `package.json` 的 `license` 为 `MIT`。`docs/assets/README.md` 明确项目自有素材适用根 MIT 许可证，第三方素材及截图中的第三方内容保留各自许可证与权利；项目 MIT 授权不替代第三方许可。本批已读取上述许可证、包声明及素材说明。
+- [2026-12-02] `Seahorse.xcodeproj/project.pbxproj` 的四处 `SWIFT_VERSION` 均为 `5.0`，表示 Swift 5 语言模式；根 `README.md` 的 Swift 徽章使用静态 `Swift-5` 图片地址，不自动检测编译器版本。该徽章不能证明实际使用 Swift 5 编译器，Swift 6 编译器也可按 Swift 5 语言模式编译。本批已核对上述工程配置及徽章地址，未核验实际构建所用编译器版本。

@@ -2,7 +2,7 @@
 
 import Foundation
 
-struct AgentSearchResponse: Codable, Equatable {
+struct AgentSearchResponse: Codable, Equatable, Sendable {
     let answer: String
     let bookmarkIDs: [UUID]
 
@@ -37,14 +37,14 @@ struct AgentServiceConfiguration: Sendable {
     }
 }
 
-enum CodexConnectionState: String, Decodable {
+enum CodexConnectionState: String, Decodable, Sendable {
     case disconnected
     case connecting
     case connected
     case failed
 }
 
-struct CodexConnectionStatus: Decodable, Equatable {
+struct CodexConnectionStatus: Decodable, Equatable, Sendable {
     let state: CodexConnectionState
     let error: String?
 

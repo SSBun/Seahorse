@@ -1,5 +1,17 @@
 # 任务索引
 
+- [提交并推送当前全部本地改动](tasks/push-all-local-updates.md) — In Progress (2026-12-02 15:57)
+
+- [设置页改用左右双栏并居中关于内容](tasks/adopt-sidebar-settings-layout.md) — In Progress (2026-12-02 15:52)
+
+- [将整个项目迁移到 Swift 6](tasks/migrate-project-to-swift-6.md) — In Progress (2026-12-02 15:38)
+
+- [移除赞助展示及 README SOP 赞助要求](tasks/remove-sponsorship-requirement.md) — Completed (2026-12-02 15:51)
+
+- [优化设置布局并新增关于页面](tasks/refine-settings-and-about.md) — Completed (2026-12-02 15:40)
+
+- [使用 caishilin 浏览器配置设置 GitHub Sponsors](tasks/configure-github-sponsors.md) — In Progress (2026-12-02 15:12)
+
 - [提交并推送全部 README 与展示素材改动](tasks/push-readme-updates.md) — Completed (2026-12-02 14:46)
 
 - [使用用户提供的清晰图片替换 README 展示图](tasks/replace-readme-showcase-image.md) — Completed (2026-12-02 14:37)

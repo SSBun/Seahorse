@@ -1,14 +1,14 @@
 import Foundation
 
 enum CollectionSearch {
-    enum Kind: Equatable {
+    enum Kind: Equatable, Sendable {
         case all
         case bookmark
         case image
         case text
     }
 
-    enum Order {
+    enum Order: Sendable {
         case none
         case nameAscending
         case newestFirst
@@ -16,7 +16,7 @@ enum CollectionSearch {
         case groupBySite
     }
 
-    struct Criteria {
+    struct Criteria: Sendable {
         var query = ""
         var additionalQuery = ""
         var kind: Kind = .all
@@ -34,7 +34,7 @@ enum CollectionSearch {
         var limit: Int?
     }
 
-    struct Record {
+    struct Record: Sendable {
         let item: AnyCollectionItem
         fileprivate let searchText: String
         fileprivate let sortName: String

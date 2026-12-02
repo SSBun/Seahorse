@@ -7,10 +7,9 @@
     <a href="https://github.com/SSBun/Seahorse/releases/latest"><img src="https://img.shields.io/github/v/release/SSBun/Seahorse?style=flat-square&amp;color=178b91" alt="GitHub release"></a>
     <img src="https://img.shields.io/badge/macOS-15.2%2B-123b49?style=flat-square&amp;logo=apple" alt="macOS 15.2+">
     <img src="https://img.shields.io/badge/Apple_Silicon-arm64-123b49?style=flat-square" alt="Apple Silicon arm64">
-    <a href="https://www.swift.org/"><img src="https://img.shields.io/badge/Swift-5-F05138?style=flat-square&amp;logo=swift&amp;logoColor=white" alt="Swift 5"></a>
+    <a href="https://www.swift.org/"><img src="https://img.shields.io/badge/Swift-6-F05138?style=flat-square&amp;logo=swift&amp;logoColor=white" alt="Swift 6"></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-178b91?style=flat-square" alt="MIT 许可证"></a>
     <a href="https://github.com/SSBun/Seahorse/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/SSBun/Seahorse/build.yml?style=flat-square&amp;label=CI%20%28release%29" alt="发布构建工作流状态"></a>
-    <a href="#support"><img src="https://img.shields.io/badge/Sponsor-not%20open%20yet-ea4aaa?style=flat-square&amp;logo=githubsponsors&amp;logoColor=white" alt="GitHub Sponsors 尚未开通"></a>
   </p>
   <p><a href="https://github.com/SSBun/Seahorse/releases/latest"><strong>下载</strong></a> · <a href="https://ssbun.github.io/Seahorse">官网</a> · <a href="#quick-start">快速开始</a></p>
   <p><a href="README.md">English</a> · <a href="README_ZH.md">简体中文</a> · <a href="docs/i18n/zh-TW/README.md">繁體中文</a> · <a href="docs/i18n/ja/README.md">日本語</a> · <a href="docs/i18n/ko/README.md">한국어</a> · <a href="docs/i18n/de/README.md">Deutsch</a> · <a href="docs/i18n/fr/README.md">Français</a> · <a href="docs/i18n/es/README.md">Español</a> · <a href="docs/i18n/pt-BR/README.md">Português (Brasil)</a> · <a href="docs/i18n/ru/README.md">Русский</a></p>
@@ -58,7 +57,7 @@ README 翻译不代表应用或专题指南已完整本地化。本次文档修�
 
 [版本记录](CHANGELOG.md) · [架构与代码导航](docs/analysis/SUMMARY.md) · [Raycast 配置](raycast-extension/README.md) · [反馈问题](https://github.com/SSBun/Seahorse/issues)
 
-开发需使用兼容的 Xcode，包含 macOS 15.2 或更高版本 SDK。用 Node.js 22.22.2 和 npm 构建 helper，再打开 `Seahorse.xcodeproj`，选择 Seahorse scheme 和 My Mac，配置签名团队后构建。打包另有条件，运行前请阅读 `scripts/create-dmg.sh`。
+开发需使用 Xcode 26 或更高版本，包含 Swift 6.2 或更高版本编译器。项目使用 Swift 6 语言模式，最低支持 macOS 15.2。用 Node.js 22.22.2 和 npm 构建 helper，再打开 `Seahorse.xcodeproj`，选择 Seahorse scheme 和 My Mac，配置签名团队后构建。打包另有条件，运行前请阅读 `scripts/create-dmg.sh`。
 
 ```bash
 cd MCPHelper
@@ -69,12 +68,6 @@ open Seahorse.xcodeproj
 ```
 
 以下命令安装 helper 依赖并编译 TypeScript，不会安装 macOS 应用或生成 DMG。本次文档修改没有重新构建应用。
-
-<a id="support"></a>
-
-## 支持 Seahorse
-
-项目已配置使用 [SSBun](https://github.com/SSBun) 的 **GitHub Sponsors**。该账号尚未开通 Sponsors 页面，当前暂时无法赞助；所有者完成开通后，目标地址为 `https://github.com/sponsors/SSBun`。在此之前，也欢迎通过反馈问题、贡献改进或分享项目来支持 Seahorse。
 
 CI 徽章显示 **Build and Release** 工作流的真实状态。该工作流由版本标签或手动触发，不代表每次提交或每个 PR 都已运行测试。
 

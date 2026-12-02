@@ -8,7 +8,7 @@
 import Foundation
 import SwiftUI
 
-struct Category: Identifiable, Hashable, Codable {
+struct Category: Identifiable, Hashable, Codable, Sendable {
     let id: UUID
     var name: String
     var icon: String

@@ -1,12 +1,12 @@
 #if os(macOS)
 import Foundation
 
-struct MCPBridgeRequest: Decodable {
+struct MCPBridgeRequest: Decodable, Sendable {
     let action: String
     let payload: [String: JSONValue]?
 }
 
-struct MCPBridgeResponse: Encodable {
+struct MCPBridgeResponse: Encodable, Sendable {
     let ok: Bool
     let result: JSONValue?
     let error: MCPBridgeError?
@@ -20,12 +20,12 @@ struct MCPBridgeResponse: Encodable {
     }
 }
 
-struct MCPBridgeError: Encodable {
+struct MCPBridgeError: Encodable, Sendable {
     let code: String
     let message: String
 }
 
-enum JSONValue: Codable {
+enum JSONValue: Codable, Sendable {
     case string(String)
     case number(Double)
     case bool(Bool)

@@ -17,6 +17,8 @@ import Carbon
 class CopyMonitor: ObservableObject {
     static let shared = CopyMonitor(dataStorage: DataStorage.shared)
 
+    // 系统 SDK 将这个常量导入为可变全局变量；使用相同的公开选项键。
+    private static let accessibilityPromptKey = "AXTrustedCheckOptionPrompt"
     private var eventTap: CFMachPort?
     private var runLoopSource: CFRunLoopSource?
     private var isMonitoring = false
@@ -67,9 +69,11 @@ class CopyMonitor: ObservableObject {
 
     private func startPermissionMonitoring() {
         // Check permission every 2 seconds to detect changes when user returns from System Settings
-        // Since CopyMonitor is @MainActor, Timer callbacks execute on main thread automatically
+        // 此 Timer 在主线程 RunLoop 安装，回调同步进入 MainActor。
         permissionCheckTimer = Timer.scheduledTimer(withTimeInterval: 2.0, repeats: true) { [weak self] _ in
-            self?.updateAccessibilityPermission()
+            MainActor.assumeIsolated {
+                self?.updateAccessibilityPermission()
+            }
         }
     }
 
@@ -80,7 +84,7 @@ class CopyMonitor: ObservableObject {
 
     private func updateAccessibilityPermission() {
         let hadPermission = hasAccessibilityPermission
-        let options = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: false]
+        let options = [Self.accessibilityPromptKey: false]
         let hasPermission = AXIsProcessTrustedWithOptions(options as CFDictionary)
         guard hasPermission != hadPermission else { return }
         hasAccessibilityPermission = hasPermission
@@ -123,7 +127,11 @@ class CopyMonitor: ObservableObject {
                 }
                 
                 let monitor = Unmanaged<CopyMonitor>.fromOpaque(userInfo).takeUnretainedValue()
-                return monitor.handleEvent(proxy: proxy, type: type, event: event)
+                // event tap 的 source 安装在主线程 RunLoop，需要同步返回事件。
+                MainActor.assumeIsolated {
+                    _ = monitor.handleEvent(proxy: proxy, type: type, event: event)
+                }
+                return Unmanaged.passUnretained(event)
             },
             userInfo: Unmanaged.passUnretained(self).toOpaque()
         )
@@ -147,7 +155,7 @@ class CopyMonitor: ObservableObject {
         }
         
         // Add to run loop
-        CFRunLoopAddSource(CFRunLoopGetCurrent(), runLoopSource, .commonModes)
+        CFRunLoopAddSource(CFRunLoopGetMain(), runLoopSource, .commonModes)
         isMonitoring = true
         
         Log.info("✅ CopyMonitor started - listening for Cmd+C globally", category: .general)
@@ -342,17 +350,17 @@ class CopyMonitor: ObservableObject {
     // MARK: - Permission Management
     
     private func checkAccessibilityPermission() -> Bool {
-        let options = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: false]
+        let options = [Self.accessibilityPromptKey: false]
         return AXIsProcessTrustedWithOptions(options as CFDictionary)
     }
     
     private func requestAccessibilityPermission() {
-        let options = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true]
+        let options = [Self.accessibilityPromptKey: true]
         AXIsProcessTrustedWithOptions(options as CFDictionary)
         // This will show system dialog requesting permission
     }
     
-    deinit {
+    isolated deinit {
         // Clean up resources synchronously
         permissionCheckTimer?.invalidate()
         if let runLoopSource = runLoopSource {

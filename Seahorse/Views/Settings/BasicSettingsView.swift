@@ -55,7 +55,7 @@ struct BasicSettingsView: View {
                     Text(L10n.startup)
                         .font(.system(size: 13, weight: .semibold))
                     
-                    HStack(alignment: .center, spacing: 12) {
+                    VStack(alignment: .leading, spacing: 8) {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(L10n.launchAtLogin)
                                 .font(.system(size: 13, weight: .medium))
@@ -65,10 +65,8 @@ struct BasicSettingsView: View {
                                 .foregroundStyle(.secondary)
                         }
                         
-                        Spacer()
-                        
                         Toggle("", isOn: $startupManager.launchAtLogin)
-                            .toggleStyle(.switch)
+                            .toggleStyle(LeadingSettingsToggleStyle())
                             .accessibilityLabel(L10n.launchAtLogin)
                             .accessibilityHint(L10n.launchAtLoginHint)
                     }
@@ -88,7 +86,7 @@ struct BasicSettingsView: View {
                     }
                     .pickerStyle(.segmented)
                     .labelsHidden()
-                    .frame(maxWidth: 300)
+                    .frame(maxWidth: 300, alignment: .leading)
                     .accessibilityLabel(L10n.appearance)
                 }
 
@@ -106,7 +104,7 @@ struct BasicSettingsView: View {
 
                         HStack(spacing: 12) {
                             Toggle("Auto", isOn: $appearanceManager.isAutoColumnCount)
-                                .toggleStyle(.switch)
+                                .toggleStyle(LeadingSettingsToggleStyle())
 
                             if !appearanceManager.isAutoColumnCount {
                                 Picker("", selection: $appearanceManager.gridColumnCount) {
@@ -132,7 +130,7 @@ struct BasicSettingsView: View {
                                 ), format: .number)
                                 .textFieldStyle(.roundedBorder)
                                 .frame(width: 70)
-                                .multilineTextAlignment(.trailing)
+                                .multilineTextAlignment(.leading)
 
                                 Text("pt")
                                     .font(.system(size: 12))
@@ -151,7 +149,7 @@ struct BasicSettingsView: View {
                                 ), format: .number)
                                 .textFieldStyle(.roundedBorder)
                                 .frame(width: 70)
-                                .multilineTextAlignment(.trailing)
+                                .multilineTextAlignment(.leading)
 
                                 Text("pt")
                                     .font(.system(size: 12))
@@ -184,7 +182,7 @@ struct BasicSettingsView: View {
                     Text(L10n.preferenceFolder)
                         .font(.system(size: 13, weight: .semibold))
 
-                    HStack(spacing: 8) {
+                    VStack(alignment: .leading, spacing: 8) {
                         Text(storagePathManager.getDisplayPath())
                             .font(.system(size: 12))
                             .foregroundStyle(.secondary)
@@ -194,34 +192,36 @@ struct BasicSettingsView: View {
                             .background(Color(NSColor.controlBackgroundColor))
                             .cornerRadius(6)
 
-                        Button(L10n.changeDots) {
-                            storagePathManager.changeStorageLocation(dataStorage: dataStorage) { success in
-                                if !success {
-                                    NotificationCenter.default.post(name: NSNotification.Name("ShowToast"), object: nil, userInfo: ["message": "Failed to change storage location"])
+                        HStack(spacing: 8) {
+                            Button(L10n.changeDots) {
+                                storagePathManager.changeStorageLocation(dataStorage: dataStorage) { success in
+                                    if !success {
+                                        NotificationCenter.default.post(name: NSNotification.Name("ShowToast"), object: nil, userInfo: ["message": "Failed to change storage location"])
+                                    }
                                 }
                             }
-                        }
-                        .accessibilityLabel(L10n.changeDots)
+                            .accessibilityLabel(L10n.changeDots)
 
-                        if storagePathManager.customPath != nil {
-                            Button(L10n.reset) {
-                                storagePathManager.resetToDefaultLocation()
+                            if storagePathManager.customPath != nil {
+                                Button(L10n.reset) {
+                                    storagePathManager.resetToDefaultLocation()
+                                }
+                                .help(L10n.resetToDefaultLocation)
+                                .accessibilityLabel(L10n.reset)
+                                .accessibilityHint(L10n.resetToDefaultLocation)
                             }
-                            .help(L10n.resetToDefaultLocation)
-                            .accessibilityLabel(L10n.reset)
-                            .accessibilityHint(L10n.resetToDefaultLocation)
-                        }
 
-                        Button(action: {
-                            backupData()
-                        }) {
-                            HStack(spacing: 4) {
-                                Image(systemName: "archivebox.fill")
-                                Text("Backup")
+                            Button(action: {
+                                backupData()
+                            }) {
+                                HStack(spacing: 4) {
+                                    Image(systemName: "archivebox.fill")
+                                    Text("Backup")
+                                }
                             }
+                            .disabled(exportImportManager.isBackingUp)
+                            .help("Create backup in data folder")
                         }
-                        .disabled(exportImportManager.isBackingUp)
-                        .help("Create backup in data folder")
                     }
 
                     Text(L10n.storeBookmarksHint)
@@ -272,7 +272,7 @@ struct BasicSettingsView: View {
                         .disabled(exportImportManager.isImporting)
                         .accessibilityLabel(L10n.import)
                     }
-                    .frame(maxWidth: 300)
+                    .frame(maxWidth: 300, alignment: .leading)
                     
                     Text(L10n.exportHint)
                         .font(.system(size: 11))
@@ -287,6 +287,7 @@ struct BasicSettingsView: View {
                 
                 Spacer()
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
             .padding(30)
         }
         .alert(L10n.restartRequired, isPresented: $showRestartAlert) {
@@ -468,8 +469,6 @@ struct BackupRow: View {
             Text(formattedName)
                 .font(.system(size: 11))
                 .lineLimit(1)
-
-            Spacer()
 
             Button(action: onTap) {
                 Text("Restore")

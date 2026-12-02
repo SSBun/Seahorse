@@ -8,7 +8,7 @@
 import Foundation
 
 /// Type-erased wrapper for CollectionItem to enable heterogeneous arrays
-struct AnyCollectionItem: Identifiable, Codable {
+struct AnyCollectionItem: Identifiable, Codable, Sendable {
     let id: UUID
     let itemType: CollectionItemType
     

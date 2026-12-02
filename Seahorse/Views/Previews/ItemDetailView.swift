@@ -1113,7 +1113,7 @@ struct ItemDetailView: View {
         }
     }
 
-    private static func loadImageMetadata(
+    nonisolated private static func loadImageMetadata(
         path: String,
         knownSize: CGSize?,
         isRemote: Bool
@@ -1140,7 +1140,7 @@ struct ItemDetailView: View {
         return ImageDetailMetadata(dimensions: dimensions, fileSize: fileSize, path: displayPath)
     }
 
-    private static func loadTextMetadata(_ content: String) -> TextDetailMetadata {
+    nonisolated private static func loadTextMetadata(_ content: String) -> TextDetailMetadata {
         var words = 0
         var insideWord = false
         for character in content {

@@ -35,6 +35,9 @@ struct AISettingsView: View {
                         }
                     }
                     .pickerStyle(.menu)
+                    .labelsHidden()
+                    .frame(maxWidth: 300, alignment: .leading)
+                    .accessibilityLabel("Image Generation Provider")
 
                     if aiSettings.selectedImageProvider.kind == .openAICodex {
                         Text("Uses Codex model \(aiSettings.codexImageModel) and the ChatGPT connection configured above.")
@@ -70,7 +73,6 @@ struct AISettingsView: View {
                                 .font(.system(size: 11))
                                 .foregroundStyle(.secondary)
                         }
-                        .padding(.leading, 20)
                     }
                 }
 
@@ -122,6 +124,7 @@ struct AISettingsView: View {
 
                 Spacer()
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
             .padding(30)
         }
     }

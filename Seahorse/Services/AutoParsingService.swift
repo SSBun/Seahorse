@@ -47,8 +47,8 @@ final class AutoParsingService: ObservableObject {
     }
 
     deinit {
-        NotificationCenter.default.removeObserver(self)
         workerTask?.cancel()
+        NotificationCenter.default.removeObserver(self)
     }
 
     var failedBookmarkIDs: [UUID] {

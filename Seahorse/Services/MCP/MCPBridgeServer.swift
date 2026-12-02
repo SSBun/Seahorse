@@ -68,6 +68,7 @@ final class MCPBridgeServer {
     }
 }
 
+@MainActor
 private final class MCPBridgeConnection {
     private let connection: NWConnection
     private let internalToken: String
@@ -89,13 +90,15 @@ private final class MCPBridgeConnection {
 
     func start(queue: DispatchQueue) {
         connection.stateUpdateHandler = { [weak self] state in
-            switch state {
-            case .ready:
-                self?.receive()
-            case .failed, .cancelled:
-                self?.onClose()
-            default:
-                break
+            Task { @MainActor in
+                switch state {
+                case .ready:
+                    self?.receive()
+                case .failed, .cancelled:
+                    self?.onClose()
+                default:
+                    break
+                }
             }
         }
         connection.start(queue: queue)
@@ -107,34 +110,38 @@ private final class MCPBridgeConnection {
 
     private func receive() {
         connection.receive(minimumIncompleteLength: 1, maximumLength: 1_048_576) { [weak self] data, _, isComplete, error in
-            guard let self else { return }
-
-            if let data {
-                self.buffer.append(data)
+            Task { @MainActor in
+                self?.didReceive(data, isComplete: isComplete, error: error)
             }
-
-            if let error {
-                self.send(status: 500, body: ["error": "Bridge receive failed: \(error.localizedDescription)"])
-                return
-            }
-
-            if let request = self.parseRequest() {
-                self.handle(request)
-                return
-            }
-
-            if self.buffer.count > 1_048_576 {
-                self.send(status: 413, body: ["error": "Request body too large"])
-                return
-            }
-
-            if isComplete {
-                self.send(status: 400, body: ["error": "Malformed HTTP request"])
-                return
-            }
-
-            self.receive()
         }
+    }
+
+    private func didReceive(_ data: Data?, isComplete: Bool, error: NWError?) {
+        if let data {
+            buffer.append(data)
+        }
+
+        if let error {
+            send(status: 500, body: ["error": "Bridge receive failed: \(error.localizedDescription)"])
+            return
+        }
+
+        if let request = parseRequest() {
+            handle(request)
+            return
+        }
+
+        if buffer.count > 1_048_576 {
+            send(status: 413, body: ["error": "Request body too large"])
+            return
+        }
+
+        if isComplete {
+            send(status: 400, body: ["error": "Malformed HTTP request"])
+            return
+        }
+
+        receive()
     }
 
     private func parseRequest() -> BridgeHTTPRequest? {
@@ -210,8 +217,10 @@ private final class MCPBridgeConnection {
         response.append(data)
 
         connection.send(content: response, completion: .contentProcessed { [weak self] _ in
-            self?.connection.cancel()
-            self?.onClose()
+            Task { @MainActor in
+                self?.connection.cancel()
+                self?.onClose()
+            }
         })
     }
 }

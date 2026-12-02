@@ -1,0 +1,334 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "refine-settings-and-about",
+  "files": [
+    {
+      "path": "Seahorse/Views/Management/CategoryManagementView.swift",
+      "sha256": "5320067e1c9e22599d0d1de533fef9b41135f2c36e49bbf5092fd6ba5b671059",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "855be8a4bf924e3008990d74a436285d03db625d"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "855be8a4bf924e3008990d74a436285d03db625d",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Management/TagManagementView.swift",
+      "sha256": "c24503d1378fb6abb852585b659e0780529e716b210f8db35a4cebfcd808ce84",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "5e57c8f91b0da9577083d9617017e7966e435a55"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "5e57c8f91b0da9577083d9617017e7966e435a55",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Settings/AISettingsView.swift",
+      "sha256": "c656e6b9d059df5284a0b85d2a31deb33988044187fd3c8e8deb09850d998b96",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "d088ed34bb54a9b7ee105efa56071852dccf353b"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "d088ed34bb54a9b7ee105efa56071852dccf353b",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Settings/AboutSettingsView.swift",
+      "sha256": "2fc298049c951d51eac151d8a3974236b0d2bcff56c3291635d70fe88f8d180c",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "Seahorse/Views/Settings/AdvancedSettingsView.swift",
+      "sha256": "ecb67aedea10dd0d13fdafa1d19b2cb35499aaa1e2b271a3e034644c249522d8",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "9b4f1a33f009794112b02b5d21cd66a5178f683b"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "9b4f1a33f009794112b02b5d21cd66a5178f683b",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Settings/AgentProvidersSettingsView.swift",
+      "sha256": "5ec9018d9d62c7accc8b8f9561504239ffbc38deb6bb1c41e98848d26982d414",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "6280da894b888af0cfa8c01a267cd1eb2259bcf9"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "6280da894b888af0cfa8c01a267cd1eb2259bcf9",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Settings/BasicSettingsView.swift",
+      "sha256": "1f67e1923c34e461f4b9f2ac198585c22e2d2a96abae5cc7b104d2b47da34044",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "63e8f6eb6c475d38515effa679a98b7d23db3521"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "63e8f6eb6c475d38515effa679a98b7d23db3521",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Settings/LeadingSettingsToggleStyle.swift",
+      "sha256": "2ac313310164d96048dd02cd1f1379536039d49e1a7a030edcc1437a1abb6610",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "Seahorse/Views/Settings/MCPSettingsSectionView.swift",
+      "sha256": "98b80c42384aeb9a671c332c54e924d77ef82d4eb1813c2f1d9400b48c9b386f",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "609f0acd43d7a17d85cc0b88eed11c33e2038e53"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "609f0acd43d7a17d85cc0b88eed11c33e2038e53",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Settings/OrganizationSettingsView.swift",
+      "sha256": "295e1939a003f479556fd82a2bcab23a347071d8ba036d2c51fd967dac73cb17",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "Seahorse/Views/Settings/SettingsView.swift",
+      "sha256": "0dba1b428f326820ebd9643241bd87d170c177df7d25113fcd3eda0408fbd5c2",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "4425994c18fd8d606b5ce83e7cb705fbcbcb8b70"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "4425994c18fd8d606b5ce83e7cb705fbcbcb8b70",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "tasks/artifacts/refine-settings-and-about/evidence/about-layout.json",
+      "sha256": "ac5e0700255c889ab0d77010eb6e35c6b5aa6f45a35ec527d62b07ad8df2d4fa",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/refine-settings-and-about/evidence/about-light-layout.json",
+      "sha256": "983ed5969cca0a400c54b4feac6047028ca5c8ba1a360075027e69028e797323",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/refine-settings-and-about/evidence/about-light.png",
+      "sha256": "6396a5639e1cf236b3d6e403a4fe93b71bc03a2416458cb8f0efdfbf62f09205",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/refine-settings-and-about/evidence/about.png",
+      "sha256": "fb3284fbeefc1985d9b293f5216bb4707cd27dfccab834fd22f963cb606fb796",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/refine-settings-and-about/evidence/advanced-layout.json",
+      "sha256": "ac037a20d77eacc73a97fed7d54027f50acc335af6c91c3c28d3c99e15779265",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/refine-settings-and-about/evidence/advanced-lower-layout.json",
+      "sha256": "a3b96e990e06574c9573a4a7812f2784823ed66a3824a1c5f89e33f2007cdc81",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/refine-settings-and-about/evidence/advanced.png",
+      "sha256": "222505e0645fe98b829662b32fd84d7940cb7632cdff8513c28247e80ca7da58",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/refine-settings-and-about/evidence/ai-layout.json",
+      "sha256": "b75f48c1acfcba9eb8c503a6d00079176e413bfb91c7e71761591a375d6b918c",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/refine-settings-and-about/evidence/ai-lower-layout.json",
+      "sha256": "8768f64d149e94af661bb21b54aedf160da63bca8ae791fb63003cc2fa13a1b4",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/refine-settings-and-about/evidence/ai.png",
+      "sha256": "c7c42b7e0bbc82e05e14b7ab23f5871d4cb723166c39ab155566ddf61b418600",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/refine-settings-and-about/evidence/basic-layout.json",
+      "sha256": "4c0635aa63e8f9da719da44be801f3d65e8348fcf1b8875e78938ac509caa2e9",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/refine-settings-and-about/evidence/basic-light-layout.json",
+      "sha256": "9662f8802be12a76c338db02fdcff3f35eae7f585dd6e9979f80b2ffa1ec2b00",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/refine-settings-and-about/evidence/basic-light.png",
+      "sha256": "604cd9d0112060da1180f4f9181016dd81467b5bd30b9115b694ab5242f6d653",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/refine-settings-and-about/evidence/basic-lower-layout.json",
+      "sha256": "d90d76ec6af37babc7b776cc8bdc7e70b74bb1b9953ab0401701fee98c6c17c9",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/refine-settings-and-about/evidence/basic.png",
+      "sha256": "ff00ebe1277b9f65b75d3cbd565353b15d61b97032ec1175b93d57a66e47889c",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/refine-settings-and-about/evidence/categories-layout.json",
+      "sha256": "cdaec1825a32e58e11cec139fa5fa43ce4c5678b3bb09a1c688e843c181e3a13",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/refine-settings-and-about/evidence/categories.png",
+      "sha256": "103bad6d55c52d9b1d47479ae973f9e54aca4ccea827136219b2203d9cd17894",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/refine-settings-and-about/evidence/changelog-sheet.json",
+      "sha256": "d0e938f5a7952df1cf54e280291ce28b94c65000c8182a8ee0ce1434079a5a60",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/refine-settings-and-about/evidence/tags-layout.json",
+      "sha256": "0f4ecdea7a4cd420b61461d99a03dc2bdb21726d54e01fc1154cfc3f6e935df3",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/refine-settings-and-about/evidence/tags.png",
+      "sha256": "55a4967ca558973249fa81c8499603aee774644c5ef4d43f8fb1a47397a859e4",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/refine-settings-and-about/evidence/update-check.png",
+      "sha256": "4ccc9c68fcc2696f91866056a15c4da017f7fbc1e004b630f1b311fb5a428924",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

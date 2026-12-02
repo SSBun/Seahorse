@@ -1,0 +1,123 @@
+{
+  "page": "AI",
+  "complete": true,
+  "controls": [
+    {
+      "role": "menubutton",
+      "name": "Add Provider",
+      "bounds": {
+        "height": 24.0,
+        "width": 141.5,
+        "x": 3235.0,
+        "y": -71.0
+      },
+      "states": [
+        "offscreen"
+      ]
+    },
+    {
+      "role": "menubutton",
+      "name": "Provider Actions",
+      "bounds": {
+        "height": 24.0,
+        "width": 62.5,
+        "x": 3245.0,
+        "y": 171.0
+      },
+      "states": [
+        "offscreen"
+      ]
+    },
+    {
+      "role": "combobox",
+      "name": "Provider, Image Generation Provider",
+      "bounds": {
+        "height": 24.0,
+        "width": 165.5,
+        "x": 3235.0,
+        "y": 303.0
+      },
+      "states": [
+        "readonly",
+        "offscreen"
+      ]
+    },
+    {
+      "role": "textfield",
+      "name": "Image Model",
+      "bounds": {
+        "height": 23.0,
+        "width": 523.0,
+        "x": 3235.0,
+        "y": 337.0
+      },
+      "states": [
+        "offscreen"
+      ]
+    },
+    {
+      "role": "switch",
+      "name": "Auto AI Parsing",
+      "bounds": {
+        "height": 24.0,
+        "width": 159.0,
+        "x": 3235.0,
+        "y": 433.0
+      },
+      "states": [
+        "checked",
+        "offscreen"
+      ]
+    },
+    {
+      "role": "switch",
+      "name": "Create New Tags",
+      "bounds": {
+        "height": 24.0,
+        "width": 158.0,
+        "x": 3235.0,
+        "y": 491.0
+      },
+      "states": [
+        "checked",
+        "offscreen"
+      ]
+    },
+    {
+      "role": "combobox",
+      "name": "AI Parsing Language",
+      "bounds": {
+        "height": 24.0,
+        "width": 110.0,
+        "x": 3235.0,
+        "y": 612.0
+      },
+      "states": [
+        "readonly",
+        "offscreen"
+      ]
+    },
+    {
+      "role": "textfield",
+      "bounds": {
+        "height": 120.0,
+        "width": 515.0,
+        "x": 3239.0,
+        "y": 739.0
+      }
+    },
+    {
+      "role": "switch",
+      "name": "Enable MCP Server",
+      "bounds": {
+        "height": 24.0,
+        "width": 62.0,
+        "x": 3235.0,
+        "y": 1018.0
+      },
+      "states": [
+        "checked"
+      ]
+    }
+  ]
+}

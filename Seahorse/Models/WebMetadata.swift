@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct WebMetadata: Codable, Hashable {
+struct WebMetadata: Codable, Hashable, Sendable {
     var title: String?
     var description: String?
     var imageURL: String?

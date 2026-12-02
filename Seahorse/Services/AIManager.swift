@@ -39,7 +39,7 @@ enum AIError: LocalizedError {
 }
 
 /// The structured bookmark fields decoded from one AI response.
-struct ParsedBookmarkData: Decodable {
+struct ParsedBookmarkData: Decodable, Sendable {
     let refinedTitle: String
     let summary: String
     let suggestedCategoryName: String?

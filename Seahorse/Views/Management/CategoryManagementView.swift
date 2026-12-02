@@ -49,7 +49,7 @@ struct CategoryManagementView: View {
                     Text("Add New Category")
                         .font(.system(size: 13, weight: .semibold))
                     
-                    HStack(spacing: 12) {
+                    VStack(alignment: .leading, spacing: 12) {
                         TextField("Category name", text: $newCategoryName)
                             .textFieldStyle(.roundedBorder)
                             .font(.system(size: 12))
@@ -167,8 +167,6 @@ struct CategoryManagementView: View {
                                         .foregroundStyle(.secondary)
                                 }
 
-                                Spacer()
-
                                 if !isDefaultCategory(category) {
                                     Button(action: {
                                         startEditing(category)
@@ -207,6 +205,7 @@ struct CategoryManagementView: View {
                 
                 Spacer()
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
             .padding(30)
         }
         .alert("Error", isPresented: $showingAlert) {

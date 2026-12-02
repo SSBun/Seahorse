@@ -78,7 +78,7 @@ struct BookmarkIconView: View {
         .task(id: dataImageLoadID) {
             guard allowsImageLoading, iconString.hasPrefix("data:image") else { return }
             let decodeTask = Task.detached(priority: .utility) {
-                DataIconCache.image(for: iconString)
+                await DataIconCache.shared.image(for: iconString)
             }
             let decodedImage = await withTaskCancellationHandler {
                 await decodeTask.value
@@ -102,10 +102,11 @@ struct BookmarkIconView: View {
     }
 }
 
-private enum DataIconCache {
-    static let cache = NSCache<NSString, NSImage>()
+private actor DataIconCache {
+    static let shared = DataIconCache()
+    private let cache = NSCache<NSString, NSImage>()
 
-    static func image(for value: String) -> NSImage? {
+    func image(for value: String) -> NSImage? {
         if let cached = cache.object(forKey: value as NSString) {
             return cached
         }

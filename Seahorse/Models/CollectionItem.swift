@@ -8,7 +8,7 @@
 import Foundation
 
 /// Type of collection item
-enum CollectionItemType: String, CaseIterable, Codable, Identifiable {
+enum CollectionItemType: String, CaseIterable, Codable, Identifiable, Sendable {
     case bookmark
     case image
     case text
@@ -17,7 +17,7 @@ enum CollectionItemType: String, CaseIterable, Codable, Identifiable {
 }
 
 /// Protocol defining common properties for all collection items
-protocol CollectionItem: Identifiable, Hashable, Codable {
+protocol CollectionItem: Identifiable, Hashable, Codable, Sendable {
     var id: UUID { get }
     var categoryId: UUID { get set }
     var tagIds: [UUID] { get set }

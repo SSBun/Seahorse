@@ -1,0 +1,17 @@
+{
+  "日期": "2026-12-02",
+  "命令": [
+    "restore-cli --non-interactive backup --dry-run",
+    "restore-cli --non-interactive backup",
+    "restore-cli --non-interactive status"
+  ],
+  "源文件": "/Users/caishilin/.csl-agent-kit/sops/github-readme-best-practices.md",
+  "配置镜像文件": "/Users/caishilin/Library/Mobile Documents/com~apple~CloudDocs/RestoreBackup/csl-agent-kit/configuration/sops/github-readme-best-practices.md",
+  "SHA256": "91a8a035d0039198244d2f59a6a4e29330270af9abb9bc4483fc54ffcfdae1d9",
+  "源和镜像完整字节一致": true,
+  "备份包含本次修改SOP": true,
+  "备份退出码": 0,
+  "状态退出码": 0,
+  "状态Drift": 0,
+  "未使用replace或更改存储配置": true
+}

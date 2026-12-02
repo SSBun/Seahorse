@@ -11,7 +11,7 @@ struct MCPSettingsSectionView: View {
             Text("MCP Server")
                 .font(.system(size: 13, weight: .semibold))
 
-            HStack(alignment: .center, spacing: 12) {
+            VStack(alignment: .leading, spacing: 8) {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Enable MCP Server")
                         .font(.system(size: 13, weight: .medium))
@@ -20,10 +20,9 @@ struct MCPSettingsSectionView: View {
                         .foregroundStyle(.secondary)
                 }
 
-                Spacer()
-
                 Toggle("", isOn: $settings.isEnabled)
-                    .toggleStyle(.switch)
+                    .accessibilityLabel("Enable MCP Server")
+                    .toggleStyle(LeadingSettingsToggleStyle())
                     .disabled(settings.status == .restarting)
                     .onChange(of: settings.isEnabled) { _, _ in
                         manager.restart()
@@ -84,10 +83,9 @@ struct MCPSettingsSectionView: View {
     }
 
     private func valueRow(label: String, value: String, copyAction: @escaping () -> Void) -> some View {
-        HStack(spacing: 8) {
+        VStack(alignment: .leading, spacing: 8) {
             Text(label)
                 .font(.system(size: 12, weight: .medium))
-                .frame(width: 48, alignment: .leading)
 
             Text(value)
                 .font(.system(size: 11, design: .monospaced))

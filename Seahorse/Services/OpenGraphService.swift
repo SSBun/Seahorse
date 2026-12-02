@@ -7,7 +7,7 @@
 
 import Foundation
 
-class OpenGraphService {
+final class OpenGraphService: Sendable {
     static let shared = OpenGraphService()
     
     private init() {}

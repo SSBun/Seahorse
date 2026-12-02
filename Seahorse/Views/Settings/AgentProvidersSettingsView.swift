@@ -18,11 +18,9 @@ struct AgentProvidersSettingsView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            HStack {
+            VStack(alignment: .leading, spacing: 10) {
                 Text("Agent Providers")
                     .font(.headline)
-
-                Spacer()
 
                 Menu("Add Provider", systemImage: "plus") {
                     ForEach(AgentProviderKind.configurableKinds, id: \.self) { kind in
@@ -34,72 +32,7 @@ struct AgentProvidersSettingsView: View {
             }
 
             ForEach(settings.agentProviders) { provider in
-                HStack(spacing: 10) {
-                    Button {
-                        settings.selectAgentProvider(provider.id)
-                    } label: {
-                        HStack(spacing: 10) {
-                            Image(
-                                systemName: settings.selectedAgentProviderID == provider.id
-                                    ? "checkmark.circle.fill"
-                                    : "circle"
-                            )
-                            .foregroundStyle(
-                                settings.selectedAgentProviderID == provider.id
-                                    ? Color.accentColor
-                                    : Color.secondary
-                            )
-
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(provider.name)
-                                    .font(.body)
-                                Text(providerSubtitle(provider))
-                                    .font(.caption)
-                                    .foregroundStyle(providerSubtitleColor(provider))
-                            }
-                        }
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                    }
-                    .buttonStyle(.plain)
-                    .disabled(provider.kind == .openAICodex && codexStatus.state != .connected)
-
-                    if provider.kind == .openAICodex {
-                        VStack(alignment: .trailing, spacing: 4) {
-                            Button("Agent: \(provider.model)") {
-                                codexModelPicker = .agent
-                            }
-                            Button("Image: \(settings.codexImageModel)") {
-                                codexModelPicker = .image
-                            }
-                        }
-                        .disabled(codexModels.isEmpty)
-
-                        if isConnectingCodex {
-                            ProgressView()
-                                .controlSize(.small)
-                                .accessibilityLabel("Connecting Codex")
-                        }
-                        Button(
-                            codexStatus.state == .connected ? "Disconnect" : "Connect",
-                            action: codexStatus.state == .connected ? disconnectCodex : connectCodex
-                        )
-                        .disabled(isConnectingCodex)
-                    } else {
-                        Menu("Provider Actions", systemImage: "ellipsis.circle") {
-                            Button("Edit", systemImage: "pencil") {
-                                editProvider(provider)
-                            }
-                            Button("Delete", systemImage: "trash", role: .destructive) {
-                                providerPendingDeletion = provider
-                                isConfirmingDeletion = true
-                            }
-                        }
-                        .labelStyle(.iconOnly)
-                    }
-                }
-                .padding(10)
-                .background(Color(nsColor: .controlBackgroundColor))
-                .clipShape(.rect(cornerRadius: 8))
+                providerCard(provider)
             }
 
             Text("The selected provider powers the bookmark Agent.")
@@ -163,6 +96,78 @@ struct AgentProvidersSettingsView: View {
         } message: {
             Text(alertMessage)
         }
+    }
+
+    private func providerCard(_ provider: AgentProviderProfile) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Button {
+                settings.selectAgentProvider(provider.id)
+            } label: {
+                HStack(spacing: 10) {
+                    Image(
+                        systemName: settings.selectedAgentProviderID == provider.id
+                            ? "checkmark.circle.fill"
+                            : "circle"
+                    )
+                    .foregroundStyle(
+                        settings.selectedAgentProviderID == provider.id
+                            ? Color.accentColor
+                            : Color.secondary
+                    )
+
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(provider.name)
+                            .font(.body)
+                        Text(providerSubtitle(provider))
+                            .font(.caption)
+                            .foregroundStyle(providerSubtitleColor(provider))
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .buttonStyle(.plain)
+            .disabled(provider.kind == .openAICodex && codexStatus.state != .connected)
+
+            if provider.kind == .openAICodex {
+                VStack(alignment: .leading, spacing: 4) {
+                    Button("Agent: \(provider.model)") {
+                        codexModelPicker = .agent
+                    }
+                    Button("Image: \(settings.codexImageModel)") {
+                        codexModelPicker = .image
+                    }
+                }
+                .disabled(codexModels.isEmpty)
+
+                if isConnectingCodex {
+                    ProgressView()
+                        .controlSize(.small)
+                        .accessibilityLabel("Connecting Codex")
+                }
+                Button(codexStatus.state == .connected ? "Disconnect" : "Connect") {
+                    if codexStatus.state == .connected {
+                        disconnectCodex()
+                    } else {
+                        connectCodex()
+                    }
+                }
+                .disabled(isConnectingCodex)
+            } else {
+                Menu("Provider Actions", systemImage: "ellipsis.circle") {
+                    Button("Edit", systemImage: "pencil") {
+                        editProvider(provider)
+                    }
+                    Button("Delete", systemImage: "trash", role: .destructive) {
+                        providerPendingDeletion = provider
+                        isConfirmingDeletion = true
+                    }
+                }
+                .labelStyle(.iconOnly)
+            }
+        }
+        .padding(10)
+        .background(Color(nsColor: .controlBackgroundColor))
+        .clipShape(.rect(cornerRadius: 8))
     }
 
     private func providerSubtitle(_ provider: AgentProviderProfile) -> String {

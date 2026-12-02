@@ -1,6 +1,7 @@
 #if os(macOS)
 
 import Foundation
+import Synchronization
 import XCTest
 @testable import Seahorse
 
@@ -258,7 +259,13 @@ final class AgentServiceTests: XCTestCase {
 }
 
 private final class AgentURLProtocol: URLProtocol {
-    static var requestHandler: ((URLRequest) throws -> (HTTPURLResponse, Data))?
+    private typealias RequestHandler = @Sendable (URLRequest) throws -> (HTTPURLResponse, Data)
+    private static let handler = Mutex<RequestHandler?>(nil)
+
+    static var requestHandler: (@Sendable (URLRequest) throws -> (HTTPURLResponse, Data))? {
+        get { handler.withLock { $0 } }
+        set { handler.withLock { $0 = newValue } }
+    }
 
     override class func canInit(with request: URLRequest) -> Bool {
         true

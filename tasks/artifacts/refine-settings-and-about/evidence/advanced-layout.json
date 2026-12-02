@@ -1,0 +1,66 @@
+{
+  "page": "Advanced",
+  "complete": true,
+  "window": {
+    "height": 588.0,
+    "width": 600.0,
+    "x": 3205.0,
+    "y": 579.0
+  },
+  "controls": [
+    {
+      "role": "switch",
+      "name": "Enable Copy Detection",
+      "bounds": {
+        "height": 24.0,
+        "width": 62.0,
+        "x": 3235.0,
+        "y": 782.0
+      },
+      "states": [
+        "checked"
+      ]
+    },
+    {
+      "role": "switch",
+      "name": "Success Feedback",
+      "bounds": {
+        "height": 24.0,
+        "width": 62.0,
+        "x": 3235.0,
+        "y": 1071.0
+      },
+      "states": [
+        "checked"
+      ]
+    },
+    {
+      "role": "switch",
+      "name": "Update Added Time When Collected Again",
+      "bounds": {
+        "height": 24.0,
+        "width": 62.0,
+        "x": 3235.0,
+        "y": 1415.0
+      },
+      "states": [
+        "checked",
+        "offscreen"
+      ]
+    },
+    {
+      "role": "switch",
+      "name": "Show Notification When Saving Items",
+      "bounds": {
+        "height": 24.0,
+        "width": 62.0,
+        "x": 3235.0,
+        "y": 1581.0
+      },
+      "states": [
+        "checked",
+        "offscreen"
+      ]
+    }
+  ]
+}

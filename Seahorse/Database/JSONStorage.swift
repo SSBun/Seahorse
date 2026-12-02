@@ -9,7 +9,9 @@ import Foundation
 import OSLog
 
 /// JSON-based persistent storage implementation
-class JSONStorage: DatabaseProtocol {
+/// 数据访问由 queue 的读操作和 barrier 写操作保护；磁盘写入与 generation 由 writeQueue 串行保护。
+/// recoveryState 仅在初始化期间改变，实例发布后只读。
+final class JSONStorage: DatabaseProtocol, @unchecked Sendable {
     enum RecoveryState: Equatable {
         case normal
         case recovered
@@ -39,7 +41,7 @@ class JSONStorage: DatabaseProtocol {
     private let queue = DispatchQueue(label: "com.seahorse.database", attributes: .concurrent)
     private let writeQueue = DispatchQueue(label: "com.seahorse.database.writer")
     private let saveDelay: TimeInterval
-    private let writeData: (Data, URL) throws -> Void
+    private let writeData: @Sendable (Data, URL) throws -> Void
     private var itemsSaveGeneration = 0
     
     // File URLs for persistence
@@ -58,7 +60,7 @@ class JSONStorage: DatabaseProtocol {
     init(
         dataDirectory: URL,
         saveDelay: TimeInterval = 0.25,
-        writeData: @escaping (Data, URL) throws -> Void = { data, url in
+        writeData: @escaping @Sendable (Data, URL) throws -> Void = { data, url in
             try data.write(to: url, options: .atomic)
         }
     ) {

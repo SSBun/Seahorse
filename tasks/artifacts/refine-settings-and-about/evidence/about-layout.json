@@ -1,0 +1,32 @@
+{
+  "page": "About",
+  "complete": true,
+  "window": {
+    "height": 588.0,
+    "width": 600.0,
+    "x": 3205.0,
+    "y": 579.0
+  },
+  "controls": [
+    {
+      "role": "link",
+      "name": "SSBun/Seahorse on GitHub",
+      "bounds": {
+        "height": 16.0,
+        "width": 189.0,
+        "x": 3236.0,
+        "y": 886.079833984375
+      }
+    },
+    {
+      "role": "menubutton",
+      "name": "Updates",
+      "bounds": {
+        "height": 24.0,
+        "width": 116.0,
+        "x": 3235.0,
+        "y": 971.5
+      }
+    }
+  ]
+}

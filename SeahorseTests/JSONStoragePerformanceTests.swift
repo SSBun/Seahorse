@@ -1,4 +1,5 @@
 import Foundation
+import Synchronization
 import XCTest
 @testable import Seahorse
 
@@ -27,17 +28,14 @@ final class JSONStoragePerformanceTests: XCTestCase {
     }
 
     func testRapidUpdatesCoalesceToOneWriteAndFlushLatestValue() throws {
-        let lock = NSLock()
-        var itemWriteCount = 0
+        let itemWriteCount = Mutex(0)
         let itemsURL = temporaryDirectory.appendingPathComponent("items.json")
         let storage = JSONStorage(
             dataDirectory: temporaryDirectory,
             saveDelay: 10,
             writeData: { data, url in
                 if url.lastPathComponent == "items.json" {
-                    lock.lock()
-                    itemWriteCount += 1
-                    lock.unlock()
+                    itemWriteCount.withLock { $0 += 1 }
                 }
                 try data.write(to: url, options: .atomic)
             }
@@ -52,9 +50,7 @@ final class JSONStoragePerformanceTests: XCTestCase {
         }
         storage.forceSaveAllData()
 
-        lock.lock()
-        let writes = itemWriteCount
-        lock.unlock()
+        let writes = itemWriteCount.withLock { $0 }
         let saved = try JSONDecoder().decode([AnyCollectionItem].self, from: Data(contentsOf: itemsURL))
         XCTAssertEqual(writes, 1)
         XCTAssertEqual(saved.first?.asBookmark?.title, "20")
@@ -72,16 +68,13 @@ final class JSONStoragePerformanceTests: XCTestCase {
         try JSONEncoder().encode(initialItems)
             .write(to: temporaryDirectory.appendingPathComponent("items.json"))
 
-        let lock = NSLock()
-        var itemWriteCount = 0
+        let itemWriteCount = Mutex(0)
         let storage = JSONStorage(
             dataDirectory: temporaryDirectory,
             saveDelay: 10,
             writeData: { data, url in
                 if url.lastPathComponent == "items.json" {
-                    lock.lock()
-                    itemWriteCount += 1
-                    lock.unlock()
+                    itemWriteCount.withLock { $0 += 1 }
                 }
                 try data.write(to: url, options: .atomic)
             }
@@ -94,9 +87,7 @@ final class JSONStoragePerformanceTests: XCTestCase {
 
         try storage.updateItems(updatedItems)
 
-        lock.lock()
-        let writes = itemWriteCount
-        lock.unlock()
+        let writes = itemWriteCount.withLock { $0 }
         XCTAssertEqual(writes, 1)
         XCTAssertEqual(try storage.fetchAllItems().filter { $0.asBookmark?.notes == "updated" }.count, 1_000)
     }
