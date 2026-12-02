@@ -1,6 +1,6 @@
 # 任务索引
 
-- [提交并推送全部 README 与展示素材改动](tasks/push-readme-updates.md) — In Progress (2026-12-02 14:42)
+- [提交并推送全部 README 与展示素材改动](tasks/push-readme-updates.md) — Completed (2026-12-02 14:46)
 
 - [使用用户提供的清晰图片替换 README 展示图](tasks/replace-readme-showcase-image.md) — Completed (2026-12-02 14:37)
 
