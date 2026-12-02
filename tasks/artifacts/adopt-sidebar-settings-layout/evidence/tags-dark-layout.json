@@ -1,0 +1,22 @@
+{
+  "page": "Organization",
+  "complete": true,
+  "window": {
+    "height": 648.0,
+    "width": 900.0,
+    "x": 542.0,
+    "y": 751.0
+  },
+  "controls": [
+    {
+      "role": "radiogroup",
+      "name": "Organization",
+      "bounds": {
+        "height": 24.0,
+        "width": 152.0,
+        "x": 770.0,
+        "y": 859.0
+      }
+    }
+  ]
+}

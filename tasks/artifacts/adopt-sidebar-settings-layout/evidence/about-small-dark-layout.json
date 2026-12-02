@@ -1,0 +1,42 @@
+{
+  "page": "About",
+  "complete": true,
+  "window": {
+    "height": 648.0,
+    "width": 900.0,
+    "x": 542.0,
+    "y": 751.0
+  },
+  "controls": [
+    {
+      "role": "image",
+      "name": "Seahorse App Icon",
+      "bounds": {
+        "height": 96.0,
+        "width": 96.0,
+        "x": 1043.0,
+        "y": 970.0
+      }
+    },
+    {
+      "role": "link",
+      "name": "SSBun/Seahorse on GitHub",
+      "bounds": {
+        "height": 16.0,
+        "width": 189.0,
+        "x": 997.0,
+        "y": 1159.079833984375
+      }
+    },
+    {
+      "role": "menubutton",
+      "name": "Updates",
+      "bounds": {
+        "height": 24.0,
+        "width": 116.0,
+        "x": 1033.0,
+        "y": 1244.5
+      }
+    }
+  ]
+}

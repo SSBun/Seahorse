@@ -1,0 +1,101 @@
+{
+  "page": "AI",
+  "complete": true,
+  "window": {
+    "height": 648.0,
+    "width": 900.0,
+    "x": 542.0,
+    "y": 751.0
+  },
+  "controls": [
+    {
+      "role": "menubutton",
+      "name": "Add Provider",
+      "bounds": {
+        "height": 24.0,
+        "width": 141.5,
+        "x": 770.0,
+        "y": 895.0
+      }
+    },
+    {
+      "role": "menubutton",
+      "name": "Provider Actions",
+      "bounds": {
+        "height": 24.0,
+        "width": 62.5,
+        "x": 780.0,
+        "y": 1137.0
+      }
+    },
+    {
+      "role": "combobox",
+      "name": "Provider, Image Generation Provider",
+      "bounds": {
+        "height": 24.0,
+        "width": 165.5,
+        "x": 770.0,
+        "y": 1269.0
+      },
+      "states": [
+        "readonly"
+      ]
+    },
+    {
+      "role": "switch",
+      "name": "Auto AI Parsing",
+      "bounds": {
+        "height": 24.0,
+        "width": 159.0,
+        "x": 770.0,
+        "y": 1399.0
+      },
+      "states": [
+        "checked",
+        "offscreen"
+      ]
+    },
+    {
+      "role": "switch",
+      "name": "Create New Tags",
+      "bounds": {
+        "height": 24.0,
+        "width": 158.0,
+        "x": 770.0,
+        "y": 1457.0
+      },
+      "states": [
+        "checked",
+        "offscreen"
+      ]
+    },
+    {
+      "role": "combobox",
+      "name": "AI Parsing Language",
+      "bounds": {
+        "height": 24.0,
+        "width": 110.0,
+        "x": 770.0,
+        "y": 1578.0
+      },
+      "states": [
+        "readonly",
+        "offscreen"
+      ]
+    },
+    {
+      "role": "switch",
+      "name": "Enable MCP Server",
+      "bounds": {
+        "height": 24.0,
+        "width": 62.0,
+        "x": 770.0,
+        "y": 1970.0
+      },
+      "states": [
+        "checked",
+        "offscreen"
+      ]
+    }
+  ]
+}

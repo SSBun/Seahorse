@@ -1,0 +1,113 @@
+{
+  "page": "Advanced",
+  "complete": true,
+  "window": {
+    "height": 648.0,
+    "width": 900.0,
+    "x": 542.0,
+    "y": 751.0
+  },
+  "controls": [
+    {
+      "role": "switch",
+      "name": "Enable Copy Detection",
+      "bounds": {
+        "height": 24.0,
+        "width": 62.0,
+        "x": 770.0,
+        "y": 954.0
+      },
+      "states": [
+        "checked"
+      ]
+    },
+    {
+      "role": "image",
+      "name": "Selected",
+      "bounds": {
+        "height": 13.0,
+        "width": 13.0,
+        "x": 783.0,
+        "y": 1015.0
+      },
+      "states": [
+        "selected"
+      ]
+    },
+    {
+      "role": "switch",
+      "name": "Success Feedback",
+      "bounds": {
+        "height": 24.0,
+        "width": 62.0,
+        "x": 770.0,
+        "y": 1243.0
+      },
+      "states": [
+        "checked"
+      ]
+    },
+    {
+      "role": "image",
+      "name": "Keyboard",
+      "bounds": {
+        "height": 11.0,
+        "width": 17.5,
+        "x": 771.5,
+        "y": 1345.0
+      }
+    },
+    {
+      "role": "image",
+      "name": "lock.shield",
+      "bounds": {
+        "height": 14.0,
+        "width": 11.5,
+        "x": 774.5,
+        "y": 1384.0
+      }
+    },
+    {
+      "role": "image",
+      "name": "Selected",
+      "bounds": {
+        "height": 14.0,
+        "width": 14.0,
+        "x": 773.0,
+        "y": 1423.0
+      },
+      "states": [
+        "selected",
+        "offscreen"
+      ]
+    },
+    {
+      "role": "switch",
+      "name": "Update Added Time When Collected Again",
+      "bounds": {
+        "height": 24.0,
+        "width": 62.0,
+        "x": 770.0,
+        "y": 1587.0
+      },
+      "states": [
+        "checked",
+        "offscreen"
+      ]
+    },
+    {
+      "role": "switch",
+      "name": "Show Notification When Saving Items",
+      "bounds": {
+        "height": 24.0,
+        "width": 62.0,
+        "x": 770.0,
+        "y": 1753.0
+      },
+      "states": [
+        "checked",
+        "offscreen"
+      ]
+    }
+  ]
+}
