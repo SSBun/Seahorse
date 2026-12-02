@@ -1,6 +1,6 @@
 # 任务索引
 
-- [提交全部本地改动并推送远程](tasks/commit-and-push-local-changes.md) — In Progress (2026-12-02 10:56)
+- [提交全部本地改动并推送远程](tasks/commit-and-push-local-changes.md) — Blocked (2026-12-02 11:05)
 
 - [为 Seahorse 添加 MIT 许可证](tasks/add-mit-license.md) — Completed (2026-12-02 10:21)
 
