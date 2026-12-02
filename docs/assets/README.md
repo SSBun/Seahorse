@@ -11,9 +11,11 @@
 
 ## GitHub Social preview
 
-**状态**：封面文件已准备，远程 Social preview 待配置。本次范围不包含修改 GitHub 仓库设置。
+**状态**：已于 2026-12-02 配置 GitHub Social preview，并核对实际分享图片。
 
-仓库所有者可在 Settings → General → Social preview 上传 `social-preview.png`。上传后需核对仓库页面的 `og:image` 和返回图片；不能把本地文件存在视为已经配置成功。
+通过仓库 Settings → General → Social preview 上传 `social-preview.png` 后，公开仓库页面的 `og:image` 与 `twitter:image` 均指向[已上传的海马封面](https://repository-images.githubusercontent.com/1110304379/5ef399b3-66f4-426a-b3cb-45bb63ef646b)。下载图片的 SHA-256 与本地 PNG 完全一致：`4ec7e6409913c8aca459cb3317850cb1437a42d7970eadda05a548dd42f2e0e7`。已目视确认图像正确。
+
+后续替换封面时，需重新上传并核对元数据及返回图片；更新仓库文件本身不会替换 GitHub 托管的分享图。第三方平台的缩略图缓存可能稍后刷新。
 
 GitHub 官方要求参见[自定义仓库社交媒体预览](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/customizing-your-repositorys-social-media-preview)。1280 × 640 使用 2:1 比例，关键信息留在画面内部。
 

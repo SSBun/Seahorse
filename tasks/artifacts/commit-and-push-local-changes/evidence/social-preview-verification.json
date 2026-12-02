@@ -1,0 +1,17 @@
+{
+  "核对日期": "2026-12-02",
+  "仓库": "https://github.com/SSBun/Seahorse",
+  "操作": "已登录浏览器，Settings → General → Social preview 上传本地 PNG；上传后界面出现 Remove image 入口。",
+  "本地文件": "docs/assets/social-preview.png",
+  "宽度": 1280,
+  "高度": 640,
+  "字节数": 896337,
+  "本地SHA256": "4ec7e6409913c8aca459cb3317850cb1437a42d7970eadda05a548dd42f2e0e7",
+  "og:image": "https://repository-images.githubusercontent.com/1110304379/5ef399b3-66f4-426a-b3cb-45bb63ef646b",
+  "twitter:image": "https://repository-images.githubusercontent.com/1110304379/5ef399b3-66f4-426a-b3cb-45bb63ef646b",
+  "远程SHA256": "4ec7e6409913c8aca459cb3317850cb1437a42d7970eadda05a548dd42f2e0e7",
+  "完整字节一致": true,
+  "目视检查": "已下载并查看远程返回图片，海马 Logo、Seahorse 项目名称、定位和边距正确。",
+  "获取方法": "公开 HTTP 获取仓库 HTML，解析 og:image/twitter:image，再请求返回图像。浏览器动态导航 DOM 未暴露这些 meta，未把 DOM 等待超时作为配置失败；以公开 HTML 和实际图像内容验证。",
+  "限制": "未强制刷新第三方社交平台的缩略图缓存；未运行应用构建或测试套件。"
+}

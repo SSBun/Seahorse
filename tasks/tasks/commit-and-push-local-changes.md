@@ -2,7 +2,8 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Blocked (2026-12-02 11:05) |
+| Status | In Progress (2026-12-02 11:19) |
+| Artifacts | [Artifacts](../artifacts/commit-and-push-local-changes/) |
 | Kind | Task |
 
 ## Scope
@@ -11,9 +12,9 @@
 
 ## Plan
 
-1. 全部现有文件已由04bb74f提交并推送；保留待恢复的任务记录。
-2. 等待用户在已交还控制的GitHub页面完成登录并确认，再在同一浏览器TaskSpace 28恢复，上传 docs/assets/social-preview.png。
-3. 保存后获取仓库og:image/twitter:image，下载实际图片核对；更新素材说明中的状态，补充提交并推送，完成最终验证。
+1. 在已登录的GitHub Settings上传既有海马封面并保存。
+2. 获取仓库og:image/twitter:image并下载实际图片核对，更新素材说明状态。
+3. 补充提交本轮状态记录与全部剩余本地改动并推送，核对远程SHA和工作区。
 
 ## Execution Log
 
@@ -37,9 +38,19 @@ Git fetch 后 main 与 origin/main 无分歧。待提交约302份文件、12.8MB
 
 随后通过公开HTTP读取仓库og:image和twitter:image，两者均指向 opengraph.githubassets.com 的GitHub默认生成图；已下载并目视查看，确非本地海马封面，因此Social preview没有更新完成。浏览器TaskSpace 28/p1已handOff至用户登录，未收到登录完成确认；不能接管或绕过登录。剩余任务受网页登录这一具体条件阻断。此日志和Blocked状态作为独立记录提交并推送，不改动已推送产品文件。
 
+### 005 — 登录条件已满足并恢复
+
+用户要求continue；已接管原TaskSpace 28并观察到GitHub仓库Settings的已登录General页面，包含SSBun/Seahorse路径和Social preview Edit入口，解除了此前网页登录阻断。远程main仍与a349a01一致；当前额外本地改动仅为后台记忆temp/index，将按用户全部本地改动范围同步提交。既有封面SHA256为4ec7e6409913c8aca459cb3317850cb1437a42d7970eadda05a548dd42f2e0e7。
+
+### 006 — Social preview 已上传并核验
+
+在已登录的GitHub Settings中通过文件输入上传 docs/assets/social-preview.png，Uploading结束后出现Remove image入口。公开HTTP抓取仓库HTML后，og:image与twitter:image均为 https://repository-images.githubusercontent.com/1110304379/5ef399b3-66f4-426a-b3cb-45bb63ef646b；下载返回PNG为896337字节，SHA256与本地完全一致（4ec7e6409913c8aca459cb3317850cb1437a42d7970eadda05a548dd42f2e0e7），并已目视查看。网页动态DOM未暴露meta的等待超时，不代表上传失败；最终依据为公开HTML及实际图片。已关闭浏览器任务空间。
+
+docs/assets/README.md现已记录配置完成及后续维护方式，验证信息见 [分享图核验](../artifacts/commit-and-push-local-changes/evidence/social-preview-verification.json)。下一步提交并推送这些文件及后台产生的记忆改动。
+
 ## Task Summary
 
-本任务将已有应用、集成、文档、MIT、素材、实验和任务/记忆改动写入Git历史并推送，未新增产品代码。分享封面沿用已制作的合规文件，远程配置尚未完成。
+**分享封面配置**：[素材目录](../../docs/assets/)的维护说明从待配置更新为已完成，记录已上传图片链接、内容哈希和后续替换方式；GitHub Social preview已使用既有海马封面。其余已有应用、集成、文档、MIT、实验和任务/记忆改动仅提交并推送，未新增产品代码。
 
 ## Self Assessment
 
@@ -48,11 +59,6 @@ Git fetch 后 main 与 origin/main 无分歧。待提交约302份文件、12.8MB
 | 简洁性 | S | 沿用现有origin/main和封面，无新工具、分支、worktree或产品改写。 | 无已知不必要实现。 |
 | 稳定性 | A | 正常非强制推送；提交保护、有限凭据扫描、工程语法及Raycast类型检查已执行，远程SHA与本地一致。 | 未构建或运行测试；原始patch/CSV空白保留；扫描不能证明无任何秘密，也不证明已有产品改动均正确。 |
 | 完整性 | B | 302份改动及封面文件已推送。 | GitHub Social preview仍是默认图；需用户完成网页登录后上传并验证。 |
-
-## Block
-
-- Reason: GitHub浏览器未登录，Settings UI不可访问，TaskSpace 28已交给用户登录；CLI权限不能代替网页登录。公开og:image实际返回默认生成图。
-- Unblock when: 用户在TaskSpace 28对应的GitHub页面完成登录并通知主Agent，或提供具备已登录授权状态的可用官方图片配置入口。
 
 ## Target
 - [x] T1: 当前全部可提交的本地改动已提交，并推送到现有远程对应分支；敏感信息与无法提交项明确说明。
