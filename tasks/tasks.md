@@ -1,6 +1,6 @@
 # 任务索引
 
-- [提交并推送当前全部本地改动](tasks/push-all-local-updates.md) — In Progress (2026-12-02 15:57)
+- [提交并推送当前全部本地改动](tasks/push-all-local-updates.md) — Completed (2026-12-02 16:02)
 
 - [设置页改用左右双栏并居中关于内容](tasks/adopt-sidebar-settings-layout.md) — In Progress (2026-12-02 15:52)
 

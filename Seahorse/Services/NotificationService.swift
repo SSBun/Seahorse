@@ -61,6 +61,8 @@ class NotificationService: NSObject, ObservableObject {
         guard isEnabled else { return }
         
         // Check authorization status
+        // 通知中心可安全跨线程调用；回调只捕获此不可变引用。
+        let notificationCenter = self.notificationCenter
         notificationCenter.getNotificationSettings { settings in
             guard settings.authorizationStatus == .authorized else {
                 // Request authorization if not yet authorized
@@ -89,7 +91,7 @@ class NotificationService: NSObject, ObservableObject {
             )
             
             // Add notification
-            self.notificationCenter.add(request) { error in
+            notificationCenter.add(request) { error in
                 if let error = error {
                     Log.error("Failed to show notification: \(error)", category: .general)
                 } else {

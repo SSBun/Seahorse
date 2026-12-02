@@ -100,36 +100,36 @@ class PasteHandler: ObservableObject {
     }
 
     private func handleLoadedURL(_ url: URL) {
-            let urlString = url.absoluteString
-            
-            // Check if it's a file URL (local image)
-            if url.isFileURL {
-                let pathExtension = url.pathExtension.lowercased()
-                let imageExtensions = ["jpg", "jpeg", "png", "gif", "webp", "bmp", "heic", "heif", "tiff"]
-                
-                if imageExtensions.contains(pathExtension) {
-                    self.createImageItemFromLocalPath(url.path)
-                    return
-                }
-            }
-            
-            // Check if it's a remote image URL
-            if let scheme = url.scheme?.lowercased(), (scheme == "http" || scheme == "https") {
-                let pathExtension = url.pathExtension.lowercased()
-                let imageExtensions = ["jpg", "jpeg", "png", "gif", "webp", "bmp", "heic", "heif"]
-                
-                if imageExtensions.contains(pathExtension) {
-                    self.createImageItemFromURL(urlString)
-                    return
-                }
-                
-                // It's a valid web URL -> Bookmark
-                self.createBookmarkFromURL(urlString)
+        let urlString = url.absoluteString
+
+        // Check if it's a file URL (local image)
+        if url.isFileURL {
+            let pathExtension = url.pathExtension.lowercased()
+            let imageExtensions = ["jpg", "jpeg", "png", "gif", "webp", "bmp", "heic", "heif", "tiff"]
+
+            if imageExtensions.contains(pathExtension) {
+                self.createImageItemFromLocalPath(url.path)
                 return
             }
-            
-            // Fallback: Treat as text
-            self.createTextItem(from: urlString)
+        }
+
+        // Check if it's a remote image URL
+        if let scheme = url.scheme?.lowercased(), (scheme == "http" || scheme == "https") {
+            let pathExtension = url.pathExtension.lowercased()
+            let imageExtensions = ["jpg", "jpeg", "png", "gif", "webp", "bmp", "heic", "heif"]
+
+            if imageExtensions.contains(pathExtension) {
+                self.createImageItemFromURL(urlString)
+                return
+            }
+
+            // It's a valid web URL -> Bookmark
+            self.createBookmarkFromURL(urlString)
+            return
+        }
+
+        // Fallback: Treat as text
+        self.createTextItem(from: urlString)
     }
     
     private func handleTextPaste(_ provider: NSItemProvider) {
@@ -162,53 +162,53 @@ class PasteHandler: ObservableObject {
     }
 
     private func handleLoadedText(_ text: String) {
-            Log.info("Loaded text: \(text.prefix(50))...", category: .paste)
-            
-            // Check if text is a URL
-            if let url = URL(string: text) {
-                if url.scheme == "http" || url.scheme == "https" {
-                    // Check if it's an image URL by extension or create as bookmark
-                    let pathExtension = url.pathExtension.lowercased()
-                    let imageExtensions = ["jpg", "jpeg", "png", "gif", "webp", "bmp", "heic", "heif"]
-                    
-                    if imageExtensions.contains(pathExtension) {
-                        // It's a remote image URL
-                        self.createImageItemFromURL(text)
-                    } else {
-                        // It's a regular URL, create bookmark
-                        self.createBookmarkFromURL(text)
-                    }
-                } else if url.scheme == "file" || url.isFileURL {
-                    // Local file path
-                    let filePath = url.path
-                    let pathExtension = url.pathExtension.lowercased()
-                    let imageExtensions = ["jpg", "jpeg", "png", "gif", "webp", "bmp", "heic", "heif", "tiff"]
-                    
-                    if imageExtensions.contains(pathExtension) {
-                        // Local image file - copy to storage
-                        self.createImageItemFromLocalPath(filePath)
-                    } else {
-                        // Not an image file, create as text
-                        self.createTextItem(from: text)
-                    }
+        Log.info("Loaded text: \(text.prefix(50))...", category: .paste)
+
+        // Check if text is a URL
+        if let url = URL(string: text) {
+            if url.scheme == "http" || url.scheme == "https" {
+                // Check if it's an image URL by extension or create as bookmark
+                let pathExtension = url.pathExtension.lowercased()
+                let imageExtensions = ["jpg", "jpeg", "png", "gif", "webp", "bmp", "heic", "heif"]
+
+                if imageExtensions.contains(pathExtension) {
+                    // It's a remote image URL
+                    self.createImageItemFromURL(text)
                 } else {
-                    // Not http/https/file -> Text
-                    self.createTextItem(from: text)
+                    // It's a regular URL, create bookmark
+                    self.createBookmarkFromURL(text)
                 }
-            } else if text.hasPrefix("/") || text.hasPrefix("~") {
-                // Might be a local file path without file:// scheme
-                let expandedPath = NSString(string: text).expandingTildeInPath
-                let pathExtension = (expandedPath as NSString).pathExtension.lowercased()
+            } else if url.scheme == "file" || url.isFileURL {
+                // Local file path
+                let filePath = url.path
+                let pathExtension = url.pathExtension.lowercased()
                 let imageExtensions = ["jpg", "jpeg", "png", "gif", "webp", "bmp", "heic", "heif", "tiff"]
-                
-                if imageExtensions.contains(pathExtension) && FileManager.default.fileExists(atPath: expandedPath) {
-                    self.createImageItemFromLocalPath(expandedPath)
+
+                if imageExtensions.contains(pathExtension) {
+                    // Local image file - copy to storage
+                    self.createImageItemFromLocalPath(filePath)
                 } else {
+                    // Not an image file, create as text
                     self.createTextItem(from: text)
                 }
             } else {
+                // Not http/https/file -> Text
                 self.createTextItem(from: text)
             }
+        } else if text.hasPrefix("/") || text.hasPrefix("~") {
+            // Might be a local file path without file:// scheme
+            let expandedPath = NSString(string: text).expandingTildeInPath
+            let pathExtension = (expandedPath as NSString).pathExtension.lowercased()
+            let imageExtensions = ["jpg", "jpeg", "png", "gif", "webp", "bmp", "heic", "heif", "tiff"]
+
+            if imageExtensions.contains(pathExtension) && FileManager.default.fileExists(atPath: expandedPath) {
+                self.createImageItemFromLocalPath(expandedPath)
+            } else {
+                self.createTextItem(from: text)
+            }
+        } else {
+            self.createTextItem(from: text)
+        }
     }
     
     private func handleImagePaste(_ provider: NSItemProvider) {

@@ -2,6 +2,7 @@ import XCTest
 @testable import Seahorse
 
 final class CollectionSearchBenchmarkTests: XCTestCase {
+    @MainActor
     func testSearchBenchmarksAtExpectedScales() {
         for count in [300, 3_000, 10_000] {
             let items = makeItems(count: count)

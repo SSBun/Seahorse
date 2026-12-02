@@ -725,9 +725,12 @@ struct ItemDetailView: View {
     
     private func handlePreviewDrop(_ providers: [NSItemProvider]) -> Bool {
         if let imageProvider = providers.first(where: { $0.hasItemConformingToTypeIdentifier(UTType.image.identifier) }) {
-            imageProvider.loadDataRepresentation(forTypeIdentifier: UTType.image.identifier) { data, _ in
-                guard let data = data, let image = NSImage(data: data) else { return }
-                persistPreviewImage(image)
+            imageProvider.loadDataRepresentation(forTypeIdentifier: UTType.image.identifier) { @Sendable data, _ in
+                guard let data else { return }
+                Task { @MainActor in
+                    guard let image = NSImage(data: data) else { return }
+                    persistPreviewImage(image)
+                }
             }
             return true
         }
