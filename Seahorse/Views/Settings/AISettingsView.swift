@@ -76,6 +76,29 @@ struct AISettingsView: View {
 
                 Divider()
                 
+                // AI Language Setting
+                VStack(alignment: .leading, spacing: 10) {
+                    Text(L10n.aiParsingLanguage)
+                        .font(.system(size: 13, weight: .semibold))
+
+                    Picker("", selection: $aiSettings.aiLanguage) {
+                        ForEach(AILanguage.allCases) { language in
+                            Text(language.rawValue).tag(language)
+                        }
+                    }
+                    .pickerStyle(.menu)
+                    .labelsHidden()
+                    .frame(maxWidth: 300, alignment: .leading)
+                    .accessibilityLabel(L10n.aiParsingLanguage)
+                    .accessibilityHint(L10n.aiParsingLanguageHint)
+
+                    Text(L10n.aiParsingLanguageHint)
+                        .font(.system(size: 11))
+                        .foregroundStyle(.secondary)
+                }
+
+                Divider()
+
                 // Additional Parsing Instructions
                 VStack(alignment: .leading, spacing: 10) {
                     Text("Additional Parsing Instructions")
@@ -92,7 +115,11 @@ struct AISettingsView: View {
                         .font(.system(size: 11))
                         .foregroundStyle(.secondary)
                 }
-                
+
+                Divider()
+
+                MCPSettingsSectionView()
+
                 Spacer()
             }
             .padding(30)

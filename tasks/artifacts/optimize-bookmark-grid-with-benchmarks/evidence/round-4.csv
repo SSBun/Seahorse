@@ -1,0 +1,7 @@
+run,p95_ms,p99_ms,max_ms,long_25,long_50,frames_per_s,main_cpu_ms,after_scroll_images,after_scroll_image_average_max_ms,after_scroll_image_max_ms,image_failures,disk_hits,driver_distance,appears,elapsed_ms
+grid-before-paired-overlay-1,44.99,56.78,87.76,55,4,37.39,1866.198,26,103,103,0,47,9560,205,3983
+grid-overlay-paired-overlay-1,58.33,72.1,73.75,73,14,30.87,2278.919083,26,148,148,0,47,9560,205,3981
+grid-before-paired-overlay-3,46.93,62.63,75.4,63,5,37.22,1854.820125,26,122,123,0,47,9560,205,4001
+grid-overlay-paired-overlay-3,48.61,155.09,205.19,66,6,36.64,1603.205042,26,88,88,0,47,9560,205,3982
+grid-before-paired-overlay-5,46.62,70.16,132.34,78,3,37.9,1832.7945,26,82,82,0,47,9560,205,3983
+grid-overlay-paired-overlay-5,72.72,130.4,154.86,65,13,32.63,2089.117292,26,106,106,0,47,9560,205,3983

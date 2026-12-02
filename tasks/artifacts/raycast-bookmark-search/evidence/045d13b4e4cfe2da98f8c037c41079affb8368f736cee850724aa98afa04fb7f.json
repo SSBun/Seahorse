@@ -1,0 +1,70 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "raycast-bookmark-search",
+  "files": [
+    {
+      "path": "raycast-extension/.gitignore",
+      "sha256": "942a8f426e5ff27fc1d2f6c571a7821b142f0f57bb3379286298fe71b27d4608",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "raycast-extension/README.md",
+      "sha256": "5313f682ecaef8a097dea48709ffbfe1aab923a94eb683a188cb1fbf9529a1f9",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "raycast-extension/assets/seahorse.png",
+      "sha256": "4902abfa27ec6e0c28d14b80997539cc858be84137201d550edeca79323f3624",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "raycast-extension/package-lock.json",
+      "sha256": "d97ced340f7567339cbf54087bc66d8603aee332c134f1b7d05bf57746a41f30",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "raycast-extension/package.json",
+      "sha256": "2b61c9557f83cffa051296fe7fd1d208dc924ae843d89e40b6fda4adc24cb188",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "raycast-extension/src/bookmarks.ts",
+      "sha256": "65b1d97d20d96d7e657710bf7ef497a74019aa986cb6b3ca4d80cb29b6cc3547",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "raycast-extension/src/search-bookmarks.tsx",
+      "sha256": "f7c0d3e750b94db93aeb0935c15b89163c93f0d7566d719a6694dab18b37f1b6",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "raycast-extension/tsconfig.json",
+      "sha256": "75aac1b2a729c25f10fa7fa918d89857796d4906b2033be558e4f0a5ecafcbf2",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

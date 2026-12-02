@@ -1,0 +1,68 @@
+--- a/Seahorse/Views/Lists/ItemCollectionView.swift
++++ b/Seahorse/Views/Lists/ItemCollectionView.swift
+@@ -15,6 +15,7 @@
+     @EnvironmentObject var dataStorage: DataStorage
+     @StateObject private var appearanceManager = AppearanceManager.shared
+     @State private var isScrolling = false
++    @State private var gridWidth: CGFloat = 0
+ 
+     var body: some View {
+         ScrollView {
+@@ -24,6 +25,9 @@
+                 listView
+             }
+         }
++        .onGeometryChange(for: CGFloat.self, of: \.size.width) { width in
++            gridWidth = width
++        }
+         .onAppear {
+             ListPerformanceMonitor.shared.recordCollectionAppeared(
+                 itemCount: items.count,
+@@ -85,26 +89,30 @@
+         }
+     }
+ 
+-    private var gridColumns: [GridItem] {
+-        if appearanceManager.isAutoColumnCount {
+-            return [GridItem(.adaptive(minimum: appearanceManager.cardMinWidth), spacing: appearanceManager.cardPadding)]
+-        } else {
+-            return Array(repeating: GridItem(.flexible(), spacing: 16), count: appearanceManager.gridColumnCount)
+-        }
+-    }
+-
+     private var standardGridView: some View {
+-        LazyVGrid(columns: gridColumns, spacing: appearanceManager.isAutoColumnCount ? appearanceManager.cardPadding : 16) {
+-            ForEach(items) { item in
+-                StandardCardView(
+-                    item: item,
+-                    allowsImageLoading: !isScrolling
+-                )
+-                    .padding(.horizontal, appearanceManager.isAutoColumnCount ? appearanceManager.cardPadding / 2 : 10)
+-                    .padding(.vertical, appearanceManager.isAutoColumnCount ? appearanceManager.cardPadding / 2 : 10)
++        let usesAutoColumns = appearanceManager.isAutoColumnCount
++        let spacing: CGFloat = usesAutoColumns ? appearanceManager.cardPadding : 16
++        let width = max(0, gridWidth - spacing * 2)
++        let columnCount = usesAutoColumns
++            ? max(1, Int((width + spacing) / (appearanceManager.cardMinWidth + spacing)))
++            : appearanceManager.gridColumnCount
++        let columnWidth = max(0, (width - CGFloat(columnCount - 1) * spacing) / CGFloat(columnCount))
++        let rowCount = (items.count + columnCount - 1) / columnCount
++        return LazyVStack(alignment: .leading, spacing: spacing) {
++            ForEach(0..<rowCount, id: \.self) { row in
++                let start = row * columnCount
++                let end = min(items.count, start + columnCount)
++                HStack(spacing: spacing) {
++                    ForEach(items[start..<end]) { item in
++                        StandardCardView(item: item, allowsImageLoading: !isScrolling)
++                            .padding(usesAutoColumns ? appearanceManager.cardPadding / 2 : 10)
++                            .frame(width: columnWidth)
++                    }
++                }
+             }
+         }
+-        .padding(appearanceManager.isAutoColumnCount ? appearanceManager.cardPadding : 16)
++        .frame(maxWidth: .infinity, alignment: .leading)
++        .padding(spacing)
+     }
+ 
+ 

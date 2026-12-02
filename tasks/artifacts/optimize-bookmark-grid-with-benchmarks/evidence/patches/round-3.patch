@@ -1,0 +1,22 @@
+--- a/Seahorse/Views/Cards/StandardCardView.swift
++++ b/Seahorse/Views/Cards/StandardCardView.swift
+@@ -21,7 +21,6 @@
+     @StateObject private var appearanceManager = AppearanceManager.shared
+     let item: AnyCollectionItem
+     let allowsImageLoading: Bool
+-    @State private var isHovered = false
+     @State private var showingEditSheet = false
+     @State private var loadedImagePath: String?
+ 
+@@ -408,11 +407,6 @@
+         .contentShape(RoundedRectangle(cornerRadius: 12))
+         .shadow(color: .black.opacity(0.1), radius: 8, x: 0, y: 4)
+         .aspectRatio(appearanceManager.cardAspectRatio.value ?? (4/3), contentMode: .fit)
+-        .scaleEffect(isHovered ? 1.02 : 1.0)
+-        .animation(.spring(response: 0.3, dampingFraction: 0.7), value: isHovered)
+-        .onHover { hovering in
+-            isHovered = hovering
+-        }
+         .onAppear {
+             ListPerformanceMonitor.shared.recordCellAppeared(
+                 itemType: item.itemType.rawValue

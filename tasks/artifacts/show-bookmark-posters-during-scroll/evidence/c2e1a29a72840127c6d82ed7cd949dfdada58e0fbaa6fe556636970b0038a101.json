@@ -1,0 +1,88 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "show-bookmark-posters-during-scroll",
+  "files": [
+    {
+      "path": "Seahorse/Views/Cards/StandardCardView.swift",
+      "sha256": "fd1256b5fdbc21e5b6a7eb9dc0f1a092399d73b7d2671e895da2fc5fb4031970",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "ad2356843ca848771c596851823772b2241bb91d"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "ad2356843ca848771c596851823772b2241bb91d",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Lists/ItemCollectionView.swift",
+      "sha256": "c6d9430f5c21511e74e3e549506b86ef4020dd367bbbf978cb84714580eefe78",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "1d0bebad00325961a13029543002ab496222b3d2"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "1d0bebad00325961a13029543002ab496222b3d2",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "tasks/artifacts/show-bookmark-posters-during-scroll/evidence/grid-before-posters-proof.png",
+      "sha256": "e0b2c2fe80d9bee088c69095204e80dda6c214733972a603e70accf97bb075b9",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/show-bookmark-posters-during-scroll/evidence/grid-posters-decode-posters-final-local.png",
+      "sha256": "e7ac499287e32bf697a422e6c8a6a3f95006e34a72776f0a8c243b990e3536a1",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/show-bookmark-posters-during-scroll/evidence/grid-posters-decode-posters-final-proof.png",
+      "sha256": "e1c4f99a0a7a138152859463a881ff8dcceecbc68ec8fcd35d5e3197c79672cd",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/show-bookmark-posters-during-scroll/evidence/paired-background-decode.csv",
+      "sha256": "8acbfb8036334cee2283957cae57cb86762cbd1f1ff790d96eac30cde1cfc0e3",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/show-bookmark-posters-during-scroll/evidence/paired-scroll.csv",
+      "sha256": "53e11f3535e707893c4a548a233036ad73bc7599d14fe11ccb23f13a0a194e90",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/show-bookmark-posters-during-scroll/reports/poster-scroll-comparison.md",
+      "sha256": "aeab808ab1457d68bb565fb70226391000225a2d4c376c20c617a31c68619f3b",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

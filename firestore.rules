@@ -1,0 +1,32 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function ownsLibrary(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function validBookmark(bookmarkId) {
+      let bookmark = request.resource.data;
+      return bookmarkId.matches('^[0-9a-fA-F-]{36}$')
+        && bookmark.keys().hasAll(['url', 'title', 'icon', 'isFavorite', 'addedAt', 'version', 'updatedAt'])
+        && bookmark.keys().hasOnly(['url', 'title', 'icon', 'isFavorite', 'addedAt', 'notes', 'deletedAt', 'version', 'updatedAt'])
+        && bookmark.url is string && bookmark.url.size() > 0 && bookmark.url.size() <= 16384
+        && bookmark.title is string && bookmark.title.size() <= 16384
+        && bookmark.icon is string && bookmark.icon.size() <= 256
+        && bookmark.isFavorite is bool
+        && bookmark.addedAt is timestamp
+        && bookmark.get('notes', '') is string && bookmark.get('notes', '').size() <= 65536
+        && bookmark.get('deletedAt', request.time) is timestamp
+        && bookmark.version is int && bookmark.version > 0
+        && bookmark.updatedAt == request.time;
+    }
+
+    match /users/{uid}/bookmarks/{bookmarkId} {
+      allow read: if ownsLibrary(uid);
+      allow create: if ownsLibrary(uid) && validBookmark(bookmarkId)
+        && request.resource.data.version == 1;
+      allow update: if ownsLibrary(uid) && validBookmark(bookmarkId)
+        && request.resource.data.version == resource.data.version + 1;
+    }
+  }
+}

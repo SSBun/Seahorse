@@ -1,0 +1,192 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "refactor-readme-with-guide",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "4fde729007ec96b9c84931fd300ebb17c218edffaa160a824126dbfaac295116",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "28fb61bf6314fa7e3e1678b0390157e1677a8f25"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "28fb61bf6314fa7e3e1678b0390157e1677a8f25",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "README_ZH.md",
+      "sha256": "618d12c6d0d90ca8cb971da90a33f24145948e5a14d12bec98bb41f1293e80a5",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "b1e37b0467044fc2a2c5d15c7b99840e322613b1"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "b1e37b0467044fc2a2c5d15c7b99840e322613b1",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/assets/README.md",
+      "sha256": "cd2abead55c742e3b3772c42b5e6680dbc563eb4615cdb6eaa5fb079bb376956",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "docs/assets/library.png",
+      "sha256": "e2233520a24046e9a82a3a3c5283fece69c0dba96e1d5d5194910d7ac3ca1bb9",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "docs/assets/logo.png",
+      "sha256": "d6044dee02e8f1a9df40e736823e7b347090c2f7acdbf86784aaded5a33a587f",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "docs/assets/social-preview.png",
+      "sha256": "4ec7e6409913c8aca459cb3317850cb1437a42d7970eadda05a548dd42f2e0e7",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "docs/assets/social-preview.svg",
+      "sha256": "b047f9fdd133167a59563892dda61ccb5a89e69cb43a259d0a41496e839878bc",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "docs/i18n/de/README.md",
+      "sha256": "160463d93df7d6ed2370d8e043011dc784fdf9ca1ab145f2c907cfd27ce3ac1f",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "docs/i18n/es/README.md",
+      "sha256": "85ef8c2441227f567182bb80fa2de3931725c05338d109a6a3e17b345f71cf86",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "docs/i18n/fr/README.md",
+      "sha256": "0aa0741b22662f78cc607d443110d8797fd4b87d98da257d753b6292c5b0c884",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "docs/i18n/ja/README.md",
+      "sha256": "ae423766201a5141d8da9808168910a6a72a01f34dd254ab9d9cc5d8ac9a1cd0",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "docs/i18n/ko/README.md",
+      "sha256": "086d60c9f0fb9d339c15353d0ba2ba5e09888dfc1c195f42eb98e901f343f625",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "docs/i18n/pt-BR/README.md",
+      "sha256": "e673dd704709fe92fb076a271b26768503f2290f9451165ac79ee51fb7408a03",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "docs/i18n/ru/README.md",
+      "sha256": "ca27afa25dd375ac574a20ea776878cb8b6e962d68ff56b5e5158b85afb58462",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "docs/i18n/zh-TW/README.md",
+      "sha256": "ad9f021c90dea39a3a1eef4cc61581bb57a4bb2c053bc8fdc6868e97529368d9",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/refactor-readme-with-guide/evidence/browser-checks.json",
+      "sha256": "385e50017148af7fd632e1970174d58fb88eeca9a9d523f574d864b7b781f66d",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/refactor-readme-with-guide/evidence/en-light.png",
+      "sha256": "34db833901715a45cd9199e0d864975a34f3bcffad459a3213408031b00259f7",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/refactor-readme-with-guide/evidence/mobile-checks.json",
+      "sha256": "939635760ccf3ec97afa804a18a6e4304b644b605e3be08315671fdf7c1ddb8d",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/refactor-readme-with-guide/evidence/readme-checks.json",
+      "sha256": "3c6e8482ae8248adae9332906cbb7617eea050bf3c2315c7125b3de0f821cb82",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/refactor-readme-with-guide/evidence/zh-CN-dark.png",
+      "sha256": "14e310474360457dfa99573884679ed172678fe3ded3e9f00032fc9bbb654851",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/refactor-readme-with-guide/reports/verification.md",
+      "sha256": "628c34a7beaf627db8de219f9c89b6ad3bc94c984f8b6236d62c8e608e97fa1a",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

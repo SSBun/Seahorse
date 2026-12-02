@@ -1,0 +1,9 @@
+run,appears,driver_distance,distance,elapsed_ms,p95_ms,p99_ms,long_50,main_cpu_ms,image_moving_success,disk_hits,image_failures
+grid-before-posters-pair-2,205,9560,9560,3982,59.65,79.35,9,2140.279542,0,47,0
+grid-posters-async-posters-pair-2,205,9480,9480,3983,54.58,75.35,8,2376.192292,176,197,0
+grid-before-posters-pair-3,205,9560,9560,3981,62.05,77.5,13,2205.883791,0,47,0
+grid-posters-async-posters-pair-3,205,9520,9520,4036,79.84,88.98,21,3223.680167,176,197,0
+grid-before-posters-pair-4,205,9560,9560,3985,45.52,52.17,3,1934.966333,0,47,0
+grid-posters-async-posters-pair-4,205,9520,9520,3981,62.0,81.03,19,2560.701084,176,197,0
+grid-before-posters-pair-5,205,9560,9560,4001,50.26,72.85,7,2169.912791,0,47,0
+grid-posters-async-posters-pair-5,205,9520,9520,3983,57.57,60.68,13,2223.914416,176,197,0

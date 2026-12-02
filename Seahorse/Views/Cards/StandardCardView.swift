@@ -613,7 +613,8 @@ struct StandardCardView: View {
                 }
                 .setProcessor(DownsamplingImageProcessor(size: CGSize(width: max(size.width, 400), height: max(size.height, 300))))
                 .scaleFactor(NSScreen.main?.backingScaleFactor ?? 2.0)
-                .loadDiskFileSynchronously()
+                .loadDiskFileSynchronously(false)
+                .backgroundDecode()
                 .cacheOriginalImage()
                 .fade(duration: 0.25)
                 .cancelOnDisappear(true)
@@ -649,7 +650,8 @@ struct StandardCardView: View {
                 }
                 .setProcessor(DownsamplingImageProcessor(size: CGSize(width: max(size.width, 400), height: max(size.height, 300))))
                 .scaleFactor(NSScreen.main?.backingScaleFactor ?? 2.0)
-                .loadDiskFileSynchronously()
+                .loadDiskFileSynchronously(false)
+                .backgroundDecode()
                 .cacheOriginalImage()
                 .fade(duration: 0.25)
                 .cancelOnDisappear(true)

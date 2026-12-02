@@ -1,0 +1,169 @@
+--- a/Seahorse/Views/Lists/ItemCollectionView.swift
++++ b/Seahorse/Views/Lists/ItemCollectionView.swift
+@@ -17,11 +17,13 @@
+     @State private var isScrolling = false
+ 
+     var body: some View {
+-        ScrollView {
++        Group {
+             if viewMode == .grid {
+-                standardGridView
++                ReusableBookmarkGrid(items: items, appearance: appearanceManager)
+             } else {
+-                listView
++                ScrollView {
++                    listView
++                }
+             }
+         }
+         .onAppear {
+@@ -45,6 +47,7 @@
+             )
+         }
+         .onScrollPhaseChange { oldPhase, newPhase in
++            guard viewMode == .list else { return }
+             isScrolling = newPhase.isScrolling
+             ListPerformanceMonitor.shared.recordScrollPhase(
+                 previous: String(describing: oldPhase),
+--- /dev/null
++++ b/Seahorse/Views/Lists/ReusableBookmarkGrid.swift
+@@ -0,0 +1,139 @@
++#if os(macOS)
++import SwiftUI
++import AppKit
++
++struct ReusableBookmarkGrid: NSViewRepresentable {
++    let items: [AnyCollectionItem]
++    let appearance: AppearanceManager
++    @EnvironmentObject private var dataStorage: DataStorage
++    @EnvironmentObject private var itemDetailState: ItemDetailState
++    @EnvironmentObject private var autoParsingService: AutoParsingService
++    @Environment(\.openWindow) private var openWindow
++
++    func makeCoordinator() -> Coordinator { Coordinator(grid: self) }
++
++    func makeNSView(context: Context) -> GridScrollView {
++        let scrollView = GridScrollView()
++        let collectionView = NSCollectionView()
++        let layout = NSCollectionViewFlowLayout()
++        layout.scrollDirection = .vertical
++        collectionView.collectionViewLayout = layout
++        collectionView.register(GridItemHost.self, forItemWithIdentifier: GridItemHost.identifier)
++        collectionView.dataSource = context.coordinator
++        collectionView.isSelectable = false
++        collectionView.autoresizingMask = [.width]
++        collectionView.backgroundColors = [.clear]
++        scrollView.documentView = collectionView
++        scrollView.drawsBackground = false
++        scrollView.hasVerticalScroller = true
++        scrollView.scrollerStyle = .overlay
++        scrollView.autohidesScrollers = true
++        scrollView.onSize = { [weak coordinator = context.coordinator] width in
++            coordinator?.updateLayout(layout, width: width)
++        }
++        scrollView.onPhase = { [weak coordinator = context.coordinator, weak collectionView, weak scrollView] moving in
++            guard let coordinator, let collectionView, let scrollView else { return }
++            ListPerformanceMonitor.shared.recordScrollPhase(previous: moving ? "idle" : "interacting", current: moving ? "interacting" : "idle", isScrolling: moving, mode: "grid", itemCount: coordinator.grid.items.count)
++            coordinator.isScrolling = moving
++            for cell in collectionView.visibleItems() {
++                if let host = cell as? GridItemHost, let item = host.model {
++                    coordinator.configure(host, item: item)
++                }
++            }
++            scrollView.lastOffset = scrollView.contentView.bounds.origin.y
++        }
++        return scrollView
++    }
++
++    func updateNSView(_ scrollView: GridScrollView, context: Context) {
++        let coordinator = context.coordinator
++        coordinator.grid = self
++        guard let collection = scrollView.documentView as? NSCollectionView,
++              let layout = collection.collectionViewLayout as? NSCollectionViewFlowLayout else { return }
++        coordinator.updateLayout(layout, width: scrollView.contentSize.width)
++        collection.reloadData()
++    }
++
++    @MainActor
++    final class Coordinator: NSObject, NSCollectionViewDataSource {
++        var grid: ReusableBookmarkGrid
++        var isScrolling = false
++
++        init(grid: ReusableBookmarkGrid) { self.grid = grid }
++
++        func updateLayout(_ layout: NSCollectionViewFlowLayout, width: CGFloat) {
++            guard width > 0 else { return }
++            let auto = grid.appearance.isAutoColumnCount
++            let spacing = auto ? grid.appearance.cardPadding : 16
++            let padding = auto ? grid.appearance.cardPadding / 2 : 10
++            let count = auto ? max(1, Int((width - spacing) / (grid.appearance.cardMinWidth + spacing))) : grid.appearance.gridColumnCount
++            let itemWidth = floor((width - CGFloat(count + 1) * spacing) / CGFloat(count))
++            let ratio = grid.appearance.cardAspectRatio.value ?? (4.0 / 3.0)
++            let size = NSSize(width: itemWidth - 4, height: (itemWidth - padding * 2) / ratio + padding * 2)
++            guard size.width > 0, size.height > 0, layout.itemSize != size || layout.minimumInteritemSpacing != spacing else { return }
++            layout.itemSize = size
++            layout.minimumInteritemSpacing = spacing
++            layout.minimumLineSpacing = spacing
++            layout.sectionInset = NSEdgeInsets(top: spacing, left: spacing, bottom: spacing, right: spacing)
++            layout.invalidateLayout()
++        }
++
++        func collectionView(_ collectionView: NSCollectionView, numberOfItemsInSection section: Int) -> Int { grid.items.count }
++
++        func collectionView(_ collectionView: NSCollectionView, itemForRepresentedObjectAt indexPath: IndexPath) -> NSCollectionViewItem {
++            let cell = collectionView.makeItem(withIdentifier: GridItemHost.identifier, for: indexPath) as! GridItemHost
++            configure(cell, item: grid.items[indexPath.item])
++            return cell
++        }
++
++        func configure(_ cell: GridItemHost, item: AnyCollectionItem) {
++            let padding = grid.appearance.isAutoColumnCount ? grid.appearance.cardPadding / 2 : 10
++            cell.model = item
++            cell.host.rootView = AnyView(StandardCardView(item: item, allowsImageLoading: !isScrolling)
++                .padding(padding)
++                .environmentObject(grid.dataStorage)
++                .environmentObject(grid.itemDetailState)
++                .environmentObject(grid.autoParsingService)
++                .id(item.id))
++        }
++    }
++}
++
++final class GridItemHost: NSCollectionViewItem {
++    override func loadView() {
++        host.sizingOptions = []
++        view = host
++    }
++
++    static let identifier = NSUserInterfaceItemIdentifier("BookmarkCard")
++    let host = NSHostingView(rootView: AnyView(EmptyView()))
++    var model: AnyCollectionItem?
++}
++
++final class GridScrollView: NSScrollView {
++    var onSize: ((CGFloat) -> Void)?
++    var onPhase: ((Bool) -> Void)?
++    var lastOffset: CGFloat = 0
++    private var moving = false
++
++    override func layout() {
++        super.layout()
++        onSize?(contentSize.width)
++    }
++
++    override func scrollWheel(with event: NSEvent) {
++        if !moving && !event.phase.contains(.ended) {
++            moving = true
++            onPhase?(true)
++        }
++        super.scrollWheel(with: event)
++        let y = contentView.bounds.origin.y
++        ListPerformanceMonitor.shared.recordScrollOffset(previous: Double(lastOffset), current: Double(y))
++        lastOffset = y
++        if event.phase.contains(.ended) || event.phase.contains(.cancelled) || event.momentumPhase.contains(.ended) {
++            moving = false
++            onPhase?(false)
++        }
++    }
++}
++#endif

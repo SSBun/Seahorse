@@ -1,0 +1,10 @@
+run,appears,driver_distance,distance,elapsed_ms,p95_ms,p99_ms,long_50,main_cpu_ms,image_moving_success,disk_hits,image_failures
+grid-before-decode-pair-1,205,9560,9560,3981,60.91,72.99,14,2621.232917,0,47,0
+grid-posters-async-decode-pair-1,205,9480,9480,3986,53.91,64.62,11,2531.396459,176,197,0
+grid-posters-decode-decode-pair-1,205,9560,9560,3982,51.52,71.94,8,2531.625625,176,197,0
+grid-before-decode-pair-2,205,9520,9520,3985,52.56,62.77,10,2742.198459,0,47,0
+grid-posters-async-decode-pair-2,205,9520,9520,3993,95.74,124.98,32,3320.686708,176,197,0
+grid-posters-decode-decode-pair-2,205,9560,9560,3982,74.03,92.73,18,3012.359833,176,197,0
+grid-before-decode-pair-3,205,9560,9560,3985,47.9,64.55,7,2275.7905,0,47,0
+grid-posters-async-decode-pair-3,205,9560,9560,4007,70.62,98.42,18,2774.326291,171,197,0
+grid-posters-decode-decode-pair-3,205,9560,9560,3983,65.72,79.87,17,2912.805792,176,197,0

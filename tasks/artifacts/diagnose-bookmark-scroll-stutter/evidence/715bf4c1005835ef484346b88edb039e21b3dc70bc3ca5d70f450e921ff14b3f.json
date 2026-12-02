@@ -1,0 +1,57 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "diagnose-bookmark-scroll-stutter",
+  "files": [
+    {
+      "path": "Seahorse/Utilities/ListPerformanceMonitor.swift",
+      "sha256": "b197b12829b08c024d4e2b4741d3db6905063d8c3e6bd6e0539aa2d14ddb912e",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "889a79f6338d5d50c6245347c6bad1323cda5df0"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "889a79f6338d5d50c6245347c6bad1323cda5df0",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Cards/StandardCardView.swift",
+      "sha256": "93483417807f7477843a47e9be97fcfa664de97475e2b418f72e090b83f9bdad",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "ad2356843ca848771c596851823772b2241bb91d"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "ad2356843ca848771c596851823772b2241bb91d",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Lists/ItemCollectionView.swift",
+      "sha256": "42cbb7b433d4fd0f927ed61981b69be53af213ed09c300011e5dd3193adfccae",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "1d0bebad00325961a13029543002ab496222b3d2"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "1d0bebad00325961a13029543002ab496222b3d2",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}

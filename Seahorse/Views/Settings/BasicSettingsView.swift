@@ -14,7 +14,6 @@ struct BasicSettingsView: View {
     @StateObject private var storagePathManager = StoragePathManager.shared
     @StateObject private var exportImportManager = ExportImportManager.shared
     @StateObject private var languageManager = LanguageManager.shared
-    @StateObject private var aiSettings = AISettings.shared
     @StateObject private var startupManager = StartupManager.shared
 
     @State private var showRestartAlert = false
@@ -51,29 +50,6 @@ struct BasicSettingsView: View {
                 
                 Divider()
                 
-                // AI Language Setting
-                VStack(alignment: .leading, spacing: 10) {
-                    Text(L10n.aiParsingLanguage)
-                        .font(.system(size: 13, weight: .semibold))
-                    
-                    Picker("", selection: $aiSettings.aiLanguage) {
-                        ForEach(AILanguage.allCases) { language in
-                            Text(language.rawValue).tag(language)
-                        }
-                    }
-                    .pickerStyle(.menu)
-                    .labelsHidden()
-                    .frame(maxWidth: 300, alignment: .leading)
-                    .accessibilityLabel(L10n.aiParsingLanguage)
-                    .accessibilityHint(L10n.aiParsingLanguageHint)
-                    
-                    Text(L10n.aiParsingLanguageHint)
-                        .font(.system(size: 11))
-                        .foregroundStyle(.secondary)
-                }
-
-                Divider()
-
                 // Startup Setting
                 VStack(alignment: .leading, spacing: 10) {
                     Text(L10n.startup)
@@ -100,10 +76,6 @@ struct BasicSettingsView: View {
                 
                 Divider()
 
-                MCPSettingsSectionView()
-
-                Divider()
-                
                 // Appearance Setting
                 VStack(alignment: .leading, spacing: 10) {
                     Text(L10n.appearance)
@@ -264,6 +236,10 @@ struct BasicSettingsView: View {
                 
                 Divider()
                 
+                FirebaseSyncSettingsView()
+
+                Divider()
+
                 // Export & Import
                 VStack(alignment: .leading, spacing: 10) {
                     Text(L10n.dataManagement)

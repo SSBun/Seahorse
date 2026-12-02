@@ -1,0 +1,82 @@
+[
+  {
+    "language": "en",
+    "headings": 6,
+    "loadedImages": 5,
+    "totalImages": 5,
+    "overflow": false,
+    "quickStartTarget": true
+  },
+  {
+    "language": "zh-CN",
+    "headings": 6,
+    "loadedImages": 5,
+    "totalImages": 5,
+    "overflow": false,
+    "quickStartTarget": true
+  },
+  {
+    "language": "zh-TW",
+    "headings": 6,
+    "loadedImages": 5,
+    "totalImages": 5,
+    "overflow": false,
+    "quickStartTarget": true
+  },
+  {
+    "language": "ja",
+    "headings": 6,
+    "loadedImages": 5,
+    "totalImages": 5,
+    "overflow": false,
+    "quickStartTarget": true
+  },
+  {
+    "language": "ko",
+    "headings": 6,
+    "loadedImages": 5,
+    "totalImages": 5,
+    "overflow": false,
+    "quickStartTarget": true
+  },
+  {
+    "language": "de",
+    "headings": 6,
+    "loadedImages": 5,
+    "totalImages": 5,
+    "overflow": false,
+    "quickStartTarget": true
+  },
+  {
+    "language": "fr",
+    "headings": 6,
+    "loadedImages": 5,
+    "totalImages": 5,
+    "overflow": false,
+    "quickStartTarget": true
+  },
+  {
+    "language": "es",
+    "headings": 6,
+    "loadedImages": 5,
+    "totalImages": 5,
+    "overflow": false,
+    "quickStartTarget": true
+  },
+  {
+    "language": "pt-BR",
+    "headings": 6,
+    "loadedImages": 5,
+    "totalImages": 5,
+    "overflow": false,
+    "quickStartTarget": true
+  },
+  {
+    "language": "ru",
+    "headings": 6,
+    "loadedImages": 5,
+    "totalImages": 5,
+    "overflow": false,
+    "quickStartTarget": true
+  }
+]

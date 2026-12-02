@@ -1,0 +1,11 @@
+run,p95_ms,p99_ms,max_ms,long_25,long_50,frames_per_s,main_cpu_ms,after_scroll_images,after_scroll_image_average_max_ms,after_scroll_image_max_ms,image_failures,disk_hits,driver_distance,appears,elapsed_ms
+grid-before-paired-reuse-2,46.23,82.12,148.42,64,3,37.88,2522.366625,26,90,91,0,47,9560,205,3985
+grid-reuse-five-paired-reuse-2,93.4,115.72,115.72,55,34,23.97,2487.154583,60,97,97,0,81,9520,205,4044
+grid-before-paired-reuse-3,48.99,107.3,177.02,71,5,33.64,2628.877,26,83,84,0,47,9560,205,3982
+grid-reuse-five-paired-reuse-3,60.47,73.77,123.67,63,9,32.93,2431.965375,60,258,259,0,81,9560,205,4037
+grid-before-paired-reuse-4,45.37,57.45,102.41,77,4,39.4,1672.162292,26,13,13,0,47,9560,205,3983
+grid-reuse-five-paired-reuse-4,59.19,75.73,85.09,69,15,31.87,1636.517458,60,173,173,0,81,9560,205,3984
+grid-before-paired-reuse-5,54.27,78.1,106.36,75,9,31.37,1919.051417,26,94,94,0,47,9520,205,3981
+grid-reuse-five-paired-reuse-5,52.87,60.02,87.4,72,12,34.37,1758.767833,60,231,231,0,81,9560,205,3983
+grid-before-paired-reuse-6,49.26,71.59,73.17,76,5,34.64,2207.965417,26,112,113,0,47,9560,205,3983
+grid-reuse-five-paired-reuse-6,55.42,58.87,69.77,77,10,33.03,1762.663875,60,179,179,0,81,9520,205,3995

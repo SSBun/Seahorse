@@ -1,0 +1,41 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "seahorse-bookmarks",
+  "title": "Seahorse Bookmarks",
+  "description": "Search bookmarks saved in your local Seahorse library",
+  "icon": "seahorse.png",
+  "author": "caishilin",
+  "platforms": ["macOS"],
+  "categories": ["Productivity"],
+  "commands": [
+    {
+      "name": "search-bookmarks",
+      "title": "Search Bookmarks",
+      "subtitle": "Seahorse",
+      "description": "Find and open bookmarks saved in Seahorse",
+      "mode": "view"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "libraryFolder",
+      "title": "Seahorse Library Folder",
+      "description": "Select the Seahorse folder that contains the Data folder. Leave blank for the default library.",
+      "type": "directory",
+      "required": false
+    }
+  ],
+  "scripts": {
+    "build": "ray build",
+    "check": "tsc --noEmit",
+    "dev": "ray develop"
+  },
+  "dependencies": {
+    "@raycast/api": "^2.14.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "@types/react": "^19.3.0",
+    "typescript": "^5.9.3"
+  }
+}

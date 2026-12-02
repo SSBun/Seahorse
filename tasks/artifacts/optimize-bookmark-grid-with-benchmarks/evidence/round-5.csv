@@ -1,0 +1,11 @@
+run,p95_ms,p99_ms,max_ms,long_25,long_50,frames_per_s,main_cpu_ms,after_scroll_images,after_scroll_image_average_max_ms,after_scroll_image_max_ms,image_failures,disk_hits,driver_distance,appears,elapsed_ms
+grid-aspect-paired-aspect-1,48.04,71.34,79.19,66,5,36.14,2432.5895,26,119,119,0,47,9560,205,3982
+grid-aspect-paired-aspect-2,49.63,60.29,94.7,76,7,37.9,1669.120042,26,81,81,0,47,9520,205,3980
+grid-aspect-paired-aspect-3,45.33,46.54,46.85,77,0,40.66,1868.384625,26,81,81,0,47,9560,205,3982
+grid-aspect-paired-aspect-4,43.38,56.88,88.22,72,2,41.12,1730.705167,26,80,80,0,47,9560,205,3983
+grid-aspect-paired-aspect-5,44.28,57.92,72.31,64,2,39.65,1998.936167,26,87,87,0,47,9560,205,3983
+grid-before-paired-aspect-1,40.48,56.38,59.19,58,3,42.41,1705.290208,26,106,106,0,47,9560,205,3981
+grid-before-paired-aspect-2,45.42,48.87,96.1,77,1,39.9,1803.023625,26,98,98,0,47,9560,205,3984
+grid-before-paired-aspect-3,44.84,65.86,123.91,74,3,38.65,1717.882541,26,82,82,0,47,9560,205,3982
+grid-before-paired-aspect-4,43.32,49.46,64.02,66,1,41.66,1698.541958,26,73,73,0,47,9560,205,3981
+grid-before-paired-aspect-5,46.54,55.42,58.87,80,5,39.15,1667.130292,26,71,71,0,47,9560,205,3983

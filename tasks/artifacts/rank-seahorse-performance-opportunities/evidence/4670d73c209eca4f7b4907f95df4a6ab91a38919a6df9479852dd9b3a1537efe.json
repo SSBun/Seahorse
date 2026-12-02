@@ -1,0 +1,159 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "rank-seahorse-performance-opportunities",
+  "files": [
+    {
+      "path": "Seahorse/ContentView.swift",
+      "sha256": "c7b029c410e5f289eb699373ab49850b72e41b599011793c2b4d09e303149e8d",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "4b6a675b3180bf5ee3f91abd01dd1d44125fb6ea"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "4b6a675b3180bf5ee3f91abd01dd1d44125fb6ea",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Database/JSONStorage.swift",
+      "sha256": "0704cbe78c31020990983b06a1de2adbb8b18e8fc02f6debc6d9b09fcb86033e",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "2f4c9d9ed8e7ea2dc743a8550909bd9082778cd0"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "2f4c9d9ed8e7ea2dc743a8550909bd9082778cd0",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/SeahorseApp.swift",
+      "sha256": "7286db3de72bb6bf8a1831d659b241855efaff9a0c512412ef7eaec38bd25c2f",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "e749d9870afe1c8eab3b9689337eddda05159d94"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "e749d9870afe1c8eab3b9689337eddda05159d94",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Services/CollectionSearch.swift",
+      "sha256": "d54c76de7e80c67e95808fa951a07be34db30f80ff394fd6af5461e668ea5499",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "429dc88825af752a92e87e9c40e913dfb428cb0c"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "429dc88825af752a92e87e9c40e913dfb428cb0c",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Storage/DataStorage.swift",
+      "sha256": "dafbd24020787f99760bd03670c52ac2d44e5f2cda0119ac845dfbd06882bb3d",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "cfa3de1082aef265d6213cbbd5c8e0398c2e0b1a"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "cfa3de1082aef265d6213cbbd5c8e0398c2e0b1a",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Utilities/ListPerformanceMonitor.swift",
+      "sha256": "b197b12829b08c024d4e2b4741d3db6905063d8c3e6bd6e0539aa2d14ddb912e",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "889a79f6338d5d50c6245347c6bad1323cda5df0"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "889a79f6338d5d50c6245347c6bad1323cda5df0",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Cards/StandardCardView.swift",
+      "sha256": "93483417807f7477843a47e9be97fcfa664de97475e2b418f72e090b83f9bdad",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "ad2356843ca848771c596851823772b2241bb91d"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "ad2356843ca848771c596851823772b2241bb91d",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Lists/ItemCollectionView.swift",
+      "sha256": "42cbb7b433d4fd0f927ed61981b69be53af213ed09c300011e5dd3193adfccae",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "1d0bebad00325961a13029543002ab496222b3d2"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "1d0bebad00325961a13029543002ab496222b3d2",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Management/SidebarView.swift",
+      "sha256": "a3a36d8290d5bb9bfe029d809a8127eb376b74a70be96cebdd643d3df564338d",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "3d51417690831f365f6098e87033b03d5878501c"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "3d51417690831f365f6098e87033b03d5878501c",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}

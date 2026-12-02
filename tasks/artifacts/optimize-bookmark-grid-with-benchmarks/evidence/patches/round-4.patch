@@ -1,0 +1,39 @@
+--- a/Seahorse/Views/Cards/StandardCardView.swift
++++ b/Seahorse/Views/Cards/StandardCardView.swift
+@@ -361,21 +361,16 @@
+     }
+     
+     var body: some View {
+-        ZStack(alignment: .bottom) {
+-            // Layer 1: Preview area fills entire card
+-            previewArea
+-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+-                .clipShape(RoundedRectangle(cornerRadius: 12))
+-                .contentShape(RoundedRectangle(cornerRadius: 12))
+-            
+-            // Layer 2: Bottom Container (Title + Metadata) overlays on top
++        previewArea
++            .frame(maxWidth: .infinity, maxHeight: .infinity)
++            .clipShape(RoundedRectangle(cornerRadius: 12))
++            .contentShape(RoundedRectangle(cornerRadius: 12))
++        .overlay(alignment: .bottom) {
+             bottomContainer
+-                .zIndex(1)
+-
+-            // Layer 3: Parsing fire effect overlay
++        }
++        .overlay {
+             if autoParsingService.parsingItemId == item.id {
+                 ParsingFireEffect()
+-                    .zIndex(2)
+             }
+ 
+             if autoParsingService.status(for: item.id) == .failed {
+@@ -397,7 +392,6 @@
+                     Spacer()
+                 }
+                 .padding(8)
+-                .zIndex(3)
+             }
+         }
+         .background {

@@ -1,0 +1,88 @@
+--- a/Seahorse/SeahorseApp.swift
++++ b/Seahorse/SeahorseApp.swift
+@@ -45,7 +45,9 @@
+         _ = NotificationService.shared
+ 
+         // Start Sparkle early so scheduled update checks do not depend on opening Settings.
+-        _ = UpdateManager.shared
++        if UserDefaults.standard.string(forKey: "seahorseGridBenchmarkRoot") == nil {
++            _ = UpdateManager.shared
++        }
+     }
+ 
+     var body: some Scene {
+@@ -58,12 +60,15 @@
+                 .environmentObject(imageGenerationService)
+                 .task {
+                     // Start monitoring copy events when app launches
+-                    copyMonitor.startMonitoring()
+-                    mcpHelperManager.start()
++                    if UserDefaults.standard.string(forKey: "seahorseGridBenchmarkRoot") == nil {
++                        copyMonitor.startMonitoring()
++                        mcpHelperManager.start()
++                    }
++                    await runGridBenchmarkIfRequested()
+                 }
+                 .onAppear {
+-                    // Initialize StatusBarManager
+-                    if statusBarManager == nil {
++                    if UserDefaults.standard.string(forKey: "seahorseGridBenchmarkRoot") == nil,
++                       statusBarManager == nil {
+                         statusBarManager = StatusBarManager(batchParsingService: batchParsingService)
+                     }
+                 }
+--- a/Seahorse/ContentView.swift
++++ b/Seahorse/ContentView.swift
+@@ -249,7 +249,8 @@
+     var body: some View {
+         NavigationSplitView {
+             SidebarView(
+-                selection: $sidebarSelection
++                selection: UserDefaults.standard.string(forKey: "seahorseGridBenchmarkRun") == nil
++                    ? $sidebarSelection : .constant(sidebarSelection)
+             )
+             .environmentObject(dataStorage)
+         } detail: {
+--- a/Seahorse/Storage/StorageManager.swift
++++ b/Seahorse/Storage/StorageManager.swift
+@@ -105,6 +105,9 @@
+     /// Get storage directory with active security-scoped access
+     /// Returns tuple: (directory URL, security-scoped parent URL if applicable)
+     private static func resolveStorageDirectoryWithAccess() -> (root: URL, securityScopedURL: URL?) {
++        if let root = UserDefaults.standard.string(forKey: "seahorseGridBenchmarkRoot") {
++            return (URL(fileURLWithPath: root, isDirectory: true), nil)
++        }
+         #if os(macOS)
+         // Try to resolve security-scoped bookmark first
+         if let bookmarkData = UserDefaults.standard.data(forKey: "seahorse.storage.bookmarkData") {
+--- a/Seahorse/Utilities/ListPerformanceMonitor.swift
++++ b/Seahorse/Utilities/ListPerformanceMonitor.swift
+@@ -30,6 +30,7 @@
+     private let slowImageThresholdMs = 50
+ 
+     private var scrollInterval: Interval?
++    private var benchmarkCPUStart: UInt64 = 0
+     private var scrollMode = "unknown"
+     private var scrollItemCount = 0
+     private var visibleCellCount = 0
+@@ -151,6 +152,7 @@
+         )
+ 
+         if isScrolling, scrollInterval == nil {
++            benchmarkCPUStart = clock_gettime_nsec_np(CLOCK_THREAD_CPUTIME_ID)
+             resetScrollCounters(mode: mode, itemCount: itemCount)
+             scrollInterval = Interval(
+                 state: signposter.beginInterval("ListScroll"),
+@@ -161,10 +163,11 @@
+                 category: .performance
+             )
+         } else if !isScrolling, let interval = scrollInterval {
++            let benchmarkCPUMs = Double(clock_gettime_nsec_np(CLOCK_THREAD_CPUTIME_ID) - benchmarkCPUStart) / 1_000_000
+             flushScrollSummary(force: true)
+             signposter.endInterval("ListScroll", interval.state)
+             Log.info(
+-                "list_perf scroll_end mode=\(scrollMode) items=\(scrollItemCount) visible=\(visibleCellCount) appeared=\(appearedCellCount) disappeared=\(disappearedCellCount) elapsed_ms=\(Self.elapsedMs(since: interval.startedAt))",
++                "list_perf scroll_end mode=\(scrollMode) items=\(scrollItemCount) visible=\(visibleCellCount) appeared=\(appearedCellCount) disappeared=\(disappearedCellCount) elapsed_ms=\(Self.elapsedMs(since: interval.startedAt)) main_cpu_ms=\(benchmarkCPUMs)",
+                 category: .performance
+             )
+             scrollInterval = nil

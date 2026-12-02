@@ -1,0 +1,49 @@
+--- a/Seahorse/Views/Cards/StandardCardView.swift
++++ b/Seahorse/Views/Cards/StandardCardView.swift
+@@ -272,6 +272,7 @@
+     
+     @ViewBuilder
+     private var bottomContainer: some View {
++        let cardTags = tags
+         VStack(spacing: 0) {
+             // Title Section (Optional)
+             if isTitleVisible {
+@@ -307,16 +308,15 @@
+                         .minimumScaleFactor(0.7)
+                         .padding(.horizontal, 5)
+                         .padding(.vertical, 1.5)
+-                        .background(categoryColor.opacity(0.1))
+-                        .cornerRadius(3)
++                        .background(categoryColor.opacity(0.1), in: RoundedRectangle(cornerRadius: 3))
+                         .layoutPriority(1000) // Highest priority for category
+                 }
+                 
+                 // Tags - use cached tags lookup
+-                ForEach(Array(tags.enumerated()), id: \.element.id) { index, tag in
++                ForEach(Array(cardTags.enumerated()), id: \.element.id) { index, tag in
+                     let tagColor = Color(hex: tag.colorHex) ?? .blue
+                     // Higher priority for earlier tags (decreasing priority)
+-                    let priority = Double(tags.count - index)
++                    let priority = Double(cardTags.count - index)
+                     Text("#\(tag.name.lowercased())")
+                         .font(.system(size: 9, weight: .medium))
+                         .foregroundStyle(tagColor)
+@@ -324,8 +324,7 @@
+                         .minimumScaleFactor(0.7)
+                         .padding(.horizontal, 5)
+                         .padding(.vertical, 1.5)
+-                        .background(tagColor.opacity(0.1))
+-                        .cornerRadius(3)
++                        .background(tagColor.opacity(0.1), in: RoundedRectangle(cornerRadius: 3))
+                         .layoutPriority(priority)
+                 }
+                 
+@@ -365,8 +364,6 @@
+             // Layer 1: Preview area fills entire card
+             previewArea
+                 .frame(maxWidth: .infinity, maxHeight: .infinity)
+-                .clipShape(RoundedRectangle(cornerRadius: 12))
+-                .contentShape(RoundedRectangle(cornerRadius: 12))
+             
+             // Layer 2: Bottom Container (Title + Metadata) overlays on top
+             bottomContainer

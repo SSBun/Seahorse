@@ -114,6 +114,34 @@ struct AdvancedSettingsView: View {
 
                 Divider()
 
+                // Permission Information Section
+                VStack(alignment: .leading, spacing: 12) {
+                    Text("Why Accessibility Permission?")
+                        .font(.system(size: 13, weight: .semibold))
+
+                    VStack(alignment: .leading, spacing: 8) {
+                        permissionInfoRow(
+                            icon: "keyboard",
+                            title: "Global Keyboard Monitoring",
+                            description: "To detect Cmd+C shortcuts even when Seahorse is in the background"
+                        )
+
+                        permissionInfoRow(
+                            icon: "lock.shield",
+                            title: "Privacy & Security",
+                            description: "We only monitor keyboard events, not the content you type. Your privacy is protected."
+                        )
+
+                        permissionInfoRow(
+                            icon: "checkmark.circle",
+                            title: "System Protected",
+                            description: "macOS requires explicit permission for keyboard monitoring to ensure security"
+                        )
+                    }
+                }
+
+                Divider()
+
                 // Duplicate Bookmark Section
                 VStack(alignment: .leading, spacing: 16) {
                     Text("Duplicate Bookmarks")
@@ -172,33 +200,6 @@ struct AdvancedSettingsView: View {
                 // Updates Section
                 updateSection
 
-                Divider()
-
-                // Permission Information Section
-                VStack(alignment: .leading, spacing: 12) {
-                    Text("Why Accessibility Permission?")
-                        .font(.system(size: 13, weight: .semibold))
-
-                    VStack(alignment: .leading, spacing: 8) {
-                        permissionInfoRow(
-                            icon: "keyboard",
-                            title: "Global Keyboard Monitoring",
-                            description: "To detect Cmd+C shortcuts even when Seahorse is in the background"
-                        )
-
-                        permissionInfoRow(
-                            icon: "lock.shield",
-                            title: "Privacy & Security",
-                            description: "We only monitor keyboard events, not the content you type. Your privacy is protected."
-                        )
-
-                        permissionInfoRow(
-                            icon: "checkmark.circle",
-                            title: "System Protected",
-                            description: "macOS requires explicit permission for keyboard monitoring to ensure security"
-                        )
-                    }
-                }
             }
             .padding(30)
         }

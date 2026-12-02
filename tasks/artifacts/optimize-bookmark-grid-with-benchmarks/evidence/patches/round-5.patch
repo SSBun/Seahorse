@@ -1,0 +1,52 @@
+--- a/Seahorse/Views/Cards/StandardCardView.swift
++++ b/Seahorse/Views/Cards/StandardCardView.swift
+@@ -360,7 +360,7 @@
+         item.itemType != .image
+     }
+     
+-    var body: some View {
++    private var cardContent: some View {
+         ZStack(alignment: .bottom) {
+             // Layer 1: Preview area fills entire card
+             previewArea
+@@ -407,7 +407,12 @@
+         .clipShape(RoundedRectangle(cornerRadius: 12))
+         .contentShape(RoundedRectangle(cornerRadius: 12))
+         .shadow(color: .black.opacity(0.1), radius: 8, x: 0, y: 4)
+-        .aspectRatio(appearanceManager.cardAspectRatio.value ?? (4/3), contentMode: .fit)
++    }
++
++    var body: some View {
++        CardAspectLayout(ratio: appearanceManager.cardAspectRatio.value ?? (4/3)) {
++            cardContent
++        }
+         .scaleEffect(isHovered ? 1.02 : 1.0)
+         .animation(.spring(response: 0.3, dampingFraction: 0.7), value: isHovered)
+         .onHover { hovering in
+@@ -868,7 +873,26 @@
+ }
+ 
+ // MARK: - Preview
++
++private struct CardAspectLayout: Layout {
++    let ratio: CGFloat
++
++    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
++        if let width = proposal.width, width.isFinite {
++            let fittedWidth = proposal.height.map { min(width, $0 * ratio) } ?? width
++            return CGSize(width: fittedWidth, height: fittedWidth / ratio)
++        }
++        if let height = proposal.height, height.isFinite {
++            return CGSize(width: height * ratio, height: height)
++        }
++        return subviews[0].sizeThatFits(proposal)
++    }
+ 
++    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
++        subviews[0].place(at: bounds.origin, anchor: .topLeading, proposal: ProposedViewSize(bounds.size))
++    }
++}
++
+ #Preview {
+     let dataStorage = DataStorage.preview
+     let sampleBookmark = Bookmark(

@@ -1,0 +1,30 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "raycast-bookmark-result-layout",
+  "files": [
+    {
+      "path": "raycast-extension/README.md",
+      "sha256": "113076cb08535547048977483ffc576b9512e143ade10ec8ff7e70ac98c025ae",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "raycast-extension/src/bookmarks.ts",
+      "sha256": "808f9f623cc6a8b53b16f8441ce360b80e0ce7dda32aa15669dfd372e9911f7c",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "raycast-extension/src/search-bookmarks.tsx",
+      "sha256": "43bd081718b9421437f2f40f76f821a3084525c042ad70efb19e30e058def411",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

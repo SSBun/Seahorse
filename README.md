@@ -1,189 +1,71 @@
 <div align="center">
-  <a href="https://ssbun.github.io/Seahorse">
-    <img src="https://raw.githubusercontent.com/SSBun/Seahorse/main/readme-hero.jpg" alt="Seahorse — Save anything. Find inspiration instantly.">
-  </a>
-
-  <p>A native macOS home for links, images, and text—captured in seconds and organized your way.</p>
-
+  <img src="docs/assets/logo.png" width="112" height="112" alt="Seahorse">
+  <h1>Seahorse</h1>
+  <p><strong>A macOS library for links, images, and text.</strong></p>
+  <p>Save references while you work. Use categories, tags, and search to find them again.</p>
   <p>
-    <a href="https://github.com/SSBun/Seahorse/releases/latest"><img src="https://img.shields.io/github/v/release/SSBun/Seahorse?style=flat-square&color=0ea5e9" alt="Latest release"></a>
-    <img src="https://img.shields.io/badge/macOS-15.2%2B-111827?style=flat-square&logo=apple" alt="macOS 15.2 or later">
-    <a href="https://www.npmjs.com/package/@ssbun/seahorse"><img src="https://img.shields.io/npm/v/@ssbun/seahorse?style=flat-square&color=cb3837" alt="npm version"></a>
+    <a href="https://github.com/SSBun/Seahorse/releases/latest"><img src="https://img.shields.io/github/v/release/SSBun/Seahorse?style=flat-square&amp;color=178b91" alt="GitHub release"></a>
+    <img src="https://img.shields.io/badge/macOS-15.2%2B-123b49?style=flat-square&amp;logo=apple" alt="macOS 15.2+">
+    <img src="https://img.shields.io/badge/Apple_Silicon-arm64-123b49?style=flat-square" alt="Apple Silicon arm64">
   </p>
-
-  <p>
-    <a href="https://github.com/SSBun/Seahorse/releases/latest"><strong>Download Seahorse</strong></a>
-    · <a href="https://ssbun.github.io/Seahorse">Website</a>
-    · <a href="README_ZH.md">中文</a>
-  </p>
+  <p><a href="https://github.com/SSBun/Seahorse/releases/latest"><strong>Download</strong></a> · <a href="https://ssbun.github.io/Seahorse">Website</a> · <a href="#quick-start">Quick start</a></p>
+  <p><a href="README.md">English</a> · <a href="README_ZH.md">简体中文</a> · <a href="docs/i18n/zh-TW/README.md">繁體中文</a> · <a href="docs/i18n/ja/README.md">日本語</a> · <a href="docs/i18n/ko/README.md">한국어</a> · <a href="docs/i18n/de/README.md">Deutsch</a> · <a href="docs/i18n/fr/README.md">Français</a> · <a href="docs/i18n/es/README.md">Español</a> · <a href="docs/i18n/pt-BR/README.md">Português (Brasil)</a> · <a href="docs/i18n/ru/README.md">Русский</a></p>
 </div>
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/SSBun/Seahorse/main/snapshot.png" alt="Seahorse showing bookmarks, images, categories, and tags in grid view">
-</p>
-<p align="center"><sub>Product snapshot — one calm place for every spark of inspiration.</sub></p>
+![A macOS library for links, images, and text.](docs/assets/library.png)
 
-## Why Choose Seahorse?
+<sub>Existing project screenshot, cropped to remove a card with internal file names. The original capture version is not recorded; this is not a verified screenshot of v1.15.1.</sub>
 
-Seahorse is more than just a bookmark manager—it's a versatile material collection tool. Whether it's web links, images, or text snippets, Seahorse helps you save and organize everything effortlessly.
+<a id="quick-start"></a>
 
-## Core Features
+## Install and save your first item
 
-### 🚀 Lightning-Fast Saving
+Requires macOS 15.2 or later. The v1.15.1 release artifact is arm64 (Apple Silicon); an Intel installer has not been verified.
 
-**Double Copy Auto-Save**
-- Quickly copy the same content twice in succession, and Seahorse will automatically detect and save it
-- No need to open the app or perform manual operations—your inspiration is saved instantly
+1. Download the DMG from [Releases](https://github.com/SSBun/Seahorse/releases/latest), open it, and drag `Seahorse.app` to Applications.
+2. Launch Seahorse. In its window, paste a URL with ⌘V, or use the + button to add an item. Check that it appears in the library.
+3. To save from other apps, first grant Accessibility permission in macOS System Settings. Then return to Settings → Advanced in Seahorse and make sure copy detection is enabled. Copy the same content twice within the configured interval. Seahorse must be running.
 
-**Paste to Save in Window**
-- Simply paste (⌘V) directly in the Seahorse window, and content is automatically recognized and saved
-- Supports intelligent recognition of multiple formats including URLs, text, and images
+If macOS blocks launch, check the download source and the release information before allowing it in System Settings → Privacy & Security. Do not remove quarantine as a routine installation step.
 
-### 📦 Multi-Type Material Support
+## What you can do
 
-**More Than Just Bookmarks**
-- **Web Links**: Automatically fetches title, icon, and preview image
-- **Images**: Supports both local and network images
-- **Text Snippets**: Save code snippets, notes, ideas, and any text content
+- **Capture**：Save web links, local or remote images, and text. Link metadata can provide a title, favicon, and preview.
+- **Organize**：Use categories, tags, favorites, Smart Collections, and Trash. Browse cards or a compact list; search your saved material.
+- **Read and maintain**：Preview Markdown and check bookmark health. Access restrictions or network errors can leave a link unconfirmed; they do not prove that it is dead.
+- **Use AI when needed**：Use an Agent, parse bookmarks individually or in batches, and generate covers. In Settings → AI, connect Codex or configure an OpenAI-compatible or Claude-compatible provider. Enable automatic parsing only if wanted. Model access, network service, and provider charges depend on your account.
+- **Keep a copy**：Choose a storage location, import browser bookmark HTML, or export a full library with JSON data and local images. Keep the complete export folder for restoration.
 
-### 🤖 AI-Powered Intelligence
+## Configuration and data
 
-**Auto AI Parsing**
-- Automatically parse newly added bookmarks with AI — refine titles, generate summaries, and suggest tags
-- Configurable: optionally auto-create new categories and tags
-- Github repositories are automatically categorized
+Settings → Basic contains language, appearance, storage, backup, and import/export controls. Settings → Advanced contains copy detection and update controls. Settings → AI contains provider, parsing, and MCP controls.
 
-**Batch AI Parsing**
-- Select multiple bookmarks and parse them all at once
-- Fire/sparkle animation effect on cards being parsed
-- Quick AI Parse from bookmark context menu
+The local library uses `Data` and `Images` directories. Web metadata, remote images, and AI requests use network services. AI features send relevant content to the selected provider; review its data policy before enabling them.
 
-**AI Settings**
-- Configure your own AI API endpoint and model
-- Toggle auto-parsing, category creation, and tag creation independently
+## Versions and limits
 
-### 🗂️ Smart Organization
+The latest GitHub release checked on 2026-12-01 is **v1.15.1**. See the [changelog](CHANGELOG.md) for released changes. This README focuses on the macOS app; iOS source does not imply a published iOS download.
 
-**Category Management**
-- Create custom categories with colors and icons (800+ SF Symbols) for easy distinction
-- Quickly switch between different categories to view content
+The [Raycast extension](raycast-extension/README.md) is a separate local setup in the current workspace, not a promised feature of the v1.15.1 DMG. Current workspace changes must not be assumed to be in a release.
 
-**Tag System**
-- Add multiple tags to materials for flexible organization
-- Quickly filter and find content by tags
+README translations do not guarantee complete app or guide localization. This documentation change does not establish installation, performance, or AI service reliability; no new benchmarks are claimed.
 
-**Favorites**
-- Mark important content as favorites for quick access
+## Guides and development
 
-### 🔍 Powerful Search
+[Release history](CHANGELOG.md) · [Architecture and code navigation](docs/analysis/SUMMARY.md) · [Raycast setup](raycast-extension/README.md) · [Report a problem](https://github.com/SSBun/Seahorse/issues)
 
-- Real-time search across all saved content
-- Search by title, URL, or text content
-- Quickly locate the materials you need
-
-### 🩺 Bookmark Diagnostics
-
-- Select specific bookmarks or all to check for broken links
-- Category-filtered error view (404, timeout, SSL, network errors)
-- Batch delete broken bookmarks
-
-### 📊 Multiple View Modes
-
-**Grid View**
-- Card-based display that's intuitive and beautiful
-- Supports image and icon previews
-- Configurable card spacing
-
-**List View**
-- Compact display with high information density
-- Perfect for quickly browsing large amounts of content
-
-### 📝 Markdown Support
-
-- Markdown content with syntax highlighting
-- Preview rendered markdown in detail view
-
-### ⚙️ Personalized Settings
-
-- Custom storage location
-- Adjust copy detection time window
-- Enable/disable auto-save functionality
-- Multi-language support
-
-### 📤 Import & Export
-
-- Import bookmarks from browsers
-- Export to JSON format
-- Batch import support
-- Backup and restore
-
-### 📱 Cross-Platform
-
-- Full macOS experience with menu bar integration
-- iOS companion app with sort and filter support
-
-## Use Cases
-
-- **Designers**: Collect design inspiration, reference images, color schemes
-- **Developers**: Save technical documentation, code snippets, tool links
-- **Researchers**: Organize paper links, research notes, data materials
-- **Content Creators**: Collect materials, inspiration, reference resources
-- **Everyone**: Save anything you want to remember
-
-## System Requirements
-
-- macOS 15.2 or later
-
-## Download
-
-Download the latest DMG installer from the [Releases](https://github.com/SSBun/Seahorse/releases) page.
-
-## Installation Guide
-
-### Quick Install (Recommended)
-
-Use the following command to download and install the latest version with one click:
+For development, use a compatible Xcode with the macOS 15.2 SDK or later. Build the helper with Node.js 22.22.2 and npm, then open `Seahorse.xcodeproj`, select the Seahorse scheme and My Mac, set your signing team, and build. Packaging has additional requirements; inspect `scripts/create-dmg.sh` before running it.
 
 ```bash
-curl -sL https://github.com/SSBun/Seahorse/raw/main/install_latest.sh | bash
+cd MCPHelper
+npm ci
+npm run build
+cd ..
+open Seahorse.xcodeproj
 ```
 
-### Installation Steps
+These commands install helper dependencies and compile its TypeScript. They do not install the macOS app or create a DMG. A fresh app build was not run for this documentation change.
 
-1. Download the latest DMG installer from the [Releases](https://github.com/SSBun/Seahorse/releases) page
-2. Double-click the DMG file to open it
-3. Drag Seahorse.app to the Applications folder
-4. Open the Applications folder and double-click Seahorse.app to launch the application
+## License and brand
 
-### Resolving Security Warnings
-
-If you see a warning message like "Seahorse.app cannot be opened because it is from an unidentified developer" or similar security alerts when first opening the application, this is due to macOS Gatekeeper security mechanism. You can resolve this by running the following command:
-
-```bash
-xattr -d com.apple.quarantine /Applications/Seahorse.app
-```
-
-After running this command, you can open the application normally.
-
-**Note:** This command removes the quarantine attribute from the application, which is a security marker macOS applies to applications downloaded from the internet. Seahorse is open-source software, and you can review the source code to verify its safety.
-
-## Getting Started
-
-1. Download and install Seahorse
-2. Open the app and grant necessary permissions
-3. Start collecting your materials!
-
-**Quick Start:**
-- Copy a link, then quickly copy it again → Auto-saved
-- Paste any content in the Seahorse window → Auto-saved
-- Click the ➕ button in the toolbar to manually add content
-
-## Feedback & Support
-
-If you have questions or suggestions, please feel free to open an issue on [GitHub Issues](https://github.com/SSBun/Seahorse/issues).
-
----
-
-Making collection simple, ensuring inspiration is never lost. Seahorse, your material collection assistant.
-
-Discover more independent software on [Twelve Tools](https://twelve.tools).
+Seahorse is licensed under the [MIT License](LICENSE). You may use, modify, and distribute it, including commercially, provided you retain the copyright and permission notices. Third-party dependencies and materials retain their own licenses and rights.

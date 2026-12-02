@@ -98,7 +98,7 @@ struct ItemCollectionView: View {
             ForEach(items) { item in
                 StandardCardView(
                     item: item,
-                    allowsImageLoading: !isScrolling
+                    allowsImageLoading: item.itemType == .bookmark || !isScrolling
                 )
                     .padding(.horizontal, appearanceManager.isAutoColumnCount ? appearanceManager.cardPadding / 2 : 10)
                     .padding(.vertical, appearanceManager.isAutoColumnCount ? appearanceManager.cardPadding / 2 : 10)

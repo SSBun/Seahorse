@@ -1,0 +1,27 @@
+{
+  "files": {
+    "/Users/caishilin/.csl-agent-kit/sops/sparkle2-macos.md": {
+      "exists": true,
+      "sha256": "d7ac016ea6d05d81c0ddeaf2657b633ffa112363e7e808b7b638d58cc4d8ebc5"
+    },
+    "/Users/caishilin/.csl-agent-kit/sops/macos-packaging-notarization.md": {
+      "exists": true,
+      "sha256": "c4eaaffbddaae0d2973a74feab2537a627165612ff5d6e6f56602e431af0fef3"
+    },
+    "/Users/caishilin/.csl-agent-kit/sops/integrate-sparkle2-macos.md": {
+      "exists": false,
+      "priorText": "/tmp/sparkle-sop-before-integrate-sparkle2-macos.md",
+      "priorSHA256": "5f8a9ac161c58ea7eada5fd69e31d1fadf325a073adbdfdcbe8518991ff66969"
+    },
+    "/Users/caishilin/.csl-agent-kit/sops/github-release-sparkle-macos.md": {
+      "exists": false,
+      "priorText": "/tmp/sparkle-sop-before-github-release-sparkle-macos.md",
+      "priorSHA256": "b33aeef592bb4bd37e6624f9b385ed77c72ee621ffbbc776965fa5a16c3c6948"
+    }
+  },
+  "discovery": "sop-summaries.sh lists sparkle2-macos once; neither prior SOP is listed",
+  "yaml": "Ruby YAML.safe_load validates frontmatter and required fields",
+  "references": "No prior SOP names remain in active user SOPs or agent-sops package",
+  "sync": "restore-cli backup --dry-run, backup and status succeeded; changed SOP bytes match iCloud mirror; old paths absent in both",
+  "scope": "Only user SOP files; no application source changes or test execution"
+}

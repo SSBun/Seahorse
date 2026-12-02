@@ -1,0 +1,88 @@
+{
+  "日期": "2026-12-01",
+  "文件": [
+    {
+      "文件": "README.md",
+      "章节": 6,
+      "功能项": 5,
+      "语言入口": 10,
+      "GitHub_Markdown_API": "通过",
+      "SHA256": "4fde729007ec96b9c84931fd300ebb17c218edffaa160a824126dbfaac295116"
+    },
+    {
+      "文件": "README_ZH.md",
+      "章节": 6,
+      "功能项": 5,
+      "语言入口": 10,
+      "GitHub_Markdown_API": "通过",
+      "SHA256": "618d12c6d0d90ca8cb971da90a33f24145948e5a14d12bec98bb41f1293e80a5"
+    },
+    {
+      "文件": "docs/i18n/de/README.md",
+      "章节": 6,
+      "功能项": 5,
+      "语言入口": 10,
+      "GitHub_Markdown_API": "通过",
+      "SHA256": "160463d93df7d6ed2370d8e043011dc784fdf9ca1ab145f2c907cfd27ce3ac1f"
+    },
+    {
+      "文件": "docs/i18n/es/README.md",
+      "章节": 6,
+      "功能项": 5,
+      "语言入口": 10,
+      "GitHub_Markdown_API": "通过",
+      "SHA256": "85ef8c2441227f567182bb80fa2de3931725c05338d109a6a3e17b345f71cf86"
+    },
+    {
+      "文件": "docs/i18n/fr/README.md",
+      "章节": 6,
+      "功能项": 5,
+      "语言入口": 10,
+      "GitHub_Markdown_API": "通过",
+      "SHA256": "0aa0741b22662f78cc607d443110d8797fd4b87d98da257d753b6292c5b0c884"
+    },
+    {
+      "文件": "docs/i18n/ja/README.md",
+      "章节": 6,
+      "功能项": 5,
+      "语言入口": 10,
+      "GitHub_Markdown_API": "通过",
+      "SHA256": "ae423766201a5141d8da9808168910a6a72a01f34dd254ab9d9cc5d8ac9a1cd0"
+    },
+    {
+      "文件": "docs/i18n/ko/README.md",
+      "章节": 6,
+      "功能项": 5,
+      "语言入口": 10,
+      "GitHub_Markdown_API": "通过",
+      "SHA256": "086d60c9f0fb9d339c15353d0ba2ba5e09888dfc1c195f42eb98e901f343f625"
+    },
+    {
+      "文件": "docs/i18n/pt-BR/README.md",
+      "章节": 6,
+      "功能项": 5,
+      "语言入口": 10,
+      "GitHub_Markdown_API": "通过",
+      "SHA256": "e673dd704709fe92fb076a271b26768503f2290f9451165ac79ee51fb7408a03"
+    },
+    {
+      "文件": "docs/i18n/ru/README.md",
+      "章节": 6,
+      "功能项": 5,
+      "语言入口": 10,
+      "GitHub_Markdown_API": "通过",
+      "SHA256": "ca27afa25dd375ac574a20ea776878cb8b6e962d68ff56b5e5158b85afb58462"
+    },
+    {
+      "文件": "docs/i18n/zh-TW/README.md",
+      "章节": 6,
+      "功能项": 5,
+      "语言入口": 10,
+      "GitHub_Markdown_API": "通过",
+      "SHA256": "ad9f021c90dea39a3a1eef4cc61581bb57a4bb2c053bc8fdc6868e97529368d9"
+    }
+  ],
+  "相对链接和本地图片": "全部存在",
+  "错误": [],
+  "限制": "GitHub Markdown API 渲染已核对；本地浏览器使用 github-markdown-css，非已推送的 GitHub 仓库页面。未运行应用构建与测试套件。"
+}

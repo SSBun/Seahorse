@@ -1,5 +1,29 @@
 # 任务索引
 
+- [提交全部本地改动并推送远程](tasks/commit-and-push-local-changes.md) — In Progress (2026-12-02 10:56)
+
+- [为 Seahorse 添加 MIT 许可证](tasks/add-mit-license.md) — Completed (2026-12-02 10:21)
+
+- [按 README 指南重构项目文档入口](tasks/refactor-readme-with-guide.md) — Completed (2026-12-01 20:37)
+
+- [滚动中显示书签海报](tasks/show-bookmark-posters-during-scroll.md) — Completed (2026-11-30 20:58)
+
+- [实测并优化书签网格滚动性能](tasks/optimize-bookmark-grid-with-benchmarks.md) — Blocked (2026-11-30 20:31)
+
+- [分析 Seahorse 性能优化收益](tasks/rank-seahorse-performance-opportunities.md) — Completed (2026-11-30 19:33)
+
+- [排查书签网格滚动卡顿](tasks/diagnose-bookmark-scroll-stutter.md) — Completed (2026-11-30 19:29)
+
+- [调整 Raycast 书签图标与副标题](tasks/raycast-bookmark-result-layout.md) — Completed (2026-11-28 21:10)
+
+- [在 Raycast 中搜索 Seahorse 书签](tasks/raycast-bookmark-search.md) — Completed (2026-11-28 20:05)
+
+- [调整设置页分组](tasks/reorganize-settings-tabs.md) — Completed (2026-11-23 13:53)
+
+- [接入 Seahorse Firebase 云同步](tasks/seahorse-firebase-sync.md) — In Progress (2026-11-23 12:57)
+
+- [合并 Sparkle 2 集成与发布 SOP](tasks/merge-sparkle-sops.md) — Completed (2026-11-10 18:27)
+
 - [提交本地改动并发布解析修复补丁版本](tasks/release-codex-parsing-fix.md) — Completed (2026-11-10 18:05)
 
 - [修复书签解析未使用 Codex](tasks/fix-codex-bookmark-parsing.md) — Completed (2026-11-10 15:51)
