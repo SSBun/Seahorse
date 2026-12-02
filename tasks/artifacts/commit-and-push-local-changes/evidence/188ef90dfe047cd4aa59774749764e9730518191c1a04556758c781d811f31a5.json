@@ -1,0 +1,57 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "commit-and-push-local-changes",
+  "files": [
+    {
+      "path": "docs/assets/README.md",
+      "sha256": "9be9860689ce84dac6991ad6d2fb40d6e625f9747880deed8ea02582bf3dd410",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "707945f305ecb3c4e6783077f5117f9e38a481c7"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "707945f305ecb3c4e6783077f5117f9e38a481c7",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/assets/social-preview.png",
+      "sha256": "4ec7e6409913c8aca459cb3317850cb1437a42d7970eadda05a548dd42f2e0e7",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "70b5e1177920994bc0cf7d2430b7cbe729708fd0"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "70b5e1177920994bc0cf7d2430b7cbe729708fd0",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "tasks/artifacts/commit-and-push-local-changes/evidence/social-preview-verification.json",
+      "sha256": "397367bccbbf1a3cf8e3ed50e3f43573ed4ccdb75665807a52f6d74732846fac",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "ea3272631be71bbc8c11ab35f53cc5f076c4b617"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "ea3272631be71bbc8c11ab35f53cc5f076c4b617",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}
