@@ -112,6 +112,7 @@ struct SeahorseApp: App {
             SettingsView()
                 .environmentObject(dataStorage)
         }
+        .windowResizability(.contentMinSize)
     }
 }
 

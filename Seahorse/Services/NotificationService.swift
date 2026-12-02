@@ -61,41 +61,35 @@ class NotificationService: NSObject, ObservableObject {
         guard isEnabled else { return }
         
         // Check authorization status
-        // 通知中心可安全跨线程调用；回调只捕获此不可变引用。
-        let notificationCenter = self.notificationCenter
-        notificationCenter.getNotificationSettings { settings in
-            guard settings.authorizationStatus == .authorized else {
-                // Request authorization if not yet authorized
-                DispatchQueue.main.async {
+        notificationCenter.getNotificationSettings { @Sendable settings in
+            let isAuthorized = settings.authorizationStatus == .authorized
+            let alertStyle = settings.alertStyle.rawValue
+            Task { @MainActor in
+                guard isAuthorized else {
                     self.requestAuthorization()
+                    return
                 }
-                return
-            }
-            
-            // Check alert style - if set to "Notification Center only", we can't show banners
-            // But willPresent delegate should still be called when app is in foreground
-            Log.info("Notification alert style: \(settings.alertStyle.rawValue)", category: .general)
-            
-            // Create notification content
-            let content = UNMutableNotificationContent()
-            content.title = title
-            content.body = body
-            content.sound = .default
-            content.categoryIdentifier = categoryIdentifier
-            
-            // Create notification request
-            let request = UNNotificationRequest(
-                identifier: UUID().uuidString,
-                content: content,
-                trigger: nil // Show immediately
-            )
-            
-            // Add notification
-            notificationCenter.add(request) { error in
-                if let error = error {
-                    Log.error("Failed to show notification: \(error)", category: .general)
-                } else {
-                    Log.info("Notification sent: \(title)", category: .general)
+
+                Log.info("Notification alert style: \(alertStyle)", category: .general)
+
+                let content = UNMutableNotificationContent()
+                content.title = title
+                content.body = body
+                content.sound = .default
+                content.categoryIdentifier = categoryIdentifier
+
+                let request = UNNotificationRequest(
+                    identifier: UUID().uuidString,
+                    content: content,
+                    trigger: nil
+                )
+
+                self.notificationCenter.add(request) { error in
+                    if let error {
+                        Log.error("Failed to show notification: \(error)", category: .general)
+                    } else {
+                        Log.info("Notification sent: \(title)", category: .general)
+                    }
                 }
             }
         }
