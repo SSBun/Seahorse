@@ -1,0 +1,17 @@
+两份Downloads原图SHA-256未变
+seahorseIcon.png 1024x1024 alpha 255 255 有效像素 1048576
+icon_16x16@1x.png 16x16 alpha 0 255 有效像素 200
+icon_16x16@2x.png 32x32 alpha 0 255 有效像素 848
+icon_32x32@1x.png 32x32 alpha 0 255 有效像素 848
+icon_32x32@2x.png 64x64 alpha 0 255 有效像素 3120
+icon_128x128@1x.png 128x128 alpha 0 255 有效像素 11760
+icon_128x128@2x.png 256x256 alpha 0 255 有效像素 45624
+icon_256x256@1x.png 256x256 alpha 0 255 有效像素 45624
+icon_256x256@2x.png 512x512 alpha 0 255 有效像素 179676
+icon_512x512@1x.png 512x512 alpha 0 255 有效像素 179676
+icon_512x512@2x.png 1024x1024 alpha 0 255 有效像素 709400
+seahorse_icon.png 18x18 alpha 0 255 有效像素 177
+seahorse_icon@2x.png 36x36 alpha 0 255 有效像素 629
+seahorse_icon@3x.png 54x54 alpha 0 255 有效像素 1334
+14份图标尺寸、透明角、状态栏单色和眼睛镂空检查通过；iOS图标完全不透明
+差异空白检查通过

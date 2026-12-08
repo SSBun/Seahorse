@@ -1,0 +1,6 @@
+使用同一已安装CLI的配置、清单生成器和同步实现；replaceLegacy=false
+Scanning current sources
+Building verified mirror
+Confirming sources are unchanged
+Updating mirror in place
+同步结果 {"changed":true,"diff":580}

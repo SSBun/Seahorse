@@ -1,0 +1,18 @@
+[
+  "xcodebuild",
+  "-project",
+  "Seahorse.xcodeproj",
+  "-scheme",
+  "Seahorse",
+  "-configuration",
+  "Debug",
+  "-destination",
+  "platform=macOS",
+  "-derivedDataPath",
+  "/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/seahorse-icon-build-ksy8de5v",
+  "-clonedSourcePackagesDirPath",
+  "/Users/caishilin/Library/Developer/Xcode/DerivedData/Seahorse-dydvgizysvcxvyhemdkpsikgkgft/SourcePackages",
+  "-onlyUsePackageVersionsFromResolvedFile",
+  "build",
+  "CODE_SIGNING_ALLOWED=NO"
+]

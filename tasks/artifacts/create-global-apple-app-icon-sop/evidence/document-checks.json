@@ -1,0 +1,25 @@
+{
+  "files": [
+    {
+      "path": "/Users/caishilin/.csl-agent-kit/sops/apple-app-icon-workflow.md",
+      "lines": 160,
+      "bashBlocksSyntaxChecked": 0
+    },
+    {
+      "path": "/Users/caishilin/.csl-agent-kit/sops/references/apple-app-icon-workflow/macos-recipes.md",
+      "lines": 165,
+      "bashBlocksSyntaxChecked": 8
+    }
+  ],
+  "checks": [
+    "frontmatter parsed by runtime",
+    "local links resolved",
+    "fenced blocks balanced",
+    "no trailing whitespace",
+    "all shell examples passed bash -n",
+    "padding formulas and macOS size table checked"
+  ],
+  "limitations": [
+    "command examples were syntax checked only; no images generated and no application build run"
+  ]
+}

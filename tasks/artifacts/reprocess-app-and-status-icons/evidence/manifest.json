@@ -1,0 +1,126 @@
+[
+  {
+    "path": "Seahorse/Assets.xcassets/AppIcon.appiconset/icon_128x128@1x.png",
+    "sha256": "0fc009d6a73b737fb23068d33e8541401c20e28e05d6f845886d506864d1191a"
+  },
+  {
+    "path": "Seahorse/Assets.xcassets/AppIcon.appiconset/icon_512x512@1x.png",
+    "sha256": "3e470fbefaf83ede0199722491213fa83c1070dccdf939106a1558394b193316"
+  },
+  {
+    "path": "Seahorse/Assets.xcassets/AppIcon.appiconset/icon_32x32@2x.png",
+    "sha256": "b34b2905b034281d495a0116d83761f570da2ff12d8d2360d5b44d395411324c"
+  },
+  {
+    "path": "Seahorse/Assets.xcassets/AppIcon.appiconset/icon_16x16@1x.png",
+    "sha256": "6e77320881c3905aacea3703f59d93094cba12cb1d09a7d0cfef32df6e1ab7bb"
+  },
+  {
+    "path": "Seahorse/Assets.xcassets/AppIcon.appiconset/icon_256x256@2x.png",
+    "sha256": "3e470fbefaf83ede0199722491213fa83c1070dccdf939106a1558394b193316"
+  },
+  {
+    "path": "Seahorse/Assets.xcassets/AppIcon.appiconset/Contents.json",
+    "sha256": "1e79240f5ca44de5cb97b0c040e9e43c7d2898c6ca110b00bbcaede5b0cc4ce6"
+  },
+  {
+    "path": "Seahorse/Assets.xcassets/AppIcon.appiconset/seahorseIcon.png",
+    "sha256": "dc1b401d574865709a00c0638be86bac2645d8f590dc022bcbd4bc8adc2b0533"
+  },
+  {
+    "path": "Seahorse/Assets.xcassets/AppIcon.appiconset/icon_256x256@1x.png",
+    "sha256": "03112f8d867965cd3bde00f75c512341236bbe1e54bf1c1ce38990924742117d"
+  },
+  {
+    "path": "Seahorse/Assets.xcassets/AppIcon.appiconset/icon_16x16@2x.png",
+    "sha256": "d200434a4934142126f69d64855a77a06802154640a0bdad64e1783c6f537d52"
+  },
+  {
+    "path": "Seahorse/Assets.xcassets/AppIcon.appiconset/icon_128x128@2x.png",
+    "sha256": "03112f8d867965cd3bde00f75c512341236bbe1e54bf1c1ce38990924742117d"
+  },
+  {
+    "path": "Seahorse/Assets.xcassets/AppIcon.appiconset/icon_512x512@2x.png",
+    "sha256": "db25b505642595a8d2f874d0e3726a944b6125438a7d73c10c48ba65fe5bcca2"
+  },
+  {
+    "path": "Seahorse/Assets.xcassets/AppIcon.appiconset/icon_32x32@1x.png",
+    "sha256": "d200434a4934142126f69d64855a77a06802154640a0bdad64e1783c6f537d52"
+  },
+  {
+    "path": "Seahorse/Assets.xcassets/seahorse_icon.imageset/seahorse_icon@2x.png",
+    "sha256": "240291716271e647dfdc9b709dafbb6b494f9f51e7fd0aecf5129d2df907541e"
+  },
+  {
+    "path": "Seahorse/Assets.xcassets/seahorse_icon.imageset/seahorse_icon@3x.png",
+    "sha256": "2768aacc59cf2a25c6dcfb511307ee069b2e677b479953ccae76b11f851420f7"
+  },
+  {
+    "path": "Seahorse/Assets.xcassets/seahorse_icon.imageset/seahorse_icon.png",
+    "sha256": "23557f13ea1dc21f32c46715b3edbb0dca1680dd37d5277a818394866d5954e5"
+  },
+  {
+    "path": "Seahorse/Assets.xcassets/seahorse_icon.imageset/Contents.json",
+    "sha256": "756aa50d98137f16ec1948bc3d6fd027f596058c6d93383376153b51f725513a"
+  },
+  {
+    "path": "Seahorse/Services/StatusBarManager.swift",
+    "sha256": "6f79b9a324e205c344d6d289b6013540379548de2d59d6b88edb672cf1eab07a"
+  },
+  {
+    "path": "tasks/artifacts/reprocess-app-and-status-icons/evidence/check-compiled-icons.swift",
+    "sha256": "3562e9c069b7013ea74e8e77ca474e51d8b9109c871b393dcc7bed19f17ea397"
+  },
+  {
+    "path": "tasks/artifacts/reprocess-app-and-status-icons/evidence/compiled-asset-info.json",
+    "sha256": "6cad7275c6342c47e7d11c3fb5054f0d0482f6ab60a83227b19e930798041963"
+  },
+  {
+    "path": "tasks/artifacts/reprocess-app-and-status-icons/evidence/compiled-icon-check.log",
+    "sha256": "0c9cc618034f573629c191b53fc50e2ff8a6e37a7103c7591e2e425be780d21b"
+  },
+  {
+    "path": "tasks/artifacts/reprocess-app-and-status-icons/evidence/build-command.json",
+    "sha256": "3b781472b050ef43bb5af5d1681e562c802f61d68be9bc0848aa4d7463325adf"
+  },
+  {
+    "path": "tasks/artifacts/reprocess-app-and-status-icons/evidence/process-icons.py",
+    "sha256": "9441bba2ab41d0b3f29f5eda590a47131c6b2cfab5bb1be25723ef88518d64d1"
+  },
+  {
+    "path": "tasks/artifacts/reprocess-app-and-status-icons/evidence/replaced-assets.json",
+    "sha256": "ad673479d85f38031e6a248047c54bd5b06c4131f907a62ef504742c879c9f2c"
+  },
+  {
+    "path": "tasks/artifacts/reprocess-app-and-status-icons/evidence/build-path.txt",
+    "sha256": "e0a3f8e2334b8d6c98909a6d594dc0430dde8071246c8a9c60cbaf16c5d51d0f"
+  },
+  {
+    "path": "tasks/artifacts/reprocess-app-and-status-icons/evidence/asset-checks.log",
+    "sha256": "84849ae8c9639455a3281bad8bd1267533ed21f6cc2960d22f4f77c841718f47"
+  },
+  {
+    "path": "tasks/artifacts/reprocess-app-and-status-icons/evidence/source-identities.json",
+    "sha256": "fc163751d45e7157d321bbedbec4e58c8ba99154a52d42b1e75f5457c3491434"
+  },
+  {
+    "path": "tasks/artifacts/reprocess-app-and-status-icons/evidence/build.log",
+    "sha256": "3df37a897411579d0fbd2ba2bdea4f4126d14a66fdb9b80346a91ddd06772eff"
+  },
+  {
+    "path": "tasks/artifacts/reprocess-app-and-status-icons/evidence/generated/app-master.png",
+    "sha256": "93b8e9cd86f876b7ec57b1426209272dd1368f1e669ba354f5797a977bab5ff7"
+  },
+  {
+    "path": "tasks/artifacts/reprocess-app-and-status-icons/evidence/generated/status-master.png",
+    "sha256": "ed132459c65795793037b34c4723ab1890584812e8ba7f6f35a95c8174030ac0"
+  },
+  {
+    "path": "tasks/artifacts/reprocess-app-and-status-icons/evidence/generated/app-light-dark.png",
+    "sha256": "72072cf6fc41ceadb7b9a391d9a38c70329ce67fdcf1ca15cd0406e53f66b55e"
+  },
+  {
+    "path": "tasks/artifacts/reprocess-app-and-status-icons/evidence/generated/status-light-dark.png",
+    "sha256": "014771ac1d2e401c6d811c9993059e783981c07fb9d7c6f8acef4c142e253647"
+  }
+]

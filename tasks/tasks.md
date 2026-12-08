@@ -1,5 +1,13 @@
 # 任务索引
 
+- [提交全部本地改动](tasks/commit-all-local-changes.md) — In Progress (2026-12-08 12:42)
+
+- [创建全局Apple应用图标制作SOP（macOS首版）](tasks/create-global-apple-app-icon-sop.md) — Completed (2026-12-08 11:56)
+
+- [重新处理应用图标和状态栏图标](tasks/reprocess-app-and-status-icons.md) — Completed (2026-12-08 11:27)
+
+- [复查并加速书签元数据解析](tasks/speed-up-bookmark-metadata-parsing.md) — Completed (2026-12-08 11:44)
+
 - [提交 Seahorse 当前全部本地改动](tasks/commit-all-current-local-changes.md) — Completed (2026-12-08 10:46)
 
 - [排查详情页切换中文后仍显示英文](tasks/diagnose-detail-language.md) — Completed (2026-12-07 20:08)

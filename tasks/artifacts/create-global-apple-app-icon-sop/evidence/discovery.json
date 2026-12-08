@@ -1,0 +1,45 @@
+{
+  "source": "user",
+  "path": "/Users/caishilin/.csl-agent-kit/sops/apple-app-icon-workflow.md",
+  "checks": [
+    {
+      "prompt": "Generate a macOS app icon",
+      "score": 10,
+      "candidates": [
+        "apple-app-icon-workflow",
+        "xcode-macos-dmg-release",
+        "create-app-icon"
+      ]
+    },
+    {
+      "prompt": "Process an existing Mac app icon",
+      "score": 7,
+      "candidates": [
+        "apple-app-icon-workflow"
+      ]
+    },
+    {
+      "prompt": "Create a macOS icon workflow",
+      "score": 10,
+      "candidates": [
+        "apple-app-icon-workflow",
+        "create-app-icon",
+        "xcode-macos-create-dmg-system"
+      ]
+    },
+    {
+      "prompt": "Prepare a status bar template icon",
+      "score": 13,
+      "candidates": [
+        "apple-app-icon-workflow"
+      ]
+    },
+    {
+      "prompt": "Prepare Icon Composer layers",
+      "score": 11,
+      "candidates": [
+        "apple-app-icon-workflow"
+      ]
+    }
+  ]
+}

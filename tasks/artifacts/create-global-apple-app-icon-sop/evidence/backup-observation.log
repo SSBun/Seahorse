@@ -1,0 +1,17 @@
+命令: restore-cli --non-interactive backup --dry-run
+退出码: 0
+✓ Backup success
+  Mirror            /Users/caishilin/Library/Mobile Documents/com~apple~CloudDocs/RestoreBackup
+Backup → iCloud
+/Users/caishilin/Library/Mobile Documents/com~apple~CloudDocs/RestoreBackup
+Changes (587)
+│ create │ csl-agent-kit:configuration │ sops/apple-app-icon-workflow.md                                                                                                              │ file      │
+│ create │ csl-agent-kit:configuration │ sops/references/apple-app-icon-workflow                                                                                                      │ directory │
+│ create │ csl-agent-kit:configuration │ sops/references/apple-app-icon-workflow/macos-recipes.md                                                                                     │ file      │
+
+命令: restore-cli --non-interactive backup
+退出码: 20
+✗ Backup failure
+Backup → iCloud
+/Users/caishilin/Library/Mobile Documents/com~apple~CloudDocs/RestoreBackup
+

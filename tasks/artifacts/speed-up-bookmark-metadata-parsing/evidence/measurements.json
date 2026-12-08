@@ -1,0 +1,408 @@
+{
+  "baselineRevision": "cd14eb4",
+  "parserSources": {
+    "Seahorse/Services/OpenGraphService.swift": "7d32a62eb2501fa1bcc4eb567e31591bcd317dab4a1afb9be429c57ddf892381",
+    "Seahorse/Services/WebMetadataParser.swift": "88ef2929d3bd171604803bcaea17064a57deb3e0f59c759d03f7c82826a3cdf6"
+  },
+  "platform": "macOS 26.5.1 (25F80), Xcode 26.2 (17C52), arm64",
+  "htmlParser": {
+    "method": "同一进程、同一 UTF-8 HTML 和实际网页基准 URL，双方使用 Swift 6 -O -whole-module-optimization。九组线程 CPU 时间取中位数，构造结果并逐字段比较。每组旧版为五轮（今日热榜一轮），新版为二千轮。按五个站点等权，记录站点提速的中位数。",
+    "medianSiteSpeedup": 298.5914960629922,
+    "fixtures": [
+      {
+        "baselineMicroseconds": [
+          254.28320000000002,
+          416.5584,
+          284.40840000000003,
+          269.8584,
+          246.3166,
+          264.8166,
+          296.9334,
+          327.1916,
+          442.6916
+        ],
+        "htmlBytes": 577,
+        "metadata": {
+          "faviconURL": "https://example.com/favicon.ico",
+          "title": "Example Domain"
+        },
+        "optimizedMicroseconds": [
+          1.098021,
+          0.902208,
+          0.5408540000000001,
+          0.5385,
+          0.9525,
+          0.9651045,
+          1.0551665000000001,
+          0.7147705,
+          0.982979
+        ],
+        "resultIdentical": true,
+        "site": "example.html",
+        "speedup": 298.5914960629922,
+        "fixtureSha256": "25ddf2c883e0d1958ea971d279a7e4f0fd446724ee3db7db19dadabd4a62e484"
+      },
+      {
+        "baselineMicroseconds": [
+          22319.2668,
+          24583.091800000002,
+          23758.2084,
+          22147.558399999998,
+          23424.85,
+          23254.825,
+          23089.55,
+          22742.608399999997,
+          24814.658199999998
+        ],
+        "htmlBytes": 256384,
+        "metadata": {
+          "description": "macOS 27 Golden Gate with all-new Siri AI powered by Apple Intelligence and new features for a more responsive, delightful experience.",
+          "faviconURL": "https://www.apple.com/favicon.ico",
+          "imageURL": "https://www.apple.com/v/os/g/images/meta/macos__fq1r9rjmcj2a_og.png?202611051411",
+          "siteName": "Apple",
+          "title": "OS - macOS 27 Golden Gate"
+        },
+        "optimizedMicroseconds": [
+          11.864958,
+          11.522521000000001,
+          12.932958000000001,
+          14.624167,
+          13.691041499999999,
+          11.341375,
+          13.229458000000001,
+          14.0004585,
+          13.680521
+        ],
+        "resultIdentical": true,
+        "site": "apple.html",
+        "speedup": 1757.8063288760582,
+        "fixtureSha256": "18c2b21ccfc61543e272b58f4066ea7bb9dc9f0ab46215fdcfef8dbf9f0461e1"
+      },
+      {
+        "baselineMicroseconds": [
+          3914.1166000000003,
+          4458.8332,
+          3910.8582,
+          4184.4166000000005,
+          4234.5082,
+          3549.075,
+          4311.991599999999,
+          4162.1,
+          3803.9166
+        ],
+        "htmlBytes": 308165,
+        "metadata": {
+          "description": "The Swift Programming Language. Contribute to swiftlang/swift development by creating an account on GitHub.",
+          "faviconURL": "https://github.githubassets.com/favicons/favicon.svg",
+          "imageURL": "https://opengraph.githubassets.com/b21e176273b57dbae6f5d098afba5e4b38ef9e8c2d278d7c33c5bbed7864c494/swiftlang/swift",
+          "siteName": "GitHub",
+          "title": "GitHub - swiftlang/swift: The Swift Programming Language"
+        },
+        "optimizedMicroseconds": [
+          19.8134375,
+          24.8001665,
+          19.839729,
+          22.0066045,
+          21.6558335,
+          18.501646,
+          20.222853999999998,
+          23.698542,
+          21.2950625
+        ],
+        "resultIdentical": true,
+        "site": "github.html",
+        "speedup": 195.4490624293777,
+        "fixtureSha256": "1cc0ade4c23e7bd2797c4cf5d8ba54be38682b172026508bdec395082e38d14b"
+      },
+      {
+        "baselineMicroseconds": [
+          1186.5,
+          1039.025,
+          781.775,
+          621.9416,
+          883.3084,
+          831.675,
+          929.9584,
+          814.4666,
+          797.25
+        ],
+        "htmlBytes": 720444,
+        "metadata": {
+          "description": "Composable, accessible components with thoughtful defaults. Build your own component library with code you can customize, extend, and make your own.",
+          "faviconURL": "https://ui.shadcn.com/favicon.ico",
+          "imageURL": "https://ui.shadcn.com/og?title=The%20Foundation%20for%20your%20Design%20System&amp;description=Composable%2C%20accessible%20components%20with%20thoughtful%20defaults.%20Build%20your%20own%20component%20library%20with%20code%20you%20can%20customize%2C%20extend%2C%20and%20make%20your%20own.",
+          "siteName": "shadcn/ui",
+          "title": "shadcn/ui - The Foundation for your Design System"
+        },
+        "optimizedMicroseconds": [
+          8.2118955,
+          10.554875,
+          8.899146,
+          9.698229,
+          8.338728999999999,
+          9.6380205,
+          8.8287295,
+          9.225646000000001,
+          9.828208
+        ],
+        "resultIdentical": true,
+        "site": "shadcn.html",
+        "speedup": 90.14815873056476,
+        "fixtureSha256": "6c7c260662f6e5409ed8a83f9793215a988d005679efeadfaf3bdc2761cd7f26"
+      },
+      {
+        "baselineMicroseconds": [
+          196022.541,
+          191134.5,
+          194338.417,
+          180321.875,
+          202735.792,
+          196616.125,
+          182263.667,
+          193572.625,
+          190163.375
+        ],
+        "htmlBytes": 1232582,
+        "metadata": {
+          "description": "今日热榜提供各站热榜聚合：微信、今日头条、百度、知乎、V2EX、微博、贴吧、豆瓣、天涯、虎扑、Github、抖音...追踪全网热点、简单高效阅读。",
+          "faviconURL": "https://file.ipadown.com/tophub/assets/images/favicon/android-icon-192x192.png",
+          "title": "今日热榜"
+        },
+        "optimizedMicroseconds": [
+          4.88925,
+          7.945021,
+          7.8854165,
+          7.2686045,
+          6.591125,
+          6.358041500000001,
+          6.492292,
+          6.248604,
+          6.664854
+        ],
+        "resultIdentical": true,
+        "site": "tophub.html",
+        "speedup": 29368.677577803486,
+        "fixtureSha256": "da2c06ddac302913c6f5f81c148b2d6ec123a677826350e21f5bf3c66c5ef342"
+      }
+    ],
+    "checks": {
+      "fallbackCasesPassed": 5
+    }
+  },
+  "metadataHTTP": {
+    "method": "在同一二进制交替走旧版与新版 fetchMetadata，使用应用 NetworkManager。反复读取同一份今日热榜 HTML。回环 HTTP 服务禁用响应缓存，每次在发送前固定等待 80 ms。单独测量实际 HTTP 请求与解码加解析。",
+    "median": {
+      "baseline": {
+        "fetchMs": 84.172709,
+        "decodeAndParseMs": 153.2276665,
+        "totalMs": 236.25743799999998
+      },
+      "optimized": {
+        "fetchMs": 86.643104,
+        "decodeAndParseMs": 0.5407500000000001,
+        "totalMs": 87.1846455
+      }
+    },
+    "samples": [
+      {
+        "decodeAndParseMs": 157.301625,
+        "fetchMs": 82.630541,
+        "resultIdentical": true,
+        "totalMs": 239.960667,
+        "variant": "baseline"
+      },
+      {
+        "decodeAndParseMs": 0.555208,
+        "fetchMs": 86.311292,
+        "resultIdentical": true,
+        "totalMs": 86.885959,
+        "variant": "optimized"
+      },
+      {
+        "decodeAndParseMs": 162.964666,
+        "fetchMs": 84.876334,
+        "resultIdentical": true,
+        "totalMs": 247.857167,
+        "variant": "baseline"
+      },
+      {
+        "decodeAndParseMs": 0.531959,
+        "fetchMs": 86.686083,
+        "resultIdentical": true,
+        "totalMs": 87.226541,
+        "variant": "optimized"
+      },
+      {
+        "decodeAndParseMs": 141.930916,
+        "fetchMs": 85.427042,
+        "resultIdentical": true,
+        "totalMs": 227.375583,
+        "variant": "baseline"
+      },
+      {
+        "decodeAndParseMs": 1.160792,
+        "fetchMs": 87.23025,
+        "resultIdentical": true,
+        "totalMs": 88.4075,
+        "variant": "optimized"
+      },
+      {
+        "decodeAndParseMs": 179.136209,
+        "fetchMs": 85.273291,
+        "resultIdentical": true,
+        "totalMs": 264.430792,
+        "variant": "baseline"
+      },
+      {
+        "decodeAndParseMs": 0.532125,
+        "fetchMs": 86.600125,
+        "resultIdentical": true,
+        "totalMs": 87.14275,
+        "variant": "optimized"
+      },
+      {
+        "decodeAndParseMs": 139.637916,
+        "fetchMs": 83.469084,
+        "resultIdentical": true,
+        "totalMs": 223.1255,
+        "variant": "baseline"
+      },
+      {
+        "decodeAndParseMs": 0.543208,
+        "fetchMs": 86.787334,
+        "resultIdentical": true,
+        "totalMs": 87.341417,
+        "variant": "optimized"
+      },
+      {
+        "decodeAndParseMs": 149.153708,
+        "fetchMs": 83.379667,
+        "resultIdentical": true,
+        "totalMs": 232.554209,
+        "variant": "baseline"
+      },
+      {
+        "decodeAndParseMs": 0.538292,
+        "fetchMs": 83.601916,
+        "resultIdentical": true,
+        "totalMs": 84.1505,
+        "variant": "optimized"
+      }
+    ]
+  },
+  "bookmarkSession": {
+    "method": "链接完整 Debug 应用的真实 BookmarkParsingSession、正文读取、元数据加载及 AgentService。旧版元数据方法来自基线。两组共十次交替运行。AgentService 使用回环响应，固定等待 250 ms，应用仍解码并应用建议策略。favicon 探测指向同一回环服务。",
+    "median": {
+      "baseline": {
+        "webContentMs": 198.106292,
+        "metadataMs": 399.942875,
+        "simulatedAIMs": 267.426125,
+        "totalMs": 598.368417
+      },
+      "optimized": {
+        "webContentMs": 169.563333,
+        "metadataMs": 85.449541,
+        "simulatedAIMs": 257.132834,
+        "totalMs": 427.81925
+      }
+    },
+    "samples": [
+      {
+        "metadataMs": 399.942875,
+        "simulatedAIMs": 267.426125,
+        "totalMs": 598.368417,
+        "variant": "baseline",
+        "webContentMs": 198.106292
+      },
+      {
+        "metadataMs": 84.212166,
+        "simulatedAIMs": 257.132834,
+        "totalMs": 448.013917,
+        "variant": "optimized",
+        "webContentMs": 190.796625
+      },
+      {
+        "metadataMs": 847.93275,
+        "simulatedAIMs": 349.665583,
+        "totalMs": 1248.624292,
+        "variant": "baseline",
+        "webContentMs": 398.528458
+      },
+      {
+        "metadataMs": 92.528125,
+        "simulatedAIMs": 262.102792,
+        "totalMs": 812.576209,
+        "variant": "optimized",
+        "webContentMs": 550.281958
+      },
+      {
+        "metadataMs": 264.344166,
+        "simulatedAIMs": 257.801791,
+        "totalMs": 433.427,
+        "variant": "baseline",
+        "webContentMs": 167.591084
+      },
+      {
+        "metadataMs": 84.8575,
+        "simulatedAIMs": 258.04775,
+        "totalMs": 427.81925,
+        "variant": "optimized",
+        "webContentMs": 169.563333
+      },
+      {
+        "metadataMs": 861.318709,
+        "simulatedAIMs": 278.332875,
+        "totalMs": 1189.392334,
+        "variant": "baseline",
+        "webContentMs": 327.707167
+      },
+      {
+        "metadataMs": 85.449541,
+        "simulatedAIMs": 254.770167,
+        "totalMs": 407.072083,
+        "variant": "optimized",
+        "webContentMs": 152.237292
+      },
+      {
+        "metadataMs": 300.650375,
+        "simulatedAIMs": 256.012875,
+        "totalMs": 463.298208,
+        "variant": "baseline",
+        "webContentMs": 162.493917
+      },
+      {
+        "metadataMs": 87.164667,
+        "simulatedAIMs": 253.396542,
+        "totalMs": 401.101959,
+        "variant": "optimized",
+        "webContentMs": 147.645875
+      }
+    ]
+  },
+  "applicationGUI": {
+    "buildUUID": "97F9D1E9-F7C0-37C4-A3F4-93DB8C749F32",
+    "buildSHA256": "88d88abd678ff0992e6c2adde4313d580860616bc7abd86a9ff1bab60035de80",
+    "buildStatus": "BUILD SUCCEEDED",
+    "config": "Debug arm64，临时 Bundle ID 及空资料库",
+    "fetchAX": "- [0] AXWindow \"All Bookmarks\" [id=main actions=[raise]]\n  - [33] AXSheet [actions=[raise]]\n    - AXStaticText = \"今日热榜\"\n    - [38] AXTextField = \"今日热榜\" [actions=[confirm]]\n    - [39] AXTextArea = \"今日热榜提供各站热榜聚合：微信、今日头条、百度、知乎、V2EX、微博、贴吧、豆瓣、天涯、虎扑、Github、抖音...追踪全网热点、简单高效阅读。\"\n",
+    "savedAX": "- [0] AXWindow \"All Bookmarks\" [id=main actions=[raise]]\n    - [17] AXOpaqueProviderGroup [actions=[scrolltotop,scrolltobottom]]\n      - [19] AXStaticText = \"今日热榜\"\n",
+    "persisted": {
+      "title": "今日热榜",
+      "url": "http://127.0.0.1:49682/tophub",
+      "notes": "今日热榜提供各站热榜聚合：微信、今日头条、百度、知乎、V2EX、微博、贴吧、豆瓣、天涯、虎扑、Github、抖音...追踪全网热点、简单高效阅读。",
+      "icon": "https://file.ipadown.com/tophub/assets/images/favicon/android-icon-192x192.png",
+      "metadata": {
+        "description": "今日热榜提供各站热榜聚合：微信、今日头条、百度、知乎、V2EX、微博、贴吧、豆瓣、天涯、虎扑、Github、抖音...追踪全网热点、简单高效阅读。",
+        "title": "今日热榜",
+        "faviconURL": "https://file.ipadown.com/tophub/assets/images/favicon/android-icon-192x192.png"
+      },
+      "isParsed": false
+    }
+  },
+  "limits": [
+    "模型端为本地固定延时替身，真实 AI 推理时间会随服务和账号变化。",
+    "网页本体有明确头部时扫描至其结束，不使用正文或注释中的非声明数据作为分享字段。",
+    "应用级实测覆盖 macOS 添加书签的 Fetch Info 与保存。自动补全的默认服务接线已静态核对，未在真实资料库触发。",
+    "iOS 16.0 目标相关 Swift 源码通过类型检查。没有运行单元测试或测试套件。"
+  ]
+}

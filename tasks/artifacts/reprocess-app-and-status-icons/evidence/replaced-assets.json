@@ -1,0 +1,58 @@
+[
+  {
+    "path": "Seahorse/Assets.xcassets/AppIcon.appiconset/seahorseIcon.png",
+    "beforeSha256": "d6044dee02e8f1a9df40e736823e7b347090c2f7acdbf86784aaded5a33a587f"
+  },
+  {
+    "path": "Seahorse/Assets.xcassets/AppIcon.appiconset/icon_16x16@1x.png",
+    "beforeSha256": "c34d724d166db844c17cffa6b444d0f4b6c8b43806a1555f22e014af94e6f0ca"
+  },
+  {
+    "path": "Seahorse/Assets.xcassets/AppIcon.appiconset/icon_16x16@2x.png",
+    "beforeSha256": "974204da712ffaab65645e1aa9e035fa87af27b622be6debca2a89a413cfedcf"
+  },
+  {
+    "path": "Seahorse/Assets.xcassets/AppIcon.appiconset/icon_32x32@1x.png",
+    "beforeSha256": "974204da712ffaab65645e1aa9e035fa87af27b622be6debca2a89a413cfedcf"
+  },
+  {
+    "path": "Seahorse/Assets.xcassets/AppIcon.appiconset/icon_32x32@2x.png",
+    "beforeSha256": "e08c7580e8a6f42e2aec58c11e99d3c9ab457d73e1433ecf422c21dd2d730658"
+  },
+  {
+    "path": "Seahorse/Assets.xcassets/AppIcon.appiconset/icon_128x128@1x.png",
+    "beforeSha256": "6cf7eee96422cf15e8dace762f4df8f63943c42e85cbfb19ebd315707f754933"
+  },
+  {
+    "path": "Seahorse/Assets.xcassets/AppIcon.appiconset/icon_128x128@2x.png",
+    "beforeSha256": "4ab07c5667fe9bc7f8ebab03558ea5c0d6c6479eab4a828b231ec9694d869151"
+  },
+  {
+    "path": "Seahorse/Assets.xcassets/AppIcon.appiconset/icon_256x256@1x.png",
+    "beforeSha256": "4ab07c5667fe9bc7f8ebab03558ea5c0d6c6479eab4a828b231ec9694d869151"
+  },
+  {
+    "path": "Seahorse/Assets.xcassets/AppIcon.appiconset/icon_256x256@2x.png",
+    "beforeSha256": "4902abfa27ec6e0c28d14b80997539cc858be84137201d550edeca79323f3624"
+  },
+  {
+    "path": "Seahorse/Assets.xcassets/AppIcon.appiconset/icon_512x512@1x.png",
+    "beforeSha256": "4902abfa27ec6e0c28d14b80997539cc858be84137201d550edeca79323f3624"
+  },
+  {
+    "path": "Seahorse/Assets.xcassets/AppIcon.appiconset/icon_512x512@2x.png",
+    "beforeSha256": "d6044dee02e8f1a9df40e736823e7b347090c2f7acdbf86784aaded5a33a587f"
+  },
+  {
+    "path": "Seahorse/Assets.xcassets/seahorse_icon.imageset/seahorse_icon.png",
+    "beforeSha256": "0723f489e9a6b00274d663435f3509e4ed49415bece03cf469ab0e41eef74949"
+  },
+  {
+    "path": "Seahorse/Assets.xcassets/seahorse_icon.imageset/seahorse_icon@2x.png",
+    "beforeSha256": "8ebc73875edba4d8e9e99a20181f179dda452ece9449de0e0e131817732bd766"
+  },
+  {
+    "path": "Seahorse/Assets.xcassets/seahorse_icon.imageset/seahorse_icon@3x.png",
+    "beforeSha256": "39c04b9d714b9f43ada19f884a0fa46c7c0756002fec557d3971bad0c4a4a360"
+  }
+]

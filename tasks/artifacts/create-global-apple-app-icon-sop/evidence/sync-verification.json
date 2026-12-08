@@ -1,0 +1,14 @@
+[
+  {
+    "local": "/Users/caishilin/.csl-agent-kit/sops/apple-app-icon-workflow.md",
+    "mirror": "/Users/caishilin/Library/Mobile Documents/com~apple~CloudDocs/RestoreBackup/csl-agent-kit/configuration/sops/apple-app-icon-workflow.md",
+    "sha256": "98d0e52d84e46664b710fa53eac8814160e63f314604514b050c75f77aa14478",
+    "manifestMatches": true
+  },
+  {
+    "local": "/Users/caishilin/.csl-agent-kit/sops/references/apple-app-icon-workflow/macos-recipes.md",
+    "mirror": "/Users/caishilin/Library/Mobile Documents/com~apple~CloudDocs/RestoreBackup/csl-agent-kit/configuration/sops/references/apple-app-icon-workflow/macos-recipes.md",
+    "sha256": "a7efed553de0664cf4cc65dd428f469e43d3434f914c7a60f7396a0c45969cbc",
+    "manifestMatches": true
+  }
+]

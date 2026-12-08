@@ -1,0 +1,71 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "speed-up-bookmark-metadata-parsing",
+  "files": [
+    {
+      "path": "Seahorse/Services/OpenGraphService.swift",
+      "sha256": "7d32a62eb2501fa1bcc4eb567e31591bcd317dab4a1afb9be429c57ddf892381",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "471ccdc9f923f9fba73f4af0a96f6181b30eee14"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "471ccdc9f923f9fba73f4af0a96f6181b30eee14",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Services/WebMetadataParser.swift",
+      "sha256": "88ef2929d3bd171604803bcaea17064a57deb3e0f59c759d03f7c82826a3cdf6",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/speed-up-bookmark-metadata-parsing/evidence/MetadataBenchmark.swift",
+      "sha256": "c88896895a5d4441411a96338c5f6fd7596cdeaaaf17a9135599b2854cba2b74",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/speed-up-bookmark-metadata-parsing/evidence/SessionProbe.swift",
+      "sha256": "37458ba0aaa291eced77555aa35b7c082fb26fb8b478b79f8b70a75632f72c6a",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/speed-up-bookmark-metadata-parsing/evidence/build-session-probe.py",
+      "sha256": "f710597fa8681fe0d9c4541767ecbfcc12332bf6726d8f4b13acd64cdd3e7f36",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/speed-up-bookmark-metadata-parsing/evidence/fixture-server.py",
+      "sha256": "da52bc88781185e3ebac642662b5a83d833b9d3c37eb027c3a47b1c671e95fdd",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/speed-up-bookmark-metadata-parsing/evidence/measurements.json",
+      "sha256": "f58bd9fbf1a92b6a1033e1f1bff1e38344ca7a62ee28b102b1b416e94748ba8d",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

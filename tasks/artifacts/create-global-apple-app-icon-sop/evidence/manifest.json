@@ -1,0 +1,42 @@
+[
+  {
+    "path": "/Users/caishilin/.csl-agent-kit/sops/apple-app-icon-workflow.md",
+    "sha256": "98d0e52d84e46664b710fa53eac8814160e63f314604514b050c75f77aa14478"
+  },
+  {
+    "path": "/Users/caishilin/.csl-agent-kit/sops/references/apple-app-icon-workflow/macos-recipes.md",
+    "sha256": "a7efed553de0664cf4cc65dd428f469e43d3434f914c7a60f7396a0c45969cbc"
+  },
+  {
+    "path": "/Users/caishilin/Desktop/personal/Seahorse/tasks/artifacts/create-global-apple-app-icon-sop/evidence/backup-diagnostic.log",
+    "sha256": "82ee1a721af0f29f9c3950000282395efbd0600623dbcf86703f13a47efa4447"
+  },
+  {
+    "path": "/Users/caishilin/Desktop/personal/Seahorse/tasks/artifacts/create-global-apple-app-icon-sop/evidence/backup-observation.log",
+    "sha256": "b3467503e5e678d783b3a5dc3d4c1834ed06f89f139d1e3352ba7ccd9281ea3a"
+  },
+  {
+    "path": "/Users/caishilin/Desktop/personal/Seahorse/tasks/artifacts/create-global-apple-app-icon-sop/evidence/sync-verification.json",
+    "sha256": "d0e50df83af6eac72f150d89d4f751f0ccf3813b1741db5a4273b12d828bd216"
+  },
+  {
+    "path": "/Users/caishilin/Desktop/personal/Seahorse/tasks/artifacts/create-global-apple-app-icon-sop/evidence/backup-status.json",
+    "sha256": "5904b17b73a2e5b84a873e7c9fec2f242770e6ebed58a3cc8d80a7011f17f406"
+  },
+  {
+    "path": "/Users/caishilin/Desktop/personal/Seahorse/tasks/artifacts/create-global-apple-app-icon-sop/evidence/final-backup.json",
+    "sha256": "5672b1501a706f12bbc2aca8ced48f977754177c68078f4bf61a57b1661ea990"
+  },
+  {
+    "path": "/Users/caishilin/Desktop/personal/Seahorse/tasks/artifacts/create-global-apple-app-icon-sop/evidence/discovery.json",
+    "sha256": "f90f306aeddf43dcba0c39861be3c73a8645259c1d25fd3449b975cbcf634f0d"
+  },
+  {
+    "path": "/Users/caishilin/Desktop/personal/Seahorse/tasks/artifacts/create-global-apple-app-icon-sop/evidence/document-checks.json",
+    "sha256": "5dcd2ad2ab6e6158f7400d92f43141af0bfe8e9e9d44efa4d723a4adc6eca220"
+  },
+  {
+    "path": "/Users/caishilin/Desktop/personal/Seahorse/tasks/artifacts/create-global-apple-app-icon-sop/evidence/final-status.json",
+    "sha256": "3d8cfdb00c9d1f55c4a56e4cd1fe69b163431e9760eae746b1174deba5dc6b64"
+  }
+]
