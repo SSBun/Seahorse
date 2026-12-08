@@ -1,6 +1,6 @@
 # 任务索引
 
-- [提交 Seahorse 当前全部本地改动](tasks/commit-all-current-local-changes.md) — In Progress (2026-12-08 10:44)
+- [提交 Seahorse 当前全部本地改动](tasks/commit-all-current-local-changes.md) — Completed (2026-12-08 10:46)
 
 - [排查详情页切换中文后仍显示英文](tasks/diagnose-detail-language.md) — Completed (2026-12-07 20:08)
 
