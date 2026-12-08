@@ -1,0 +1,2 @@
+Debug构建：xcodebuild -project Seahorse.xcodeproj -scheme Seahorse -configuration Debug -destination platform=macOS -derivedDataPath /tmp/seahorse-settings-build build
+** BUILD SUCCEEDED ** [24.249 sec]

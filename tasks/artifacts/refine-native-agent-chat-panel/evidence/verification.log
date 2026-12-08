@@ -1,0 +1,21 @@
+原生聊天面板验证
+工具链：Xcode 26.2，Swift 6 语言模式。
+    /Applications/Xcode-26.2.0.app/Contents/Developer/usr/bin/xcodebuild -project Seahorse.xcodeproj -scheme Seahorse -configuration Debug -destination platform=macOS -derivedDataPath /tmp/seahorse-swift6/DerivedData -disableAutomaticPackageResolution CODE_SIGNING_ALLOWED=NO build
+** BUILD SUCCEEDED ** [14.496 sec]
+未运行单元测试或项目测试套件；未提交、推送或发布。
+正式应用未安装或替换。GUI 使用独立 Bundle ID 和独立 home 的临时副本，仅修改其 Info.plist 标识和名称。
+构建与运行副本 Seahorse SHA-256 一致：f185841684404f166639a5504f6bce4f900a60b5bd25ac960061a7a8fc119173
+构建与运行副本 Seahorse.debug.dylib SHA-256 一致：facf06d2017589c95e0533972e7dce285b8098186bee036c800307eddff38a39
+keyboard-final：GUI 动作与观察通过。
+reset-final：GUI 动作与观察通过。
+history-check：GUI 动作与观察通过。
+light-check：GUI 动作与观察通过。
+restore-appearance：GUI 动作与观察通过。
+narrow-final 实际窗口：{'height': 560.0, 'width': 380.0, 'x': 1000.0, 'y': 450.0}
+wide-final 实际窗口：{'height': 740.0, 'width': 920.0, 'x': 857.0, 'y': 535.0}
+最终产物：普通 Return 换行、Command-Return 发送；提示词填入；错误卡片；发送后输入清空且发送按钮禁用；新对话恢复空状态。
+长对话：四轮未配置 Provider 的本地失败请求，最后一条错误完整可见；滚轮向上可读第一轮。没有调用真实模型。
+外观：启动后在隔离设置切换 Light、再恢复 System；深浅截图正常。强制 Light 启动时曾在 AppearanceManager 初始化发生 AttributeGraph abort，当时尚未进入聊天界面；该代码未在本任务修改。
+静态追踪：AgentService.send(query,to:sessionID) -> bookmarkIDs 映射当前资料库 -> 结果按钮 -> ItemDetailState.showItem(source:agent) -> openWindow(item-detail)。
+限制：真实模型成功回复、结果点击打开详情、复制到剪贴板和系统输入法组合态未端到端实测；搜索中反馈为代码路径核对，隔离缺少 Provider 时完成过快，未声称已捕捉持续加载状态。
+本次不添加流式传输、附件、会话持久化或后端配置功能。

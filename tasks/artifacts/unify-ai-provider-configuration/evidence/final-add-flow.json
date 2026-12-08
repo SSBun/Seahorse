@@ -1,0 +1,28 @@
+{
+  "观察": "最终Debug构建中通过两区统一添加菜单，分别填写占位密钥并保存；实际生成两张用途独立的卡片。",
+  "提供方": [
+    {
+      "id": "80F4A674-B6A6-4A99-854C-5C06F6A6EDC8",
+      "isEnabledForImageGeneration": false,
+      "isEnabledForAgent": true,
+      "apiBaseURL": "https://api.openai.com/v1",
+      "kind": "openai-compatible",
+      "model": "gpt-4o-mini",
+      "name": "OpenAI Compatible"
+    },
+    {
+      "id": "D09FDB46-6E60-48CF-B733-14E9B9CB5DC7",
+      "isEnabledForImageGeneration": true,
+      "isEnabledForAgent": false,
+      "imageModel": "gpt-image-2",
+      "apiBaseURL": "https://api.openai.com/v1",
+      "kind": "openai-compatible",
+      "model": "gpt-4o-mini",
+      "name": "OpenAI Compatible"
+    }
+  ],
+  "AI选择": "80F4A674-B6A6-4A99-854C-5C06F6A6EDC8",
+  "图片选择": "D09FDB46-6E60-48CF-B733-14E9B9CB5DC7",
+  "仅用占位密钥": true,
+  "真实生成请求": false
+}

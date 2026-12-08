@@ -1,0 +1,99 @@
+{
+  "items.json": [
+    {
+      "bookmark": {
+        "notes": "User content stays as written.",
+        "tagIds": [
+          "7EED1ABC-9766-4EDA-A2E1-76583E9A12E2"
+        ],
+        "isParsed": true,
+        "modifiedDate": 817980618.520808,
+        "id": "B7680C92-2F54-4525-BB88-5264BB18189D",
+        "url": "https://example.com/localization-0",
+        "isFavorite": true,
+        "title": "Save",
+        "icon": "link.circle.fill",
+        "categoryId": "0E598319-70E1-4777-BAEF-F0AF3D366E1B",
+        "addedDate": 817970929.7822189
+      },
+      "id": "B7680C92-2F54-4525-BB88-5264BB18189D",
+      "itemType": "bookmark"
+    },
+    {
+      "bookmark": {
+        "notes": "User content stays as written.",
+        "tagIds": [
+          "7EED1ABC-9766-4EDA-A2E1-76583E9A12E2"
+        ],
+        "isParsed": true,
+        "id": "4F04E317-D1BC-486E-8FFF-468E67537901",
+        "url": "https://example.com/localization-1",
+        "isFavorite": false,
+        "title": "User content stays as written.",
+        "icon": "link.circle.fill",
+        "categoryId": "0E598319-70E1-4777-BAEF-F0AF3D366E1B",
+        "addedDate": 817970929.7822239
+      },
+      "id": "4F04E317-D1BC-486E-8FFF-468E67537901",
+      "itemType": "bookmark"
+    },
+    {
+      "bookmark": {
+        "notes": "User content stays as written.",
+        "tagIds": [
+          "7EED1ABC-9766-4EDA-A2E1-76583E9A12E2"
+        ],
+        "isParsed": true,
+        "id": "FB2703A6-7DE4-4FFE-AA06-0DA1522C656E",
+        "url": "https://example.com/localization-2",
+        "isFavorite": false,
+        "title": "日本語の内容 · 한국어 내용 · 中文内容",
+        "icon": "link.circle.fill",
+        "categoryId": "0E598319-70E1-4777-BAEF-F0AF3D366E1B",
+        "addedDate": 817970929.782227
+      },
+      "id": "FB2703A6-7DE4-4FFE-AA06-0DA1522C656E",
+      "itemType": "bookmark"
+    }
+  ],
+  "categories.json": [
+    {
+      "name": "All Bookmarks",
+      "icon": "folder.fill",
+      "colorHex": "#0091FF",
+      "id": "CE0C2EAB-83FA-464D-B7F0-0909FD95EFC2"
+    },
+    {
+      "name": "Favorites",
+      "icon": "star.fill",
+      "colorHex": "#FFD600",
+      "id": "98AB40B5-2ABE-40E9-8FAA-0FAB265A623D"
+    },
+    {
+      "name": "Github",
+      "icon": "github.fill",
+      "colorHex": "#98989D",
+      "id": "BECBB70A-C4B9-48A2-8A73-4271EE5672C2"
+    },
+    {
+      "name": "None",
+      "icon": "folder.fill",
+      "colorHex": "#98989D",
+      "id": "00127DCE-FE8A-41F4-8155-418276779149"
+    },
+    {
+      "name": "Help",
+      "icon": "folder.fill",
+      "colorHex": "#0091FF",
+      "id": "0E598319-70E1-4777-BAEF-F0AF3D366E1B"
+    }
+  ],
+  "tags.json": [
+    {
+      "name": "Save",
+      "colorHex": "#0091FF",
+      "id": "7EED1ABC-9766-4EDA-A2E1-76583E9A12E2"
+    }
+  ],
+  "smart-collections.json": []
+}

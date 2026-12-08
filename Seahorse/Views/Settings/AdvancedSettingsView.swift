@@ -19,179 +19,182 @@ struct AdvancedSettingsView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
-                // Copy Detection Section
-                VStack(alignment: .leading, spacing: 16) {
-                    Text("Copy Detection")
-                        .font(.system(size: 16, weight: .semibold))
+                SettingsSection {
+                    // Copy Detection Section
+                    VStack(alignment: .leading, spacing: 16) {
+                        Text("Copy Detection")
+                            .font(.system(size: 13, weight: .semibold))
 
-                    // Enable/Disable Switch
-                    VStack(alignment: .leading, spacing: 8) {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text("Enable Copy Detection")
-                                .font(.system(size: 13, weight: .medium))
-
-                            Text("Automatically save items when you copy the same content twice within the time window")
-                                .font(.system(size: 11))
-                                .foregroundStyle(.secondary)
-                        }
-
-                        Toggle("", isOn: $copyMonitor.isEnabled)
-                            .accessibilityLabel("Enable Copy Detection")
-                            .toggleStyle(LeadingSettingsToggleStyle())
-                            .disabled(!copyMonitor.hasAccessibilityPermission)
-                    }
-                    .padding(.vertical, 8)
-
-                    // Permission Status
-                    if !copyMonitor.hasAccessibilityPermission {
-                        permissionWarningView
-                    } else {
-                        permissionGrantedView
-                    }
-
-                    Divider()
-
-                    // Time Window Slider
-                    if copyMonitor.isEnabled && copyMonitor.hasAccessibilityPermission {
-                        VStack(alignment: .leading, spacing: 12) {
-                            HStack {
-                                Text("Double Copy Time Window")
-                                    .font(.system(size: 13, weight: .medium))
-
-                                Spacer()
-
-                                Text(String(format: "%.1fs", copyMonitor.timeWindow))
-                                    .font(.system(size: 13, weight: .medium))
-                                    .foregroundStyle(.secondary)
-                                    .monospacedDigit()
-                            }
-
-                            Slider(
-                                value: $copyMonitor.timeWindow,
-                                in: 0.2...5.0,
-                                step: 0.2
-                            )
-
-                            HStack {
-                                Text("0.2s")
-                                    .font(.system(size: 10))
-                                    .foregroundStyle(.secondary)
-
-                                Spacer()
-
-                                Text("5s")
-                                    .font(.system(size: 10))
-                                    .foregroundStyle(.secondary)
-                            }
-
-                            Text("Items will be saved when you copy the same content twice within this time window")
-                                .font(.system(size: 11))
-                                .foregroundStyle(.secondary)
-                        }
-                        .padding(.vertical, 8)
-
-                        // Feedback Setting
+                        // Enable/Disable Switch
                         VStack(alignment: .leading, spacing: 8) {
                             VStack(alignment: .leading, spacing: 4) {
-                                Text("Success Feedback")
+                                Text("Enable Copy Detection")
                                     .font(.system(size: 13, weight: .medium))
 
-                                Text("Play sound and haptic feedback when an item is saved")
+                                Text("Automatically save items when you copy the same content twice within the time window")
                                     .font(.system(size: 11))
                                     .foregroundStyle(.secondary)
                             }
 
-                            Toggle("", isOn: $copyMonitor.enableFeedback)
-                                .accessibilityLabel("Success Feedback")
+                            Toggle("", isOn: $copyMonitor.isEnabled)
+                                .accessibilityLabel("Enable Copy Detection")
+                                .toggleStyle(LeadingSettingsToggleStyle())
+                                .disabled(!copyMonitor.hasAccessibilityPermission)
+                        }
+                        .padding(.vertical, 8)
+
+                        // Permission Status
+                        if !copyMonitor.hasAccessibilityPermission {
+                            permissionWarningView
+                        } else {
+                            permissionGrantedView
+                        }
+
+                        // Time Window Slider
+                        if copyMonitor.isEnabled && copyMonitor.hasAccessibilityPermission {
+                            Divider()
+                            VStack(alignment: .leading, spacing: 12) {
+                                HStack {
+                                    Text("Double Copy Time Window")
+                                        .font(.system(size: 13, weight: .medium))
+
+                                    Spacer()
+
+                                    Text("\(copyMonitor.timeWindow, specifier: "%.1f")s")
+                                        .font(.system(size: 13, weight: .medium))
+                                        .foregroundStyle(.secondary)
+                                        .monospacedDigit()
+                                }
+
+                                Slider(
+                                    value: $copyMonitor.timeWindow,
+                                    in: 0.2...5.0,
+                                    step: 0.2
+                                )
+
+                                HStack {
+                                    Text("0.2s")
+                                        .font(.system(size: 10))
+                                        .foregroundStyle(.secondary)
+
+                                    Spacer()
+
+                                    Text("5s")
+                                        .font(.system(size: 10))
+                                        .foregroundStyle(.secondary)
+                                }
+
+                                Text("Items will be saved when you copy the same content twice within this time window")
+                                    .font(.system(size: 11))
+                                    .foregroundStyle(.secondary)
+                            }
+                            .padding(.vertical, 8)
+
+                            Divider()
+
+                            // Feedback Setting
+                            VStack(alignment: .leading, spacing: 8) {
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text("Success Feedback")
+                                        .font(.system(size: 13, weight: .medium))
+
+                                    Text("Play sound and haptic feedback when an item is saved")
+                                        .font(.system(size: 11))
+                                        .foregroundStyle(.secondary)
+                                }
+
+                                Toggle("", isOn: $copyMonitor.enableFeedback)
+                                    .accessibilityLabel("Success Feedback")
+                                    .toggleStyle(LeadingSettingsToggleStyle())
+                            }
+                        }
+                    }
+
+                    Divider()
+
+                    // Permission Information Section
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text("Why Accessibility Permission?")
+                            .font(.system(size: 13, weight: .semibold))
+
+                        VStack(alignment: .leading, spacing: 8) {
+                            permissionInfoRow(
+                                icon: "keyboard",
+                                title: "Global Keyboard Monitoring",
+                                description: "To detect Cmd+C shortcuts even when Seahorse is in the background"
+                            )
+
+                            permissionInfoRow(
+                                icon: "lock.shield",
+                                title: "Privacy & Security",
+                                description: "We only monitor keyboard events, not the content you type. Your privacy is protected."
+                            )
+
+                            permissionInfoRow(
+                                icon: "checkmark.circle",
+                                title: "System Protected",
+                                description: "macOS requires explicit permission for keyboard monitoring to ensure security"
+                            )
+                        }
+                    }
+                }
+
+                SettingsSection("Saving Items") {
+                    // Duplicate Bookmark Section
+                    VStack(alignment: .leading, spacing: 16) {
+                        Text("Duplicate Bookmarks")
+                            .font(.system(size: 13, weight: .semibold))
+
+                        VStack(alignment: .leading, spacing: 8) {
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text("Update Added Time When Collected Again")
+                                    .font(.system(size: 13, weight: .medium))
+
+                                Text("Move the existing bookmark to the top by updating its added time without replacing its content")
+                                    .font(.system(size: 11))
+                                    .foregroundStyle(.secondary)
+                            }
+
+                            Toggle("", isOn: $updateDuplicateBookmarkAddedDate)
+                                .accessibilityLabel("Update Added Time When Collected Again")
                                 .toggleStyle(LeadingSettingsToggleStyle())
                         }
+                        .padding(.vertical, 8)
                     }
-                }
 
-                Divider()
+                    Divider()
 
-                // Permission Information Section
-                VStack(alignment: .leading, spacing: 12) {
-                    Text("Why Accessibility Permission?")
-                        .font(.system(size: 13, weight: .semibold))
+                    // System Notifications Section
+                    VStack(alignment: .leading, spacing: 16) {
+                        Text("System Notifications")
+                            .font(.system(size: 13, weight: .semibold))
 
-                    VStack(alignment: .leading, spacing: 8) {
-                        permissionInfoRow(
-                            icon: "keyboard",
-                            title: "Global Keyboard Monitoring",
-                            description: "To detect Cmd+C shortcuts even when Seahorse is in the background"
-                        )
+                        VStack(alignment: .leading, spacing: 8) {
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text("Show Notification When Saving Items")
+                                    .font(.system(size: 13, weight: .medium))
 
-                        permissionInfoRow(
-                            icon: "lock.shield",
-                            title: "Privacy & Security",
-                            description: "We only monitor keyboard events, not the content you type. Your privacy is protected."
-                        )
-
-                        permissionInfoRow(
-                            icon: "checkmark.circle",
-                            title: "System Protected",
-                            description: "macOS requires explicit permission for keyboard monitoring to ensure security"
-                        )
-                    }
-                }
-
-                Divider()
-
-                // Duplicate Bookmark Section
-                VStack(alignment: .leading, spacing: 16) {
-                    Text("Duplicate Bookmarks")
-                        .font(.system(size: 16, weight: .semibold))
-
-                    VStack(alignment: .leading, spacing: 8) {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text("Update Added Time When Collected Again")
-                                .font(.system(size: 13, weight: .medium))
-
-                            Text("Move the existing bookmark to the top by updating its added time without replacing its content")
-                                .font(.system(size: 11))
-                                .foregroundStyle(.secondary)
-                        }
-
-                        Toggle("", isOn: $updateDuplicateBookmarkAddedDate)
-                            .accessibilityLabel("Update Added Time When Collected Again")
-                            .toggleStyle(LeadingSettingsToggleStyle())
-                    }
-                    .padding(.vertical, 8)
-                }
-
-                Divider()
-
-                // System Notifications Section
-                VStack(alignment: .leading, spacing: 16) {
-                    Text("System Notifications")
-                        .font(.system(size: 16, weight: .semibold))
-
-                    VStack(alignment: .leading, spacing: 8) {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text("Show Notification When Saving Items")
-                                .font(.system(size: 13, weight: .medium))
-
-                            Text("Display a system notification at the top right when a new item is saved")
-                                .font(.system(size: 11))
-                                .foregroundStyle(.secondary)
-                        }
-
-                        Toggle("", isOn: $isNotificationEnabled)
-                            .accessibilityLabel("Show Notification When Saving Items")
-                            .toggleStyle(LeadingSettingsToggleStyle())
-                            .onChange(of: isNotificationEnabled) { oldValue, newValue in
-                                if newValue {
-                                    NotificationService.shared.requestAuthorization()
-                                }
+                                Text("Display a system notification at the top right when a new item is saved")
+                                    .font(.system(size: 11))
+                                    .foregroundStyle(.secondary)
                             }
-                    }
-                    .padding(.vertical, 8)
-                }
 
+                            Toggle("", isOn: $isNotificationEnabled)
+                                .accessibilityLabel("Show Notification When Saving Items")
+                                .toggleStyle(LeadingSettingsToggleStyle())
+                                .onChange(of: isNotificationEnabled) { oldValue, newValue in
+                                    if newValue {
+                                        NotificationService.shared.requestAuthorization()
+                                    }
+                                }
+                        }
+                        .padding(.vertical, 8)
+                    }
+                }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(30)
+            .settingsContentHeight(.advanced)
         }
     }
 
@@ -247,7 +250,7 @@ struct AdvancedSettingsView: View {
         )
     }
 
-    private func permissionInfoRow(icon: String, title: String, description: String) -> some View {
+    private func permissionInfoRow(icon: String, title: LocalizedStringKey, description: LocalizedStringKey) -> some View {
         HStack(alignment: .top, spacing: 12) {
             Image(systemName: icon)
                 .font(.system(size: 14))

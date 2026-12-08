@@ -1,0 +1,118 @@
+{
+  "观察": "通过实际界面逐一确认移除隔离示例Provider；最后一个移除后两区均为空，选择为空字符串，示例密钥条目全部不存在。",
+  "过程": [
+    {
+      "移除": "Verification Image API",
+      "剩余Provider名称": [
+        "Shared API",
+        "Verification Agent API"
+      ],
+      "AI选择": "780D0D5B-B98F-4812-9AF1-955EE8B37C38",
+      "图片选择": "provider-verification-shared-20261203"
+    },
+    {
+      "移除": "Shared API",
+      "剩余Provider名称": [
+        "Verification Agent API"
+      ],
+      "AI选择": "780D0D5B-B98F-4812-9AF1-955EE8B37C38",
+      "图片选择": ""
+    },
+    {
+      "移除": "Verification Agent API",
+      "剩余Provider名称": [],
+      "AI选择": "",
+      "图片选择": ""
+    }
+  ],
+  "示例密钥条目是否仍存在": {
+    "provider-verification-shared-20261203": false,
+    "780D0D5B-B98F-4812-9AF1-955EE8B37C38": false,
+    "AEABC9FA-84AF-4408-AA1E-83CF36D33937": false
+  },
+  "最终Provider区域": [
+    {
+      "name": "AI",
+      "native_id": {
+        "kind": "ax_identifier",
+        "value": "com_apple_SwiftUI_Settings_window"
+      },
+      "role": "window"
+    },
+    {
+      "role": "group",
+      "states": [
+        "focused"
+      ]
+    },
+    {
+      "available_actions": [
+        "Scroll"
+      ],
+      "ref_id": "@s254hp1m2vv6kx:e1",
+      "role": "scrollarea"
+    },
+    {
+      "name": "AI Providers",
+      "role": "statictext",
+      "value": "AI Providers"
+    },
+    {
+      "available_actions": [
+        "Click",
+        "SetFocus",
+        "Expand",
+        "Collapse"
+      ],
+      "description": "Add AI Providers Provider",
+      "name": "Add Provider",
+      "native_id": {
+        "kind": "ax_identifier",
+        "value": "plus"
+      },
+      "ref_id": "@s254hp1m2vv6kx:e2",
+      "role": "menubutton"
+    },
+    {
+      "name": "Add a provider to get started.",
+      "role": "statictext",
+      "value": "Add a provider to get started."
+    },
+    {
+      "name": "The selected provider powers the bookmark Agent and AI parsing.",
+      "role": "statictext",
+      "value": "The selected provider powers the bookmark Agent and AI parsing."
+    },
+    {
+      "name": "Image Generation",
+      "role": "statictext",
+      "value": "Image Generation"
+    },
+    {
+      "available_actions": [
+        "Click",
+        "SetFocus",
+        "Expand",
+        "Collapse"
+      ],
+      "description": "Add Image Generation Provider",
+      "name": "Add Provider",
+      "native_id": {
+        "kind": "ax_identifier",
+        "value": "plus"
+      },
+      "ref_id": "@s254hp1m2vv6kx:e3",
+      "role": "menubutton"
+    },
+    {
+      "name": "Add a provider to get started.",
+      "role": "statictext",
+      "value": "Add a provider to get started."
+    },
+    {
+      "name": "The selected provider generates bookmark cover images.",
+      "role": "statictext",
+      "value": "The selected provider generates bookmark cover images."
+    }
+  ]
+}

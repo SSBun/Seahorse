@@ -1,0 +1,49 @@
+{
+  "executed": 1,
+  "failed_step": null,
+  "observation": {
+    "ok": true,
+    "state": {
+      "app_name": "Seahorse",
+      "element_count": 198,
+      "elements_complete": false,
+      "filtered_element_count": 3,
+      "invalidated_snapshot_ids": [
+        "s00000311"
+      ],
+      "pid": 40209,
+      "returned_element_count": 3,
+      "since": "latest",
+      "since_status": "no_baseline",
+      "snapshot_id": "s00000312",
+      "timeout_ms": 1000,
+      "total_element_count": 198,
+      "tree_format": "markdown",
+      "tree_markdown": "- [0] AXWindow \"图片生成\" [id=image-generation actions=[raise]]\n  - AXStaticText = \"Save\"\n  - [12] AXOpaqueProviderGroup [actions=[scrolltotop,scrolltobottom]]\n    - [33] AXButton (Legacy Chinese provider error、杂志风 · 请在“设置 > AI”中添加或选择服务商。) [enabled=false actions=[press]]\n",
+      "truncated": false,
+      "ui_tree_revision": 1796290984648662,
+      "window_id": 61418,
+      "window_title": "图片生成"
+    },
+    "summary": "full read (no usable earlier read of this window to diff against)",
+    "tool": "get_window_state"
+  },
+  "ok": true,
+  "steps": [
+    {
+      "index": 0,
+      "message": "Sent, effect not verified: Performed AXPress on [11] AXButton \"\".",
+      "ok": true,
+      "target": {
+        "window": {
+          "app": null,
+          "pid": 40209,
+          "title": null,
+          "window_id": 61418
+        }
+      },
+      "tool": "click"
+    }
+  ],
+  "total": 1
+}

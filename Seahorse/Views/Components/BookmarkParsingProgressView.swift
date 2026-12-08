@@ -44,10 +44,10 @@ struct BookmarkParsingProgressView: View {
                 .frame(width: 14, height: 14)
 
             VStack(alignment: .leading, spacing: 2) {
-                Text(step.title)
+                Text(LocalizedStringKey(step.title))
                     .font(.system(size: 11, weight: .medium))
                 if let detail = detail(for: session.status(for: step)) {
-                    Text(detail)
+                    detailText(detail, for: step)
                         .font(.system(size: 10))
                         .foregroundStyle(.secondary)
                         .lineLimit(2)
@@ -82,6 +82,17 @@ struct BookmarkParsingProgressView: View {
         }
     }
 
+    private func detailText(_ detail: String, for step: BookmarkParsingStep) -> Text {
+        guard case .completed = session.status(for: step) else {
+            return Text(LocalizedStringKey(detail))
+        }
+        switch step {
+        case .analyzingWithAI: return Text("Suggestions received")
+        case .preparingSuggestions: return Text("Ready to review")
+        case .fetchingWebpage, .readingMetadata: return Text(verbatim: detail)
+        }
+    }
+
     private func suggestionSummary(_ resolution: BookmarkParsingResolution) -> some View {
         VStack(alignment: .leading, spacing: 7) {
             Text("Suggestions received")
@@ -94,27 +105,30 @@ struct BookmarkParsingProgressView: View {
                 label: "Category",
                 value: resolution.category?.name
                     ?? resolution.suggestedNewCategoryName
-                    ?? "Unclassified"
+                    ?? "",
+                fallback: "Unclassified"
             )
             suggestionRow(
                 label: "Tags",
                 value: resolution.suggestedTagNames.isEmpty
-                    ? "None"
-                    : resolution.suggestedTagNames.joined(separator: ", ")
+                    ? ""
+                    : resolution.suggestedTagNames.joined(separator: ", "),
+                fallback: "None"
             )
         }
     }
 
     private func suggestionRow(
-        label: String,
+        label: LocalizedStringKey,
         value: String,
+        fallback: LocalizedStringKey = "No suggestion",
         lineLimit: Int = 2
     ) -> some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(label)
                 .font(.system(size: 9, weight: .medium))
                 .foregroundStyle(.secondary)
-            Text(value.isEmpty ? "No suggestion" : value)
+            (value.isEmpty ? Text(fallback) : Text(verbatim: value))
                 .font(.system(size: 10))
                 .lineLimit(lineLimit)
         }

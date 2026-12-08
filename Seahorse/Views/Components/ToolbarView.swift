@@ -65,7 +65,7 @@ struct ToolbarView: View {
                 }
             }
             .buttonStyle(.borderless)
-            .help(batchParsingService.isRunning ? "Pause Batch Parsing" : "Start Batch Parsing")
+            .help(LocalizedStringKey(batchParsingService.isRunning ? "Pause Batch Parsing" : "Start Batch Parsing"))
             
             // Parsing progress indicator
             if batchParsingService.isRunning, let current = batchParsingService.currentBookmark {
@@ -98,7 +98,7 @@ struct ToolbarView: View {
             
             // Category title (optional)
             if let category = selectedCategory {
-                Text(category.name)
+                category.displayTitle
                     .font(.system(size: 13))
                     .fontWeight(.medium)
                     .foregroundStyle(.primary)

@@ -9,7 +9,7 @@
 import SwiftUI
 
 struct ToastView: View {
-    let message: String
+    let message: LocalizedMessage
     let icon: String
     
     var body: some View {
@@ -18,7 +18,7 @@ struct ToastView: View {
                 .font(.system(size: 16))
                 .foregroundStyle(.white)
             
-            Text(message)
+            LocalizedMessageText(message)
                 .font(.system(size: 14, weight: .medium))
                 .foregroundStyle(.white)
         }
@@ -34,7 +34,7 @@ struct ToastView: View {
 
 struct ToastModifier: ViewModifier {
     @Binding var isPresented: Bool
-    let message: String
+    let message: LocalizedMessage
     let icon: String
     let duration: TimeInterval
     
@@ -64,7 +64,7 @@ struct ToastModifier: ViewModifier {
 }
 
 extension View {
-    func toast(isPresented: Binding<Bool>, message: String, icon: String = "checkmark.circle.fill", duration: TimeInterval = 2.0) -> some View {
+    func toast(isPresented: Binding<Bool>, message: LocalizedMessage, icon: String = "checkmark.circle.fill", duration: TimeInterval = 2.0) -> some View {
         modifier(ToastModifier(isPresented: isPresented, message: message, icon: icon, duration: duration))
     }
 }

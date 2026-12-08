@@ -11,8 +11,7 @@ import UniformTypeIdentifiers
 
 struct RectangleBookmarkCardView: View {
     @EnvironmentObject var dataStorage: DataStorage
-    @EnvironmentObject var itemDetailState: ItemDetailState
-    @Environment(\.openWindow) private var openWindow
+    @Environment(ItemDetailState.self) private var itemDetailState
     let bookmark: Bookmark
     @State private var isHovered = false
     @State private var showingPreview = false
@@ -154,6 +153,7 @@ struct RectangleBookmarkCardView: View {
         }
         .popover(isPresented: $showingPreview, arrowEdge: .trailing) {
             BookmarkPreviewView(bookmark: bookmark)
+                .liveAppLanguage()
                 .environmentObject(dataStorage)
         }
         .onDrag {
@@ -190,7 +190,6 @@ struct RectangleBookmarkCardView: View {
             source: "rectangle-grid",
             startsAIParsing: startsAIParsing
         )
-        openWindow(id: "item-detail")
     }
     
     private func deleteBookmark() {
@@ -226,7 +225,7 @@ struct RectangleBookmarkCardView: View {
             )
         )
         .environmentObject(DataStorage.shared)
-        .environmentObject(ItemDetailState())
+        .environment(ItemDetailState())
         
         RectangleBookmarkCardView(
             bookmark: Bookmark(
@@ -240,7 +239,7 @@ struct RectangleBookmarkCardView: View {
             )
         )
         .environmentObject(DataStorage.shared)
-        .environmentObject(ItemDetailState())
+        .environment(ItemDetailState())
     }
     .padding()
     .frame(width: 500, height: 400)

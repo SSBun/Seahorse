@@ -1,0 +1,16 @@
+[
+  {
+    "log": "error-storage-macos.log",
+    "sha256": "65790d37fa4ffcb41c568c21f4851cbed25c9695f7f6c99c45a42dfa2f9cf7cf",
+    "result": [
+      "** BUILD SUCCEEDED ** [72.522 sec]"
+    ]
+  },
+  {
+    "log": "error-storage-ios.log",
+    "sha256": "f00569f05ca1e3668a7a770cc9d92228106e54154396ee9d54c224c60deed9d7",
+    "result": [
+      "** BUILD SUCCEEDED ** [12.710 sec]"
+    ]
+  }
+]

@@ -8,6 +8,7 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 struct ImageGenerationPanelView: View {
+    @Environment(\.locale) private var locale
     @EnvironmentObject private var dataStorage: DataStorage
     @ObservedObject var service: ImageGenerationService
     @State private var selectedStyle: CoverStyle = .editorial
@@ -147,10 +148,10 @@ struct ImageGenerationPanelView: View {
                     .clipped()
                     .clipShape(RoundedRectangle(cornerRadius: 7))
 
-                Text(style.title)
+                Text(LocalizedStringKey(style.title))
                     .font(.system(size: 12, weight: .semibold))
                     .foregroundStyle(.primary)
-                Text(style.subtitle)
+                Text(LocalizedStringKey(style.subtitle))
                     .font(.system(size: 10))
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
@@ -167,8 +168,8 @@ struct ImageGenerationPanelView: View {
             }
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(style.title)
-        .accessibilityValue(selectedStyle == style ? "Selected" : style.subtitle)
+        .accessibilityLabel(LocalizedStringKey(style.title))
+        .accessibilityValue(selectedStyle == style ? Text("Selected") : Text(LocalizedStringKey(style.subtitle)))
         .accessibilityAddTraits(selectedStyle == style ? .isSelected : [])
     }
 
@@ -236,7 +237,7 @@ struct ImageGenerationPanelView: View {
                         Text(task.bookmarkTitle)
                             .font(.system(size: 12, weight: .medium))
                             .lineLimit(1)
-                        Text("\(task.style.title) · \(statusText(task.status))")
+                        Text("\(Localization.string(task.style.title, locale: locale)) · \(statusText(task))")
                             .font(.system(size: 10))
                             .foregroundStyle(statusColor(task.status))
                             .lineLimit(2)
@@ -271,12 +272,15 @@ struct ImageGenerationPanelView: View {
         .padding(.vertical, 8)
     }
 
-    private func statusText(_ status: ImageGenerationStatus) -> String {
-        switch status {
-        case .queued: "Queued"
-        case .generating: "Generating..."
-        case .completed: "Completed"
-        case .failed(let message): message
+    private func statusText(_ task: ImageGenerationTask) -> String {
+        if case .failed = task.status, let failure = task.failure {
+            return failure.message(locale: locale)
+        }
+        return switch task.status {
+        case .queued: Localization.string("Queued", locale: locale)
+        case .generating: Localization.string("Generating...", locale: locale)
+        case .completed: Localization.string("Completed", locale: locale)
+        case .failed(let message): Localization.string(message, locale: locale)
         }
     }
 
@@ -315,11 +319,12 @@ struct ImageGenerationPanelView: View {
 }
 
 private struct ImageGenerationDetailView: View {
+    @Environment(\.locale) private var locale
     let task: ImageGenerationTask
     let onBack: () -> Void
     let onApply: (NSImage) -> Void
 
-    @State private var exportError: String?
+    @State private var exportError: LocalizedMessage?
 
     var body: some View {
         VStack(spacing: 0) {
@@ -363,13 +368,13 @@ private struct ImageGenerationDetailView: View {
                     Text("Image Metadata")
                         .font(.system(size: 13, weight: .semibold))
                     metadataRow("Bookmark", task.bookmarkTitle)
-                    metadataRow("Style", task.style.title)
-                    metadataRow("Generated", task.createdAt.formatted(date: .abbreviated, time: .shortened))
+                    metadataRow("Style", Localization.string(task.style.title, locale: locale))
+                    metadataRow("Generated", task.createdAt.formatted(Date.FormatStyle(date: .abbreviated, time: .shortened).locale(locale)))
                     if let width = task.imageWidth, let height = task.imageHeight {
                         metadataRow("Dimensions", "\(width) × \(height) px")
                     }
                     if let bytes = task.imageByteCount {
-                        metadataRow("File Size", ByteCountFormatter.string(fromByteCount: bytes, countStyle: .file))
+                        metadataRow("File Size", bytes.formatted(.byteCount(style: .file).locale(locale)))
                     }
                     if let format = task.imageFormat {
                         metadataRow("Format", format)
@@ -395,11 +400,11 @@ private struct ImageGenerationDetailView: View {
         )) {
             Button("OK", role: .cancel) {}
         } message: {
-            Text(exportError ?? "Unknown error")
+            LocalizedMessageText(exportError ?? "Unknown error")
         }
     }
 
-    private func metadataRow(_ label: String, _ value: String) -> some View {
+    private func metadataRow(_ label: LocalizedStringKey, _ value: String) -> some View {
         VStack(alignment: .leading, spacing: 3) {
             Text(label)
                 .font(.system(size: 10))
@@ -421,7 +426,7 @@ private struct ImageGenerationDetailView: View {
         do {
             try Data(contentsOf: sourceURL).write(to: destinationURL, options: .atomic)
         } catch {
-            exportError = error.localizedDescription
+            exportError = LocalizedMessage(error)
         }
     }
 }

@@ -20,13 +20,13 @@ struct iOSItemListRow: View {
                 .clipShape(RoundedRectangle(cornerRadius: 10))
 
             VStack(alignment: .leading, spacing: 4) {
-                Text(title)
+                title
                     .font(.system(size: 16, weight: .medium))
                     .lineLimit(1)
 
                 HStack(spacing: 6) {
                     if let category = category {
-                        Text(category.name)
+                        category.displayTitle
                             .font(.caption2)
                             .fontWeight(.medium)
                             .padding(.horizontal, 6)
@@ -47,14 +47,14 @@ struct iOSItemListRow: View {
         .padding(.vertical, 4)
     }
 
-    private var title: String {
+    private var title: Text {
         switch item.itemType {
         case .bookmark:
-            return item.asBookmark?.title ?? "Untitled"
+            return item.asBookmark.map { Text(verbatim: $0.title) } ?? Text("Untitled")
         case .image:
-            return "Image"
+            return Text("Image")
         case .text:
-            return item.asTextItem?.contentPreview ?? "Note"
+            return item.asTextItem.map { Text(verbatim: $0.contentPreview) } ?? Text("Note")
         }
     }
 

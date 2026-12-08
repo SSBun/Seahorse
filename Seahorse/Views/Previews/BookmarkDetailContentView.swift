@@ -16,6 +16,7 @@ struct BookmarkDetailContentView: View {
     @Binding var isSelectingCoverReferenceSnapshot: Bool
     let onCoverReferenceSnapshot: (NSImage) -> Void
     @State private var webView: WKWebView?
+    @State private var isWebPreviewReady = false
     @State private var canGoBack = false
     @State private var canGoForward = false
     @State private var isLoading = false
@@ -25,7 +26,7 @@ struct BookmarkDetailContentView: View {
     @State private var snapshotSelection: CGRect?
     @State private var snapshotOverlaySize: CGSize = .zero
     @State private var isSavingSnapshot = false
-    @State private var snapshotError: String?
+    @State private var snapshotError: LocalizedMessage?
     @State private var snapshotPurpose: SnapshotPurpose = .bookmarkPreview
     @AppStorage("snapshotAspectRatioV2") private var snapshotAspectRatio = SnapshotAspectRatio.sixteenNine.rawValue
 
@@ -46,6 +47,8 @@ struct BookmarkDetailContentView: View {
         }
         .onAppear {
             Log.info("detail_open bookmark_detail_appear", category: .performance)
+            // Let the first layout finish before creating the browser view.
+            DispatchQueue.main.async { isWebPreviewReady = true }
         }
         .onChange(of: currentURLString) { _, newURLString in
             resetWebViewForURLChange(newURLString)
@@ -59,8 +62,11 @@ struct BookmarkDetailContentView: View {
 
     @ViewBuilder
     private var webPreview: some View {
-        if let bookmark = currentBookmark,
-           let url = URL(string: bookmark.url) {
+        if !isWebPreviewReady {
+            Color(nsColor: .windowBackgroundColor)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+        } else if let bookmark = currentBookmark,
+                  let url = URL(string: bookmark.url) {
             GeometryReader { geo in
                 ZStack(alignment: .topLeading) {
                     ControllableWebView(
@@ -159,12 +165,14 @@ struct BookmarkDetailContentView: View {
             }) {
                 Image(systemName: "safari")
                     .font(.system(size: 13, weight: .medium))
+                    .frame(width: 28, height: 28)
+                    .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .foregroundStyle(.primary)
-            .frame(width: 28, height: 28)
             .background(Color(NSColor.controlBackgroundColor))
             .cornerRadius(6)
+            .accessibilityLabel("Open in Browser")
             .help("Open in Browser")
 
             // Refresh button
@@ -177,25 +185,29 @@ struct BookmarkDetailContentView: View {
             }) {
                 Image(systemName: isLoading ? "xmark" : "arrow.clockwise")
                     .font(.system(size: 13, weight: .medium))
+                    .frame(width: 28, height: 28)
+                    .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .foregroundStyle(.primary)
-            .frame(width: 28, height: 28)
             .background(Color(NSColor.controlBackgroundColor))
             .cornerRadius(6)
-            .help(isLoading ? "Stop Loading" : "Refresh")
+            .accessibilityLabel(LocalizedStringKey(isLoading ? "Stop Loading" : "Refresh"))
+            .help(LocalizedStringKey(isLoading ? "Stop Loading" : "Refresh"))
 
             // Snapshot button
             Button(action: toggleSnapshotMode) {
                 Image(systemName: isSnapshotMode ? "camera.metering.matrix" : "camera.viewfinder")
                     .font(.system(size: 13, weight: .medium))
+                    .frame(width: 28, height: 28)
+                    .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .foregroundStyle(isSnapshotMode ? Color.accentColor : .primary)
-            .frame(width: 28, height: 28)
             .background(isSnapshotMode ? Color.accentColor.opacity(0.15) : Color(NSColor.controlBackgroundColor))
             .cornerRadius(6)
-            .help(isSnapshotMode ? "Exit snapshot mode" : "Capture snapshot for preview")
+            .accessibilityLabel(LocalizedStringKey(isSnapshotMode ? "Exit snapshot mode" : "Capture snapshot for preview"))
+            .help(LocalizedStringKey(isSnapshotMode ? "Exit snapshot mode" : "Capture snapshot for preview"))
 
             // Copy Link button
             Button(action: {
@@ -205,12 +217,14 @@ struct BookmarkDetailContentView: View {
             }) {
                 Image(systemName: "link")
                     .font(.system(size: 13, weight: .medium))
+                    .frame(width: 28, height: 28)
+                    .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .foregroundStyle(.primary)
-            .frame(width: 28, height: 28)
             .background(Color(NSColor.controlBackgroundColor))
             .cornerRadius(6)
+            .accessibilityLabel("Copy Link")
             .help("Copy Link")
 
             Spacer()
@@ -305,7 +319,7 @@ struct BookmarkDetailContentView: View {
                 self.isSavingSnapshot = false
 
                 if let error = error {
-                    self.snapshotError = error.localizedDescription
+                    self.snapshotError = LocalizedMessage(error)
                     return
                 }
 
@@ -365,8 +379,8 @@ private struct SnapshotSelectionOverlay: View {
     let isSaving: Bool
     let onSave: () -> Void
     let onCancel: () -> Void
-    let confirmLabel: String
-    let errorMessage: String?
+    let confirmLabel: LocalizedStringKey
+    let errorMessage: LocalizedMessage?
 
     @State private var dragStart: CGPoint?
     @State private var movingStartRect: CGRect?
@@ -442,7 +456,7 @@ private struct SnapshotSelectionOverlay: View {
                 }
 
                 if let errorMessage = errorMessage {
-                    Text(errorMessage)
+                    LocalizedMessageText(errorMessage)
                         .font(.system(size: 11))
                         .foregroundStyle(.red)
                 } else if selection == nil {

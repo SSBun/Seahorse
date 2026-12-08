@@ -1,0 +1,2841 @@
+--- baseline/Seahorse/ContentView.swift
++++ current/Seahorse/ContentView.swift
+@@ -30,6 +30,7 @@
+     @EnvironmentObject var itemDetailState: ItemDetailState
+     @EnvironmentObject var autoParsingService: AutoParsingService
+     @Environment(\.openWindow) private var openWindow
++    @Environment(\.locale) private var locale
+ 
+     // UI State
+     @State private var sidebarSelection: SidebarSelection?
+@@ -71,20 +72,20 @@
+     }
+ 
+     var navigationTitle: String {
+-        guard let sidebarSelection else { return "Bookmarks" }
++        guard let sidebarSelection else { return Localization.string("Bookmarks", locale: locale) }
+         switch sidebarSelection {
+         case .category(let id):
+-            return dataStorage.category(for: id)?.name ?? "Bookmarks"
++            return dataStorage.category(for: id)?.displayName(locale: locale) ?? Localization.string("Bookmarks", locale: locale)
+         case .tag(let id):
+-            return dataStorage.tag(for: id)?.name ?? "Bookmarks"
++            return dataStorage.tag(for: id)?.name ?? Localization.string("Bookmarks", locale: locale)
+         case .smartCollection(let id):
+-            return dataStorage.smartCollections.first(where: { $0.id == id })?.name ?? "Smart Collection"
++            return dataStorage.smartCollections.first(where: { $0.id == id })?.name ?? Localization.string("Smart Collection", locale: locale)
+         case .recent:
+-            return "Recent"
++            return Localization.string("Recent", locale: locale)
+         case .unorganized:
+-            return "Unorganized"
++            return Localization.string("Unorganized", locale: locale)
+         case .trash:
+-            return "Trash"
++            return Localization.string("Trash", locale: locale)
+         }
+     }
+ 
+@@ -266,12 +267,12 @@
+                     Menu {
+                         Picker("Kind", selection: $selectedKind) {
+                             ForEach(ItemKind.allCases, id: \.self) { kind in
+-                                Label(kind.rawValue, systemImage: kind.icon)
++                                Label(LocalizedStringKey(kind.rawValue), systemImage: kind.icon)
+                                     .tag(kind)
+                             }
+                         }
+                     } label: {
+-                        Label(selectedKind.rawValue, systemImage: selectedKind.icon)
++                        Label(LocalizedStringKey(selectedKind.rawValue), systemImage: selectedKind.icon)
+                     }
+ 
+                     // Sort menu
+@@ -470,9 +471,13 @@
+             showingAddText = true
+         }
+         .onReceive(NotificationCenter.default.publisher(for: NSNotification.Name("ShowToast"))) { notification in
+-            let message = notification.userInfo?["message"] as? String ?? ""
+             let icon = notification.userInfo?["icon"] as? String ?? "checkmark.circle.fill"
+-            GlobalToastManager.shared.show(message: message, icon: icon)
++            if let message = notification.userInfo?["localizedMessage"] as? LocalizedMessage {
++                GlobalToastManager.shared.show(localizedMessage: message, icon: icon)
++            } else {
++                let message = notification.userInfo?["message"] as? String ?? ""
++                GlobalToastManager.shared.show(message: message, icon: icon)
++            }
+         }
+         .onReceive(NotificationCenter.default.publisher(for: .seahorseBookmarkRefreshed)) { _ in
+             GlobalToastManager.shared.show(
+@@ -516,14 +521,14 @@
+                 .font(.system(size: 64))
+                 .foregroundStyle(.secondary)
+ 
+-            Text(selectedKind == .note ? "No Notes" : "No Bookmarks")
++            Text(LocalizedStringKey(selectedKind == .note ? "No Notes" : "No Bookmarks"))
+                 .font(.title2)
+                 .fontWeight(.semibold)
+ 
+-            Text(searchText.isEmpty ?
++            Text(LocalizedStringKey(searchText.isEmpty ?
+                 (selectedKind == .note ? "Add your first note to get started" : "Add your first bookmark to get started") :
+                 (selectedKind == .note ? "No notes match your search" : "No bookmarks match your search")
+-            )
++            ))
+             .font(.body)
+             .foregroundStyle(.secondary)
+ 
+--- baseline/Seahorse/Models/Language.swift
++++ current/Seahorse/Models/Language.swift
+@@ -7,22 +7,15 @@
+ 
+ import Foundation
+ 
+-enum AppLanguage: String, CaseIterable, Identifiable {
++enum AppLanguage: String, CaseIterable, Identifiable, Sendable {
+     case english = "English"
+     case simplifiedChinese = "简体中文"
+     case traditionalChinese = "繁體中文"
+     case japanese = "日本語"
+     case korean = "한국어"
+-    case french = "Français"
+-    case german = "Deutsch"
+-    case spanish = "Español"
+-    case italian = "Italiano"
+-    case portuguese = "Português"
+-    case russian = "Русский"
+-    case arabic = "العربية"
+-    
++
+     var id: String { rawValue }
+-    
++
+     var code: String {
+         switch self {
+         case .english: return "en"
+@@ -30,14 +23,18 @@
+         case .traditionalChinese: return "zh-Hant"
+         case .japanese: return "ja"
+         case .korean: return "ko"
+-        case .french: return "fr"
+-        case .german: return "de"
+-        case .spanish: return "es"
+-        case .italian: return "it"
+-        case .portuguese: return "pt"
+-        case .russian: return "ru"
+-        case .arabic: return "ar"
+         }
++    }
++
++    static func matching(_ identifier: String) -> AppLanguage {
++        let code = identifier.replacingOccurrences(of: "_", with: "-").lowercased()
++        if code.hasPrefix("zh-hant") || code.hasPrefix("zh-tw") || code.hasPrefix("zh-hk") || code.hasPrefix("zh-mo") {
++            return .traditionalChinese
++        }
++        if code.hasPrefix("zh") { return .simplifiedChinese }
++        if code.hasPrefix("ja") { return .japanese }
++        if code.hasPrefix("ko") { return .korean }
++        return .english
+     }
+ }
+ 
+--- baseline/Seahorse/SeahorseApp.swift
++++ current/Seahorse/SeahorseApp.swift
+@@ -15,6 +15,7 @@
+ struct SeahorseApp: App {
+     // CRITICAL: Initialize StoragePathManager FIRST to establish security-scoped access
+     @StateObject private var storagePathManager = StoragePathManager.shared
++    @StateObject private var languageManager = LanguageManager.shared
+     @StateObject private var dataStorage = DataStorage.shared
+     @StateObject private var batchParsingService = BatchParsingService(dataStorage: DataStorage.shared)
+     @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
+@@ -56,6 +57,7 @@
+                 .environmentObject(itemDetailState)
+                 .environmentObject(autoParsingService)
+                 .environmentObject(imageGenerationService)
++                .environment(\.locale, languageManager.locale)
+                 .task {
+                     // Start monitoring copy events when app launches
+                     copyMonitor.startMonitoring()
+@@ -75,7 +77,7 @@
+ 
+             // Edit menu with import
+             CommandGroup(after: .pasteboard) {
+-                Button("Import Bookmarks...") {
++                Button(Localization.string("Import Bookmarks...")) {
+                     NotificationCenter.default.post(name: NSNotification.Name("ShowImportDialog"), object: nil)
+                 }
+                 .keyboardShortcut("i", modifiers: [.command, .shift])
+@@ -83,26 +85,32 @@
+         }
+ 
+         // Item Detail Window - Single window only
+-        Window("Item Detail", id: "item-detail") {
++        Window(Localization.string("Item Detail"), id: "item-detail") {
+             ItemDetailWindowView()
+                 .environmentObject(dataStorage)
+                 .environmentObject(itemDetailState)
+                 .environmentObject(imageGenerationService)
++                .background { LocalizedWindowTitle("Item Detail").frame(width: 0, height: 0) }
++                .environment(\.locale, languageManager.locale)
+         }
+         .defaultSize(width: 1600, height: 1000)
+         .defaultPosition(.center)
+ 
+-        Window("Image Generation", id: "image-generation") {
++        Window(Localization.string("Image Generation"), id: "image-generation") {
+             ImageGenerationPanelView(service: imageGenerationService)
+                 .environmentObject(dataStorage)
++                .background { LocalizedWindowTitle("Image Generation").frame(width: 0, height: 0) }
++                .environment(\.locale, languageManager.locale)
+         }
+         .defaultSize(width: 760, height: 680)
+         .defaultPosition(.center)
+ 
+-        Window("Agent", id: "agent-chat") {
++        Window(Localization.string("Agent"), id: "agent-chat") {
+             AgentPanelView()
+                 .environmentObject(dataStorage)
+                 .environmentObject(itemDetailState)
++                .background { LocalizedWindowTitle("Agent").frame(width: 0, height: 0) }
++                .environment(\.locale, languageManager.locale)
+         }
+         .defaultSize(width: 520, height: 720)
+         .defaultPosition(.center)
+@@ -111,6 +119,7 @@
+         Settings {
+             SettingsView()
+                 .environmentObject(dataStorage)
++                .environment(\.locale, languageManager.locale)
+         }
+     }
+ }
+@@ -200,6 +209,7 @@
+ 
+ @main
+ struct SeahorseApp: App {
++    @StateObject private var languageManager = LanguageManager.shared
+     @StateObject private var dataStorage = DataStorage.shared
+     @StateObject private var appearanceManager = AppearanceManager.shared
+     @StateObject private var autoParsingService = AutoParsingService(dataStorage: DataStorage.shared)
+@@ -215,6 +225,7 @@
+                 .environmentObject(dataStorage)
+                 .environmentObject(appearanceManager)
+                 .environmentObject(autoParsingService)
++                .environment(\.locale, languageManager.locale)
+         }
+     }
+ }
+--- baseline/Seahorse/Services/LanguageManager.swift
++++ current/Seahorse/Services/LanguageManager.swift
+@@ -1,72 +1,36 @@
+-//
+-//  LanguageManager.swift
+-//  Seahorse
+-//
+-//  Created by caishilin on 2025/11/14.
+-//
+-
+ import Foundation
+ import SwiftUI
+ 
+ @MainActor
+-class LanguageManager: ObservableObject {
++final class LanguageManager: ObservableObject {
+     static let shared = LanguageManager()
+-    
++
+     @Published var appLanguage: AppLanguage {
+         didSet {
+-            UserDefaults.standard.set(appLanguage.rawValue, forKey: "app_language")
+-            applyLanguage()
++            guard oldValue != appLanguage else { return }
++            persistSelection()
++            #if os(macOS)
++            MainMenuLocalization.shared.refresh()
++            DispatchQueue.main.async { MainMenuLocalization.shared.refresh() }
++            #endif
+         }
+     }
+-    
++
++    var locale: Locale { Locale(identifier: appLanguage.code) }
++
+     private init() {
+-        // Load from UserDefaults or use system default
+-        if let savedLanguage = UserDefaults.standard.string(forKey: "app_language"),
+-           let language = AppLanguage.allCases.first(where: { $0.rawValue == savedLanguage }) {
+-            self.appLanguage = language
+-        } else {
+-            // Default to English or match system language
+-            self.appLanguage = Self.detectSystemLanguage()
+-        }
++        let saved = UserDefaults.standard.string(forKey: "app_language")
++        appLanguage = saved.flatMap(AppLanguage.init(rawValue:))
++            ?? AppLanguage.matching(Locale.preferredLanguages.first ?? "en")
++        persistSelection()
++        #if os(macOS)
++        MainMenuLocalization.shared.start()
++        #endif
+     }
+-    
+-    private static func detectSystemLanguage() -> AppLanguage {
+-        let preferredLanguage = Locale.preferredLanguages.first ?? "en"
+-        
+-        if preferredLanguage.hasPrefix("zh-Hans") {
+-            return .simplifiedChinese
+-        } else if preferredLanguage.hasPrefix("zh-Hant") || preferredLanguage.hasPrefix("zh-HK") || preferredLanguage.hasPrefix("zh-TW") {
+-            return .traditionalChinese
+-        } else if preferredLanguage.hasPrefix("ja") {
+-            return .japanese
+-        } else if preferredLanguage.hasPrefix("ko") {
+-            return .korean
+-        } else if preferredLanguage.hasPrefix("fr") {
+-            return .french
+-        } else if preferredLanguage.hasPrefix("de") {
+-            return .german
+-        } else if preferredLanguage.hasPrefix("es") {
+-            return .spanish
+-        } else if preferredLanguage.hasPrefix("it") {
+-            return .italian
+-        } else if preferredLanguage.hasPrefix("pt") {
+-            return .portuguese
+-        } else if preferredLanguage.hasPrefix("ru") {
+-            return .russian
+-        } else if preferredLanguage.hasPrefix("ar") {
+-            return .arabic
+-        }
+-        
+-        return .english
+-    }
+-    
+-    private func applyLanguage() {
+-        // Set the app language override
++
++    private func persistSelection() {
++        UserDefaults.standard.set(appLanguage.rawValue, forKey: "app_language")
++        // 为下次启动保留系统框架的初始语言；本次切换由 locale 和原生控件更新即时完成。
+         UserDefaults.standard.set([appLanguage.code], forKey: "AppleLanguages")
+-        UserDefaults.standard.synchronize()
+-        
+-        print("🌍 App language changed to: \(appLanguage.rawValue)")
+-        print("  Note: Restart the app to fully apply the language change")
+     }
+ }
+-
+--- baseline/Seahorse/Services/AIManager.swift
++++ current/Seahorse/Services/AIManager.swift
+@@ -22,21 +22,21 @@
+     var errorDescription: String? {
+         switch self {
+         case .invalidURL(let url):
+-            return "Invalid API URL: '\(url)'. Must be a valid URL (e.g., https://api.openai.com/v1)"
++            return Localization.format("Invalid API URL: '%@'. Must be a valid URL (e.g., https://api.openai.com/v1)", url)
+         case .invalidResponse:
+-            return "Invalid response from API"
++            return Localization.string("Invalid response from API")
+         case .missingAPIKey:
+-            return "API key is not configured. Please set it in Settings > AI"
++            return Localization.string("API key is not configured. Please set it in Settings > AI")
+         case .missingProvider:
+-            return "Add or select a provider in Settings > AI."
++            return Localization.string("Add or select a provider in Settings > AI.")
+         case .missingBaseURL:
+-            return "Base URL is not configured"
++            return Localization.string("Base URL is not configured")
+         case .networkError(let error):
+-            return "Network error: \(error.localizedDescription)"
++            return Localization.format("Network error: %@", error.localizedDescription)
+         case .apiError(let message):
+-            return "API error: \(message)"
++            return Localization.format("API error: %@", message)
+         case .webFetchError(let message):
+-            return "Failed to fetch web content: \(message)"
++            return Localization.format("Failed to fetch web content: %@", message)
+         }
+     }
+ }
+--- baseline/Seahorse/Services/StatusBarManager.swift
++++ current/Seahorse/Services/StatusBarManager.swift
+@@ -150,18 +150,18 @@
+         let menu = NSMenu()
+         
+         // Quick Actions
+-        menu.addItem(withTitle: "Add Bookmark", action: #selector(addBookmark), keyEquivalent: "b").target = self
+-        menu.addItem(withTitle: "Add Image", action: #selector(addImage), keyEquivalent: "i").target = self
+-        menu.addItem(withTitle: "Add Note", action: #selector(addNote), keyEquivalent: "n").target = self
++        menu.addItem(withTitle: Localization.string("Add Bookmark"), action: #selector(addBookmark), keyEquivalent: "b").target = self
++        menu.addItem(withTitle: Localization.string("Add Image"), action: #selector(addImage), keyEquivalent: "i").target = self
++        menu.addItem(withTitle: Localization.string("Add Note"), action: #selector(addNote), keyEquivalent: "n").target = self
+         
+         menu.addItem(NSMenuItem.separator())
+         
+         // Services
+-        let parsingTitle = batchParsingService.isRunning ? "Pause Parsing" : "Start Parsing"
++        let parsingTitle = Localization.string(batchParsingService.isRunning ? "Pause Parsing" : "Start Parsing")
+         menu.addItem(withTitle: parsingTitle, action: #selector(toggleParsing), keyEquivalent: "").target = self
+         
+         if batchParsingService.isRunning {
+-            let statsItem = NSMenuItem(title: "Parsing: \(batchParsingService.completedCount)/\(batchParsingService.totalCount)", action: nil, keyEquivalent: "")
++            let statsItem = NSMenuItem(title: Localization.format("Parsing: %lld/%lld", batchParsingService.completedCount, batchParsingService.totalCount), action: nil, keyEquivalent: "")
+             statsItem.isEnabled = false
+             menu.addItem(statsItem)
+         }
+@@ -169,10 +169,10 @@
+         menu.addItem(NSMenuItem.separator())
+         
+         // App Controls
+-        menu.addItem(withTitle: "Open Seahorse", action: #selector(openApp), keyEquivalent: "o").target = self
+-        menu.addItem(withTitle: "Settings...", action: #selector(openSettings), keyEquivalent: ",").target = self
++        menu.addItem(withTitle: Localization.string("Open Seahorse"), action: #selector(openApp), keyEquivalent: "o").target = self
++        menu.addItem(withTitle: Localization.string("Settings..."), action: #selector(openSettings), keyEquivalent: ",").target = self
+         menu.addItem(NSMenuItem.separator())
+-        menu.addItem(withTitle: "Quit", action: #selector(quitApp), keyEquivalent: "q").target = self
++        menu.addItem(withTitle: Localization.string("Quit"), action: #selector(quitApp), keyEquivalent: "q").target = self
+         
+         statusItem.menu = menu
+         statusItem.button?.performClick(nil)
+--- baseline/Seahorse/Services/StoragePathManager.swift
++++ current/Seahorse/Services/StoragePathManager.swift
+@@ -98,8 +98,8 @@
+         openPanel.canChooseDirectories = true
+         openPanel.canCreateDirectories = true
+         openPanel.allowsMultipleSelection = false
+-        openPanel.title = "Choose Storage Location"
+-        openPanel.message = "Select a folder to store your bookmarks and settings"
++        openPanel.title = Localization.string("Choose Storage Location")
++        openPanel.message = Localization.string("Select a folder to store your bookmarks and settings")
+         
+         openPanel.begin { response in
+             guard response == .OK, let url = openPanel.urls.first else {
+@@ -161,7 +161,7 @@
+             } catch {
+                 Log.error("❌ Migration failed: \(error)", category: .storage)
+                 DispatchQueue.main.async {
+-                    self.showErrorAlert(message: "Failed to create new storage directory: \(error.localizedDescription)")
++                    self.showErrorAlert(message: Localization.format("Failed to create new storage directory: %@", error.localizedDescription))
+                 }
+                 completion(false)
+             }
+@@ -228,34 +228,34 @@
+     
+     private func showRestartAlert(migrationResult: MigrationResult?) {
+         let alert = NSAlert()
+-        alert.messageText = "Restart Required"
+-        
+-        var infoText = "The storage location has been changed."
++        alert.messageText = Localization.string("Restart Required")
++        
++        var infoText = Localization.string("The storage location has been changed.")
+         
+         if let result = migrationResult {
+             if result.migratedFiles > 0 {
+-                infoText += "\n\n✅ Successfully migrated \(result.migratedFiles) data file(s) to the new location."
++                infoText += "\n\n" + Localization.format("✅ Successfully migrated %lld data file(s) to the new location.", result.migratedFiles)
+             }
+             
+             if result.skippedFiles > 0 {
+-                infoText += "\n\n⚠️ Skipped \(result.skippedFiles) file(s) (not found or already exists in new location)."
++                infoText += "\n\n" + Localization.format("⚠️ Skipped %lld file(s) (not found or already exists in new location).", result.skippedFiles)
+             }
+             
+             if !result.errors.isEmpty {
+-                infoText += "\n\n❌ Errors:\n" + result.errors.joined(separator: "\n")
++                infoText += "\n\n" + Localization.string("❌ Errors:") + "\n" + result.errors.joined(separator: "\n")
+             }
+             
+             if !result.hasData {
+-                infoText += "\n\nℹ️ No existing data found to migrate."
+-            }
+-        }
+-        
+-        infoText += "\n\nPlease restart Seahorse for the changes to take effect."
++                infoText += "\n\n" + Localization.string("ℹ️ No existing data found to migrate.")
++            }
++        }
++        
++        infoText += "\n\n" + Localization.string("Please restart Seahorse for the changes to take effect.")
+         
+         alert.informativeText = infoText
+         alert.alertStyle = .informational
+-        alert.addButton(withTitle: "Quit Now")
+-        alert.addButton(withTitle: "Later")
++        alert.addButton(withTitle: Localization.string("Quit Now"))
++        alert.addButton(withTitle: Localization.string("Later"))
+         
+         let response = alert.runModal()
+         if response == .alertFirstButtonReturn {
+@@ -265,10 +265,10 @@
+     
+     private func showErrorAlert(message: String) {
+         let alert = NSAlert()
+-        alert.messageText = "Storage Location Error"
++        alert.messageText = Localization.string("Storage Location Error")
+         alert.informativeText = message
+         alert.alertStyle = .critical
+-        alert.addButton(withTitle: "OK")
++        alert.addButton(withTitle: Localization.string("OK"))
+         alert.runModal()
+     }
+ }
+--- baseline/Seahorse/Services/ExportImportManager.swift
++++ current/Seahorse/Services/ExportImportManager.swift
+@@ -9,6 +9,16 @@
+ import Foundation
+ import AppKit
+ 
++
++private struct SmartCollectionImportConflictError: LocalizedError, CustomNSError {
++    let name: String
++    static var errorDomain: String { "Seahorse" }
++    var errorCode: Int { 2 }
++    var errorDescription: String? {
++        Localization.format("A smart collection named ‘%@’ already exists. Rename it before importing.", name)
++    }
++    var errorUserInfo: [String: Any] { [NSLocalizedDescriptionKey: errorDescription ?? ""] }
++}
+ 
+ @MainActor
+ class ExportImportManager: ObservableObject {
+@@ -18,7 +28,7 @@
+     @Published var isImporting = false
+     @Published var isBackingUp = false
+     @Published var isSyncingBookmarkIndex = false
+-    @Published var lastError: String?
++    @Published var lastError: LocalizedMessage?
+ 
+     private init() {}
+ 
+@@ -139,7 +149,7 @@
+                 print("❌ Backup failed: \(error)")
+                 await MainActor.run {
+                     self.isBackingUp = false
+-                    self.lastError = "Backup failed: \(error.localizedDescription)"
++                    self.lastError = LocalizedMessage(error, prefix: "Backup failed: %@")
+                     completion(false, nil)
+                 }
+             }
+@@ -174,12 +184,12 @@
+             } catch {
+                 await MainActor.run {
+                     self.isSyncingBookmarkIndex = false
+-                    self.lastError = "Bookmark page sync failed: \(error.localizedDescription)"
++                    self.lastError = LocalizedMessage(error, prefix: "Bookmark page sync failed: %@")
+                     NotificationCenter.default.post(
+                         name: NSNotification.Name("ShowToast"),
+                         object: nil,
+                         userInfo: [
+-                            "message": self.lastError ?? "Bookmark page sync failed",
++                            "localizedMessage": self.lastError ?? "Bookmark page sync failed",
+                             "icon": "xmark.circle.fill"
+                         ]
+                     )
+@@ -204,7 +214,7 @@
+             } catch {
+                 await MainActor.run {
+                     self.isImporting = false
+-                    self.lastError = "Restore failed: \(error.localizedDescription)"
++                    self.lastError = LocalizedMessage(error, prefix: "Restore failed: %@")
+                     completion(false)
+                 }
+             }
+@@ -218,9 +228,9 @@
+         openPanel.canChooseDirectories = true
+         openPanel.canCreateDirectories = true
+         openPanel.allowsMultipleSelection = false
+-        openPanel.title = "Export Seahorse Data"
+-        openPanel.message = "Choose a folder to export your complete data (including images)"
+-        openPanel.prompt = "Export Here"
++        openPanel.title = Localization.string("Export Seahorse Data")
++        openPanel.message = Localization.string("Choose a folder to export your complete data (including images)")
++        openPanel.prompt = Localization.string("Export Here")
+         
+         openPanel.begin { response in
+             guard response == .OK, let url = openPanel.urls.first else { return }
+@@ -257,7 +267,7 @@
+                     print("❌ Export failed: \(error)")
+                     await MainActor.run {
+                         self.isExporting = false
+-                        self.lastError = "Export failed: \(error.localizedDescription)"
++                        self.lastError = LocalizedMessage(error, prefix: "Export failed: %@")
+                     }
+                 }
+             }
+@@ -270,9 +280,9 @@
+         openPanel.canChooseFiles = true
+         openPanel.canChooseDirectories = true
+         openPanel.allowsMultipleSelection = false
+-        openPanel.title = "Import Seahorse Data"
+-        openPanel.message = "Choose a Seahorse export folder or JSON file"
+-        openPanel.prompt = "Import"
++        openPanel.title = Localization.string("Import Seahorse Data")
++        openPanel.message = Localization.string("Choose a Seahorse export folder or JSON file")
++        openPanel.prompt = Localization.string("Import")
+         
+         openPanel.begin { response in
+             guard response == .OK, let url = openPanel.urls.first else { return }
+@@ -305,7 +315,7 @@
+                 } catch {
+                     await MainActor.run {
+                         self.isImporting = false
+-                        self.lastError = "Import failed: \(error.localizedDescription)"
++                        self.lastError = LocalizedMessage(error, prefix: "Import failed: %@")
+                     }
+                 }
+             }
+@@ -361,13 +371,7 @@
+                     && $0.name.localizedCaseInsensitiveCompare(imported.name) == .orderedSame
+             }
+         }) {
+-            throw NSError(
+-                domain: "Seahorse",
+-                code: 2,
+-                userInfo: [
+-                    NSLocalizedDescriptionKey: "A smart collection named ‘\(conflict.name)’ already exists. Rename it before importing."
+-                ]
+-            )
++            throw SmartCollectionImportConflictError(name: conflict.name)
+         }
+         var smartCollectionIDs = Set(dataStorage.smartCollections.map(\.id))
+         var smartCollectionNames = Set(dataStorage.smartCollections.map { $0.name.lowercased() })
+--- baseline/Seahorse/Services/GlobalToastManager.swift
++++ current/Seahorse/Services/GlobalToastManager.swift
+@@ -13,13 +13,17 @@
+     static let shared = GlobalToastManager()
+ 
+     @Published var isPresented = false
+-    @Published var message = ""
++    @Published var message: LocalizedMessage = ""
+     @Published var icon = "checkmark.circle.fill"
+ 
+     private init() {}
+ 
+     func show(message: String, icon: String = "checkmark.circle.fill") {
+-        self.message = message
++        show(localizedMessage: LocalizedMessage(stringLiteral: message), icon: icon)
++    }
++
++    func show(localizedMessage: LocalizedMessage, icon: String = "checkmark.circle.fill") {
++        self.message = localizedMessage
+         self.icon = icon
+         self.isPresented = true
+     }
+--- baseline/Seahorse/Services/NotificationService.swift
++++ current/Seahorse/Services/NotificationService.swift
+@@ -51,8 +51,8 @@
+     
+     func showItemSavedNotification(itemType: String, title: String) {
+         showNotification(
+-            title: "Item Saved",
+-            body: "\(itemType): \(title)",
++            title: Localization.string("Item Saved"),
++            body: Localization.format("%@: %@", Localization.string(itemType), title),
+             categoryIdentifier: "ITEM_SAVED"
+         )
+     }
+@@ -143,16 +143,16 @@
+ 
+     func showBookmarkAlreadyCollectedNotification(for item: AnyCollectionItem) {
+         showNotification(
+-            title: "Bookmark Already Collected",
+-            body: "\(getItemTitle(for: item)) is already in your collection.",
++            title: Localization.string("Bookmark Already Collected"),
++            body: Localization.format("%@ is already in your collection.", getItemTitle(for: item)),
+             categoryIdentifier: "BOOKMARK_ALREADY_COLLECTED"
+         )
+     }
+ 
+     func showBookmarkRefreshedNotification(for item: AnyCollectionItem) {
+         showNotification(
+-            title: "Bookmark Collected Again",
+-            body: "Moved \(getItemTitle(for: item)) to the top by updating its added time.",
++            title: Localization.string("Bookmark Collected Again"),
++            body: Localization.format("Moved %@ to the top by updating its added time.", getItemTitle(for: item)),
+             categoryIdentifier: "BOOKMARK_REFRESHED"
+         )
+     }
+--- baseline/Seahorse/Utilities/LocalizationHelper.swift
++++ current/Seahorse/Utilities/LocalizationHelper.swift
+@@ -1,70 +1,67 @@
+-//
+-//  LocalizationHelper.swift
+-//  Seahorse
+-//
+-//  Created by caishilin on 2025/11/14.
+-//
++import SwiftUI
+ 
+-import Foundation
+-
+-/// Helper for accessing localized strings
+-struct L10n {
+-    // MARK: - Common
+-    static let add = NSLocalizedString("Add", comment: "Add button")
+-    static let cancel = NSLocalizedString("Cancel", comment: "Cancel button")
+-    static let delete = NSLocalizedString("Delete", comment: "Delete button")
+-    static let edit = NSLocalizedString("Edit", comment: "Edit button")
+-    static let ok = NSLocalizedString("OK", comment: "OK button")
+-    static let save = NSLocalizedString("Save Changes", comment: "Save changes button")
+-    static let reset = NSLocalizedString("Reset", comment: "Reset button")
+-    static let export = NSLocalizedString("Export", comment: "Export button")
+-    static let `import` = NSLocalizedString("Import", comment: "Import button")
+-    
+-    // MARK: - Bookmark
+-    static let addBookmark = NSLocalizedString("Add Bookmark", comment: "Add bookmark title")
+-    static let allBookmarks = NSLocalizedString("All Bookmarks", comment: "All bookmarks category")
+-    static let favorites = NSLocalizedString("Favorites", comment: "Favorites category")
+-    static let aiParsed = NSLocalizedString("AI Parsed", comment: "AI parsed badge")
+-    
+-    // MARK: - Tabs
+-    static let basic = NSLocalizedString("Basic", comment: "Basic settings tab")
+-    static let category = NSLocalizedString("Category", comment: "Category tab")
+-    static let tag = NSLocalizedString("Tag", comment: "Tag tab")
+-    static let tags = NSLocalizedString("Tags", comment: "Tags section")
+-    
+-    // MARK: - Settings
+-    static let appLanguage = NSLocalizedString("App Language", comment: "App language setting")
+-    static let appLanguageHint = NSLocalizedString("App language will take effect after restart", comment: "App language hint")
+-    static let aiParsingLanguage = NSLocalizedString("AI Parsing Language", comment: "AI parsing language setting")
+-    static let aiParsingLanguageHint = NSLocalizedString("AI will generate summaries and suggestions in this language", comment: "AI parsing language hint")
+-    static let primaryColor = NSLocalizedString("Primary Color", comment: "Primary color setting")
+-    static let appearance = NSLocalizedString("Appearance", comment: "Appearance setting")
+-    static let cardStyle = NSLocalizedString("Card Style", comment: "Card style setting")
+-    static let startup = NSLocalizedString("Startup", comment: "Startup settings section title")
+-    static let launchAtLogin = NSLocalizedString("Launch at Login", comment: "Startup launch at login toggle")
+-    static let launchAtLoginHint = NSLocalizedString("Automatically start Seahorse when you log in to macOS", comment: "Startup launch at login hint")
+-    static let preferenceFolder = NSLocalizedString("Data Folder", comment: "Data folder setting")
+-    static let changeDots = NSLocalizedString("Change...", comment: "Change button with dots")
+-    static let resetToDefaultLocation = NSLocalizedString("Reset to default location", comment: "Reset to default location tooltip")
+-    static let storeBookmarksHint = NSLocalizedString("Store all data (bookmarks, images, settings) in this location", comment: "Store data hint")
+-    static let dataManagement = NSLocalizedString("Data Management", comment: "Data management section")
+-    static let exportHint = NSLocalizedString("Export creates a folder with the same structure as Preference Folder. You can use this for migration or backup.", comment: "Export hint")
+-    
+-    // MARK: - Preview
+-    static let title = NSLocalizedString("Title", comment: "Title label")
+-    static let url = NSLocalizedString("URL", comment: "URL label")
+-    static let summary = NSLocalizedString("Summary", comment: "Summary label")
+-    static let added = NSLocalizedString("Added", comment: "Added date label")
+-    static let openInBrowser = NSLocalizedString("Open in Browser", comment: "Open in browser button")
+-    static let copyURL = NSLocalizedString("Copy URL", comment: "Copy URL button")
+-    static let openURL = NSLocalizedString("Open URL", comment: "Open URL menu item")
+-    
+-    // MARK: - Alerts
+-    static let restartRequired = NSLocalizedString("Restart Required", comment: "Restart required alert title")
+-    static let restartMessage = NSLocalizedString("The app language change will take effect after you restart Seahorse.", comment: "Restart required message")
+-    
+-    // MARK: - Diagnostic
+-    static let checkBrokenBookmarks = NSLocalizedString("Check for Broken Bookmarks", comment: "Check for broken bookmarks tooltip")
+-    static let viewDiagnosticProgress = NSLocalizedString("View Diagnostic Progress", comment: "View diagnostic progress tooltip")
++/// 保留本地化键，由各视图的 locale 环境即时解析，不缓存翻译后的字符串。
++@MainActor
++enum L10n {
++    static let add: LocalizedStringKey = "Add"
++    static let cancel: LocalizedStringKey = "Cancel"
++    static let delete: LocalizedStringKey = "Delete"
++    static let edit: LocalizedStringKey = "Edit"
++    static let ok: LocalizedStringKey = "OK"
++    static let save: LocalizedStringKey = "Save Changes"
++    static let reset: LocalizedStringKey = "Reset"
++    static let export: LocalizedStringKey = "Export"
++    static let `import`: LocalizedStringKey = "Import"
++    static let addBookmark: LocalizedStringKey = "Add Bookmark"
++    static let allBookmarks: LocalizedStringKey = "All Bookmarks"
++    static let favorites: LocalizedStringKey = "Favorites"
++    static let aiParsed: LocalizedStringKey = "AI Parsed"
++    static let basic: LocalizedStringKey = "Basic"
++    static let category: LocalizedStringKey = "Category"
++    static let tag: LocalizedStringKey = "Tag"
++    static let tags: LocalizedStringKey = "Tags"
++    static let appLanguage: LocalizedStringKey = "App Language"
++    static let appLanguageHint: LocalizedStringKey = "Language changes apply immediately to all windows."
++    static let aiParsingLanguage: LocalizedStringKey = "AI Parsing Language"
++    static let aiParsingLanguageHint: LocalizedStringKey = "AI will generate summaries and suggestions in this language"
++    static let primaryColor: LocalizedStringKey = "Primary Color"
++    static let appearance: LocalizedStringKey = "Appearance"
++    static let cardStyle: LocalizedStringKey = "Card Style"
++    static let startup: LocalizedStringKey = "Startup"
++    static let launchAtLogin: LocalizedStringKey = "Launch at Login"
++    static let launchAtLoginHint: LocalizedStringKey = "Automatically start Seahorse when you log in to macOS"
++    static let preferenceFolder: LocalizedStringKey = "Data Folder"
++    static let changeDots: LocalizedStringKey = "Change..."
++    static let resetToDefaultLocation: LocalizedStringKey = "Reset to default location"
++    static let storeBookmarksHint: LocalizedStringKey = "Store all data (bookmarks, images, settings) in this location"
++    static let dataManagement: LocalizedStringKey = "Data Management"
++    static let exportHint: LocalizedStringKey = "Export creates a folder with the same structure as Preference Folder. You can use this for migration or backup."
++    static let title: LocalizedStringKey = "Title"
++    static let url: LocalizedStringKey = "URL"
++    static let summary: LocalizedStringKey = "Summary"
++    static let added: LocalizedStringKey = "Added"
++    static let openInBrowser: LocalizedStringKey = "Open in Browser"
++    static let copyURL: LocalizedStringKey = "Copy URL"
++    static let openURL: LocalizedStringKey = "Open URL"
++    static let checkBrokenBookmarks: LocalizedStringKey = "Check for Broken Bookmarks"
++    static let viewDiagnosticProgress: LocalizedStringKey = "View Diagnostic Progress"
+ }
+ 
++extension Category {
++    private var localizationKey: String? {
++        switch name {
++        case "All Bookmarks", "Favorites": name
++        case "None": "Unclassified"
++        default: nil
++        }
++    }
++
++    var displayTitle: Text {
++        if let localizationKey { return Text(LocalizedStringKey(localizationKey)) }
++        return Text(verbatim: name)
++    }
++
++    func displayName(locale: Locale) -> String {
++        localizationKey.map { Localization.string($0, locale: locale) } ?? name
++    }
++}
+--- baseline/Seahorse/Utilities/Localization.swift
++++ current/Seahorse/Utilities/Localization.swift
+@@ -0,0 +1,39 @@
++import Foundation
++
++/// 为 AppKit 和服务提示按当前应用语言查找文案；SwiftUI 固定文案直接使用本地化键。
++enum Localization {
++    private static let bundles: [AppLanguage: Bundle] = Dictionary(uniqueKeysWithValues:
++        AppLanguage.allCases.compactMap { language in
++            guard let path = Bundle.main.path(forResource: language.code, ofType: "lproj"),
++                  let bundle = Bundle(path: path) else { return nil }
++            return (language, bundle)
++        }
++    )
++
++    static var language: AppLanguage {
++        if let saved = UserDefaults.standard.string(forKey: "app_language"),
++           let language = AppLanguage(rawValue: saved) {
++            return language
++        }
++        return AppLanguage.matching(Locale.preferredLanguages.first ?? "en")
++    }
++
++    static func string(_ key: String, locale: Locale? = nil) -> String {
++        let selected = locale.map { AppLanguage.matching($0.identifier) } ?? language
++        guard let bundle = bundles[selected] ?? bundles[.english] else { return key }
++        return bundle.localizedString(forKey: key, value: key, table: "Localizable")
++    }
++
++    static func value(_ value: String.LocalizationValue, locale: Locale? = nil) -> String {
++        let selected = locale.map { AppLanguage.matching($0.identifier) } ?? language
++        return String(
++            localized: value,
++            bundle: bundles[selected] ?? bundles[.english] ?? .main,
++            locale: locale ?? Locale(identifier: selected.code)
++        )
++    }
++
++    static func format(_ key: String, _ arguments: CVarArg...) -> String {
++        String(format: string(key), locale: Locale(identifier: language.code), arguments: arguments)
++    }
++}
+--- baseline/Seahorse/Utilities/LocalizedMessage.swift
++++ current/Seahorse/Utilities/LocalizedMessage.swift
+@@ -0,0 +1,55 @@
++import Foundation
++import SwiftUI
++
++/// 保存文案的原始模板或错误对象，在显示时解析当前语言。
++struct LocalizedMessage: LocalizedError, ExpressibleByStringLiteral, ExpressibleByStringInterpolation {
++    typealias StringInterpolation = String.LocalizationValue.StringInterpolation
++
++    private enum Content: Sendable {
++        case text(String.LocalizationValue)
++        case error(any Error, prefix: String?)
++    }
++
++    private let content: Content
++    let isEmpty: Bool
++
++    init(stringLiteral value: String) {
++        content = .text(String.LocalizationValue(stringLiteral: value))
++        isEmpty = value.isEmpty
++    }
++
++    init(stringInterpolation: StringInterpolation) {
++        content = .text(String.LocalizationValue(stringInterpolation: stringInterpolation))
++        isEmpty = false
++    }
++
++    init(_ error: any Error, prefix: String? = nil) {
++        content = .error(error, prefix: prefix)
++        isEmpty = false
++    }
++
++    func string(locale: Locale? = nil) -> String {
++        switch content {
++        case .text(let value):
++            return Localization.value(value, locale: locale)
++        case .error(let error, let prefix):
++            let detail = (error as? LocalizedMessage)?.string(locale: locale)
++                ?? Localization.string(error.localizedDescription, locale: locale)
++            guard let prefix else { return detail }
++            return String(format: Localization.string(prefix, locale: locale), detail)
++        }
++    }
++
++    var errorDescription: String? { string() }
++}
++
++struct LocalizedMessageText: View {
++    @Environment(\.locale) private var locale
++    let message: LocalizedMessage
++
++    init(_ message: LocalizedMessage) { self.message = message }
++
++    var body: some View {
++        Text(verbatim: message.string(locale: locale))
++    }
++}
+--- baseline/Seahorse/Utilities/MainMenuLocalization.swift
++++ current/Seahorse/Utilities/MainMenuLocalization.swift
+@@ -0,0 +1,123 @@
++#if os(macOS)
++import AppKit
++import Combine
++
++/// 更新原生菜单文案，保留菜单对象、action、启用状态与用户数据标题。
++@MainActor
++final class MainMenuLocalization {
++    static let shared = MainMenuLocalization()
++
++    private var observers = Set<AnyCancellable>()
++    private var isRefreshing = false
++    private let actionKeys = [
++        "hideOtherApplications:": "Hide Others", "unhideAllApplications:": "Show All",
++        "performClose:": "Close", "performMiniaturize:": "Minimize", "performZoom:": "Zoom",
++        "arrangeInFront:": "Bring All to Front", "cut:": "Cut", "copy:": "Copy", "paste:": "Paste",
++        "delete:": "Delete", "selectAll:": "Select All", "orderFrontCharacterPalette:": "Emoji & Symbols"
++    ]
++    private let standardTextActions: Set<String> = [
++        "checkSpelling:", "showGuessPanel:", "toggleContinuousSpellChecking:", "toggleGrammarChecking:",
++        "toggleAutomaticSpellingCorrection:", "toggleSmartInsertDelete:", "toggleAutomaticQuoteSubstitution:",
++        "toggleAutomaticDashSubstitution:", "toggleAutomaticLinkDetection:", "toggleAutomaticDataDetection:",
++        "toggleAutomaticTextReplacement:", "orderFrontSubstitutionsPanel:", "uppercaseWord:", "lowercaseWord:",
++        "capitalizeWord:", "startSpeaking:", "stopSpeaking:", "showPreviousTab:", "showNextTab:",
++        "moveTabToNewWindow:", "mergeAllWindows:", "toggleTabBar:", "toggleTabOverview:"
++    ]
++    private let menuKeys = [
++        "File", "Edit", "View", "Window", "Help", "Format", "Text", "Font", "Services",
++        "Spelling and Grammar", "Substitutions", "Transformations", "Speech",
++        "Settings…", "Settings...", "Check Spelling While Typing", "Check Grammar With Spelling",
++        "Correct Spelling Automatically", "Show Spelling and Grammar", "Check Document Now",
++        "Smart Copy/Paste", "Smart Quotes", "Smart Dashes", "Smart Links", "Data Detectors",
++        "Text Replacement", "Show Substitutions", "Make Upper Case", "Make Lower Case", "Capitalize",
++        "Start Speaking", "Stop Speaking", "Show All Tabs", "Show Tab Bar", "Hide Tab Bar",
++        "Move Tab to New Window", "Merge All Windows", "Select Previous Tab", "Select Next Tab"
++    ]
++    private lazy var keysByTitle: [String: String] = {
++        var result: [String: String] = [:]
++        for key in menuKeys {
++            result[key] = key
++            for language in AppLanguage.allCases {
++                let title = Localization.string(key, locale: Locale(identifier: language.code))
++                if result[title] == nil { result[title] = key }
++            }
++        }
++        return result
++    }()
++
++    private init() {}
++
++    func start() {
++        guard observers.isEmpty else { return }
++        let names = [NSMenu.didBeginTrackingNotification, NSMenu.didChangeItemNotification,
++                     NSMenu.didAddItemNotification, NSApplication.didBecomeActiveNotification]
++        Publishers.MergeMany(names.map { NotificationCenter.default.publisher(for: $0) })
++            .sink { [weak self] notification in
++                if let menu = notification.object as? NSMenu { self?.refresh(menu: menu) }
++                else { self?.refresh() }
++            }
++            .store(in: &observers)
++        DispatchQueue.main.async { self.refresh() }
++    }
++
++    func refresh(menu: NSMenu? = nil) {
++        guard !isRefreshing, let menu = menu ?? NSApp?.mainMenu else { return }
++        var root = menu
++        while let parent = root.supermenu { root = parent }
++        guard root === NSApp.mainMenu else { return }
++        isRefreshing = true
++        defer { isRefreshing = false }
++        translate(menu)
++    }
++
++    private func translate(_ menu: NSMenu) {
++        let appName = Bundle.main.object(forInfoDictionaryKey: "CFBundleName") as? String ?? "Seahorse"
++        for item in menu.items where !item.isSeparatorItem {
++            if let title = title(for: item, appName: appName) {
++                if item.title != title { item.title = title }
++                // SwiftUI 的标准菜单可能缓存 AXTitle，单独设置标题还不足以更新辅助功能名称。
++                _ = item.accessibilitySetOverrideValue(title, forAttribute: .title)
++                if item.accessibilityTitle() != title { item.setAccessibilityTitle(title) }
++                if item.accessibilityLabel() != title { item.setAccessibilityLabel(title) }
++            }
++            if let submenu = item.submenu {
++                if submenu.title != item.title { submenu.title = item.title }
++                translate(submenu)
++            }
++        }
++    }
++
++    private func title(for item: NSMenuItem, appName: String) -> String? {
++        let action = item.action.map(NSStringFromSelector) ?? ""
++        if let key = actionKeys[action] { return Localization.string(key) }
++        switch action {
++        case "terminate:": return Localization.format("Quit %@", appName)
++        case "hide:": return Localization.format("Hide %@", appName)
++        case "orderFrontStandardAboutPanel:": return Localization.format("About %@", appName)
++        case "showHelp:": return Localization.format("%@ Help", appName)
++        case "toggleFullScreen:":
++            return Localization.string(NSApp.keyWindow?.styleMask.contains(.fullScreen) == true ? "Exit Full Screen" : "Enter Full Screen")
++        case "undo:", "redo:":
++            let manager = NSApp.keyWindow?.firstResponder?.undoManager
++            let name = action == "undo:" ? manager?.undoActionName : manager?.redoActionName
++            let key = action == "undo:" ? "Undo" : "Redo"
++            return name.flatMap { $0.isEmpty ? nil : Localization.format(key + " %@", Localization.string($0)) }
++                ?? Localization.string(key)
++        default:
++            if item.keyEquivalent == ",", item.keyEquivalentModifierMask.contains(.command) {
++                return Localization.string("Settings…")
++            }
++            let isStandardSubmenu = item.submenu.map { submenu in
++                item.menu === NSApp.mainMenu || submenu === NSApp.servicesMenu || submenu.items.contains { child in
++                    let childAction = child.action.map(NSStringFromSelector) ?? ""
++                    return standardTextActions.contains(childAction) || actionKeys[childAction] != nil
++                }
++            } ?? false
++            if isStandardSubmenu || standardTextActions.contains(action), let key = keysByTitle[item.title] {
++                return Localization.string(key)
++            }
++            return nil
++        }
++    }
++}
++#endif
+--- baseline/Seahorse/Utilities/LocalizedWindowTitle.swift
++++ current/Seahorse/Utilities/LocalizedWindowTitle.swift
+@@ -0,0 +1,30 @@
++#if os(macOS)
++import AppKit
++import SwiftUI
++
++/// 为已打开的辅助窗口同步标题，保留窗口和内容视图的身份。
++struct LocalizedWindowTitle: NSViewRepresentable {
++    @Environment(\.locale) private var locale
++    let key: String
++
++    init(_ key: String) { self.key = key }
++
++    func makeNSView(context: Context) -> TitleView {
++        TitleView(frame: .zero)
++    }
++
++    func updateNSView(_ view: TitleView, context: Context) {
++        view.title = Localization.string(key, locale: locale)
++        view.window?.title = view.title
++    }
++
++    final class TitleView: NSView {
++        var title = ""
++
++        override func viewDidMoveToWindow() {
++            super.viewDidMoveToWindow()
++            if !title.isEmpty { window?.title = title }
++        }
++    }
++}
++#endif
+--- baseline/Seahorse/Views/AgentPanelView.swift
++++ current/Seahorse/Views/AgentPanelView.swift
+@@ -13,12 +13,17 @@
+     let role: Role
+     let text: String
+     let results: [Bookmark]
++    var error: (any Error)? = nil
++
++    static func == (lhs: Self, rhs: Self) -> Bool { lhs.id == rhs.id }
++    func hash(into hasher: inout Hasher) { hasher.combine(id) }
+ }
+ 
+ struct AgentPanelView: View {
+     @EnvironmentObject var dataStorage: DataStorage
+     @EnvironmentObject var itemDetailState: ItemDetailState
+     @Environment(\.openWindow) private var openWindow
++    @Environment(\.locale) private var locale
+     @ObservedObject private var settings = AISettings.shared
+     @State private var isInputFocused = false
+ 
+@@ -92,14 +97,14 @@
+ 
+     private func suggestion(_ text: String, icon: String) -> some View {
+         Button {
+-            inputText = text
++            inputText = Localization.string(text)
+             isInputFocused = true
+         } label: {
+             HStack(spacing: 10) {
+                 Image(systemName: icon)
+                     .frame(width: 18)
+                     .foregroundStyle(.secondary)
+-                Text(text)
++                Text(LocalizedStringKey(text))
+                     .font(.callout)
+                     .multilineTextAlignment(.leading)
+                 Spacer(minLength: 0)
+@@ -211,7 +216,9 @@
+     }
+ 
+     private var providerDescription: String {
+-        guard let provider = settings.selectedAgentProvider else { return "Select a provider in Settings" }
++        guard let provider = settings.selectedAgentProvider else {
++            return Localization.string("Select a provider in Settings", locale: locale)
++        }
+         return "\(provider.name) · \(provider.model)"
+     }
+ 
+@@ -243,7 +250,7 @@
+                 let results = response.bookmarkIDs.compactMap { bookmarksByID[$0] }
+                 messages.append(AgentChatMessage(role: .assistant, text: response.answer, results: results))
+             } catch {
+-                messages.append(AgentChatMessage(role: .error, text: error.localizedDescription, results: []))
++                messages.append(AgentChatMessage(role: .error, text: "", results: [], error: error))
+             }
+             isSearching = false
+         }
+@@ -251,6 +258,7 @@
+ }
+ 
+ private struct AgentChatMessageView: View {
++    @Environment(\.locale) private var locale
+     let message: AgentChatMessage
+     let openBookmark: (Bookmark) -> Void
+ 
+@@ -269,12 +277,12 @@
+                 HStack(spacing: 8) {
+                     Image(systemName: message.role == .error ? "exclamationmark.circle" : "sparkles")
+                         .foregroundStyle(message.role == .error ? Color.orange : Color.accentColor)
+-                    Text(message.role == .error ? "Couldn’t complete the request" : "Seahorse")
++                    Text(LocalizedStringKey(message.role == .error ? "Couldn’t complete the request" : "Seahorse"))
+                         .font(.callout.weight(.semibold))
+                     Spacer(minLength: 0)
+                     Button {
+                         NSPasteboard.general.clearContents()
+-                        NSPasteboard.general.setString(message.text, forType: .string)
++                        NSPasteboard.general.setString(displayText, forType: .string)
+                     } label: {
+                         Image(systemName: "doc.on.doc")
+                     }
+@@ -310,9 +318,13 @@
+         }
+     }
+ 
++    private var displayText: String {
++        message.error.map { LocalizedMessage($0).string(locale: locale) } ?? message.text
++    }
++
+     private var renderedText: AttributedString {
+-        (try? AttributedString(markdown: message.text, options: .init(interpretedSyntax: .inlineOnlyPreservingWhitespace)))
+-            ?? AttributedString(message.text)
++        (try? AttributedString(markdown: displayText, options: .init(interpretedSyntax: .inlineOnlyPreservingWhitespace)))
++            ?? AttributedString(displayText)
+     }
+ 
+     private func resultButton(_ bookmark: Bookmark) -> some View {
+--- baseline/Seahorse/Views/Components/AgentChatInput.swift
++++ current/Seahorse/Views/Components/AgentChatInput.swift
+@@ -7,6 +7,8 @@
+     @Binding var text: String
+     @Binding var isFocused: Bool
+     let onSend: () -> Void
++
++    @Environment(\.locale) private var locale
+ 
+     func makeNSView(context: Context) -> NSScrollView {
+         let scrollView = NSScrollView()
+@@ -26,7 +28,7 @@
+         textView.autoresizingMask = [.width]
+         textView.textContainer?.widthTracksTextView = true
+         textView.delegate = context.coordinator
+-        textView.setAccessibilityLabel("Message")
++        textView.setAccessibilityLabel(Localization.string("Message", locale: locale))
+         textView.string = text
+         textView.wantsFocus = isFocused
+         textView.onSend = onSend
+@@ -35,6 +37,7 @@
+     }
+ 
+     func updateNSView(_ scrollView: NSScrollView, context: Context) {
++        (scrollView.documentView as? NSTextView)?.setAccessibilityLabel(Localization.string("Message", locale: locale))
+         context.coordinator.parent = self
+         guard let textView = scrollView.documentView as? ChatTextView else { return }
+         if textView.string != text { textView.string = text }
+--- baseline/Seahorse/Views/Components/SortMenuView.swift
++++ current/Seahorse/Views/Components/SortMenuView.swift
+@@ -38,7 +38,7 @@
+         Menu {
+             Picker("Sort", selection: $sortPreferenceManager.sortOption) {
+                 ForEach(SortOption.allCases) { option in
+-                    Label(option.displayName, systemImage: option.iconName)
++                    Label(LocalizedStringKey(option.displayName), systemImage: option.iconName)
+                         .tag(option)
+                 }
+             }
+--- baseline/Seahorse/Views/Components/IconPickerSheet.swift
++++ current/Seahorse/Views/Components/IconPickerSheet.swift
+@@ -229,7 +229,7 @@
+ 
+     var body: some View {
+         Button(action: action) {
+-            Text(title)
++            Text(LocalizedStringKey(title))
+                 .font(.system(size: 11, weight: isSelected ? .semibold : .regular))
+                 .padding(.horizontal, 10)
+                 .padding(.vertical, 5)
+--- baseline/Seahorse/Views/Components/BookmarkParsingProgressView.swift
++++ current/Seahorse/Views/Components/BookmarkParsingProgressView.swift
+@@ -44,10 +44,10 @@
+                 .frame(width: 14, height: 14)
+ 
+             VStack(alignment: .leading, spacing: 2) {
+-                Text(step.title)
++                Text(LocalizedStringKey(step.title))
+                     .font(.system(size: 11, weight: .medium))
+                 if let detail = detail(for: session.status(for: step)) {
+-                    Text(detail)
++                    detailText(detail, for: step)
+                         .font(.system(size: 10))
+                         .foregroundStyle(.secondary)
+                         .lineLimit(2)
+@@ -82,6 +82,17 @@
+         }
+     }
+ 
++    private func detailText(_ detail: String, for step: BookmarkParsingStep) -> Text {
++        guard case .completed = session.status(for: step) else {
++            return Text(LocalizedStringKey(detail))
++        }
++        switch step {
++        case .analyzingWithAI: return Text("Suggestions received")
++        case .preparingSuggestions: return Text("Ready to review")
++        case .fetchingWebpage, .readingMetadata: return Text(verbatim: detail)
++        }
++    }
++
+     private func suggestionSummary(_ resolution: BookmarkParsingResolution) -> some View {
+         VStack(alignment: .leading, spacing: 7) {
+             Text("Suggestions received")
+@@ -94,27 +105,30 @@
+                 label: "Category",
+                 value: resolution.category?.name
+                     ?? resolution.suggestedNewCategoryName
+-                    ?? "Unclassified"
++                    ?? "",
++                fallback: "Unclassified"
+             )
+             suggestionRow(
+                 label: "Tags",
+                 value: resolution.suggestedTagNames.isEmpty
+-                    ? "None"
+-                    : resolution.suggestedTagNames.joined(separator: ", ")
++                    ? ""
++                    : resolution.suggestedTagNames.joined(separator: ", "),
++                fallback: "None"
+             )
+         }
+     }
+ 
+     private func suggestionRow(
+-        label: String,
++        label: LocalizedStringKey,
+         value: String,
++        fallback: LocalizedStringKey = "No suggestion",
+         lineLimit: Int = 2
+     ) -> some View {
+         VStack(alignment: .leading, spacing: 2) {
+             Text(label)
+                 .font(.system(size: 9, weight: .medium))
+                 .foregroundStyle(.secondary)
+-            Text(value.isEmpty ? "No suggestion" : value)
++            (value.isEmpty ? Text(fallback) : Text(verbatim: value))
+                 .font(.system(size: 10))
+                 .lineLimit(lineLimit)
+         }
+--- baseline/Seahorse/Views/Components/BookmarkParsingDiffView.swift
++++ current/Seahorse/Views/Components/BookmarkParsingDiffView.swift
+@@ -102,7 +102,7 @@
+ 
+     @ViewBuilder
+     private func textChange(
+-        title: String,
++        title: LocalizedStringKey,
+         change: BookmarkParsingChange<String>,
+         isSelected: Binding<Bool>
+     ) -> some View {
+@@ -119,7 +119,7 @@
+ 
+     @ViewBuilder
+     private func valueChange(
+-        title: String,
++        title: LocalizedStringKey,
+         change: BookmarkParsingChange<String>,
+         isSelected: Binding<Bool>
+     ) -> some View {
+@@ -174,7 +174,7 @@
+     }
+ 
+     @ViewBuilder
+-    private func comparedText(_ label: String, value: String, color: Color) -> some View {
++    private func comparedText(_ label: LocalizedStringKey, value: String, color: Color) -> some View {
+         VStack(alignment: .leading, spacing: 3) {
+             Text(label)
+                 .font(.system(size: 10, weight: .medium))
+@@ -191,7 +191,7 @@
+     }
+ 
+     @ViewBuilder
+-    private func tagRow(_ label: String, names: [String], color: Color) -> some View {
++    private func tagRow(_ label: LocalizedStringKey, names: [String], color: Color) -> some View {
+         if !names.isEmpty {
+             HStack(alignment: .top, spacing: 8) {
+                 Text(label)
+--- baseline/Seahorse/Views/Components/BatchOperationView.swift
++++ current/Seahorse/Views/Components/BatchOperationView.swift
+@@ -85,7 +85,7 @@
+                     Image(systemName: "tray")
+                         .font(.system(size: 32))
+                         .foregroundStyle(.secondary)
+-                    Text(noneCategoryBookmarks.isEmpty ? "No bookmarks in None category" : "No matching bookmarks")
++                    Text(LocalizedStringKey(noneCategoryBookmarks.isEmpty ? "No bookmarks in None category" : "No matching bookmarks"))
+                         .font(.system(size: 13))
+                         .foregroundStyle(.secondary)
+                 }
+@@ -122,7 +122,7 @@
+                         selectedBookmarkIds = Set(filteredBookmarks.map { $0.id })
+                     }
+                 }) {
+-                    Text(selectedBookmarkIds.count == filteredBookmarks.count && !filteredBookmarks.isEmpty ? "Deselect All" : "Select All")
++                    Text(LocalizedStringKey(selectedBookmarkIds.count == filteredBookmarks.count && !filteredBookmarks.isEmpty ? "Deselect All" : "Select All"))
+                         .font(.system(size: 12))
+                 }
+                 .buttonStyle(.bordered)
+--- baseline/Seahorse/Views/Components/DiagnosticResultsView.swift
++++ current/Seahorse/Views/Components/DiagnosticResultsView.swift
+@@ -332,7 +332,7 @@
+                     selectedBookmarkIds = Set(filteredBookmarks.map { $0.id })
+                 }
+             }) {
+-                Text(selectedBookmarkIds.count == filteredBookmarks.count && !filteredBookmarks.isEmpty ? "Deselect All" : "Select All")
++                Text(LocalizedStringKey(selectedBookmarkIds.count == filteredBookmarks.count && !filteredBookmarks.isEmpty ? "Deselect All" : "Select All"))
+                     .font(.system(size: 12))
+             }
+             .buttonStyle(.bordered)
+@@ -473,7 +473,7 @@
+ 
+     private func resultSectionHeader(title: String, count: Int, color: Color) -> some View {
+         HStack {
+-            Text(title)
++            Text(LocalizedStringKey(title))
+                 .font(.system(size: 12, weight: .semibold))
+                 .foregroundStyle(color)
+             Text("\(count)")
+@@ -565,7 +565,7 @@
+ 
+             if !deletableFilteredResults.isEmpty,
+                selectedResults.count < deletableFilteredResults.count {
+-                Button(selectedCategory == .all ? "Select All" : "Select All in Category") {
++                Button(LocalizedStringKey(selectedCategory == .all ? "Select All" : "Select All in Category")) {
+                     selectedResults = Set(deletableFilteredResults.map { $0.id })
+                 }
+                 .buttonStyle(.borderless)
+@@ -723,7 +723,7 @@
+                             .font(.system(size: 10))
+                             .foregroundStyle(isBroken ? .red : .orange)
+ 
+-                        Text(reason)
++                        Text(LocalizedStringKey(reason))
+                             .font(.system(size: 11))
+                             .foregroundStyle(isBroken ? .red : .orange)
+ 
+@@ -784,7 +784,7 @@
+                 Image(systemName: category.icon)
+                     .font(.system(size: 12))
+ 
+-                Text(category.rawValue)
++                Text(LocalizedStringKey(category.rawValue))
+                     .font(.system(size: 12, weight: isSelected ? .semibold : .regular))
+ 
+                 Text("\(count)")
+--- baseline/Seahorse/Views/Components/EnrichmentIssuesView.swift
++++ current/Seahorse/Views/Components/EnrichmentIssuesView.swift
+@@ -12,7 +12,7 @@
+     @State private var showingBulkRetryConfirmation = false
+     @State private var bookmarkToDelete: Bookmark?
+     @State private var showingDeleteConfirmation = false
+-    @State private var deleteErrorMessage = ""
++    @State private var deleteErrorMessage: LocalizedMessage = ""
+     @State private var showingDeleteError = false
+ 
+     /// Returns failed bookmarks ordered for display.
+@@ -85,7 +85,7 @@
+         .alert("Unable to Move Bookmark", isPresented: $showingDeleteError) {
+             Button("OK", role: .cancel) { }
+         } message: {
+-            Text(deleteErrorMessage)
++            LocalizedMessageText(deleteErrorMessage)
+         }
+     }
+ 
+@@ -142,7 +142,7 @@
+                     .font(.caption)
+                     .foregroundStyle(.secondary)
+                     .lineLimit(1)
+-                Text(autoParsingService.failureMessage(for: bookmark.id) ?? "Unknown enrichment error")
++                Text(LocalizedStringKey(autoParsingService.failureMessage(for: bookmark.id) ?? "Unknown enrichment error"))
+                     .font(.caption)
+                     .foregroundStyle(.red)
+                     .lineLimit(2)
+@@ -191,7 +191,7 @@
+             try dataStorage.deleteBookmark(bookmark)
+             bookmarkToDelete = nil
+         } catch {
+-            deleteErrorMessage = error.localizedDescription
++            deleteErrorMessage = LocalizedMessage(error)
+             showingDeleteError = true
+         }
+     }
+--- baseline/Seahorse/Views/Components/BookmarkActionPopover.swift
++++ current/Seahorse/Views/Components/BookmarkActionPopover.swift
+@@ -145,7 +145,7 @@
+                     .foregroundStyle(category.color)
+                     .frame(width: 16, height: 16)
+                 
+-                Text(category.name)
++                category.displayTitle
+                     .font(.system(size: 12))
+                 
+                 Spacer()
+--- baseline/Seahorse/Views/Components/ToolbarView.swift
++++ current/Seahorse/Views/Components/ToolbarView.swift
+@@ -65,7 +65,7 @@
+                 }
+             }
+             .buttonStyle(.borderless)
+-            .help(batchParsingService.isRunning ? "Pause Batch Parsing" : "Start Batch Parsing")
++            .help(LocalizedStringKey(batchParsingService.isRunning ? "Pause Batch Parsing" : "Start Batch Parsing"))
+             
+             // Parsing progress indicator
+             if batchParsingService.isRunning, let current = batchParsingService.currentBookmark {
+@@ -98,7 +98,7 @@
+             
+             // Category title (optional)
+             if let category = selectedCategory {
+-                Text(category.name)
++                category.displayTitle
+                     .font(.system(size: 13))
+                     .fontWeight(.medium)
+                     .foregroundStyle(.primary)
+--- baseline/Seahorse/Views/Components/ToastView.swift
++++ current/Seahorse/Views/Components/ToastView.swift
+@@ -9,7 +9,7 @@
+ import SwiftUI
+ 
+ struct ToastView: View {
+-    let message: String
++    let message: LocalizedMessage
+     let icon: String
+     
+     var body: some View {
+@@ -18,7 +18,7 @@
+                 .font(.system(size: 16))
+                 .foregroundStyle(.white)
+             
+-            Text(message)
++            LocalizedMessageText(message)
+                 .font(.system(size: 14, weight: .medium))
+                 .foregroundStyle(.white)
+         }
+@@ -34,7 +34,7 @@
+ 
+ struct ToastModifier: ViewModifier {
+     @Binding var isPresented: Bool
+-    let message: String
++    let message: LocalizedMessage
+     let icon: String
+     let duration: TimeInterval
+     
+@@ -64,7 +64,7 @@
+ }
+ 
+ extension View {
+-    func toast(isPresented: Binding<Bool>, message: String, icon: String = "checkmark.circle.fill", duration: TimeInterval = 2.0) -> some View {
++    func toast(isPresented: Binding<Bool>, message: LocalizedMessage, icon: String = "checkmark.circle.fill", duration: TimeInterval = 2.0) -> some View {
+         modifier(ToastModifier(isPresented: isPresented, message: message, icon: icon, duration: duration))
+     }
+ }
+--- baseline/Seahorse/Views/Settings/BasicSettingsView.swift
++++ current/Seahorse/Views/Settings/BasicSettingsView.swift
+@@ -16,7 +16,6 @@
+     @StateObject private var languageManager = LanguageManager.shared
+     @StateObject private var startupManager = StartupManager.shared
+ 
+-    @State private var showRestartAlert = false
+     @State private var backupFolders: [URL] = []
+     @State private var selectedBackup: URL?
+     @State private var showingRestoreConfirmation = false
+@@ -38,9 +37,6 @@
+                         .pickerStyle(.menu)
+                         .labelsHidden()
+                         .frame(maxWidth: 300, alignment: .leading)
+-                        .onChange(of: languageManager.appLanguage) { _, _ in
+-                            showRestartAlert = true
+-                        }
+                         .accessibilityLabel(L10n.appLanguage)
+                         .accessibilityHint(L10n.appLanguageHint)
+ 
+@@ -79,7 +75,7 @@
+ 
+                         Picker("", selection: $appearanceManager.selectedMode) {
+                             ForEach(AppearanceMode.allCases, id: \.self) { mode in
+-                                Text(mode.rawValue).tag(mode)
++                                Text(LocalizedStringKey(mode.rawValue)).tag(mode)
+                             }
+                         }
+                         .pickerStyle(.segmented)
+@@ -282,7 +278,7 @@
+                             .foregroundStyle(.secondary)
+ 
+                         if let error = exportImportManager.lastError {
+-                            Text(error)
++                            LocalizedMessageText(error)
+                                 .font(.system(size: 11))
+                                 .foregroundStyle(.red)
+                         }
+@@ -296,11 +292,6 @@
+             .frame(maxWidth: .infinity, alignment: .leading)
+             .padding(30)
+             .settingsContentHeight(.basic)
+-        }
+-        .alert(L10n.restartRequired, isPresented: $showRestartAlert) {
+-            Button(L10n.ok, role: .cancel) { }
+-        } message: {
+-            Text(L10n.restartMessage)
+         }
+         .confirmationDialog(
+             "Restore from Backup",
+--- baseline/Seahorse/Views/Settings/AdvancedSettingsView.swift
++++ current/Seahorse/Views/Settings/AdvancedSettingsView.swift
+@@ -60,7 +60,7 @@
+ 
+                                     Spacer()
+ 
+-                                    Text(String(format: "%.1fs", copyMonitor.timeWindow))
++                                    Text("\(copyMonitor.timeWindow, specifier: "%.1f")s")
+                                         .font(.system(size: 13, weight: .medium))
+                                         .foregroundStyle(.secondary)
+                                         .monospacedDigit()
+@@ -250,7 +250,7 @@
+         )
+     }
+ 
+-    private func permissionInfoRow(icon: String, title: String, description: String) -> some View {
++    private func permissionInfoRow(icon: String, title: LocalizedStringKey, description: LocalizedStringKey) -> some View {
+         HStack(alignment: .top, spacing: 12) {
+             Image(systemName: icon)
+                 .font(.system(size: 14))
+--- baseline/Seahorse/Views/Settings/MCPSettingsSectionView.swift
++++ current/Seahorse/Views/Settings/MCPSettingsSectionView.swift
+@@ -34,7 +34,7 @@
+             HStack(spacing: 8) {
+                 Text("Status")
+                     .font(.system(size: 12, weight: .medium))
+-                Text(settings.status.rawValue)
++                Text(LocalizedStringKey(settings.status.rawValue))
+                     .font(.system(size: 12))
+                     .foregroundStyle(statusColor)
+             }
+@@ -90,7 +90,7 @@
+         }
+     }
+ 
+-    private func valueRow(label: String, value: String, copyAction: @escaping () -> Void) -> some View {
++    private func valueRow(label: LocalizedStringKey, value: String, copyAction: @escaping () -> Void) -> some View {
+         VStack(alignment: .leading, spacing: 8) {
+             Text(label)
+                 .font(.system(size: 12, weight: .medium))
+--- baseline/Seahorse/Views/Settings/AgentProviderEditorView.swift
++++ current/Seahorse/Views/Settings/AgentProviderEditorView.swift
+@@ -6,7 +6,8 @@
+     @Environment(\.dismiss) private var dismiss
+     @State private var provider: AgentProviderProfile
+     @State private var token: String
+-    @State private var errorMessage = ""
++    @Environment(\.locale) private var locale
++    @State private var errorMessage: LocalizedMessage = ""
+     @State private var codexStatus = CodexConnectionStatus(state: .disconnected, error: nil)
+     @State private var codexModels: [CodexModelDescriptor] = []
+     @State private var isConnecting = false
+@@ -50,19 +51,19 @@
+     var body: some View {
+         Form {
+             Section {
+-                LabeledContent("Type", value: provider.kind.displayName)
++                LabeledContent("Type") { Text(LocalizedStringKey(provider.kind.displayName)) }
+                 TextField("Name", text: $provider.name)
+                 if provider.kind == .openAICodex {
+                     codexConfiguration
+                 } else {
+                     TextField("API Base URL", text: $provider.apiBaseURL)
+                     SecureField("API Key", text: $token)
+-                    TextField(purpose == .agent ? "Model" : "Image Model", text: selectedModel)
++                    TextField(LocalizedStringKey(purpose == .agent ? "Model" : "Image Model"), text: selectedModel)
+                 }
+             } footer: {
+-                Text(purpose == .agent
++                Text(LocalizedStringKey(purpose == .agent
+                      ? "This model is used for the bookmark Agent and AI parsing."
+-                     : "This model is used for generating bookmark cover images.")
++                     : "This model is used for generating bookmark cover images."))
+             }
+ 
+             if provider.kind == .openAICodex {
+@@ -81,7 +82,7 @@
+             }
+ 
+             if !errorMessage.isEmpty {
+-                Text(errorMessage)
++                LocalizedMessageText(errorMessage)
+                     .font(.caption)
+                     .foregroundStyle(.red)
+                     .textSelection(.enabled)
+@@ -89,7 +90,10 @@
+         }
+         .formStyle(.grouped)
+         .frame(width: 480, height: 440)
+-        .navigationTitle("Configure \(provider.kind.displayName)")
++        .navigationTitle(String(
++            format: Localization.string("Configure %@", locale: locale),
++            Localization.string(provider.kind.displayName, locale: locale)
++        ))
+         .toolbar {
+             ToolbarItem(placement: .cancellationAction) {
+                 Button("Cancel", action: dismiss.callAsFunction)
+@@ -112,7 +116,7 @@
+                 return
+             } catch {
+                 guard !Task.isCancelled else { return }
+-                errorMessage = error.localizedDescription
++                errorMessage = LocalizedMessage(error)
+                 if codexStatus.state != .connected {
+                     updateConnection(CodexConnectionStatus(state: .failed, error: error.localizedDescription))
+                 }
+@@ -140,21 +144,21 @@
+                     if isConnecting {
+                         ProgressView().controlSize(.small)
+                     }
+-                    Text(codexStatus.state.displayName)
++                    Text(LocalizedStringKey(codexStatus.state.displayName))
+                         .foregroundStyle(codexStatus.state == .connected ? Color.green : .secondary)
+-                    Button(codexStatus.state == .connected ? "Disconnect" : "Connect") {
++                    Button(LocalizedStringKey(codexStatus.state == .connected ? "Disconnect" : "Connect")) {
+                         changeConnection()
+                     }
+                     .disabled(isConnecting)
+-                    .accessibilityLabel(codexStatus.state == .connected ? "Disconnect ChatGPT" : "Connect ChatGPT")
++                    .accessibilityLabel(LocalizedStringKey(codexStatus.state == .connected ? "Disconnect ChatGPT" : "Connect ChatGPT"))
+                 }
+             }
+             HStack {
+-                Text(purpose == .agent ? "Model" : "Image Model")
++                Text(LocalizedStringKey(purpose == .agent ? "Model" : "Image Model"))
+                 Spacer()
+                 Button(selectedModel.wrappedValue) { isShowingModels = true }
+                     .disabled(availableModels.isEmpty)
+-                    .accessibilityLabel(purpose == .agent ? "Choose AI Model" : "Choose Image Model")
++                    .accessibilityLabel(LocalizedStringKey(purpose == .agent ? "Choose AI Model" : "Choose Image Model"))
+             }
+         }
+     }
+@@ -204,7 +208,7 @@
+                 return
+             } catch {
+                 guard !Task.isCancelled else { return }
+-                errorMessage = error.localizedDescription
++                errorMessage = LocalizedMessage(error)
+                 // A model-list failure must not turn an established connection into a failed login.
+                 if codexStatus.state != .connected {
+                     updateConnection(CodexConnectionStatus(state: .failed, error: error.localizedDescription))
+@@ -242,7 +246,7 @@
+             try onSave(provider, token)
+             dismiss()
+         } catch {
+-            errorMessage = error.localizedDescription
++            errorMessage = LocalizedMessage(error)
+         }
+     }
+ }
+--- baseline/Seahorse/Views/Settings/AgentProvidersSettingsView.swift
++++ current/Seahorse/Views/Settings/AgentProvidersSettingsView.swift
+@@ -10,7 +10,8 @@
+ 
+     @State private var editingProvider: AgentProviderProfile?
+     @State private var providerPendingRemoval: AgentProviderProfile?
+-    @State private var errorMessage = ""
++    @Environment(\.locale) private var locale
++    @State private var errorMessage: LocalizedMessage = ""
+     @State private var isShowingError = false
+ 
+     private var providers: [AgentProviderProfile] {
+@@ -20,13 +21,13 @@
+     var body: some View {
+         VStack(alignment: .leading, spacing: 12) {
+             HStack {
+-                Text(purpose.title)
++                Text(LocalizedStringKey(purpose.title))
+                     .font(.system(size: 13, weight: .semibold))
+                 Spacer()
+                 Menu("Add Provider", systemImage: "plus") {
+                     ForEach(AgentProviderKind.configurableKinds, id: \.self) { kind in
+                         if purpose == .agent || kind.supportsImageGeneration {
+-                            Button(kind.displayName) {
++                            Button(LocalizedStringKey(kind.displayName)) {
+                                 editingProvider = kind == .openAICodex
+                                     ? settings.agentProviders.first(where: { $0.kind == kind }) ?? .codex
+                                     : .make(kind: kind)
+@@ -51,9 +52,9 @@
+                 providerCard(provider)
+             }
+ 
+-            Text(purpose == .agent
++            Text(LocalizedStringKey(purpose == .agent
+                  ? "The selected provider powers the bookmark Agent and AI parsing."
+-                 : "The selected provider generates bookmark cover images.")
++                 : "The selected provider generates bookmark cover images."))
+                 .font(.caption)
+                 .foregroundStyle(.secondary)
+         }
+@@ -88,14 +89,16 @@
+                 removeProvider(provider)
+             }
+         } message: { provider in
+-            Text(provider.kind == .openAICodex
+-                 ? "Remove this provider from \(purpose.title)? Connections used in the other section are kept. This does not sign out of ChatGPT."
+-                 : "Remove this provider from \(purpose.title)? Connections used in the other section are kept.")
++            if provider.kind == .openAICodex {
++                Text("Remove this provider from \(Localization.string(purpose.title, locale: locale))? Connections used in the other section are kept. This does not sign out of ChatGPT.")
++            } else {
++                Text("Remove this provider from \(Localization.string(purpose.title, locale: locale))? Connections used in the other section are kept.")
++            }
+         }
+         .alert("Provider", isPresented: $isShowingError) {
+             Button("OK", role: .cancel) {}
+         } message: {
+-            Text(errorMessage)
++            LocalizedMessageText(errorMessage)
+         }
+     }
+ 
+@@ -112,12 +115,12 @@
+                     VStack(alignment: .leading, spacing: 4) {
+                         Text(provider.name)
+                             .font(.system(size: 13, weight: .medium))
+-                        Text("\(provider.kind.displayName) · \(model)")
++                        Text("\(Localization.string(provider.kind.displayName, locale: locale)) · \(model)")
+                             .font(.caption)
+                             .foregroundStyle(.secondary)
+                             .lineLimit(2)
+                         if provider.kind == .openAICodex {
+-                            Text(codexStatus.state.displayName)
++                            Text(LocalizedStringKey(codexStatus.state.displayName))
+                                 .font(.caption)
+                                 .foregroundStyle(codexStatus.state == .connected ? .green : .secondary)
+                         }
+@@ -128,8 +131,8 @@
+             }
+             .buttonStyle(.plain)
+             .disabled(provider.kind == .openAICodex && codexStatus.state != .connected)
+-            .accessibilityLabel("Use \(provider.name) for \(purpose.title)")
+-            .accessibilityValue(isSelected ? "Selected" : "Not selected")
++            .accessibilityLabel("Use \(provider.name) for \(Localization.string(purpose.title, locale: locale))")
++            .accessibilityValue(isSelected ? Text("Selected") : Text("Not selected"))
+             .accessibilityHint("\(provider.kind.displayName), \(model)")
+ 
+             Menu("Provider Actions", systemImage: "ellipsis") {
+@@ -159,7 +162,7 @@
+         do {
+             try settings.removeProvider(provider.id, from: purpose)
+         } catch {
+-            errorMessage = error.localizedDescription
++            errorMessage = LocalizedMessage(error)
+             isShowingError = true
+         }
+         providerPendingRemoval = nil
+--- baseline/Seahorse/Views/Settings/FirebaseSyncSettingsView.swift
++++ current/Seahorse/Views/Settings/FirebaseSyncSettingsView.swift
+@@ -9,7 +9,7 @@
+     @State private var email = ""
+     @State private var password = ""
+     @State private var isWorking = false
+-    @State private var errorMessage: String?
++    @State private var errorMessage: LocalizedMessage?
+ 
+     var body: some View {
+         VStack(alignment: .leading, spacing: 10) {
+@@ -25,7 +25,7 @@
+                             self.account = nil
+                             errorMessage = nil
+                         } catch {
+-                            errorMessage = error.localizedDescription
++                            errorMessage = LocalizedMessage(error)
+                         }
+                     }
+                 } else {
+@@ -42,7 +42,7 @@
+             }
+ 
+             if let errorMessage {
+-                Text(errorMessage)
++                LocalizedMessageText(errorMessage)
+                     .foregroundStyle(.red)
+             }
+         }
+@@ -73,7 +73,7 @@
+             account = result.user.email ?? result.user.uid
+             password = ""
+         } catch {
+-            errorMessage = error.localizedDescription
++            errorMessage = LocalizedMessage(error)
+         }
+     }
+ }
+--- baseline/Seahorse/Views/Settings/OrganizationSettingsView.swift
++++ current/Seahorse/Views/Settings/OrganizationSettingsView.swift
+@@ -20,7 +20,7 @@
+                 }
+                 .pickerStyle(.segmented)
+                 .labelsHidden()
+-                .frame(width: 240)
++                .frame(width: 240, alignment: .leading)
+ 
+                 Spacer()
+ 
+@@ -119,7 +119,7 @@
+     @Binding var color: Color
+     var icon: Binding<String>?
+     let isEditing: Bool
+-    let errorMessage: String
++    let errorMessage: LocalizedMessage
+     let save: () -> Void
+     let cancel: () -> Void
+ 
+@@ -182,7 +182,7 @@
+             }
+ 
+             if !errorMessage.isEmpty {
+-                Text(verbatim: errorMessage)
++                LocalizedMessageText(errorMessage)
+                     .font(.callout)
+                     .foregroundStyle(.red)
+                     .fixedSize(horizontal: false, vertical: true)
+--- baseline/Seahorse/Views/Previews/ItemDetailView.swift
++++ current/Seahorse/Views/Previews/ItemDetailView.swift
+@@ -42,7 +42,7 @@
+     @FocusState private var isTagInputFocused: Bool
+     @State private var tagToDelete: Tag?
+     @State private var showingDeleteConfirmation = false
+-    @State private var alertMessage = ""
++    @State private var alertMessage: LocalizedMessage = ""
+     @State private var showingAlert = false
+     @State private var isPreviewDropTarget = false
+     @State private var titleSaveTask: Task<Void, Never>?
+@@ -56,7 +56,9 @@
+     @State private var pendingParsingOutput: BookmarkParsingSessionOutput?
+     @State private var pendingParsingDiff: BookmarkParsingDiff?
+     @State private var showingParsingDiff = false
+-    @State private var parsingMessage: String?
++    @State private var parsingMessage: LocalizedMessage?
++    @State private var parsingFailed = false
++    @Environment(\.locale) private var locale
+     @EnvironmentObject var imageGenerationService: ImageGenerationService
+     
+     // Extract specific item types
+@@ -119,7 +121,7 @@
+         .alert("Error", isPresented: $showingAlert) {
+             Button("OK", role: .cancel) { }
+         } message: {
+-            Text(alertMessage)
++            LocalizedMessageText(alertMessage)
+         }
+         .sheet(isPresented: $showingParsingDiff) {
+             if let diff = pendingParsingDiff {
+@@ -246,9 +248,9 @@
+ 
+             Button(action: startAIParsing) {
+                 Label(
+-                    parsingSession.isRunning
++                    LocalizedStringKey(parsingSession.isRunning
+                         ? "Parsing…"
+-                        : (parsingMessage?.hasPrefix("Parsing failed") == true ? "Retry" : "AI Parse"),
++                        : (parsingFailed ? "Retry" : "AI Parse")),
+                     systemImage: "sparkles"
+                 )
+                 .frame(maxWidth: .infinity)
+@@ -259,10 +261,10 @@
+             BookmarkParsingProgressView(session: parsingSession)
+ 
+             if let parsingMessage {
+-                Text(parsingMessage)
++                LocalizedMessageText(parsingMessage)
+                     .font(.system(size: 10))
+                     .foregroundStyle(
+-                        parsingMessage.hasPrefix("Parsing failed") ? Color.red : Color.secondary
++                        parsingFailed ? Color.red : Color.secondary
+                     )
+             }
+         }
+@@ -311,7 +313,7 @@
+             
+             Picker("Category", selection: $selectedCategoryId) {
+                 ForEach(dataStorage.categories) { category in
+-                    Text(category.name).tag(category.id as UUID?)
++                    category.displayTitle.tag(category.id as UUID?)
+                 }
+             }
+             .pickerStyle(.menu)
+@@ -509,12 +511,12 @@
+                 .foregroundStyle(.secondary)
+             
+             VStack(alignment: .leading, spacing: 8) {
+-                metadataRow(label: "Type", value: itemTypeLabel)
++                metadataRow(label: "Type", value: Localization.string(itemTypeLabel, locale: locale))
+                 metadataRow(label: "Added", value: formatDate(item.addedDate))
+                 if let modifiedDate = bookmark?.modifiedDate ?? imageItem?.modifiedDate ?? textItem?.modifiedDate {
+                     metadataRow(label: "Modified", value: formatDate(modifiedDate))
+                 } else {
+-                    metadataRow(label: "Modified", value: "Never")
++                    metadataRow(label: "Modified", value: Localization.string("Never", locale: locale))
+                 }
+                 
+                 // Type-specific metadata
+@@ -539,7 +541,7 @@
+         }
+     }
+     
+-    private func metadataRow(label: String, value: String) -> some View {
++    private func metadataRow(label: LocalizedStringKey, value: String) -> some View {
+         HStack(alignment: .top) {
+             Text(label)
+                 .font(.system(size: 10))
+@@ -620,7 +622,7 @@
+         }
+     }
+     
+-    private func ogpRow(label: String, value: String) -> some View {
++    private func ogpRow(label: LocalizedStringKey, value: String) -> some View {
+         VStack(alignment: .leading, spacing: 2) {
+             Text(label)
+                 .font(.system(size: 10))
+@@ -838,6 +840,7 @@
+         pendingParsingDiff = nil
+         showingParsingDiff = false
+         parsingMessage = nil
++        parsingFailed = false
+ 
+         parsingTask = Task {
+             do {
+@@ -870,7 +873,8 @@
+             } catch is CancellationError {
+                 return
+             } catch {
+-                parsingMessage = "Parsing failed: \(error.localizedDescription)"
++                parsingMessage = LocalizedMessage(error, prefix: "Parsing failed: %@")
++                parsingFailed = true
+             }
+         }
+     }
+@@ -896,7 +900,7 @@
+                 do {
+                     updated.categoryId = try createCategoryIfNeeded(named: name)
+                 } catch {
+-                    alertMessage = error.localizedDescription
++                    alertMessage = LocalizedMessage(error)
+                     showingAlert = true
+                     return
+                 }
+@@ -909,7 +913,7 @@
+                 )
+                 updated.tagIds = resolution.existingTags.map(\.id) + newTagIDs
+             } catch {
+-                alertMessage = error.localizedDescription
++                alertMessage = LocalizedMessage(error)
+                 showingAlert = true
+                 return
+             }
+@@ -926,7 +930,7 @@
+             parsingMessage = "Selected changes applied."
+             clearParsingDiff()
+         } catch {
+-            alertMessage = error.localizedDescription
++            alertMessage = LocalizedMessage(error)
+             showingAlert = true
+         }
+     }
+@@ -1087,7 +1091,7 @@
+     }
+     
+     private func formatDate(_ date: Date) -> String {
+-        date.formatted(date: .abbreviated, time: .shortened)
++        date.formatted(Date.FormatStyle(date: .abbreviated, time: .shortened).locale(locale))
+     }
+ 
+     private func refreshDetailMetadata() async {
+@@ -1166,7 +1170,7 @@
+             selectedTagIds.remove(tag.id)
+             tagToDelete = nil
+         } catch {
+-            alertMessage = error.localizedDescription
++            alertMessage = LocalizedMessage(error)
+             showingAlert = true
+             tagToDelete = nil
+         }
+--- baseline/Seahorse/Views/Previews/BookmarkDetailContentView.swift
++++ current/Seahorse/Views/Previews/BookmarkDetailContentView.swift
+@@ -25,7 +25,7 @@
+     @State private var snapshotSelection: CGRect?
+     @State private var snapshotOverlaySize: CGSize = .zero
+     @State private var isSavingSnapshot = false
+-    @State private var snapshotError: String?
++    @State private var snapshotError: LocalizedMessage?
+     @State private var snapshotPurpose: SnapshotPurpose = .bookmarkPreview
+     @AppStorage("snapshotAspectRatioV2") private var snapshotAspectRatio = SnapshotAspectRatio.sixteenNine.rawValue
+ 
+@@ -183,7 +183,7 @@
+             .frame(width: 28, height: 28)
+             .background(Color(NSColor.controlBackgroundColor))
+             .cornerRadius(6)
+-            .help(isLoading ? "Stop Loading" : "Refresh")
++            .help(LocalizedStringKey(isLoading ? "Stop Loading" : "Refresh"))
+ 
+             // Snapshot button
+             Button(action: toggleSnapshotMode) {
+@@ -195,7 +195,7 @@
+             .frame(width: 28, height: 28)
+             .background(isSnapshotMode ? Color.accentColor.opacity(0.15) : Color(NSColor.controlBackgroundColor))
+             .cornerRadius(6)
+-            .help(isSnapshotMode ? "Exit snapshot mode" : "Capture snapshot for preview")
++            .help(LocalizedStringKey(isSnapshotMode ? "Exit snapshot mode" : "Capture snapshot for preview"))
+ 
+             // Copy Link button
+             Button(action: {
+@@ -305,7 +305,7 @@
+                 self.isSavingSnapshot = false
+ 
+                 if let error = error {
+-                    self.snapshotError = error.localizedDescription
++                    self.snapshotError = LocalizedMessage(error)
+                     return
+                 }
+ 
+@@ -365,8 +365,8 @@
+     let isSaving: Bool
+     let onSave: () -> Void
+     let onCancel: () -> Void
+-    let confirmLabel: String
+-    let errorMessage: String?
++    let confirmLabel: LocalizedStringKey
++    let errorMessage: LocalizedMessage?
+ 
+     @State private var dragStart: CGPoint?
+     @State private var movingStartRect: CGRect?
+@@ -442,7 +442,7 @@
+                 }
+ 
+                 if let errorMessage = errorMessage {
+-                    Text(errorMessage)
++                    LocalizedMessageText(errorMessage)
+                         .font(.system(size: 11))
+                         .foregroundStyle(.red)
+                 } else if selection == nil {
+--- baseline/Seahorse/Views/Previews/BookmarkPreviewView.swift
++++ current/Seahorse/Views/Previews/BookmarkPreviewView.swift
+@@ -112,7 +112,7 @@
+                             .font(.system(size: 11))
+                             .foregroundStyle(.secondary)
+                         
+-                        Text(category.name)
++                        category.displayTitle
+                             .font(.system(size: 12))
+                             .foregroundStyle(.primary)
+                     }
+--- baseline/Seahorse/Views/Cards/StandardCardView.swift
++++ current/Seahorse/Views/Cards/StandardCardView.swift
+@@ -335,7 +335,7 @@
+                 HStack(spacing: 3) {
+                     Image(systemName: itemTypeIcon)
+                         .font(.system(size: 8))
+-                    Text(itemTypeLabel)
++                    Text(LocalizedStringKey(itemTypeLabel))
+                         .font(.system(size: 8))
+                 }
+                 .foregroundStyle(.secondary)
+@@ -392,7 +392,7 @@
+                         }
+                         .buttonStyle(.plain)
+                         .accessibilityLabel("Retry bookmark enrichment")
+-                        .help(autoParsingService.failureMessage(for: item.id) ?? "Enrichment failed. Click to retry.")
++                        .help(LocalizedStringKey(autoParsingService.failureMessage(for: item.id) ?? "Enrichment failed. Click to retry."))
+                     }
+                     Spacer()
+                 }
+@@ -557,7 +557,7 @@
+                     .foregroundStyle(.primary)
+                     .lineLimit(1)
+                 
+-                Text(itemTypeLabel)
++                Text(LocalizedStringKey(itemTypeLabel))
+                     .font(.system(size: 10, weight: .medium))
+                     .foregroundStyle(.secondary)
+                     .lineLimit(1)
+@@ -692,7 +692,7 @@
+     private var contextMenuContent: some View {
+         // Common Actions
+         Button(action: toggleFavorite) {
+-            Label(isFavorite ? "Unfavorite" : "Favorite", systemImage: isFavorite ? "star.slash" : "star")
++            Label(LocalizedStringKey(isFavorite ? "Unfavorite" : "Favorite"), systemImage: isFavorite ? "star.slash" : "star")
+         }
+         
+         Divider()
+--- baseline/Seahorse/Views/Lists/StandardListItemView.swift
++++ current/Seahorse/Views/Lists/StandardListItemView.swift
+@@ -192,7 +192,7 @@
+             .clipped()
+             
+             // Type Badge
+-            Text(itemTypeLabel)
++            Text(LocalizedStringKey(itemTypeLabel))
+                 .font(.system(size: 10))
+                 .foregroundStyle(.secondary)
+                 .padding(.horizontal, 6)
+--- baseline/Seahorse/Views/Management/ImageGenerationPanelView.swift
++++ current/Seahorse/Views/Management/ImageGenerationPanelView.swift
+@@ -147,10 +147,10 @@
+                     .clipped()
+                     .clipShape(RoundedRectangle(cornerRadius: 7))
+ 
+-                Text(style.title)
++                Text(LocalizedStringKey(style.title))
+                     .font(.system(size: 12, weight: .semibold))
+                     .foregroundStyle(.primary)
+-                Text(style.subtitle)
++                Text(LocalizedStringKey(style.subtitle))
+                     .font(.system(size: 10))
+                     .foregroundStyle(.secondary)
+                     .lineLimit(1)
+@@ -167,8 +167,8 @@
+             }
+         }
+         .buttonStyle(.plain)
+-        .accessibilityLabel(style.title)
+-        .accessibilityValue(selectedStyle == style ? "Selected" : style.subtitle)
++        .accessibilityLabel(LocalizedStringKey(style.title))
++        .accessibilityValue(selectedStyle == style ? Text("Selected") : Text(LocalizedStringKey(style.subtitle)))
+         .accessibilityAddTraits(selectedStyle == style ? .isSelected : [])
+     }
+ 
+@@ -319,7 +319,7 @@
+     let onBack: () -> Void
+     let onApply: (NSImage) -> Void
+ 
+-    @State private var exportError: String?
++    @State private var exportError: LocalizedMessage?
+ 
+     var body: some View {
+         VStack(spacing: 0) {
+@@ -395,11 +395,11 @@
+         )) {
+             Button("OK", role: .cancel) {}
+         } message: {
+-            Text(exportError ?? "Unknown error")
+-        }
+-    }
+-
+-    private func metadataRow(_ label: String, _ value: String) -> some View {
++            LocalizedMessageText(exportError ?? "Unknown error")
++        }
++    }
++
++    private func metadataRow(_ label: LocalizedStringKey, _ value: String) -> some View {
+         VStack(alignment: .leading, spacing: 3) {
+             Text(label)
+                 .font(.system(size: 10))
+@@ -421,7 +421,7 @@
+         do {
+             try Data(contentsOf: sourceURL).write(to: destinationURL, options: .atomic)
+         } catch {
+-            exportError = error.localizedDescription
++            exportError = LocalizedMessage(error)
+         }
+     }
+ }
+--- baseline/Seahorse/Views/Management/SidebarView.swift
++++ current/Seahorse/Views/Management/SidebarView.swift
+@@ -183,7 +183,7 @@
+                 Image(systemName: category.icon)
+                     .foregroundStyle(category.color)
+                     .frame(width: 16, height: 16)
+-                Text(category.name)
++                category.displayTitle
+                 Spacer()
+             }
+         }
+--- baseline/Seahorse/Views/Management/CategoryManagementView.swift
++++ current/Seahorse/Views/Management/CategoryManagementView.swift
+@@ -11,7 +11,7 @@
+     @State private var selectedIcon = "folder.fill"
+     @State private var selectedColor: Color = AppConfig.shared.defaultCategoryColor
+     @State private var showingAlert = false
+-    @State private var alertMessage = ""
++    @State private var alertMessage: LocalizedMessage = ""
+     @State private var editingCategory: Category?
+     @State private var categoryToDelete: Category?
+     @State private var showingDeleteConfirmation = false
+@@ -111,7 +111,7 @@
+         .alert("Error", isPresented: $showingAlert) {
+             Button("OK", role: .cancel) { }
+         } message: {
+-            Text(verbatim: alertMessage)
++            LocalizedMessageText(alertMessage)
+         }
+         .confirmationDialog("Delete Category", isPresented: $showingDeleteConfirmation, presenting: categoryToDelete) { category in
+             Button("Delete", role: .destructive) { deleteCategory(category) }
+@@ -125,14 +125,14 @@
+         let name = newCategoryName.trimmingCharacters(in: .whitespacesAndNewlines)
+         guard !name.isEmpty else { return }
+         guard !dataStorage.categoryExists(name: name) else {
+-            alertMessage = Localization.string("A category with this name already exists")
++            alertMessage = "A category with this name already exists"
+             return
+         }
+         do {
+             try dataStorage.addCategory(Category(name: name, icon: selectedIcon, color: selectedColor))
+             editorMode = nil
+         } catch {
+-            alertMessage = error.localizedDescription
++            alertMessage = LocalizedMessage(error)
+         }
+     }
+ 
+@@ -151,14 +151,14 @@
+         let name = newCategoryName.trimmingCharacters(in: .whitespacesAndNewlines)
+         guard !name.isEmpty else { return }
+         guard !dataStorage.categoryExists(name: name, excluding: editing.id) else {
+-            alertMessage = Localization.string("A category with this name already exists")
++            alertMessage = "A category with this name already exists"
+             return
+         }
+         do {
+             try dataStorage.updateCategory(Category(id: editing.id, name: name, icon: selectedIcon, color: selectedColor))
+             editorMode = nil
+         } catch {
+-            alertMessage = error.localizedDescription
++            alertMessage = LocalizedMessage(error)
+         }
+     }
+ 
+@@ -167,7 +167,7 @@
+         do {
+             try dataStorage.deleteCategory(category)
+         } catch {
+-            alertMessage = error.localizedDescription
++            alertMessage = LocalizedMessage(error)
+             showingAlert = true
+         }
+         categoryToDelete = nil
+--- baseline/Seahorse/Views/Management/TagManagementView.swift
++++ current/Seahorse/Views/Management/TagManagementView.swift
+@@ -10,7 +10,7 @@
+     @State private var newTagName = ""
+     @State private var selectedColor: Color = AppConfig.shared.defaultTagColor
+     @State private var showingAlert = false
+-    @State private var alertMessage = ""
++    @State private var alertMessage: LocalizedMessage = ""
+     @State private var editingTag: Tag?
+     @State private var tagToDelete: Tag?
+     @State private var showingDeleteConfirmation = false
+@@ -96,7 +96,7 @@
+         .alert("Error", isPresented: $showingAlert) {
+             Button("OK", role: .cancel) { }
+         } message: {
+-            Text(verbatim: alertMessage)
++            LocalizedMessageText(alertMessage)
+         }
+         .confirmationDialog("Delete Tag", isPresented: $showingDeleteConfirmation, presenting: tagToDelete) { tag in
+             Button("Delete", role: .destructive) { deleteTag(tag) }
+@@ -110,14 +110,14 @@
+         let name = newTagName.trimmingCharacters(in: .whitespacesAndNewlines)
+         guard !name.isEmpty else { return }
+         guard !dataStorage.tagExists(name: name) else {
+-            alertMessage = Localization.string("A tag with this name already exists")
++            alertMessage = "A tag with this name already exists"
+             return
+         }
+         do {
+             try dataStorage.addTag(Tag(name: name, color: selectedColor))
+             editorMode = nil
+         } catch {
+-            alertMessage = error.localizedDescription
++            alertMessage = LocalizedMessage(error)
+         }
+     }
+ 
+@@ -134,14 +134,14 @@
+         let name = newTagName.trimmingCharacters(in: .whitespacesAndNewlines)
+         guard !name.isEmpty else { return }
+         guard !dataStorage.tagExists(name: name, excluding: editing.id) else {
+-            alertMessage = Localization.string("A tag with this name already exists")
++            alertMessage = "A tag with this name already exists"
+             return
+         }
+         do {
+             try dataStorage.updateTag(Tag(id: editing.id, name: name, color: selectedColor))
+             editorMode = nil
+         } catch {
+-            alertMessage = error.localizedDescription
++            alertMessage = LocalizedMessage(error)
+         }
+     }
+ 
+@@ -149,7 +149,7 @@
+         do {
+             try dataStorage.deleteTag(tag)
+         } catch {
+-            alertMessage = error.localizedDescription
++            alertMessage = LocalizedMessage(error)
+             showingAlert = true
+         }
+         tagToDelete = nil
+--- baseline/Seahorse/Views/Management/SmartCollectionEditorView.swift
++++ current/Seahorse/Views/Management/SmartCollectionEditorView.swift
+@@ -17,7 +17,7 @@
+     @State private var customStartDate: Date
+     @State private var customEndDate: Date
+     @State private var sortOption: SortOption
+-    @State private var errorMessage: String?
++    @State private var errorMessage: LocalizedMessage?
+ 
+     init(smartCollection: SmartCollection?) {
+         original = smartCollection
+@@ -47,14 +47,14 @@
+                     Picker("Content Type", selection: $itemType) {
+                         Text("All").tag(nil as CollectionItemType?)
+                         ForEach(CollectionItemType.allCases) { type in
+-                            Text(label(for: type)).tag(Optional(type))
++                            Text(LocalizedStringKey(label(for: type))).tag(Optional(type))
+                         }
+                     }
+ 
+                     Picker("Category", selection: $categoryId) {
+                         Text("Any Category").tag(nil as UUID?)
+                         ForEach(filterableCategories) { category in
+-                            Text(category.name).tag(Optional(category.id))
++                            category.displayTitle.tag(Optional(category.id))
+                         }
+                     }
+ 
+@@ -62,7 +62,7 @@
+ 
+                     Picker("Added", selection: $dateFilter) {
+                         ForEach(SmartCollectionDateFilter.allCases) { filter in
+-                            Text(label(for: filter)).tag(filter)
++                            Text(LocalizedStringKey(label(for: filter))).tag(filter)
+                         }
+                     }
+ 
+@@ -106,18 +106,18 @@
+                 Section("Sort") {
+                     Picker("Order", selection: $sortOption) {
+                         ForEach(SortOption.allCases) { option in
+-                            Text(option.displayName).tag(option)
++                            Text(LocalizedStringKey(option.displayName)).tag(option)
+                         }
+                     }
+                 }
+ 
+                 if let errorMessage {
+-                    Text(errorMessage)
++                    LocalizedMessageText(errorMessage)
+                         .foregroundStyle(.red)
+                 }
+             }
+             .formStyle(.grouped)
+-            .navigationTitle(original == nil ? "New Smart Collection" : "Edit Smart Collection")
++            .navigationTitle(LocalizedStringKey(original == nil ? "New Smart Collection" : "Edit Smart Collection"))
+             .toolbar {
+                 ToolbarItem(placement: .cancellationAction) {
+                     Button("Cancel") { dismiss() }
+@@ -174,7 +174,7 @@
+             }
+             dismiss()
+         } catch {
+-            errorMessage = error.localizedDescription
++            errorMessage = LocalizedMessage(error)
+         }
+     }
+ 
+--- baseline/Seahorse/Views/Management/TrashView.swift
++++ current/Seahorse/Views/Management/TrashView.swift
+@@ -46,11 +46,11 @@
+ 
+             if filteredItems.isEmpty {
+                 ContentUnavailableView(
+-                    searchText.isEmpty ? "Trash Is Empty" : "No Results",
++                    LocalizedStringKey(searchText.isEmpty ? "Trash Is Empty" : "No Results"),
+                     systemImage: searchText.isEmpty ? "trash" : "magnifyingglass",
+-                    description: Text(searchText.isEmpty
++                    description: Text(LocalizedStringKey(searchText.isEmpty
+                         ? "Deleted items will appear here."
+-                        : "No deleted items match your search.")
++                        : "No deleted items match your search."))
+                 )
+                 .frame(maxWidth: .infinity, maxHeight: .infinity)
+             } else {
+@@ -120,11 +120,11 @@
+     private func restore(_ item: AnyCollectionItem) {
+         do {
+             let result = try dataStorage.restoreItem(item)
+-            var message = "Item restored"
++            var message: LocalizedMessage = "Item restored"
+             if result.categoryWasReset || result.removedTagCount > 0 {
+-                message += " with missing organization removed"
++                message = "Item restored with missing organization removed"
+             }
+-            GlobalToastManager.shared.show(message: message, icon: "arrow.uturn.backward.circle.fill")
++            GlobalToastManager.shared.show(localizedMessage: message, icon: "arrow.uturn.backward.circle.fill")
+         } catch {
+             GlobalToastManager.shared.show(message: error.localizedDescription, icon: "xmark.circle.fill")
+         }
+@@ -135,12 +135,12 @@
+             let results = try dataStorage.restoreItems(ids: Array(selectedIDs))
+             let resetCount = results.filter(\.categoryWasReset).count
+             let removedTagCount = results.reduce(0) { $0 + $1.removedTagCount }
+-            var message = "\(results.count) item(s) restored"
++            var message: LocalizedMessage = "\(results.count) item(s) restored"
+             if resetCount > 0 || removedTagCount > 0 {
+-                message += "; repaired missing organization"
++                message = "\(results.count) item(s) restored; repaired missing organization"
+             }
+             selectedIDs.removeAll()
+-            GlobalToastManager.shared.show(message: message, icon: "arrow.uturn.backward.circle.fill")
++            GlobalToastManager.shared.show(localizedMessage: message, icon: "arrow.uturn.backward.circle.fill")
+         } catch {
+             GlobalToastManager.shared.show(message: error.localizedDescription, icon: "xmark.circle.fill")
+         }
+--- baseline/Seahorse/Views/AddItems/AddBookmarkView.swift
++++ current/Seahorse/Views/AddItems/AddBookmarkView.swift
+@@ -26,10 +26,10 @@
+     @State private var parsingTask: Task<Void, Never>?
+     @State private var isFetchingMetadata = false
+     @State private var showingError = false
+-    @State private var errorMessage = ""
++    @State private var errorMessage: LocalizedMessage = ""
+     @State private var wasParsed = false // Track if bookmark was AI-parsed
+     @State private var showingToast = false
+-    @State private var toastMessage = ""
++    @State private var toastMessage: LocalizedMessage = ""
+     
+     @State private var showingNewItemsDialog = false
+     @State private var suggestedNewCategory: String?
+@@ -89,7 +89,7 @@
+                                     .disabled(urlString.isEmpty || isBusy)
+                                     
+                                     Button(action: parseURL) {
+-                                        Label(parsingSession.isRunning ? "Parsing..." : "AI Parse", systemImage: "sparkles")
++                                        Label(LocalizedStringKey(parsingSession.isRunning ? "Parsing..." : "AI Parse"), systemImage: "sparkles")
+                                     }
+                                     .buttonStyle(.borderedProminent)
+                                     .disabled(urlString.isEmpty || isBusy)
+@@ -293,7 +293,7 @@
+         .alert("Error", isPresented: $showingError) {
+             Button("OK", role: .cancel) { }
+         } message: {
+-            Text(errorMessage)
++            LocalizedMessageText(errorMessage)
+         }
+         .sheet(isPresented: $showingNewItemsDialog) {
+             NewItemsConfirmationView(
+@@ -525,7 +525,7 @@
+             } catch is CancellationError {
+                 return
+             } catch {
+-                errorMessage = error.localizedDescription
++                errorMessage = LocalizedMessage(error)
+                 showingError = true
+             }
+         }
+@@ -578,7 +578,7 @@
+             do {
+                 selectedCategoryId = try createCategoryIfNeeded(named: newCategoryName)
+             } catch {
+-                errorMessage = error.localizedDescription
++                errorMessage = LocalizedMessage(error)
+                 showingError = true
+                 return
+             }
+@@ -590,7 +590,7 @@
+             let newTagIDs = try dataStorage.createTagsIfNeeded(named: selectedNames)
+             selectedTagIds.formUnion(newTagIDs)
+         } catch {
+-            errorMessage = error.localizedDescription
++            errorMessage = LocalizedMessage(error)
+             showingError = true
+             return
+         }
+@@ -649,7 +649,7 @@
+             NotificationCenter.default.post(name: .seahorseDuplicateBookmarkDetected, object: bookmark.id)
+             NotificationService.shared.showBookmarkAlreadyCollectedNotification(for: AnyCollectionItem(bookmark))
+         } catch {
+-            errorMessage = error.localizedDescription
++            errorMessage = LocalizedMessage(error)
+             showingError = true
+         }
+     }
+@@ -667,7 +667,7 @@
+             HStack(spacing: 6) {
+                 Image(systemName: category.icon)
+                     .font(.system(size: 12))
+-                Text(category.name)
++                category.displayTitle
+                     .font(.system(size: 12, weight: .medium))
+             }
+             .padding(.horizontal, 12)
+--- baseline/Seahorse/Views/AddItems/AddImageView.swift
++++ current/Seahorse/Views/AddItems/AddImageView.swift
+@@ -25,7 +25,7 @@
+     @State private var loadedImage: NSImage? = nil // Image loaded from path
+     
+     @State private var showingError = false
+-    @State private var errorMessage = ""
++    @State private var errorMessage: LocalizedMessage = ""
+     
+     init(editingItem: ImageItem? = nil) {
+         self.editingItem = editingItem
+@@ -35,7 +35,7 @@
+         VStack(spacing: 0) {
+             // Header
+             HStack {
+-                Text(editingItem == nil ? "Add Image" : "Edit Image")
++                Text(LocalizedStringKey(editingItem == nil ? "Add Image" : "Edit Image"))
+                     .font(.system(size: 20, weight: .semibold))
+                 
+                 Spacer()
+@@ -239,7 +239,7 @@
+                 
+                 Spacer()
+                 
+-                Button(editingItem == nil ? "Add Image" : "Save Changes") {
++                Button(LocalizedStringKey(editingItem == nil ? "Add Image" : "Save Changes")) {
+                     saveImage()
+                 }
+                 .keyboardShortcut(.defaultAction)
+@@ -264,7 +264,7 @@
+         .alert("Error", isPresented: $showingError) {
+             Button("OK", role: .cancel) { }
+         } message: {
+-            Text(errorMessage)
++            LocalizedMessageText(errorMessage)
+         }
+     }
+     
+@@ -279,7 +279,7 @@
+                 }
+             } else if let error = error {
+                 DispatchQueue.main.async {
+-                    self.errorMessage = "Failed to paste image: \(error.localizedDescription)"
++                    self.errorMessage = LocalizedMessage(error, prefix: "Failed to paste image: %@")
+                     self.showingError = true
+                 }
+             }
+@@ -469,7 +469,7 @@
+                 try dataStorage.updateItem(AnyCollectionItem(updatedItem))
+                 dismiss()
+             } catch {
+-                errorMessage = error.localizedDescription
++                errorMessage = LocalizedMessage(error)
+                 showingError = true
+             }
+         } else {
+--- baseline/Seahorse/Views/AddItems/AddTextView.swift
++++ current/Seahorse/Views/AddItems/AddTextView.swift
+@@ -22,7 +22,7 @@
+     @State private var isFavorite = false
+     
+     @State private var showingError = false
+-    @State private var errorMessage = ""
++    @State private var errorMessage: LocalizedMessage = ""
+     
+     init(editingItem: TextItem? = nil) {
+         self.editingItem = editingItem
+@@ -32,7 +32,7 @@
+         VStack(spacing: 0) {
+             // Header
+             HStack {
+-                Text(editingItem == nil ? "Add Text Note" : "Edit Text Note")
++                Text(LocalizedStringKey(editingItem == nil ? "Add Text Note" : "Edit Text Note"))
+                     .font(.system(size: 20, weight: .semibold))
+                 
+                 Spacer()
+@@ -195,7 +195,7 @@
+                 
+                 Spacer()
+                 
+-                Button(editingItem == nil ? "Add Text Note" : "Save Changes") {
++                Button(LocalizedStringKey(editingItem == nil ? "Add Text Note" : "Save Changes")) {
+                     saveTextNote()
+                 }
+                 .keyboardShortcut(.defaultAction)
+@@ -220,7 +220,7 @@
+         .alert("Error", isPresented: $showingError) {
+             Button("OK", role: .cancel) { }
+         } message: {
+-            Text(errorMessage)
++            LocalizedMessageText(errorMessage)
+         }
+     }
+     
+@@ -258,7 +258,7 @@
+                 try dataStorage.updateItem(AnyCollectionItem(updatedItem))
+                 dismiss()
+             } catch {
+-                errorMessage = error.localizedDescription
++                errorMessage = LocalizedMessage(error)
+                 showingError = true
+             }
+         } else {
+--- baseline/Seahorse/Views/AddItems/ImportBookmarksView.swift
++++ current/Seahorse/Views/AddItems/ImportBookmarksView.swift
+@@ -16,7 +16,7 @@
+     @State private var isImporting = false
+     @State private var importedBookmarks: [Bookmark] = []
+     @State private var selectedFileURL: URL?
+-    @State private var errorMessage: String?
++    @State private var errorMessage: LocalizedMessage?
+     @State private var showingError = false
+     @State private var importSuccess = false
+     @State private var importCount = 0
+@@ -160,7 +160,7 @@
+             
+             // Footer
+             HStack(spacing: 12) {
+-                Button(importSuccess ? "Done" : "Cancel") {
++                Button(LocalizedStringKey(importSuccess ? "Done" : "Cancel")) {
+                     dismiss()
+                 }
+                 .keyboardShortcut(.cancelAction)
+@@ -184,7 +184,7 @@
+         .alert("Import Error", isPresented: $showingError) {
+             Button("OK", role: .cancel) { }
+         } message: {
+-            Text(errorMessage ?? "Unknown error occurred")
++            LocalizedMessageText(errorMessage ?? "Unknown error occurred")
+         }
+     }
+     
+@@ -198,7 +198,7 @@
+             UTType.html,
+             UTType(filenameExtension: "htm")!
+         ]
+-        panel.message = "Select a bookmark file to import"
++        panel.message = Localization.string("Select a bookmark file to import")
+         
+         if panel.runModal() == .OK {
+             selectedFileURL = panel.url
+@@ -260,7 +260,7 @@
+             } catch {
+                 DLog("Import UI: failed with error=\(error.localizedDescription)", category: .ui)
+                 await MainActor.run {
+-                    errorMessage = error.localizedDescription
++                    errorMessage = LocalizedMessage(error)
+                     showingError = true
+                     isImporting = false
+                 }
+--- baseline/Seahorse/Views/iOS/iOSSettingsView.swift
++++ current/Seahorse/Views/iOS/iOSSettingsView.swift
+@@ -12,18 +12,24 @@
+     @EnvironmentObject var dataStorage: DataStorage
+     @EnvironmentObject var appearanceManager: AppearanceManager
+     @StateObject private var aiSettings = AISettings.shared
++    @ObservedObject private var languageManager = LanguageManager.shared
+     @State private var isImporting = false
+-    @State private var importError: String?
+-    @State private var importSuccess: String?
++    @State private var importError: LocalizedMessage?
++    @State private var importSuccess: LocalizedStringKey?
+     @State private var isImportingInProgress = false
+ 
+     var body: some View {
+         NavigationStack {
+             List {
+                 Section("Appearance") {
++                    Picker("App Language", selection: $languageManager.appLanguage) {
++                        ForEach(AppLanguage.allCases) { language in
++                            Text(verbatim: language.rawValue).tag(language)
++                        }
++                    }
+                     Picker("Theme", selection: $appearanceManager.selectedMode) {
+                         ForEach(AppearanceMode.allCases, id: \.self) { mode in
+-                            Text(mode.rawValue).tag(mode)
++                            Text(LocalizedStringKey(mode.rawValue)).tag(mode)
+                         }
+                     }
+                 }
+@@ -72,7 +78,7 @@
+             .alert("Import Error", isPresented: .constant(importError != nil)) {
+                 Button("OK") { importError = nil }
+             } message: {
+-                Text(importError ?? "")
++                LocalizedMessageText(importError ?? "")
+             }
+             .alert("Import Successful", isPresented: .constant(importSuccess != nil)) {
+                 Button("OK") { importSuccess = nil }
+@@ -94,7 +100,7 @@
+                 importFromFolder(url, accessed: accessing)
+             }
+         case .failure(let error):
+-            importError = error.localizedDescription
++            importError = LocalizedMessage(error)
+         }
+     }
+ 
+@@ -121,7 +127,7 @@
+             } catch {
+                 await MainActor.run {
+                     isImportingInProgress = false
+-                    importError = "Import failed: \(error.localizedDescription)"
++                    importError = LocalizedMessage(error, prefix: "Import failed: %@")
+                 }
+             }
+         }
+@@ -139,7 +145,7 @@
+             } catch {
+                 await MainActor.run {
+                     isImportingInProgress = false
+-                    importError = "Import failed: \(error.localizedDescription)"
++                    importError = LocalizedMessage(error, prefix: "Import failed: %@")
+                 }
+             }
+         }
+@@ -247,9 +253,11 @@
+             }
+ 
+             isImportingInProgress = false
+-            var msg = "Imported \(items.count) items, \(categories.count) categories, \(tags.count) tags, \(smartCollections.count) smart collections"
+-            if imagesCopied > 0 { msg += ", \(imagesCopied) images" }
+-            importSuccess = msg
++            if imagesCopied > 0 {
++                importSuccess = "Imported \(items.count) items, \(categories.count) categories, \(tags.count) tags, \(smartCollections.count) smart collections, \(imagesCopied) images"
++            } else {
++                importSuccess = "Imported \(items.count) items, \(categories.count) categories, \(tags.count) tags, \(smartCollections.count) smart collections"
++            }
+         }
+     }
+ }
+--- baseline/Seahorse/Views/iOS/iOSHomePageView.swift
++++ current/Seahorse/Views/iOS/iOSHomePageView.swift
+@@ -250,7 +250,7 @@
+                             HStack {
+                                 Image(systemName: order.icon)
+                                     .frame(width: 24)
+-                                Text(order.rawValue)
++                                Text(LocalizedStringKey(order.rawValue))
+                                 Spacer()
+                                 if sortOrder == order {
+                                     Image(systemName: "checkmark")
+@@ -272,7 +272,7 @@
+                             HStack {
+                                 Image(systemName: kind.icon)
+                                     .frame(width: 24)
+-                                Text(kind.rawValue)
++                                Text(LocalizedStringKey(kind.rawValue))
+                                 Spacer()
+                                 if selectedKind == kind {
+                                     Image(systemName: "checkmark")
+@@ -309,7 +309,7 @@
+                                 Image(systemName: category.icon)
+                                     .foregroundStyle(category.color)
+                                     .frame(width: 24)
+-                                Text(category.name)
++                                category.displayTitle
+                                 Spacer()
+                                 if selectedCategory?.id == category.id {
+                                     Image(systemName: "checkmark")
+--- baseline/Seahorse/Views/iOS/iOSItemDetailView.swift
++++ current/Seahorse/Views/iOS/iOSItemDetailView.swift
+@@ -86,7 +86,7 @@
+                     HStack(spacing: 4) {
+                         Image(systemName: category.icon)
+                             .font(.caption2)
+-                        Text(category.name)
++                        category.displayTitle
+                             .font(.caption)
+                     }
+                     .foregroundStyle(category.color)
+@@ -118,14 +118,14 @@
+         .background(Color(.systemGroupedBackground))
+     }
+ 
+-    private var navigationTitle: String {
++    private var navigationTitle: Text {
+         switch item.itemType {
+         case .bookmark:
+-            return item.asBookmark?.title ?? "Bookmark"
++            return item.asBookmark.map { Text(verbatim: $0.title) } ?? Text("Bookmark")
+         case .image:
+-            return "Image"
++            return Text("Image")
+         case .text:
+-            return "Note"
++            return Text("Note")
+         }
+     }
+ }
+--- baseline/Seahorse/Views/iOS/iOSItemListRow.swift
++++ current/Seahorse/Views/iOS/iOSItemListRow.swift
+@@ -20,13 +20,13 @@
+                 .clipShape(RoundedRectangle(cornerRadius: 10))
+ 
+             VStack(alignment: .leading, spacing: 4) {
+-                Text(title)
++                title
+                     .font(.system(size: 16, weight: .medium))
+                     .lineLimit(1)
+ 
+                 HStack(spacing: 6) {
+                     if let category = category {
+-                        Text(category.name)
++                        category.displayTitle
+                             .font(.caption2)
+                             .fontWeight(.medium)
+                             .padding(.horizontal, 6)
+@@ -47,14 +47,14 @@
+         .padding(.vertical, 4)
+     }
+ 
+-    private var title: String {
++    private var title: Text {
+         switch item.itemType {
+         case .bookmark:
+-            return item.asBookmark?.title ?? "Untitled"
++            return item.asBookmark.map { Text(verbatim: $0.title) } ?? Text("Untitled")
+         case .image:
+-            return "Image"
++            return Text("Image")
+         case .text:
+-            return item.asTextItem?.contentPreview ?? "Note"
++            return item.asTextItem.map { Text(verbatim: $0.contentPreview) } ?? Text("Note")
+         }
+     }
+ 

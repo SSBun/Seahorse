@@ -9,7 +9,7 @@ struct FirebaseSyncSettingsView: View {
     @State private var email = ""
     @State private var password = ""
     @State private var isWorking = false
-    @State private var errorMessage: String?
+    @State private var errorMessage: LocalizedMessage?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -25,7 +25,7 @@ struct FirebaseSyncSettingsView: View {
                             self.account = nil
                             errorMessage = nil
                         } catch {
-                            errorMessage = error.localizedDescription
+                            errorMessage = LocalizedMessage(error)
                         }
                     }
                 } else {
@@ -42,7 +42,7 @@ struct FirebaseSyncSettingsView: View {
             }
 
             if let errorMessage {
-                Text(errorMessage)
+                LocalizedMessageText(errorMessage)
                     .foregroundStyle(.red)
             }
         }
@@ -73,7 +73,7 @@ struct FirebaseSyncSettingsView: View {
             account = result.user.email ?? result.user.uid
             password = ""
         } catch {
-            errorMessage = error.localizedDescription
+            errorMessage = LocalizedMessage(error)
         }
     }
 }

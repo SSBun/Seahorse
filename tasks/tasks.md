@@ -1,10 +1,52 @@
 # 任务索引
 
+- [提交 Seahorse 当前全部本地改动](tasks/commit-all-current-local-changes.md) — In Progress (2026-12-08 10:44)
+
+- [排查详情页切换中文后仍显示英文](tasks/diagnose-detail-language.md) — Completed (2026-12-07 20:08)
+
+- [将卡片详情窗口打开延迟降到 100 ms 以内](tasks/speed-up-detail-window-opening.md) — Completed (2026-12-07 20:45)
+
+- [排查点击卡片后详情窗口打开延迟](tasks/diagnose-detail-window-opening-delay.md) — Completed (2026-12-07 19:47)
+
+- [移除类型筛选二级菜单](tasks/flatten-kind-filter-menu.md) — Completed (2026-12-07 19:41)
+
+- [解析今日热榜首页媒体元数据](tasks/parse-tophub-homepage-media-metadata.md) — Completed (2026-12-07 19:26)
+
+- [为详情工具栏图标添加悬停提示](tasks/add-detail-toolbar-hover-tips.md) — Completed (2026-12-07 19:32)
+
+- [修复图片颜色空间导致的 Kingfisher 崩溃](tasks/fix-kingfisher-color-space-crash.md) — Completed (2026-12-07 19:15)
+
+- [修正分类标签切换栏左侧对齐](tasks/fix-organization-switcher-alignment.md) — Completed (2026-12-03 16:19)
+
+- [前四个设置标签统一800pt高度](tasks/unify-settings-tab-heights.md) — Completed (2026-12-03 16:21)
+
+- [重新设计分类与标签设置布局](tasks/redesign-organization-settings.md) — Completed (2026-12-03 14:25)
+
+- [补全应用多语言并支持全局即时切换](tasks/complete-localization-with-live-switching.md) — Completed (2026-12-03 17:59)
+
+- [更新菜单移至关于页版本号左侧](tasks/inline-about-update-menu.md) — Completed (2026-12-03 13:10)
+
+- [将Claude兼容提供方显示名改为Anthropic Compatible](tasks/rename-anthropic-provider-label.md) — Completed (2026-12-03 12:59)
+
+- [使用原生 macOS 组件改进 Agent 聊天面板](tasks/refine-native-agent-chat-panel.md) — Completed (2026-12-03 12:28)
+
+- [统一AI与图片生成Provider的添加配置和卡片展示](tasks/unify-ai-provider-configuration.md) — Completed (2026-12-03 12:20)
+
+- [设置项改为相关选项分区卡片](tasks/group-related-settings-cells.md) — Completed (2026-12-02 20:33)
+
+- [设置窗口最大高度限制为800pt](tasks/cap-settings-window-height.md) — Completed (2026-12-02 20:00)
+
+- [设置标签切换时自动动画调整窗口高度](tasks/animate-settings-tab-height.md) — Completed (2026-12-02 17:43)
+
+- [顶部标签布局下居中关于页](tasks/center-about-in-tab-settings.md) — Completed (2026-12-02 17:03)
+
+- [恢复设置顶部标签与纵向布局](tasks/restore-top-tab-settings-layout.md) — Completed (2026-12-02 16:52)
+
 - [提交并推送当前全部本地改动](tasks/push-all-local-updates.md) — Completed (2026-12-02 16:02)
 
-- [设置页改用左右双栏并居中关于内容](tasks/adopt-sidebar-settings-layout.md) — In Progress (2026-12-02 15:52)
+- [设置页改用左右双栏并居中关于内容](tasks/adopt-sidebar-settings-layout.md) — Completed (2026-12-02 16:10)
 
-- [将整个项目迁移到 Swift 6](tasks/migrate-project-to-swift-6.md) — In Progress (2026-12-02 15:38)
+- [将整个项目迁移到 Swift 6](tasks/migrate-project-to-swift-6.md) — Completed (2026-12-02 16:15)
 
 - [移除赞助展示及 README SOP 赞助要求](tasks/remove-sponsorship-requirement.md) — Completed (2026-12-02 15:51)
 

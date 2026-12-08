@@ -1,0 +1,186 @@
+[
+  {
+    "id": "E96CCACE-518E-4FF6-9BAA-A9EE251E3AA2",
+    "bookmarkId": "B7680C92-2F54-4525-BB88-5264BB18189D",
+    "bookmarkTitle": "Fixture editorial · 用户内容",
+    "style": "editorial",
+    "createdAt": 817982132.73751,
+    "status": {
+      "completed": {}
+    },
+    "imageFilename": "localization-fixture.png",
+    "imageWidth": 96,
+    "imageHeight": 64,
+    "imageByteCount": 296,
+    "imageFormat": "PNG"
+  },
+  {
+    "id": "82D0A6C3-1DE3-4101-9F86-1288EE5EBE25",
+    "bookmarkId": "B7680C92-2F54-4525-BB88-5264BB18189D",
+    "bookmarkTitle": "Fixture minimal · 用户内容",
+    "style": "minimal",
+    "createdAt": 817982133.73754,
+    "status": {
+      "completed": {}
+    },
+    "imageFilename": "localization-fixture.png",
+    "imageWidth": 96,
+    "imageHeight": 64,
+    "imageByteCount": 296,
+    "imageFormat": "PNG"
+  },
+  {
+    "id": "64530B1C-0140-49E7-8EEC-E5D1CE9969B4",
+    "bookmarkId": "B7680C92-2F54-4525-BB88-5264BB18189D",
+    "bookmarkTitle": "Fixture gradient · 用户内容",
+    "style": "gradient",
+    "createdAt": 817982134.737546,
+    "status": {
+      "completed": {}
+    },
+    "imageFilename": "localization-fixture.png",
+    "imageWidth": 96,
+    "imageHeight": 64,
+    "imageByteCount": 296,
+    "imageFormat": "PNG"
+  },
+  {
+    "id": "2B1AAC5E-6D89-4CA9-B58D-E79F855672E5",
+    "bookmarkId": "B7680C92-2F54-4525-BB88-5264BB18189D",
+    "bookmarkTitle": "Fixture illustration · 用户内容",
+    "style": "illustration",
+    "createdAt": 817982135.7375491,
+    "status": {
+      "completed": {}
+    },
+    "imageFilename": "localization-fixture.png",
+    "imageWidth": 96,
+    "imageHeight": 64,
+    "imageByteCount": 296,
+    "imageFormat": "PNG"
+  },
+  {
+    "id": "826F467D-219E-4141-8645-5CA259EC2D37",
+    "bookmarkId": "B7680C92-2F54-4525-BB88-5264BB18189D",
+    "bookmarkTitle": "Fixture cinematic · 用户内容",
+    "style": "cinematic",
+    "createdAt": 817982136.7375512,
+    "status": {
+      "completed": {}
+    },
+    "imageFilename": "localization-fixture.png",
+    "imageWidth": 96,
+    "imageHeight": 64,
+    "imageByteCount": 296,
+    "imageFormat": "PNG"
+  },
+  {
+    "id": "5A257A4D-B126-4744-9CFE-0DE602A61BE5",
+    "bookmarkId": "B7680C92-2F54-4525-BB88-5264BB18189D",
+    "bookmarkTitle": "Fixture surreal · 用户内容",
+    "style": "surreal",
+    "createdAt": 817982137.7375529,
+    "status": {
+      "completed": {}
+    },
+    "imageFilename": "localization-fixture.png",
+    "imageWidth": 96,
+    "imageHeight": 64,
+    "imageByteCount": 296,
+    "imageFormat": "PNG"
+  },
+  {
+    "id": "2880120C-3161-4949-B68F-FC697A92B44F",
+    "bookmarkId": "B7680C92-2F54-4525-BB88-5264BB18189D",
+    "bookmarkTitle": "Fixture clay3D · 用户内容",
+    "style": "clay3D",
+    "createdAt": 817982138.737555,
+    "status": {
+      "completed": {}
+    },
+    "imageFilename": "localization-fixture.png",
+    "imageWidth": 96,
+    "imageHeight": 64,
+    "imageByteCount": 296,
+    "imageFormat": "PNG"
+  },
+  {
+    "id": "DE255794-5C29-4BC1-87F2-07AC74A72C64",
+    "bookmarkId": "B7680C92-2F54-4525-BB88-5264BB18189D",
+    "bookmarkTitle": "Fixture geometric · 用户内容",
+    "style": "geometric",
+    "createdAt": 817982139.7375581,
+    "status": {
+      "completed": {}
+    },
+    "imageFilename": "localization-fixture.png",
+    "imageWidth": 96,
+    "imageHeight": 64,
+    "imageByteCount": 296,
+    "imageFormat": "PNG"
+  },
+  {
+    "id": "338420BD-15AF-4270-8F8C-8526D8B61DAB",
+    "bookmarkId": "B7680C92-2F54-4525-BB88-5264BB18189D",
+    "bookmarkTitle": "Failure fixture",
+    "style": "editorial",
+    "createdAt": 817982132.7383602,
+    "status": {
+      "failed": {
+        "_0": "Interrupted when the app closed"
+      }
+    }
+  },
+  {
+    "id": "5CA27099-ACD5-4284-9EBC-8E88D4DFA8AC",
+    "bookmarkId": "B7680C92-2F54-4525-BB88-5264BB18189D",
+    "bookmarkTitle": "Failure fixture",
+    "style": "editorial",
+    "createdAt": 817982132.7383721,
+    "status": {
+      "failed": {
+        "_0": "Backend raw message stays as written."
+      }
+    }
+  },
+  {
+    "bookmarkId": "B7680C92-2F54-4525-BB88-5264BB18189D",
+    "style": "editorial",
+    "createdAt": 817982132.73751,
+    "id": "D05A3BBD-C5E2-443E-ABA2-795BE1B33988",
+    "bookmarkTitle": "Legacy Chinese provider error",
+    "status": {
+      "failed": {
+        "_0": "请在“设置 > AI”中添加或选择服务商。"
+      }
+    }
+  },
+  {
+    "bookmarkId": "B7680C92-2F54-4525-BB88-5264BB18189D",
+    "style": "editorial",
+    "createdAt": 817982132.73751,
+    "id": "D04F5450-90A8-44C0-9F6E-5C833C3C1242",
+    "bookmarkTitle": "Legacy Japanese API error",
+    "status": {
+      "failed": {
+        "_0": "API エラー：Backend parameter 原文"
+      }
+    }
+  },
+  {
+    "bookmarkId": "B7680C92-2F54-4525-BB88-5264BB18189D",
+    "style": "editorial",
+    "createdAt": 817982132.73751,
+    "id": "EBA9DCA8-3169-44D0-A3DB-63E48669B834",
+    "bookmarkTitle": "Typed API error",
+    "status": {
+      "failed": {
+        "_0": "API error: Backend parameter 原文"
+      }
+    },
+    "failure": {
+      "code": "apiError",
+      "detail": "Backend parameter 原文"
+    }
+  }
+]

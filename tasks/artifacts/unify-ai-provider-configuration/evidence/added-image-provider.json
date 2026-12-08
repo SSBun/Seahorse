@@ -1,0 +1,36 @@
+{
+  "观察": "通过图片区统一添加入口创建新的兼容API连接，保存后自动选中该图片Provider；Agent选择保持不变。",
+  "提供方": [
+    {
+      "apiBaseURL": "https://api.openai.com/v1",
+      "name": "Shared API",
+      "model": "gpt-4o-mini",
+      "isEnabledForImageGeneration": true,
+      "imageModel": "verification-image-model",
+      "id": "provider-verification-shared-20261203",
+      "kind": "openai-compatible",
+      "isEnabledForAgent": false
+    },
+    {
+      "apiBaseURL": "https://api.openai.com/v1",
+      "name": "Verification Agent API",
+      "model": "verification-agent-model",
+      "isEnabledForImageGeneration": false,
+      "id": "780D0D5B-B98F-4812-9AF1-955EE8B37C38",
+      "kind": "openai-compatible",
+      "isEnabledForAgent": true
+    },
+    {
+      "apiBaseURL": "https://api.openai.com/v1",
+      "name": "Verification Image API",
+      "model": "gpt-4o-mini",
+      "isEnabledForImageGeneration": true,
+      "imageModel": "verification-image-two",
+      "id": "AEABC9FA-84AF-4408-AA1E-83CF36D33937",
+      "kind": "openai-compatible",
+      "isEnabledForAgent": false
+    }
+  ],
+  "AI当前选择": "780D0D5B-B98F-4812-9AF1-955EE8B37C38",
+  "图片当前选择": "AEABC9FA-84AF-4408-AA1E-83CF36D33937"
+}

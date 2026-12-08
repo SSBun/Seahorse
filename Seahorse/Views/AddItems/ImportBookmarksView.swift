@@ -16,7 +16,7 @@ struct ImportBookmarksView: View {
     @State private var isImporting = false
     @State private var importedBookmarks: [Bookmark] = []
     @State private var selectedFileURL: URL?
-    @State private var errorMessage: String?
+    @State private var errorMessage: LocalizedMessage?
     @State private var showingError = false
     @State private var importSuccess = false
     @State private var importCount = 0
@@ -160,7 +160,7 @@ struct ImportBookmarksView: View {
             
             // Footer
             HStack(spacing: 12) {
-                Button(importSuccess ? "Done" : "Cancel") {
+                Button(LocalizedStringKey(importSuccess ? "Done" : "Cancel")) {
                     dismiss()
                 }
                 .keyboardShortcut(.cancelAction)
@@ -184,7 +184,7 @@ struct ImportBookmarksView: View {
         .alert("Import Error", isPresented: $showingError) {
             Button("OK", role: .cancel) { }
         } message: {
-            Text(errorMessage ?? "Unknown error occurred")
+            LocalizedMessageText(errorMessage ?? "Unknown error occurred")
         }
     }
     
@@ -198,7 +198,7 @@ struct ImportBookmarksView: View {
             UTType.html,
             UTType(filenameExtension: "htm")!
         ]
-        panel.message = "Select a bookmark file to import"
+        panel.message = Localization.string("Select a bookmark file to import")
         
         if panel.runModal() == .OK {
             selectedFileURL = panel.url
@@ -260,7 +260,7 @@ struct ImportBookmarksView: View {
             } catch {
                 DLog("Import UI: failed with error=\(error.localizedDescription)", category: .ui)
                 await MainActor.run {
-                    errorMessage = error.localizedDescription
+                    errorMessage = LocalizedMessage(error)
                     showingError = true
                     isImporting = false
                 }

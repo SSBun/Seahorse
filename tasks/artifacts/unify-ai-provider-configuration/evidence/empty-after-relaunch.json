@@ -1,0 +1,78 @@
+{
+  "观察": "最终构建重启后，之前全部移除的Provider保持为空，没有自动恢复Codex或其他Provider。",
+  "配置": [],
+  "AI选择": "",
+  "图片选择": "",
+  "界面Provider区域": [
+    {
+      "name": "AI",
+      "native_id": {
+        "kind": "ax_identifier",
+        "value": "com_apple_SwiftUI_Settings_window"
+      },
+      "role": "window"
+    },
+    {
+      "available_actions": [
+        "Scroll"
+      ],
+      "ref_id": "@s7og0xs52ig1m:e1",
+      "role": "scrollarea"
+    },
+    {
+      "name": "AI Providers",
+      "role": "statictext",
+      "value": "AI Providers"
+    },
+    {
+      "available_actions": [
+        "Click",
+        "SetFocus",
+        "Expand",
+        "Collapse"
+      ],
+      "name": "Add AI Providers Provider",
+      "ref_id": "@s7og0xs52ig1m:e2",
+      "role": "menubutton"
+    },
+    {
+      "name": "Add a provider to get started.",
+      "role": "statictext",
+      "value": "Add a provider to get started."
+    },
+    {
+      "name": "The selected provider powers the bookmark Agent and AI parsing.",
+      "role": "statictext",
+      "value": "The selected provider powers the bookmark Agent and AI parsing."
+    },
+    {
+      "name": "Image Generation",
+      "role": "statictext",
+      "value": "Image Generation"
+    },
+    {
+      "available_actions": [
+        "Click",
+        "SetFocus",
+        "Expand",
+        "Collapse"
+      ],
+      "name": "Add Image Generation Provider",
+      "ref_id": "@s7og0xs52ig1m:e3",
+      "role": "menubutton"
+    },
+    {
+      "name": "Add a provider to get started.",
+      "role": "statictext",
+      "value": "Add a provider to get started."
+    },
+    {
+      "name": "The selected provider generates bookmark cover images.",
+      "role": "statictext",
+      "value": "The selected provider generates bookmark cover images."
+    }
+  ],
+  "资料隔离目录": "/tmp/seahorse-provider-verification-home",
+  "包标识": "com.csl.cool.Seahorse.ProviderVerification",
+  "验证产物说明": "从最终Debug构建复制，仅修改临时包标识、显示名和签名，并移除临时包的URL scheme注册，未改生产源代码。"
+}

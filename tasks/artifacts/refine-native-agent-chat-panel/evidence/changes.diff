@@ -1,0 +1,581 @@
+diff --git a/Seahorse/SeahorseApp.swift b/Seahorse/SeahorseApp.swift
+index e749d98..877a7b9 100644
+--- a/Seahorse/SeahorseApp.swift
++++ b/Seahorse/SeahorseApp.swift
+@@ -104,7 +104,7 @@ struct SeahorseApp: App {
+                 .environmentObject(dataStorage)
+                 .environmentObject(itemDetailState)
+         }
+-        .defaultSize(width: 380, height: 680)
++        .defaultSize(width: 520, height: 720)
+         .defaultPosition(.center)
+ 
+         // Settings window
+diff --git a/Seahorse/Views/AgentPanelView.swift b/Seahorse/Views/AgentPanelView.swift
+index d7b6a95..6d24054 100644
+--- a/Seahorse/Views/AgentPanelView.swift
++++ b/Seahorse/Views/AgentPanelView.swift
+@@ -19,120 +19,320 @@ struct AgentPanelView: View {
+     @EnvironmentObject var dataStorage: DataStorage
+     @EnvironmentObject var itemDetailState: ItemDetailState
+     @Environment(\.openWindow) private var openWindow
++    @ObservedObject private var settings = AISettings.shared
++    @State private var isInputFocused = false
+ 
+-    @State private var messages: [AgentChatMessage] = [
+-        AgentChatMessage(
+-            role: .assistant,
+-            text: "Ask me to find bookmarks.",
+-            results: []
+-        )
+-    ]
++    @State private var messages: [AgentChatMessage] = []
+     @State private var inputText = ""
+     @State private var isSearching = false
+     @State private var sessionID = UUID()
+ 
+     private let agentService = AgentService()
++    private let contentWidth: CGFloat = 760
++    private let bottomAnchor = "conversation-bottom"
+ 
+     var body: some View {
+         VStack(spacing: 0) {
+-            header
+-            Divider()
+-            transcript
+-            Divider()
++            if messages.isEmpty {
++                welcome
++            } else {
++                transcript
++            }
+             composer
+         }
+-        .frame(minWidth: 300, idealWidth: 380, maxWidth: 600, minHeight: 420, idealHeight: 680)
++        .frame(minWidth: 360, idealWidth: 520, maxWidth: .infinity,
++               minHeight: 460, idealHeight: 720, maxHeight: .infinity)
+         .background(Color(nsColor: .windowBackgroundColor))
++        .toolbar {
++            ToolbarItem(placement: .primaryAction) {
++                Button(action: newConversation) {
++                    Label("New Conversation", systemImage: "square.and.pencil")
++                }
++                .help("Start a new conversation")
++                .disabled(messages.isEmpty || isSearching)
++            }
++        }
++        .onAppear { isInputFocused = true }
+     }
+ 
+-    private var header: some View {
+-        HStack {
+-            Label("Agent", systemImage: "sparkles")
+-                .font(.system(size: 14, weight: .semibold))
+-            Spacer()
+-            if isSearching {
+-                ProgressView()
+-                    .scaleEffect(0.65)
++    private var welcome: some View {
++        ScrollView {
++            VStack(spacing: 24) {
++                VStack(spacing: 12) {
++                    Image(systemName: "sparkles")
++                        .font(.system(size: 28, weight: .medium))
++                        .foregroundStyle(Color.accentColor)
++                        .frame(width: 64, height: 64)
++                        .background(Color.accentColor.opacity(0.1), in: RoundedRectangle(cornerRadius: 18))
++
++                    Text("Rediscover your bookmarks")
++                        .font(.title2.weight(.semibold))
++                    Text("Describe what you’re looking for.\nSeahorse will help you find it in your collection.")
++                        .font(.callout)
++                        .foregroundStyle(.secondary)
++                        .multilineTextAlignment(.center)
++                        .fixedSize(horizontal: false, vertical: true)
++                }
++
++                VStack(spacing: 8) {
++                    suggestion("Find articles about Swift", icon: "chevron.left.forwardslash.chevron.right")
++                    suggestion("What did I save recently?", icon: "clock")
++                    suggestion("Find design inspiration", icon: "rectangle.3.group")
++                }
++                .frame(maxWidth: 360)
+             }
++            .frame(maxWidth: .infinity)
++            .padding(.horizontal, 24)
++            .padding(.vertical, 36)
++            .frame(minHeight: 320)
++        }
++        .defaultScrollAnchor(.center)
++        .frame(maxWidth: .infinity, maxHeight: .infinity)
++    }
++
++    private func suggestion(_ text: String, icon: String) -> some View {
++        Button {
++            inputText = text
++            isInputFocused = true
++        } label: {
++            HStack(spacing: 10) {
++                Image(systemName: icon)
++                    .frame(width: 18)
++                    .foregroundStyle(.secondary)
++                Text(text)
++                    .font(.callout)
++                    .multilineTextAlignment(.leading)
++                Spacer(minLength: 0)
++                Image(systemName: "arrow.up.left")
++                    .font(.caption)
++                    .foregroundStyle(.tertiary)
++            }
++            .padding(12)
++            .frame(maxWidth: .infinity, alignment: .leading)
++            .contentShape(RoundedRectangle(cornerRadius: 10))
++        }
++        .buttonStyle(.plain)
++        .background(Color(nsColor: .controlBackgroundColor), in: RoundedRectangle(cornerRadius: 10))
++        .overlay {
++            RoundedRectangle(cornerRadius: 10)
++                .strokeBorder(.separator.opacity(0.5))
+         }
+-        .padding(.horizontal, 14)
+-        .padding(.vertical, 10)
+-        .background(.bar)
+     }
+ 
+     private var transcript: some View {
+         ScrollViewReader { proxy in
+             ScrollView {
+-                LazyVStack(alignment: .leading, spacing: 10) {
++                VStack(alignment: .leading, spacing: 24) {
+                     ForEach(messages) { message in
+-                        messageView(message)
++                        AgentChatMessageView(message: message, openBookmark: openBookmark)
+                             .id(message.id)
+                     }
++                    if isSearching {
++                        HStack(spacing: 10) {
++                            ProgressView().controlSize(.small)
++                            Text("Searching your bookmarks…")
++                                .font(.callout)
++                                .foregroundStyle(.secondary)
++                        }
++                        .padding(.vertical, 6)
++                        .accessibilityElement(children: .combine)
++                    }
++                    Color.clear.frame(height: 1).id(bottomAnchor)
+                 }
+-                .padding(14)
++                .padding(20)
++                .frame(maxWidth: contentWidth)
++                .frame(maxWidth: .infinity)
+             }
+-            .onChange(of: messages.count) { _, _ in
+-                if let last = messages.last {
+-                    proxy.scrollTo(last.id, anchor: .bottom)
+-                }
++            .onScrollGeometryChange(for: CGFloat.self) { geometry in
++                geometry.contentSize.height
++            } action: { _, _ in
++                proxy.scrollTo(bottomAnchor, anchor: .bottom)
+             }
+         }
+     }
+ 
+-    @ViewBuilder
+-    private func messageView(_ message: AgentChatMessage) -> some View {
+-        VStack(alignment: message.role == .user ? .trailing : .leading, spacing: 8) {
+-            HStack {
+-                if message.role == .user {
+-                    Spacer(minLength: 40)
++    private var composer: some View {
++        VStack(spacing: 8) {
++            VStack(alignment: .leading, spacing: 12) {
++                AgentChatInput(text: $inputText, isFocused: $isInputFocused, onSend: send)
++                    .frame(height: 68)
++                    .overlay(alignment: .topLeading) {
++                        if inputText.isEmpty {
++                            Text("Ask about your bookmarks…")
++                                .foregroundStyle(.tertiary)
++                                .allowsHitTesting(false)
++                        }
++                    }
++                    .accessibilityLabel("Message")
++
++                HStack(alignment: .center, spacing: 12) {
++                    Label {
++                        Text(providerDescription)
++                            .lineLimit(1)
++                            .truncationMode(.middle)
++                    } icon: {
++                        Image(systemName: "sparkles")
++                    }
++                    .font(.caption)
++                    .foregroundStyle(.secondary)
++                    .help(providerDescription)
++
++                    Spacer(minLength: 0)
++
++                    Button(action: send) {
++                        Image(systemName: "arrow.up")
++                            .font(.system(size: 14, weight: .semibold))
++                            .frame(width: 20, height: 20)
++                    }
++                    .buttonStyle(.borderedProminent)
++                    .buttonBorderShape(.circle)
++                    .disabled(inputText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || isSearching)
++                    .accessibilityLabel("Send message")
++                    .help("Send message (⌘Return)")
+                 }
++            }
++            .padding(14)
++            .background(Color(nsColor: .textBackgroundColor), in: RoundedRectangle(cornerRadius: 16))
++            .overlay {
++                RoundedRectangle(cornerRadius: 16)
++                    .strokeBorder(isInputFocused ? Color.accentColor.opacity(0.65) : Color(nsColor: .separatorColor), lineWidth: 1)
++            }
+ 
+-                Text(renderedText(for: message))
+-                    .font(.body)
+-                    .foregroundStyle(message.role == .error ? .red : .primary)
+-                    .textSelection(.enabled)
+-                    .padding(.horizontal, 12)
+-                    .padding(.vertical, 9)
+-                    .background(messageBackground(for: message.role), in: RoundedRectangle(cornerRadius: 12))
++            Text("Search your collection · ⌘Return to send")
++                .font(.caption2)
++                .foregroundStyle(.tertiary)
++        }
++        .padding(.horizontal, 20)
++        .padding(.top, 12)
++        .padding(.bottom, 14)
++        .frame(maxWidth: contentWidth)
++        .frame(maxWidth: .infinity)
++        .background(.bar)
++    }
++
++    private var providerDescription: String {
++        guard let provider = settings.selectedAgentProvider else { return "Select a provider in Settings" }
++        return "\(provider.name) · \(provider.model)"
++    }
++
++    private func openBookmark(_ bookmark: Bookmark) {
++        itemDetailState.showItem(bookmark.id, source: "agent")
++        openWindow(id: "item-detail")
++    }
++
++    private func newConversation() {
++        guard !isSearching else { return }
++        messages = []
++        inputText = ""
++        sessionID = UUID()
++        isInputFocused = true
++    }
++
++    private func send() {
++        let query = inputText.trimmingCharacters(in: .whitespacesAndNewlines)
++        guard !query.isEmpty, !isSearching else { return }
++
++        inputText = ""
++        messages.append(AgentChatMessage(role: .user, text: query, results: []))
++        isSearching = true
+ 
+-                if message.role != .user {
+-                    Spacer(minLength: 40)
++        Task { @MainActor in
++            do {
++                let response = try await agentService.send(query, to: sessionID)
++                let bookmarksByID = Dictionary(uniqueKeysWithValues: dataStorage.bookmarks.map { ($0.id, $0) })
++                let results = response.bookmarkIDs.compactMap { bookmarksByID[$0] }
++                messages.append(AgentChatMessage(role: .assistant, text: response.answer, results: results))
++            } catch {
++                messages.append(AgentChatMessage(role: .error, text: error.localizedDescription, results: []))
++            }
++            isSearching = false
++        }
++    }
++}
++
++private struct AgentChatMessageView: View {
++    let message: AgentChatMessage
++    let openBookmark: (Bookmark) -> Void
++
++    var body: some View {
++        VStack(alignment: .leading, spacing: 12) {
++            if message.role == .user {
++                HStack {
++                    Spacer(minLength: 44)
++                    Text(message.text)
++                        .textSelection(.enabled)
++                        .padding(.horizontal, 14)
++                        .padding(.vertical, 10)
++                        .background(Color.accentColor.opacity(0.12), in: RoundedRectangle(cornerRadius: 16))
+                 }
++            } else {
++                HStack(spacing: 8) {
++                    Image(systemName: message.role == .error ? "exclamationmark.circle" : "sparkles")
++                        .foregroundStyle(message.role == .error ? Color.orange : Color.accentColor)
++                    Text(message.role == .error ? "Couldn’t complete the request" : "Seahorse")
++                        .font(.callout.weight(.semibold))
++                    Spacer(minLength: 0)
++                    Button {
++                        NSPasteboard.general.clearContents()
++                        NSPasteboard.general.setString(message.text, forType: .string)
++                    } label: {
++                        Image(systemName: "doc.on.doc")
++                    }
++                    .buttonStyle(.borderless)
++                    .foregroundStyle(.secondary)
++                    .help("Copy response")
++                    .accessibilityLabel("Copy response")
++                }
++                Text(renderedText)
++                    .font(.body)
++                    .textSelection(.enabled)
++                    .frame(maxWidth: .infinity, alignment: .leading)
++                    .fixedSize(horizontal: false, vertical: true)
+             }
+ 
+             if !message.results.isEmpty {
++                Text("\(message.results.count) bookmarks")
++                    .font(.caption.weight(.medium))
++                    .foregroundStyle(.secondary)
+                 VStack(spacing: 8) {
+-                    ForEach(message.results) { result in
+-                        resultButton(result)
++                    ForEach(message.results) { bookmark in
++                        resultButton(bookmark)
+                     }
+                 }
+             }
+         }
+-        .frame(maxWidth: .infinity, alignment: message.role == .user ? .trailing : .leading)
++        .frame(maxWidth: .infinity, alignment: .leading)
++        .padding(message.role == .error ? 14 : 0)
++        .background {
++            if message.role == .error {
++                RoundedRectangle(cornerRadius: 12).fill(Color.orange.opacity(0.08))
++            }
++        }
++    }
++
++    private var renderedText: AttributedString {
++        (try? AttributedString(markdown: message.text, options: .init(interpretedSyntax: .inlineOnlyPreservingWhitespace)))
++            ?? AttributedString(message.text)
+     }
+ 
+     private func resultButton(_ bookmark: Bookmark) -> some View {
+         Button {
+-            itemDetailState.showItem(bookmark.id, source: "agent")
+-            openWindow(id: "item-detail")
++            openBookmark(bookmark)
+         } label: {
+             HStack(spacing: 12) {
+                 BookmarkIconView(iconString: bookmark.icon, size: 18)
+                     .frame(width: 34, height: 34)
+                     .background(.quaternary, in: RoundedRectangle(cornerRadius: 8))
+-
+                 VStack(alignment: .leading, spacing: 3) {
+                     Text(bookmark.title)
+                         .font(.callout.weight(.medium))
+                         .lineLimit(2)
+-                    Text(host(for: bookmark.url))
++                    Text(bookmark.url)
+                         .font(.caption)
+                         .foregroundStyle(.secondary)
+                         .lineLimit(1)
+                 }
+-
+                 Spacer(minLength: 0)
+-
+                 Image(systemName: "chevron.right")
+                     .font(.caption.weight(.semibold))
+                     .foregroundStyle(.tertiary)
+@@ -141,84 +341,12 @@ struct AgentPanelView: View {
+             .background(Color(nsColor: .controlBackgroundColor), in: RoundedRectangle(cornerRadius: 12))
+             .overlay {
+                 RoundedRectangle(cornerRadius: 12)
+-                    .stroke(Color(nsColor: .separatorColor).opacity(0.6), lineWidth: 1)
++                    .strokeBorder(Color(nsColor: .separatorColor).opacity(0.6))
+             }
+             .contentShape(RoundedRectangle(cornerRadius: 12))
+         }
+         .buttonStyle(.plain)
+-    }
+-
+-    private var composer: some View {
+-        HStack(spacing: 8) {
+-            TextField("Search bookmarks with Agent", text: $inputText, axis: .vertical)
+-                .textFieldStyle(.roundedBorder)
+-                .lineLimit(1...4)
+-                .onSubmit {
+-                    send()
+-                }
+-
+-            Button {
+-                send()
+-            } label: {
+-                Image(systemName: "paperplane.fill")
+-            }
+-            .buttonStyle(.borderedProminent)
+-            .controlSize(.regular)
+-            .disabled(inputText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || isSearching)
+-            .help("Send")
+-        }
+-        .padding(10)
+-        .background(.bar)
+-    }
+-
+-    private func send() {
+-        let query = inputText.trimmingCharacters(in: .whitespacesAndNewlines)
+-        guard !query.isEmpty, !isSearching else { return }
+-
+-        inputText = ""
+-        messages.append(AgentChatMessage(role: .user, text: query, results: []))
+-        isSearching = true
+-
+-        Task {
+-            do {
+-                let response = try await agentService.send(query, to: sessionID)
+-                await MainActor.run {
+-                    let bookmarksByID = Dictionary(
+-                        uniqueKeysWithValues: dataStorage.bookmarks.map { ($0.id, $0) }
+-                    )
+-                    let results = response.bookmarkIDs.compactMap { bookmarksByID[$0] }
+-                    messages.append(AgentChatMessage(role: .assistant, text: response.answer, results: results))
+-                    isSearching = false
+-                }
+-            } catch {
+-                await MainActor.run {
+-                    messages.append(AgentChatMessage(role: .error, text: error.localizedDescription, results: []))
+-                    isSearching = false
+-                }
+-            }
+-        }
+-    }
+-
+-    private func messageBackground(for role: AgentChatMessage.Role) -> Color {
+-        switch role {
+-        case .user:
+-            return Color.accentColor.opacity(0.18)
+-        case .assistant:
+-            return Color(nsColor: .controlBackgroundColor)
+-        case .error:
+-            return Color.red.opacity(0.12)
+-        }
+-    }
+-
+-    private func renderedText(for message: AgentChatMessage) -> AttributedString {
+-        guard message.role == .assistant else {
+-            return AttributedString(message.text)
+-        }
+-        return (try? AttributedString(markdown: message.text)) ?? AttributedString(message.text)
+-    }
+-
+-    private func host(for urlString: String) -> String {
+-        URL(string: urlString)?.host ?? urlString
++        .help("Open \(bookmark.title) in Seahorse")
+     }
+ }
+ 
+diff --git a/Seahorse/Views/Components/AgentChatInput.swift b/Seahorse/Views/Components/AgentChatInput.swift
+new file mode 100644
+index 0000000..97caea0
+--- /dev/null
++++ b/Seahorse/Views/Components/AgentChatInput.swift
+@@ -0,0 +1,96 @@
++#if os(macOS)
++import AppKit
++import SwiftUI
++
++/// 使用原生文本视图保留换行、选区和输入法行为，仅将 Command-Return 用于发送。
++struct AgentChatInput: NSViewRepresentable {
++    @Binding var text: String
++    @Binding var isFocused: Bool
++    let onSend: () -> Void
++
++    func makeNSView(context: Context) -> NSScrollView {
++        let scrollView = NSScrollView()
++        scrollView.drawsBackground = false
++        scrollView.hasVerticalScroller = true
++        scrollView.autohidesScrollers = true
++
++        let textView = ChatTextView()
++        textView.isRichText = false
++        textView.drawsBackground = false
++        textView.font = .preferredFont(forTextStyle: .body)
++        textView.textColor = .labelColor
++        textView.textContainerInset = .zero
++        textView.textContainer?.lineFragmentPadding = 0
++        textView.isHorizontallyResizable = false
++        textView.isVerticallyResizable = true
++        textView.autoresizingMask = [.width]
++        textView.textContainer?.widthTracksTextView = true
++        textView.delegate = context.coordinator
++        textView.setAccessibilityLabel("Message")
++        textView.string = text
++        textView.wantsFocus = isFocused
++        textView.onSend = onSend
++        scrollView.documentView = textView
++        return scrollView
++    }
++
++    func updateNSView(_ scrollView: NSScrollView, context: Context) {
++        context.coordinator.parent = self
++        guard let textView = scrollView.documentView as? ChatTextView else { return }
++        if textView.string != text { textView.string = text }
++        textView.onSend = onSend
++        textView.wantsFocus = isFocused
++        if isFocused, let window = textView.window, window.firstResponder !== textView {
++            DispatchQueue.main.async { [weak textView] in
++                guard let textView, textView.wantsFocus else { return }
++                textView.window?.makeFirstResponder(textView)
++            }
++        }
++    }
++
++    func makeCoordinator() -> Coordinator { Coordinator(self) }
++
++    @MainActor
++    final class Coordinator: NSObject, NSTextViewDelegate {
++        var parent: AgentChatInput
++
++        init(_ parent: AgentChatInput) { self.parent = parent }
++
++        func textDidChange(_ notification: Notification) {
++            guard let textView = notification.object as? NSTextView else { return }
++            parent.text = textView.string
++        }
++
++        func textDidBeginEditing(_ notification: Notification) {
++            parent.isFocused = true
++        }
++
++        func textDidEndEditing(_ notification: Notification) {
++            parent.isFocused = false
++        }
++    }
++}
++
++private final class ChatTextView: NSTextView {
++    var onSend: () -> Void = {}
++    var wantsFocus = false
++
++    override func viewDidMoveToWindow() {
++        super.viewDidMoveToWindow()
++        guard wantsFocus else { return }
++        DispatchQueue.main.async { [weak self] in
++            guard let self, self.wantsFocus else { return }
++            self.window?.makeFirstResponder(self)
++        }
++    }
++
++    override func keyDown(with event: NSEvent) {
++        if (event.keyCode == 36 || event.keyCode == 76),
++           event.modifierFlags.contains(.command), !hasMarkedText() {
++            onSend()
++            return
++        }
++        super.keyDown(with: event)
++    }
++}
++#endif

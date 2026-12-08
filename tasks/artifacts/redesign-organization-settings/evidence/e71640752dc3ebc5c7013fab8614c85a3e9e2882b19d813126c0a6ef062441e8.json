@@ -1,0 +1,325 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "redesign-organization-settings",
+  "files": [
+    {
+      "path": "Seahorse/SeahorseApp.swift",
+      "sha256": "89a413b93ed7763d6c2344076294e18222b5da08b5bc05150e97b1e0ede66da6",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "e749d9870afe1c8eab3b9689337eddda05159d94"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "e749d9870afe1c8eab3b9689337eddda05159d94",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Storage/DataStorage.swift",
+      "sha256": "dafbd24020787f99760bd03670c52ac2d44e5f2cda0119ac845dfbd06882bb3d",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "cfa3de1082aef265d6213cbbd5c8e0398c2e0b1a"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "cfa3de1082aef265d6213cbbd5c8e0398c2e0b1a",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Utilities/Localization.swift",
+      "sha256": "8ea63f65fcc214014aa57dafae369beefe6a77347bf83f84aa5ae77d054b9c74",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "Seahorse/Utilities/LocalizationHelper.swift",
+      "sha256": "7670fcdceda322848399ac37be5a801761258e897725185f62a390179668926d",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "28619f601766ae6196b54e2ba689d8a7fbc73cad"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "28619f601766ae6196b54e2ba689d8a7fbc73cad",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Management/CategoryManagementView.swift",
+      "sha256": "b36365910fb8f62c10ed903e016d188b55eafcb07d1723a6cf594b8ac63ad1ce",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "063f3319f6e2a89094c1ab554784d42242e363e0"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "063f3319f6e2a89094c1ab554784d42242e363e0",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Management/TagManagementView.swift",
+      "sha256": "547ae18f36d6b7c3693ec82204016670fe7e976a4214f718935a4490c798e3ae",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "e648d773c7000881f6b9ae70529788c0084dc975"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "e648d773c7000881f6b9ae70529788c0084dc975",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Settings/OrganizationSettingsView.swift",
+      "sha256": "df3048456f3d47119da31ad55a0d0601167b35ce35b601179424b50476c410f5",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "47f8f2ca12316febe0818ee79e7a91259be0205d"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "47f8f2ca12316febe0818ee79e7a91259be0205d",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Settings/SettingsView.swift",
+      "sha256": "c1ed81687b9c74de46643eecb7ecdd6cbd2ddce718f8170d042f60eab145cb3b",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "a05353631496c948700ecdd6ee204ae4f31ee434"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "a05353631496c948700ecdd6ee204ae4f31ee434",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Settings/SettingsWindowSizing.swift",
+      "sha256": "b2fef60c0347259590c12b8a8c17afb86f19a75342025c24552f5aeda557a123",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/redesign-organization-settings/evidence/OrganizationPreview.swift",
+      "sha256": "372999a0eed187a66da2b2f096fa83adfcff6eedc962ee95980eb1a6777bc819",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/redesign-organization-settings/evidence/added-category.json",
+      "sha256": "13c185366fc369ee5d62a7fa999725227ddcd2cd0df14a2e9feb4349ab84153b",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/redesign-organization-settings/evidence/build-preview.py",
+      "sha256": "b3945a37f33f929ad45735b0d6cf7fc53522a9f038374b39949c49457562faf4",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/redesign-organization-settings/evidence/build-summary.txt",
+      "sha256": "60b9f7a2a3f55d12a9cc3431b7cf648f59ae7a60181bd7c03e2d3f5ad899c2f7",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/redesign-organization-settings/evidence/cancelled-draft-reset.json",
+      "sha256": "802c52f0f57221f9a0eb568eaa263eec8c725976812399807267e69bebdc53c0",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/redesign-organization-settings/evidence/categories-light.png",
+      "sha256": "9a48efdbc877424b711d610e56178014b7914d63bc94b02c58b0c49f7fa4ee69",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/redesign-organization-settings/evidence/categories-scrolled.png",
+      "sha256": "b15d52b4fb07a336a446c6158121e1c2252135afb90556e5b8d4169ff3a81d08",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/redesign-organization-settings/evidence/category-dialog.png",
+      "sha256": "472abd8c3875902893ef03a283169ef2bcd44fd3dc937689adef16b511629c6a",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/redesign-organization-settings/evidence/category-edit-dialog.json",
+      "sha256": "79b876ca7948c377dc9744a3d7d9293a7a1dd685814dcefd524ab9084bc0ea29",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/redesign-organization-settings/evidence/category-search.json",
+      "sha256": "b5155c85d7ebfb2b6f6d2d3b441504545394f2403b8b342c989c0d2b616c3816",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/redesign-organization-settings/evidence/duplicate-category.json",
+      "sha256": "4e8fee0070b8f2f7e85df01bad58ebc81c8e9e93e9e0b6b87af52327f2705cff",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/redesign-organization-settings/evidence/operate-preview.py",
+      "sha256": "b155fda7b4c638336b6b9402dec0dbbc186eb67925738d611cb7103e5a2fc6cd",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/redesign-organization-settings/evidence/settings-categories-dark.png",
+      "sha256": "1790df3728da264ad3eabd0f7d9aef4b1e2d932c4551b3197233c988d0616a0d",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/redesign-organization-settings/evidence/source-identities.json",
+      "sha256": "9104b10df405968d7c4f6cd2777099b756b6675c3b359faac4915a658193fb55",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/redesign-organization-settings/evidence/tag-delete-confirmation.json",
+      "sha256": "e89719a9bf4b683ceb18eaaae35eab46b4ddb2688903f307b334f40959e7babc",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/redesign-organization-settings/evidence/tag-deleted-search.json",
+      "sha256": "7582f224b728b5ffaed3cb8ad5641fb2f22eba43ef5cb24bcaef543ee7263a32",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/redesign-organization-settings/evidence/tag-edit-dialog.json",
+      "sha256": "bab3c3583992aa1bb7f8d6c3209dbb97247802075995af8adf68a2892f35cc6f",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/redesign-organization-settings/evidence/tag-renamed.json",
+      "sha256": "25e02f32b80b045133875f235a4098cae55d76db632874708f29c545797b27e2",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/redesign-organization-settings/evidence/tag-search.json",
+      "sha256": "593ae58daa46ab71c32c416ea43319a9413023d4550bf0c195370baab7f5a7d0",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/redesign-organization-settings/evidence/tags-search-dark.png",
+      "sha256": "e32d725e3d8ddc927f8837673269a957eaf83ddfbf3ea4ec01c47bbfee643ae3",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/redesign-organization-settings/evidence/task-source.diff",
+      "sha256": "d1598de785cce5555a7df762bf97d82f8c60a9ada9584a908985732480fded50",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/redesign-organization-settings/evidence/verification.md",
+      "sha256": "a328f7004af0a5c39926cdd3ee0d1a8f315dd8db7dfea80954e7a806e9d77031",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/redesign-organization-settings/evidence/window-sizes.json",
+      "sha256": "f1f32aa19faf989302a467dc84222809590ab7277db3627adfb0f78a82b689c3",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

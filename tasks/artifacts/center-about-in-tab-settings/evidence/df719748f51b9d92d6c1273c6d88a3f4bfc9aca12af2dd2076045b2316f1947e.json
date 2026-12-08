@@ -1,0 +1,56 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "center-about-in-tab-settings",
+  "files": [
+    {
+      "path": "Seahorse/Views/Settings/AboutSettingsView.swift",
+      "sha256": "69d7a932bdde8802cea247879be5e30711c306f02c0b45234e132f8dcb565ea1",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "c75c691b2ad461d7560caf82fd25890e2d555ca4"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "c75c691b2ad461d7560caf82fd25890e2d555ca4",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Settings/SettingsView.swift",
+      "sha256": "04050964baab121862269708e09d327462f9d644c3ba46f2e631fcad959a44d6",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "a05353631496c948700ecdd6ee204ae4f31ee434"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "a05353631496c948700ecdd6ee204ae4f31ee434",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "tasks/artifacts/center-about-in-tab-settings/evidence/about-layout.json",
+      "sha256": "eea442ddc821d308eea7bc9d9e410426c36c6eba3888ecc380cd4fe89185e940",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/center-about-in-tab-settings/evidence/about.png",
+      "sha256": "d07d0c2878672978f19bff988b392094c0e881543c94588b29308c2604abd3dd",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

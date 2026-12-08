@@ -1,0 +1,18 @@
+[
+  {
+    "path": "Seahorse/ContentView.swift",
+    "sha256": "3f4dc523e63b178113e4e7547d5a241eccf319377a85d141e3c972f813860d3d"
+  },
+  {
+    "path": "tasks/artifacts/flatten-kind-filter-menu/evidence/ContentView.before.swift",
+    "sha256": "b335a188ac5c807b92960b0301969de1fbb5c8feae1a201ca81c2c32d58806d4"
+  },
+  {
+    "path": "tasks/artifacts/flatten-kind-filter-menu/evidence/build.log",
+    "sha256": "e42bf25e709eda405efbe967c146429dd00a23e54779e3da0e6c4651b05c2906"
+  },
+  {
+    "path": "tasks/artifacts/flatten-kind-filter-menu/evidence/source-checks.log",
+    "sha256": "881265bc9b1ef3a8a04ab06699becfea578e4688a3420b4d8a21357c9243b3de"
+  }
+]

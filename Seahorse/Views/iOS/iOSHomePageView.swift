@@ -86,6 +86,7 @@ struct iOSHomePageView: View {
                     selectedSmartCollectionId: $selectedSmartCollectionId,
                     sortOrder: $sortOrder
                 )
+                .liveAppLanguage()
             }
     }
 
@@ -250,7 +251,7 @@ struct iOSFilterView: View {
                             HStack {
                                 Image(systemName: order.icon)
                                     .frame(width: 24)
-                                Text(order.rawValue)
+                                Text(LocalizedStringKey(order.rawValue))
                                 Spacer()
                                 if sortOrder == order {
                                     Image(systemName: "checkmark")
@@ -272,7 +273,7 @@ struct iOSFilterView: View {
                             HStack {
                                 Image(systemName: kind.icon)
                                     .frame(width: 24)
-                                Text(kind.rawValue)
+                                Text(LocalizedStringKey(kind.rawValue))
                                 Spacer()
                                 if selectedKind == kind {
                                     Image(systemName: "checkmark")
@@ -309,7 +310,7 @@ struct iOSFilterView: View {
                                 Image(systemName: category.icon)
                                     .foregroundStyle(category.color)
                                     .frame(width: 24)
-                                Text(category.name)
+                                category.displayTitle
                                 Spacer()
                                 if selectedCategory?.id == category.id {
                                     Image(systemName: "checkmark")

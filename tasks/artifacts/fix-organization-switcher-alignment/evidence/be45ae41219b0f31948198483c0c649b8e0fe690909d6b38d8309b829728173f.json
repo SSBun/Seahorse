@@ -1,0 +1,71 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "fix-organization-switcher-alignment",
+  "files": [
+    {
+      "path": "Seahorse/Views/Settings/OrganizationSettingsView.swift",
+      "sha256": "a9e74497d2bbdc395b8f35dbfe020cba9fa7076d37403b0653a8d8becd946c75",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "47f8f2ca12316febe0818ee79e7a91259be0205d"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "47f8f2ca12316febe0818ee79e7a91259be0205d",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "tasks/artifacts/fix-organization-switcher-alignment/evidence/after.json",
+      "sha256": "d100a4c66b4c1e2e0988243d2fdf593c0a80bb36f5e38d555980543763d5e1ea",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/fix-organization-switcher-alignment/evidence/after.png",
+      "sha256": "7bc8db15719ed71432dab680942ae7450442ce9e665b157466183d06ebb44a28",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/fix-organization-switcher-alignment/evidence/before.json",
+      "sha256": "a6441e718dfec56d96422a6a7f33a704d972662eccd7c9e00b0b0d748ac57f63",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/fix-organization-switcher-alignment/evidence/before.png",
+      "sha256": "0c88bdadb541568eef5c78291bf7660d99da66d1dcb93ec6f8cda2239bc99a42",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/fix-organization-switcher-alignment/evidence/change.diff",
+      "sha256": "9f740947f9111421fc4a52d3b10f2da74fd91006967f1e89d04fedeca993618b",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/fix-organization-switcher-alignment/evidence/verification.json",
+      "sha256": "0a0e6b7baa7606e16863989ddc82c4b0a9d422147e0333db42f2bfba893f5727",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

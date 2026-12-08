@@ -4,15 +4,14 @@ import SwiftUI
 
 struct EnrichmentIssuesView: View {
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.openWindow) private var openWindow
     @EnvironmentObject private var dataStorage: DataStorage
-    @EnvironmentObject private var itemDetailState: ItemDetailState
+    @Environment(ItemDetailState.self) private var itemDetailState
     @ObservedObject var autoParsingService: AutoParsingService
 
     @State private var showingBulkRetryConfirmation = false
     @State private var bookmarkToDelete: Bookmark?
     @State private var showingDeleteConfirmation = false
-    @State private var deleteErrorMessage = ""
+    @State private var deleteErrorMessage: LocalizedMessage = ""
     @State private var showingDeleteError = false
 
     /// Returns failed bookmarks ordered for display.
@@ -85,7 +84,7 @@ struct EnrichmentIssuesView: View {
         .alert("Unable to Move Bookmark", isPresented: $showingDeleteError) {
             Button("OK", role: .cancel) { }
         } message: {
-            Text(deleteErrorMessage)
+            LocalizedMessageText(deleteErrorMessage)
         }
     }
 
@@ -142,7 +141,7 @@ struct EnrichmentIssuesView: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
-                Text(autoParsingService.failureMessage(for: bookmark.id) ?? "Unknown enrichment error")
+                Text(LocalizedStringKey(autoParsingService.failureMessage(for: bookmark.id) ?? "Unknown enrichment error"))
                     .font(.caption)
                     .foregroundStyle(.red)
                     .lineLimit(2)
@@ -153,7 +152,6 @@ struct EnrichmentIssuesView: View {
             Menu {
                 Button("Open Details") {
                     itemDetailState.showItem(bookmark.id, source: "enrichment-issues")
-                    openWindow(id: "item-detail")
                 }
 
                 Button("Open in Browser") {
@@ -191,7 +189,7 @@ struct EnrichmentIssuesView: View {
             try dataStorage.deleteBookmark(bookmark)
             bookmarkToDelete = nil
         } catch {
-            deleteErrorMessage = error.localizedDescription
+            deleteErrorMessage = LocalizedMessage(error)
             showingDeleteError = true
         }
     }

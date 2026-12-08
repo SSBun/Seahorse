@@ -1,0 +1,39 @@
+{
+  "menu": {
+    "available_actions": [
+      "Click",
+      "SetFocus",
+      "Expand",
+      "Collapse"
+    ],
+    "bounds": {
+      "height": 15.0,
+      "width": 22.0,
+      "x": 431.0,
+      "y": 997.0
+    },
+    "name": "Updates",
+    "ref_id": "@sv2dkdfger4zy:e2",
+    "role": "menubutton"
+  },
+  "version": {
+    "available_actions": [
+      "RightClick"
+    ],
+    "bounds": {
+      "height": 16.0,
+      "width": 108.5,
+      "x": 461.0,
+      "y": 996.5
+    },
+    "name": "Version 1.15.1 (16)",
+    "role": "statictext",
+    "value": "Version 1.15.1 (16)"
+  },
+  "window": {
+    "height": 354.0,
+    "width": 600.0,
+    "x": 200.0,
+    "y": 725.0
+  }
+}

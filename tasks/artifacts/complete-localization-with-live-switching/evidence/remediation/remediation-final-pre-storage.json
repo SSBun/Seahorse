@@ -1,0 +1,245 @@
+{
+  "items.json": [
+    {
+      "itemType": "bookmark",
+      "id": "B7680C92-2F54-4525-BB88-5264BB18189D",
+      "bookmark": {
+        "url": "https://example.com/localization-0",
+        "icon": "link.circle.fill",
+        "id": "B7680C92-2F54-4525-BB88-5264BB18189D",
+        "categoryId": "0E598319-70E1-4777-BAEF-F0AF3D366E1B",
+        "title": "Save",
+        "isFavorite": true,
+        "modifiedDate": 817980618.520808,
+        "tagIds": [
+          "7EED1ABC-9766-4EDA-A2E1-76583E9A12E2"
+        ],
+        "isParsed": true,
+        "notes": "User content stays as written.",
+        "addedDate": 817970929.7822189
+      }
+    },
+    {
+      "itemType": "bookmark",
+      "id": "4F04E317-D1BC-486E-8FFF-468E67537901",
+      "bookmark": {
+        "url": "https://example.com/localization-1",
+        "icon": "link.circle.fill",
+        "id": "4F04E317-D1BC-486E-8FFF-468E67537901",
+        "categoryId": "0E598319-70E1-4777-BAEF-F0AF3D366E1B",
+        "title": "User content stays as written.",
+        "isFavorite": false,
+        "tagIds": [
+          "7EED1ABC-9766-4EDA-A2E1-76583E9A12E2"
+        ],
+        "isParsed": true,
+        "notes": "User content stays as written.",
+        "addedDate": 817970929.7822239
+      }
+    },
+    {
+      "itemType": "bookmark",
+      "id": "FB2703A6-7DE4-4FFE-AA06-0DA1522C656E",
+      "bookmark": {
+        "url": "https://example.com/localization-2",
+        "icon": "link.circle.fill",
+        "id": "FB2703A6-7DE4-4FFE-AA06-0DA1522C656E",
+        "categoryId": "0E598319-70E1-4777-BAEF-F0AF3D366E1B",
+        "title": "日本語の内容 · 한국어 내용 · 中文内容",
+        "isFavorite": false,
+        "tagIds": [
+          "7EED1ABC-9766-4EDA-A2E1-76583E9A12E2"
+        ],
+        "isParsed": true,
+        "notes": "User content stays as written.",
+        "addedDate": 817970929.782227
+      }
+    }
+  ],
+  "categories.json": [
+    {
+      "name": "All Bookmarks",
+      "colorHex": "#0091FF",
+      "id": "CE0C2EAB-83FA-464D-B7F0-0909FD95EFC2",
+      "icon": "folder.fill"
+    },
+    {
+      "name": "Favorites",
+      "colorHex": "#FFD600",
+      "id": "98AB40B5-2ABE-40E9-8FAA-0FAB265A623D",
+      "icon": "star.fill"
+    },
+    {
+      "name": "Github",
+      "colorHex": "#98989D",
+      "id": "BECBB70A-C4B9-48A2-8A73-4271EE5672C2",
+      "icon": "github.fill"
+    },
+    {
+      "name": "None",
+      "colorHex": "#98989D",
+      "id": "00127DCE-FE8A-41F4-8155-418276779149",
+      "icon": "folder.fill"
+    },
+    {
+      "name": "Help",
+      "colorHex": "#0091FF",
+      "id": "0E598319-70E1-4777-BAEF-F0AF3D366E1B",
+      "icon": "folder.fill"
+    }
+  ],
+  "tags.json": [
+    {
+      "name": "Save",
+      "colorHex": "#0091FF",
+      "id": "7EED1ABC-9766-4EDA-A2E1-76583E9A12E2"
+    }
+  ],
+  "smart-collections.json": [],
+  "image-generations.json": [
+    {
+      "id": "E96CCACE-518E-4FF6-9BAA-A9EE251E3AA2",
+      "bookmarkId": "B7680C92-2F54-4525-BB88-5264BB18189D",
+      "bookmarkTitle": "Fixture editorial · 用户内容",
+      "style": "editorial",
+      "createdAt": 817982132.73751,
+      "status": {
+        "completed": {}
+      },
+      "imageFilename": "localization-fixture.png",
+      "imageWidth": 96,
+      "imageHeight": 64,
+      "imageByteCount": 296,
+      "imageFormat": "PNG"
+    },
+    {
+      "id": "82D0A6C3-1DE3-4101-9F86-1288EE5EBE25",
+      "bookmarkId": "B7680C92-2F54-4525-BB88-5264BB18189D",
+      "bookmarkTitle": "Fixture minimal · 用户内容",
+      "style": "minimal",
+      "createdAt": 817982133.73754,
+      "status": {
+        "completed": {}
+      },
+      "imageFilename": "localization-fixture.png",
+      "imageWidth": 96,
+      "imageHeight": 64,
+      "imageByteCount": 296,
+      "imageFormat": "PNG"
+    },
+    {
+      "id": "64530B1C-0140-49E7-8EEC-E5D1CE9969B4",
+      "bookmarkId": "B7680C92-2F54-4525-BB88-5264BB18189D",
+      "bookmarkTitle": "Fixture gradient · 用户内容",
+      "style": "gradient",
+      "createdAt": 817982134.737546,
+      "status": {
+        "completed": {}
+      },
+      "imageFilename": "localization-fixture.png",
+      "imageWidth": 96,
+      "imageHeight": 64,
+      "imageByteCount": 296,
+      "imageFormat": "PNG"
+    },
+    {
+      "id": "2B1AAC5E-6D89-4CA9-B58D-E79F855672E5",
+      "bookmarkId": "B7680C92-2F54-4525-BB88-5264BB18189D",
+      "bookmarkTitle": "Fixture illustration · 用户内容",
+      "style": "illustration",
+      "createdAt": 817982135.7375491,
+      "status": {
+        "completed": {}
+      },
+      "imageFilename": "localization-fixture.png",
+      "imageWidth": 96,
+      "imageHeight": 64,
+      "imageByteCount": 296,
+      "imageFormat": "PNG"
+    },
+    {
+      "id": "826F467D-219E-4141-8645-5CA259EC2D37",
+      "bookmarkId": "B7680C92-2F54-4525-BB88-5264BB18189D",
+      "bookmarkTitle": "Fixture cinematic · 用户内容",
+      "style": "cinematic",
+      "createdAt": 817982136.7375512,
+      "status": {
+        "completed": {}
+      },
+      "imageFilename": "localization-fixture.png",
+      "imageWidth": 96,
+      "imageHeight": 64,
+      "imageByteCount": 296,
+      "imageFormat": "PNG"
+    },
+    {
+      "id": "5A257A4D-B126-4744-9CFE-0DE602A61BE5",
+      "bookmarkId": "B7680C92-2F54-4525-BB88-5264BB18189D",
+      "bookmarkTitle": "Fixture surreal · 用户内容",
+      "style": "surreal",
+      "createdAt": 817982137.7375529,
+      "status": {
+        "completed": {}
+      },
+      "imageFilename": "localization-fixture.png",
+      "imageWidth": 96,
+      "imageHeight": 64,
+      "imageByteCount": 296,
+      "imageFormat": "PNG"
+    },
+    {
+      "id": "2880120C-3161-4949-B68F-FC697A92B44F",
+      "bookmarkId": "B7680C92-2F54-4525-BB88-5264BB18189D",
+      "bookmarkTitle": "Fixture clay3D · 用户内容",
+      "style": "clay3D",
+      "createdAt": 817982138.737555,
+      "status": {
+        "completed": {}
+      },
+      "imageFilename": "localization-fixture.png",
+      "imageWidth": 96,
+      "imageHeight": 64,
+      "imageByteCount": 296,
+      "imageFormat": "PNG"
+    },
+    {
+      "id": "DE255794-5C29-4BC1-87F2-07AC74A72C64",
+      "bookmarkId": "B7680C92-2F54-4525-BB88-5264BB18189D",
+      "bookmarkTitle": "Fixture geometric · 用户内容",
+      "style": "geometric",
+      "createdAt": 817982139.7375581,
+      "status": {
+        "completed": {}
+      },
+      "imageFilename": "localization-fixture.png",
+      "imageWidth": 96,
+      "imageHeight": 64,
+      "imageByteCount": 296,
+      "imageFormat": "PNG"
+    },
+    {
+      "id": "338420BD-15AF-4270-8F8C-8526D8B61DAB",
+      "bookmarkId": "B7680C92-2F54-4525-BB88-5264BB18189D",
+      "bookmarkTitle": "Failure fixture",
+      "style": "editorial",
+      "createdAt": 817982132.7383602,
+      "status": {
+        "failed": {
+          "_0": "Interrupted when the app closed"
+        }
+      }
+    },
+    {
+      "id": "5CA27099-ACD5-4284-9EBC-8E88D4DFA8AC",
+      "bookmarkId": "B7680C92-2F54-4525-BB88-5264BB18189D",
+      "bookmarkTitle": "Failure fixture",
+      "style": "editorial",
+      "createdAt": 817982132.7383721,
+      "status": {
+        "failed": {
+          "_0": "Backend raw message stays as written."
+        }
+      }
+    }
+  ]
+}

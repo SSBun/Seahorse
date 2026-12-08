@@ -1,0 +1,18 @@
+[
+  {
+    "log": "final-macos-06.log",
+    "sha256": "f02a55ad888c6fa5cc478d03dc252de74576b3c559ba26932b50301cccd54c39",
+    "result": [
+      "** BUILD SUCCEEDED ** [15.953 sec]"
+    ],
+    "ownedWarnings": []
+  },
+  {
+    "log": "final-ios-04.log",
+    "sha256": "8e2aaf6ea6ea559b9b00c3fce3fbc3eb4a052e4440a02ae19308869d72de7348",
+    "result": [
+      "** BUILD SUCCEEDED ** [8.560 sec]"
+    ],
+    "ownedWarnings": []
+  }
+]

@@ -1,0 +1,1050 @@
+--- baseline/Seahorse/Views/Management/CategoryManagementView.swift
++++ Seahorse/Views/Management/CategoryManagementView.swift
+@@ -1,16 +1,12 @@
+ #if os(macOS)
+-//
+-//  CategoryManagementView.swift
+-//  Seahorse
+-//
+-//  Created by caishilin on 2025/11/14.
+-//
+-
+ import SwiftUI
+ 
+ struct CategoryManagementView: View {
+     @EnvironmentObject var dataStorage: DataStorage
+-    
++    @Binding var showingEditor: Bool
++
++    @State private var editorMode: OrganizationEditorMode?
++    @State private var search = ""
+     @State private var newCategoryName = ""
+     @State private var selectedIcon = "folder.fill"
+     @State private var selectedColor: Color = AppConfig.shared.defaultCategoryColor
+@@ -19,310 +15,176 @@
+     @State private var editingCategory: Category?
+     @State private var categoryToDelete: Category?
+     @State private var showingDeleteConfirmation = false
+-    @State private var showingIconPicker = false
+ 
+-    // Default categories that cannot be edited or deleted
+     private let defaultCategoryNames = ["All Bookmarks", "Favorites", "Github", "None"]
+ 
+     private func isDefaultCategory(_ category: Category) -> Bool {
+         defaultCategoryNames.contains(category.name)
+     }
+ 
+-    private var availableColors: [Color] {
+-        AppConfig.shared.availableColors
+-    }
+-
+-    private var iconsByCategory: [String: [String]] {
+-        SFSymbolManager.shared.iconsByCategory()
+-    }
+-
+-    // All categories are visible (no filtering)
+     private var visibleCategories: [Category] {
+-        dataStorage.categories
++        dataStorage.categories.filter {
++            search.isEmpty || $0.name.localizedStandardContains(search)
++                || (isDefaultCategory($0) ? Localization.string($0.name == "None" ? "Unclassified" : $0.name) : $0.name)
++                    .localizedStandardContains(search)
++        }
+     }
+ 
+     var body: some View {
+-        ScrollView {
+-            VStack(alignment: .leading, spacing: 24) {
+-                SettingsSection {
+-                    // Add New Category Section
+-                    VStack(alignment: .leading, spacing: 10) {
+-                        Text("Add New Category")
+-                            .font(.system(size: 13, weight: .semibold))
+-
+-                        VStack(alignment: .leading, spacing: 12) {
+-                            TextField("Category name", text: $newCategoryName)
+-                                .textFieldStyle(.roundedBorder)
+-                                .font(.system(size: 12))
+-
+-                            Button(LocalizedStringKey(editingCategory == nil ? "Add" : "Update")) {
+-                                if editingCategory != nil {
+-                                    updateCategory()
+-                                } else {
+-                                    addCategory()
++        OrganizationListPanel(search: $search, count: visibleCategories.count) {
++            List {
++                ForEach(visibleCategories) { category in
++                    HStack(spacing: 10) {
++                        Image(systemName: category.icon)
++                            .foregroundStyle(category.color)
++                            .frame(width: 20)
++                        category.displayTitle
++                            .lineLimit(1)
++                            .help(category.name)
++                        if isDefaultCategory(category) {
++                            Text("(Default)")
++                                .font(.caption)
++                                .foregroundStyle(.secondary)
++                                .padding(.horizontal, 6)
++                                .padding(.vertical, 2)
++                                .background(.quaternary, in: Capsule())
++                        }
++                        Spacer(minLength: 4)
++                        if !isDefaultCategory(category) {
++                            Menu {
++                                Button("Edit", systemImage: "pencil") { startEditing(category) }
++                                Button("Delete", systemImage: "trash", role: .destructive) {
++                                    categoryToDelete = category
++                                    showingDeleteConfirmation = true
+                                 }
++                            } label: {
++                                Image(systemName: "ellipsis")
+                             }
+-                            .disabled(newCategoryName.isEmpty)
+-
+-                            if editingCategory != nil {
+-                                Button("Cancel") {
+-                                    cancelEditing()
+-                                }
+-                                .buttonStyle(.bordered)
+-                            }
+-                        }
+-
+-                        // Icon Picker
+-                        VStack(alignment: .leading, spacing: 8) {
+-                            Text("Icon")
+-                                .font(.system(size: 11))
+-                                .foregroundStyle(.secondary)
+-
+-                            Button(action: {
+-                                showingIconPicker = true
+-                            }) {
+-                                HStack(spacing: 12) {
+-                                    Image(systemName: selectedIcon)
+-                                        .font(.system(size: 24))
+-                                        .frame(width: 48, height: 48)
+-                                        .background(Color(NSColor.controlBackgroundColor))
+-                                        .cornerRadius(8)
+-
+-                                    VStack(alignment: .leading, spacing: 2) {
+-                                        Text("Selected Icon")
+-                                            .font(.system(size: 12, weight: .medium))
+-                                        Text(selectedIcon)
+-                                            .font(.system(size: 11))
+-                                            .foregroundStyle(.secondary)
+-                                            .lineLimit(1)
+-                                    }
+-
+-                                    Spacer()
+-
+-                                    Image(systemName: "chevron.right")
+-                                        .font(.system(size: 12))
+-                                        .foregroundStyle(.secondary)
+-                                }
+-                                .padding(12)
+-                                .background(Color(NSColor.controlBackgroundColor).opacity(0.5))
+-                                .cornerRadius(8)
+-                            }
+-                            .buttonStyle(.plain)
+-                            .sheet(isPresented: $showingIconPicker) {
+-                                IconPickerSheet(selectedIcon: $selectedIcon)
+-                                    .frame(width: 360, height: 480)
+-                            }
+-                        }
+-
+-                        // Color Picker
+-                        VStack(alignment: .leading, spacing: 8) {
+-                            Text("Color")
+-                                .font(.system(size: 11))
+-                                .foregroundStyle(.secondary)
+-
+-                            HStack(spacing: 12) {
+-                                ForEach(availableColors, id: \.self) { color in
+-                                    Circle()
+-                                        .fill(color)
+-                                        .frame(width: 32, height: 32)
+-                                        .overlay(
+-                                            Circle()
+-                                                .stroke(Color.primary, lineWidth: selectedColor == color ? 3 : 0)
+-                                        )
+-                                        .onTapGesture {
+-                                            selectedColor = color
+-                                        }
+-                                }
+-                            }
++                            .menuStyle(.borderlessButton)
++                            .menuIndicator(.hidden)
++                            .fixedSize()
++                            .accessibilityLabel(Text("\(category.displayTitle) \(Text("Edit"))"))
+                         }
+                     }
++                    .font(.system(size: 13))
++                    .padding(.vertical, 7)
++                    .listRowSeparator(.visible)
++                    .moveDisabled(!search.isEmpty)
+                 }
+-
+-                SettingsSection {
+-                    // Existing Categories
+-                    VStack(alignment: .leading, spacing: 10) {
+-                        HStack {
+-                            Text("Existing Categories")
+-                                .font(.system(size: 13, weight: .semibold))
+-
+-                            Spacer()
+-
+-                            Text("Drag to reorder")
+-                                .font(.system(size: 10))
+-                                .foregroundStyle(.secondary)
+-                        }
+-
+-                        List {
+-                            ForEach(visibleCategories) { category in
+-                                HStack {
+-                                    Image(systemName: category.icon)
+-                                        .foregroundStyle(category.color)
+-                                        .frame(width: 20)
+-
+-                                    category.displayTitle
+-                                        .font(.system(size: 13))
+-
+-                                    if isDefaultCategory(category) {
+-                                        Text("(Default)")
+-                                            .font(.system(size: 10))
+-                                            .foregroundStyle(.secondary)
+-                                    }
+-
+-                                    if !isDefaultCategory(category) {
+-                                        Button(action: {
+-                                            startEditing(category)
+-                                        }) {
+-                                            Image(systemName: "pencil")
+-                                                .font(.system(size: 12))
+-                                        }
+-                                        .buttonStyle(.borderless)
+-
+-                                        Button(action: {
+-                                            categoryToDelete = category
+-                                            showingDeleteConfirmation = true
+-                                        }) {
+-                                            Image(systemName: "trash")
+-                                                .font(.system(size: 12))
+-                                                .foregroundStyle(.red)
+-                                        }
+-                                        .buttonStyle(.borderless)
+-                                    }
+-                                }
+-                                .padding(.vertical, 4)
+-                                .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))
+-                                .listRowSeparator(.hidden)
+-                                .listRowBackground(editingCategory?.id == category.id ? Color.accentColor.opacity(0.1) : Color.clear)
+-                            }
+-                            .onMove { source, destination in
+-                                dataStorage.reorderCategories(fromOffsets: source, toOffset: destination)
+-                            }
+-                        }
+-                        .listStyle(.plain)
+-                        .scrollContentBackground(.hidden)
+-                        .environment(\.defaultMinListRowHeight, 32)
+-                        .frame(minHeight: 200)
+-                        .padding(.horizontal, -8)
+-                    }
++                .onMove { source, destination in
++                    guard search.isEmpty else { return }
++                    dataStorage.reorderCategories(fromOffsets: source, toOffset: destination)
+                 }
+             }
+-            .frame(maxWidth: .infinity, alignment: .leading)
+-            .padding(30)
+-            .settingsContentHeight(.category)
++            .listStyle(.plain)
++            .scrollContentBackground(.hidden)
++            .overlay {
++                if visibleCategories.isEmpty {
++                    ContentUnavailableView.search(text: search)
++                }
++            }
++        }
++        // Request a bounded viewport independently of the number of rows or current window size.
++        .preference(key: SettingsContentHeightsKey.self, value: [.category: 440])
++        .onChange(of: showingEditor) { _, isShowing in
++            if isShowing {
++                resetForm()
++                editorMode = .add
++            }
++        }
++        .sheet(item: $editorMode, onDismiss: {
++            showingEditor = false
++            resetForm()
++        }) { mode in
++            OrganizationEditorSheet(
++                title: mode == .add ? Text("Add New Category") : Text("\(Text("Edit")) · \(Text(L10n.category))"),
++                namePrompt: "Category name",
++                name: $newCategoryName,
++                color: $selectedColor,
++                icon: $selectedIcon,
++                isEditing: mode == .edit,
++                errorMessage: alertMessage,
++                save: { mode == .add ? addCategory() : updateCategory() },
++                cancel: { editorMode = nil }
++            )
+         }
+         .alert("Error", isPresented: $showingAlert) {
+             Button("OK", role: .cancel) { }
+         } message: {
+-            Text(LocalizedStringKey(alertMessage))
++            Text(verbatim: alertMessage)
+         }
+-        .confirmationDialog(
+-            "Delete Category",
+-            isPresented: $showingDeleteConfirmation,
+-            presenting: categoryToDelete
+-        ) { category in
+-            Button("Delete", role: .destructive) {
+-                deleteCategory(category)
+-            }
+-            Button("Cancel", role: .cancel) {
+-                categoryToDelete = nil
+-            }
++        .confirmationDialog("Delete Category", isPresented: $showingDeleteConfirmation, presenting: categoryToDelete) { category in
++            Button("Delete", role: .destructive) { deleteCategory(category) }
++            Button("Cancel", role: .cancel) { categoryToDelete = nil }
+         } message: { category in
+             Text("Are you sure you want to delete '\(category.name)'? Bookmarks in this category will be moved to the 'None' category.")
+         }
+     }
+-    
++
+     private func addCategory() {
+-        guard !newCategoryName.isEmpty else { return }
+-        
+-        // Check for duplicates
+-        if dataStorage.categoryExists(name: newCategoryName) {
+-            alertMessage = "A category with this name already exists"
+-            showingAlert = true
++        let name = newCategoryName.trimmingCharacters(in: .whitespacesAndNewlines)
++        guard !name.isEmpty else { return }
++        guard !dataStorage.categoryExists(name: name) else {
++            alertMessage = Localization.string("A category with this name already exists")
+             return
+         }
+-        
+-        let category = Category(name: newCategoryName, icon: selectedIcon, color: selectedColor)
+-        
+         do {
+-            try dataStorage.addCategory(category)
+-            resetForm()
++            try dataStorage.addCategory(Category(name: name, icon: selectedIcon, color: selectedColor))
++            editorMode = nil
++        } catch {
++            alertMessage = error.localizedDescription
++        }
++    }
++
++    private func startEditing(_ category: Category) {
++        guard !isDefaultCategory(category) else { return }
++        editingCategory = category
++        newCategoryName = category.name
++        selectedIcon = category.icon
++        selectedColor = category.color
++        alertMessage = ""
++        editorMode = .edit
++    }
++
++    private func updateCategory() {
++        guard let editing = editingCategory else { return }
++        let name = newCategoryName.trimmingCharacters(in: .whitespacesAndNewlines)
++        guard !name.isEmpty else { return }
++        guard !dataStorage.categoryExists(name: name, excluding: editing.id) else {
++            alertMessage = Localization.string("A category with this name already exists")
++            return
++        }
++        do {
++            try dataStorage.updateCategory(Category(id: editing.id, name: name, icon: selectedIcon, color: selectedColor))
++            editorMode = nil
++        } catch {
++            alertMessage = error.localizedDescription
++        }
++    }
++
++    private func deleteCategory(_ category: Category) {
++        guard !isDefaultCategory(category) else { return }
++        do {
++            try dataStorage.deleteCategory(category)
+         } catch {
+             alertMessage = error.localizedDescription
+             showingAlert = true
+         }
++        categoryToDelete = nil
+     }
+-    
+-    private func startEditing(_ category: Category) {
+-        // Prevent editing default categories
+-        if isDefaultCategory(category) {
+-            alertMessage = "Default categories cannot be edited"
+-            showingAlert = true
+-            return
+-        }
+-        
+-        editingCategory = category
+-        newCategoryName = category.name
+-        selectedIcon = category.icon
+-        selectedColor = category.color
+-    }
+-    
+-    private func deleteCategory(_ category: Category) {
+-        // Double-check not a default category
+-        if isDefaultCategory(category) {
+-            alertMessage = "Default categories cannot be deleted"
+-            showingAlert = true
+-            categoryToDelete = nil
+-            return
+-        }
+-        
+-        do {
+-            try dataStorage.deleteCategory(category)
+-            categoryToDelete = nil
+-        } catch {
+-            alertMessage = error.localizedDescription
+-            showingAlert = true
+-            categoryToDelete = nil
+-        }
+-    }
+-    
+-    private func updateCategory() {
+-        guard let editing = editingCategory else { return }
+-        
+-        // Check for duplicates (excluding current)
+-        if dataStorage.categoryExists(name: newCategoryName, excluding: editing.id) {
+-            alertMessage = "A category with this name already exists"
+-            showingAlert = true
+-            return
+-        }
+-        
+-        let updated = Category(id: editing.id, name: newCategoryName, icon: selectedIcon, color: selectedColor)
+-        
+-        do {
+-            try dataStorage.updateCategory(updated)
+-            resetForm()
+-        } catch {
+-            alertMessage = error.localizedDescription
+-            showingAlert = true
+-        }
+-    }
+-    
+-    private func cancelEditing() {
+-        resetForm()
+-    }
+-    
++
+     private func resetForm() {
+         newCategoryName = ""
+         selectedIcon = "folder.fill"
+-        selectedColor = .blue
++        selectedColor = AppConfig.shared.defaultCategoryColor
+         editingCategory = nil
++        alertMessage = ""
+     }
+-
+ }
+ 
+ #Preview {
+-    CategoryManagementView()
++    CategoryManagementView(showingEditor: .constant(false))
+         .environmentObject(DataStorage.shared)
+-        .frame(width: 600, height: 500)
++        .frame(width: 600, height: 440)
+ }
+-
+-
+ #endif
+--- baseline/Seahorse/Views/Management/TagManagementView.swift
++++ Seahorse/Views/Management/TagManagementView.swift
+@@ -1,16 +1,12 @@
+ #if os(macOS)
+-//
+-//  TagManagementView.swift
+-//  Seahorse
+-//
+-//  Created by caishilin on 2025/11/14.
+-//
+-
+ import SwiftUI
+ 
+ struct TagManagementView: View {
+     @EnvironmentObject var dataStorage: DataStorage
+-    
++    @Binding var showingEditor: Bool
++
++    @State private var editorMode: OrganizationEditorMode?
++    @State private var search = ""
+     @State private var newTagName = ""
+     @State private var selectedColor: Color = AppConfig.shared.defaultTagColor
+     @State private var showingAlert = false
+@@ -18,234 +14,158 @@
+     @State private var editingTag: Tag?
+     @State private var tagToDelete: Tag?
+     @State private var showingDeleteConfirmation = false
+-    
+-    private var availableColors: [Color] {
+-        AppConfig.shared.availableColors
++
++    private var visibleTags: [Tag] {
++        dataStorage.tags.filter { search.isEmpty || $0.name.localizedStandardContains(search) }
+     }
+-    
++
+     var body: some View {
+-        ScrollView {
+-            VStack(alignment: .leading, spacing: 24) {
+-                SettingsSection {
+-                    // Add New Tag Section
+-                    VStack(alignment: .leading, spacing: 10) {
+-                        Text("Add New Tag")
+-                            .font(.system(size: 13, weight: .semibold))
+-
+-                        VStack(alignment: .leading, spacing: 12) {
+-                            TextField("Tag name", text: $newTagName)
+-                                .textFieldStyle(.roundedBorder)
+-                                .font(.system(size: 12))
+-
+-                            Button(LocalizedStringKey(editingTag == nil ? "Add" : "Update")) {
+-                                if editingTag != nil {
+-                                    updateTag()
+-                                } else {
+-                                    addTag()
+-                                }
++        OrganizationListPanel(search: $search, count: visibleTags.count) {
++            List {
++                ForEach(visibleTags) { tag in
++                    HStack(spacing: 10) {
++                        Circle()
++                            .fill(tag.color)
++                            .frame(width: 10, height: 10)
++                        Text(tag.name)
++                            .lineLimit(1)
++                            .help(tag.name)
++                        Spacer(minLength: 4)
++                        Menu {
++                            Button("Edit", systemImage: "pencil") { startEditing(tag) }
++                            Button("Delete", systemImage: "trash", role: .destructive) {
++                                tagToDelete = tag
++                                showingDeleteConfirmation = true
+                             }
+-                            .disabled(newTagName.isEmpty)
+-
+-                            if editingTag != nil {
+-                                Button("Cancel") {
+-                                    cancelEditing()
+-                                }
+-                                .buttonStyle(.bordered)
+-                            }
++                        } label: {
++                            Image(systemName: "ellipsis")
+                         }
+-
+-                        // Color Picker
+-                        VStack(alignment: .leading, spacing: 8) {
+-                            Text("Color")
+-                                .font(.system(size: 11))
+-                                .foregroundStyle(.secondary)
+-
+-                            HStack(spacing: 12) {
+-                                ForEach(availableColors, id: \.self) { color in
+-                                    Circle()
+-                                        .fill(color)
+-                                        .frame(width: 32, height: 32)
+-                                        .overlay(
+-                                            Circle()
+-                                                .stroke(Color.primary, lineWidth: selectedColor == color ? 3 : 0)
+-                                        )
+-                                        .onTapGesture {
+-                                            selectedColor = color
+-                                        }
+-                                }
+-                            }
++                        .menuStyle(.borderlessButton)
++                        .menuIndicator(.hidden)
++                        .fixedSize()
++                        .accessibilityLabel(Text("\(tag.name) \(Text("Edit"))"))
++                    }
++                    .font(.system(size: 13))
++                    .padding(.vertical, 7)
++                    .listRowSeparator(.visible)
++                    .moveDisabled(!search.isEmpty)
++                }
++                .onMove { source, destination in
++                    guard search.isEmpty else { return }
++                    dataStorage.reorderTags(fromOffsets: source, toOffset: destination)
++                }
++            }
++            .listStyle(.plain)
++            .scrollContentBackground(.hidden)
++            .overlay {
++                if visibleTags.isEmpty {
++                    if search.isEmpty {
++                        ContentUnavailableView {
++                            Label(L10n.tag, systemImage: "tag")
++                        } actions: {
++                            Button("Add New Tag") { showingEditor = true }
+                         }
+-                    }
+-                }
+-
+-                SettingsSection {
+-                    // Existing Tags
+-                    VStack(alignment: .leading, spacing: 10) {
+-                        HStack {
+-                            Text("Existing Tags")
+-                                .font(.system(size: 13, weight: .semibold))
+-
+-                            Spacer()
+-
+-                            if !dataStorage.tags.isEmpty {
+-                                Text("Drag to reorder")
+-                                    .font(.system(size: 10))
+-                                    .foregroundStyle(.secondary)
+-                            }
+-                        }
+-
+-                        if dataStorage.tags.isEmpty {
+-                            Text("No tags yet. Add your first tag above.")
+-                                .font(.system(size: 12))
+-                                .foregroundStyle(.secondary)
+-                                .padding(.vertical, 20)
+-                        } else {
+-                            List {
+-                                ForEach(dataStorage.tags) { tag in
+-                                    HStack {
+-                                        Circle()
+-                                            .fill(tag.color)
+-                                            .frame(width: 12, height: 12)
+-
+-                                        Text(tag.name)
+-                                            .font(.system(size: 13))
+-
+-                                        Button(action: {
+-                                            startEditing(tag)
+-                                        }) {
+-                                            Image(systemName: "pencil")
+-                                                .font(.system(size: 12))
+-                                        }
+-                                        .buttonStyle(.borderless)
+-
+-                                        Button(action: {
+-                                            tagToDelete = tag
+-                                            showingDeleteConfirmation = true
+-                                        }) {
+-                                            Image(systemName: "trash")
+-                                                .font(.system(size: 12))
+-                                                .foregroundStyle(.red)
+-                                        }
+-                                        .buttonStyle(.borderless)
+-                                    }
+-                                    .padding(.vertical, 4)
+-                                    .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))
+-                                    .listRowSeparator(.hidden)
+-                                    .listRowBackground(editingTag?.id == tag.id ? Color.accentColor.opacity(0.1) : Color.clear)
+-                                }
+-                                .onMove { source, destination in
+-                                    dataStorage.reorderTags(fromOffsets: source, toOffset: destination)
+-                                }
+-                            }
+-                            .listStyle(.plain)
+-                            .scrollContentBackground(.hidden)
+-                            .environment(\.defaultMinListRowHeight, 32)
+-                            .frame(minHeight: 200)
+-                            .padding(.horizontal, -8)
+-                        }
++                    } else {
++                        ContentUnavailableView.search(text: search)
+                     }
+                 }
+             }
+-            .frame(maxWidth: .infinity, alignment: .leading)
+-            .padding(30)
+-            .settingsContentHeight(.tag)
++        }
++        .preference(key: SettingsContentHeightsKey.self, value: [.tag: 440])
++        .onChange(of: showingEditor) { _, isShowing in
++            if isShowing {
++                resetForm()
++                editorMode = .add
++            }
++        }
++        .sheet(item: $editorMode, onDismiss: {
++            showingEditor = false
++            resetForm()
++        }) { mode in
++            OrganizationEditorSheet(
++                title: mode == .add ? Text("Add New Tag") : Text("\(Text("Edit")) · \(Text(L10n.tag))"),
++                namePrompt: "Tag name",
++                name: $newTagName,
++                color: $selectedColor,
++                isEditing: mode == .edit,
++                errorMessage: alertMessage,
++                save: { mode == .add ? addTag() : updateTag() },
++                cancel: { editorMode = nil }
++            )
+         }
+         .alert("Error", isPresented: $showingAlert) {
+             Button("OK", role: .cancel) { }
+         } message: {
+-            Text(LocalizedStringKey(alertMessage))
++            Text(verbatim: alertMessage)
+         }
+-        .confirmationDialog(
+-            "Delete Tag",
+-            isPresented: $showingDeleteConfirmation,
+-            presenting: tagToDelete
+-        ) { tag in
+-            Button("Delete", role: .destructive) {
+-                deleteTag(tag)
+-            }
+-            Button("Cancel", role: .cancel) {
+-                tagToDelete = nil
+-            }
++        .confirmationDialog("Delete Tag", isPresented: $showingDeleteConfirmation, presenting: tagToDelete) { tag in
++            Button("Delete", role: .destructive) { deleteTag(tag) }
++            Button("Cancel", role: .cancel) { tagToDelete = nil }
+         } message: { tag in
+             Text("Are you sure you want to delete '\(tag.name)'? This tag will be removed from all bookmarks.")
+         }
+     }
+-    
++
+     private func addTag() {
+-        guard !newTagName.isEmpty else { return }
+-        
+-        // Check for duplicates
+-        if dataStorage.tagExists(name: newTagName) {
+-            alertMessage = "A tag with this name already exists"
+-            showingAlert = true
++        let name = newTagName.trimmingCharacters(in: .whitespacesAndNewlines)
++        guard !name.isEmpty else { return }
++        guard !dataStorage.tagExists(name: name) else {
++            alertMessage = Localization.string("A tag with this name already exists")
+             return
+         }
+-        
+-        let tag = Tag(name: newTagName, color: selectedColor)
+-        
+         do {
+-            try dataStorage.addTag(tag)
+-            resetForm()
++            try dataStorage.addTag(Tag(name: name, color: selectedColor))
++            editorMode = nil
++        } catch {
++            alertMessage = error.localizedDescription
++        }
++    }
++
++    private func startEditing(_ tag: Tag) {
++        editingTag = tag
++        newTagName = tag.name
++        selectedColor = tag.color
++        alertMessage = ""
++        editorMode = .edit
++    }
++
++    private func updateTag() {
++        guard let editing = editingTag else { return }
++        let name = newTagName.trimmingCharacters(in: .whitespacesAndNewlines)
++        guard !name.isEmpty else { return }
++        guard !dataStorage.tagExists(name: name, excluding: editing.id) else {
++            alertMessage = Localization.string("A tag with this name already exists")
++            return
++        }
++        do {
++            try dataStorage.updateTag(Tag(id: editing.id, name: name, color: selectedColor))
++            editorMode = nil
++        } catch {
++            alertMessage = error.localizedDescription
++        }
++    }
++
++    private func deleteTag(_ tag: Tag) {
++        do {
++            try dataStorage.deleteTag(tag)
+         } catch {
+             alertMessage = error.localizedDescription
+             showingAlert = true
+         }
++        tagToDelete = nil
+     }
+-    
+-    private func startEditing(_ tag: Tag) {
+-        editingTag = tag
+-        newTagName = tag.name
+-        selectedColor = tag.color
+-    }
+-    
+-    private func updateTag() {
+-        guard let editing = editingTag else { return }
+-        
+-        // Check for duplicates (excluding current)
+-        if dataStorage.tagExists(name: newTagName, excluding: editing.id) {
+-            alertMessage = "A tag with this name already exists"
+-            showingAlert = true
+-            return
+-        }
+-        
+-        let updated = Tag(id: editing.id, name: newTagName, color: selectedColor)
+-        
+-        do {
+-            try dataStorage.updateTag(updated)
+-            resetForm()
+-        } catch {
+-            alertMessage = error.localizedDescription
+-            showingAlert = true
+-        }
+-    }
+-    
+-    private func deleteTag(_ tag: Tag) {
+-        do {
+-            try dataStorage.deleteTag(tag)
+-            tagToDelete = nil
+-        } catch {
+-            alertMessage = error.localizedDescription
+-            showingAlert = true
+-            tagToDelete = nil
+-        }
+-    }
+-    
+-    private func cancelEditing() {
+-        resetForm()
+-    }
+-    
++
+     private func resetForm() {
+         newTagName = ""
+         selectedColor = AppConfig.shared.defaultTagColor
+         editingTag = nil
++        alertMessage = ""
+     }
+ }
+ 
+ #Preview {
+-    TagManagementView()
++    TagManagementView(showingEditor: .constant(false))
+         .environmentObject(DataStorage.shared)
+-        .frame(width: 600, height: 500)
++        .frame(width: 600, height: 440)
+ }
+-
+-
+ #endif
+--- baseline/Seahorse/Views/Settings/OrganizationSettingsView.swift
++++ Seahorse/Views/Settings/OrganizationSettingsView.swift
+@@ -3,6 +3,8 @@
+ 
+ struct OrganizationSettingsView: View {
+     @State private var selection = Section.categories
++    @State private var showingCategoryEditor = false
++    @State private var showingTagEditor = false
+ 
+     private enum Section: Hashable {
+         case categories
+@@ -11,24 +13,40 @@
+ 
+     var body: some View {
+         VStack(alignment: .leading, spacing: 0) {
+-            Picker("Organization", selection: $selection) {
+-                Text(L10n.category).tag(Section.categories)
+-                Text(L10n.tag).tag(Section.tags)
+-            }
+-            .pickerStyle(.segmented)
+-            .labelsHidden()
+-            .frame(width: 260, alignment: .leading)
+-            .padding(.horizontal, 30)
++            HStack {
++                Picker("Organization", selection: $selection) {
++                    Text(L10n.category).tag(Section.categories)
++                    Text(L10n.tag).tag(Section.tags)
++                }
++                .pickerStyle(.segmented)
++                .labelsHidden()
++                .frame(width: 240)
++
++                Spacer()
++
++                Button {
++                    if selection == .categories {
++                        showingCategoryEditor = true
++                    } else {
++                        showingTagEditor = true
++                    }
++                } label: {
++                    Label("Add", systemImage: "plus")
++                }
++                .buttonStyle(.borderedProminent)
++            }
++            .padding(.horizontal, 24)
+             .padding(.top, 20)
++            .padding(.bottom, 16)
+             .settingsContentHeight(.organizationHeader)
+ 
+             ZStack {
+-                CategoryManagementView()
++                CategoryManagementView(showingEditor: $showingCategoryEditor)
+                     .opacity(selection == .categories ? 1 : 0)
+                     .allowsHitTesting(selection == .categories)
+                     .disabled(selection != .categories)
+                     .accessibilityHidden(selection != .categories)
+-                TagManagementView()
++                TagManagementView(showingEditor: $showingTagEditor)
+                     .opacity(selection == .tags ? 1 : 0)
+                     .allowsHitTesting(selection == .tags)
+                     .disabled(selection != .tags)
+@@ -38,4 +56,151 @@
+         .preference(key: SettingsOrganizationPageKey.self, value: selection == .categories ? .category : .tag)
+     }
+ }
++
++/// The list takes the available viewport; its item count never determines window height.
++struct OrganizationListPanel<Content: View>: View {
++    @Binding var search: String
++    let count: Int
++    @ViewBuilder let content: Content
++
++    var body: some View {
++        VStack(alignment: .leading, spacing: 12) {
++            HStack(spacing: 8) {
++                Image(systemName: "magnifyingglass")
++                    .foregroundStyle(.secondary)
++                TextField("Search", text: $search)
++                    .textFieldStyle(.plain)
++                if !search.isEmpty {
++                    Button {
++                        search = ""
++                    } label: {
++                        Image(systemName: "xmark.circle.fill")
++                            .foregroundStyle(.secondary)
++                    }
++                    .buttonStyle(.plain)
++                    .accessibilityLabel(Text("Search"))
++                }
++            }
++            .padding(10)
++            .background(.background, in: RoundedRectangle(cornerRadius: 6))
++            .overlay(RoundedRectangle(cornerRadius: 6).stroke(.quaternary))
++
++            content
++                .frame(maxWidth: .infinity, maxHeight: .infinity)
++                .background(.background, in: RoundedRectangle(cornerRadius: 8))
++                .clipShape(RoundedRectangle(cornerRadius: 8))
++                .overlay(RoundedRectangle(cornerRadius: 8).stroke(.quaternary))
++
++            HStack {
++                Text(verbatim: count.formatted())
++                    .monospacedDigit()
++                Spacer()
++                if search.isEmpty {
++                    Text("Drag to reorder")
++                }
++            }
++            .font(.caption)
++            .foregroundStyle(.secondary)
++        }
++        .padding(.horizontal, 24)
++        .padding(.bottom, 20)
++    }
++}
++
++enum OrganizationEditorMode: String, Identifiable {
++    case add, edit
++    var id: String { rawValue }
++}
++
++struct OrganizationEditorSheet: View {
++    let title: Text
++    let namePrompt: LocalizedStringKey
++    @Binding var name: String
++    @Binding var color: Color
++    var icon: Binding<String>?
++    let isEditing: Bool
++    let errorMessage: String
++    let save: () -> Void
++    let cancel: () -> Void
++
++    @State private var showingIconPicker = false
++    @FocusState private var nameFocused: Bool
++
++    var body: some View {
++        VStack(alignment: .leading, spacing: 20) {
++            title
++                .font(.headline)
++
++            TextField(namePrompt, text: $name)
++                .textFieldStyle(.roundedBorder)
++                .focused($nameFocused)
++                .onSubmit {
++                    if !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { save() }
++                }
++
++            if let icon {
++                HStack {
++                    Text("Icon")
++                    Spacer()
++                    Button {
++                        showingIconPicker = true
++                    } label: {
++                        Label("Selected Icon", systemImage: icon.wrappedValue)
++                    }
++                    .sheet(isPresented: $showingIconPicker) {
++                        IconPickerSheet(selectedIcon: icon)
++                            .frame(width: 360, height: 480)
++                    }
++                }
++            }
++
++            VStack(alignment: .leading, spacing: 10) {
++                Text("Color")
++                    .font(.subheadline)
++                HStack(spacing: 10) {
++                    ForEach(Array(AppConfig.shared.availableColors.enumerated()), id: \.offset) { index, option in
++                        Button {
++                            color = option
++                        } label: {
++                            Circle()
++                                .fill(option)
++                                .frame(width: 24, height: 24)
++                                .overlay {
++                                    if color == option {
++                                        Image(systemName: "checkmark")
++                                            .font(.system(size: 11, weight: .bold))
++                                            .foregroundStyle(.white)
++                                            .shadow(color: .black.opacity(0.5), radius: 1)
++                                    }
++                                }
++                        }
++                        .buttonStyle(.plain)
++                        .accessibilityLabel(Text("\(Text("Color")) \(index + 1)"))
++                        .accessibilityAddTraits(color == option ? .isSelected : [])
++                    }
++                }
++            }
++
++            if !errorMessage.isEmpty {
++                Text(verbatim: errorMessage)
++                    .font(.callout)
++                    .foregroundStyle(.red)
++                    .fixedSize(horizontal: false, vertical: true)
++            }
++
++            HStack {
++                Spacer()
++                Button("Cancel", action: cancel)
++                    .keyboardShortcut(.cancelAction)
++                Button(LocalizedStringKey(isEditing ? "Update" : "Add"), action: save)
++                    .buttonStyle(.borderedProminent)
++                    .keyboardShortcut(.defaultAction)
++                    .disabled(name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
++            }
++        }
++        .padding(24)
++        .frame(width: 420)
++        .onAppear { nameFocused = true }
++    }
++}
+ #endif

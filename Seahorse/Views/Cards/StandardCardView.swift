@@ -15,9 +15,8 @@ import Kingfisher
 
 struct StandardCardView: View {
     @EnvironmentObject var dataStorage: DataStorage
-    @EnvironmentObject var itemDetailState: ItemDetailState
+    @Environment(ItemDetailState.self) private var itemDetailState
     @EnvironmentObject var autoParsingService: AutoParsingService
-    @Environment(\.openWindow) var openWindow
     @StateObject private var appearanceManager = AppearanceManager.shared
     let item: AnyCollectionItem
     let allowsImageLoading: Bool
@@ -335,7 +334,7 @@ struct StandardCardView: View {
                 HStack(spacing: 3) {
                     Image(systemName: itemTypeIcon)
                         .font(.system(size: 8))
-                    Text(itemTypeLabel)
+                    Text(LocalizedStringKey(itemTypeLabel))
                         .font(.system(size: 8))
                 }
                 .foregroundStyle(.secondary)
@@ -392,7 +391,7 @@ struct StandardCardView: View {
                         }
                         .buttonStyle(.plain)
                         .accessibilityLabel("Retry bookmark enrichment")
-                        .help(autoParsingService.failureMessage(for: item.id) ?? "Enrichment failed. Click to retry.")
+                        .help(LocalizedStringKey(autoParsingService.failureMessage(for: item.id) ?? "Enrichment failed. Click to retry."))
                     }
                     Spacer()
                 }
@@ -456,19 +455,22 @@ struct StandardCardView: View {
         .contextMenu {
             contextMenuContent
         }
-        .onTapGesture(count: 2) {
-            // Handle double tap
-            handleDoubleTap()
-        }
         .onTapGesture {
-            openDetailWindow()
+            guard NSApp.currentEvent?.type != .leftMouseUp || NSApp.currentEvent?.clickCount == 1 else { return }
+            openDetailWindow(onDoubleClick: handleDoubleTap)
         }
+        .simultaneousGesture(TapGesture(count: 2).onEnded {
+            handleDoubleTap()
+        })
         .sheet(isPresented: $showingEditSheet) {
-            if let imageItem = imageItem {
-                AddImageView(editingItem: imageItem)
-            } else if let textItem = textItem {
-                AddTextView(editingItem: textItem)
+            Group {
+                if let imageItem = imageItem {
+                    AddImageView(editingItem: imageItem)
+                } else if let textItem = textItem {
+                    AddTextView(editingItem: textItem)
+                }
             }
+            .liveAppLanguage()
         }
     }
     
@@ -557,7 +559,7 @@ struct StandardCardView: View {
                     .foregroundStyle(.primary)
                     .lineLimit(1)
                 
-                Text(itemTypeLabel)
+                Text(LocalizedStringKey(itemTypeLabel))
                     .font(.system(size: 10, weight: .medium))
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
@@ -692,7 +694,7 @@ struct StandardCardView: View {
     private var contextMenuContent: some View {
         // Common Actions
         Button(action: toggleFavorite) {
-            Label(isFavorite ? "Unfavorite" : "Favorite", systemImage: isFavorite ? "star.slash" : "star")
+            Label(LocalizedStringKey(isFavorite ? "Unfavorite" : "Favorite"), systemImage: isFavorite ? "star.slash" : "star")
         }
         
         Divider()
@@ -815,20 +817,20 @@ struct StandardCardView: View {
     
     // MARK: - Actions
 
-    private func openDetailWindow(startsAIParsing: Bool = false) {
+    private func openDetailWindow(startsAIParsing: Bool = false, onDoubleClick: (() -> Void)? = nil) {
         let startedAt = ProcessInfo.processInfo.systemUptime
         Log.info("detail_open cell_tap source=grid item_type=\(item.itemType.rawValue)", category: .performance)
         itemDetailState.showItem(
             item.id,
             source: "grid",
             requestedAt: startedAt,
-            startsAIParsing: startsAIParsing
+            startsAIParsing: startsAIParsing,
+            onDoubleClick: onDoubleClick
         )
-        openWindow(id: "item-detail")
-        Log.info("detail_open openWindow_return source=grid elapsed_ms=\(itemDetailState.elapsedSinceOpenRequestMs())", category: .performance)
     }
     
     private func handleDoubleTap() {
+        Log.info("detail_open double_click source=grid item_type=\(item.itemType.rawValue)", category: .performance)
         switch item.itemType {
         case .bookmark:
             if let bookmark = bookmark, let url = URL(string: bookmark.url) {

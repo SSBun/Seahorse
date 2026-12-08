@@ -38,7 +38,7 @@ struct SortMenuButton: View {
         Menu {
             Picker("Sort", selection: $sortPreferenceManager.sortOption) {
                 ForEach(SortOption.allCases) { option in
-                    Label(option.displayName, systemImage: option.iconName)
+                    Label(LocalizedStringKey(option.displayName), systemImage: option.iconName)
                         .tag(option)
                 }
             }

@@ -12,8 +12,7 @@ import Kingfisher
 
 struct StandardListItemView: View {
     @EnvironmentObject var dataStorage: DataStorage
-    @EnvironmentObject var itemDetailState: ItemDetailState
-    @Environment(\.openWindow) var openWindow
+    @Environment(ItemDetailState.self) private var itemDetailState
     let item: AnyCollectionItem
     let allowsImageLoading: Bool
     @State private var isHovered = false
@@ -192,7 +191,7 @@ struct StandardListItemView: View {
             .clipped()
             
             // Type Badge
-            Text(itemTypeLabel)
+            Text(LocalizedStringKey(itemTypeLabel))
                 .font(.system(size: 10))
                 .foregroundStyle(.secondary)
                 .padding(.horizontal, 6)
@@ -262,12 +261,13 @@ struct StandardListItemView: View {
             Log.info("item_drag source_started view=list item_type=\(item.itemType.rawValue)", category: .ui)
             return NSItemProvider.seahorseItem(id: item.id, suggestedName: displayTitle)
         }
-        .onTapGesture(count: 2) {
-            handleDoubleTap()
-        }
         .onTapGesture {
-            openDetailWindow()
+            guard NSApp.currentEvent?.type != .leftMouseUp || NSApp.currentEvent?.clickCount == 1 else { return }
+            openDetailWindow(onDoubleClick: handleDoubleTap)
         }
+        .simultaneousGesture(TapGesture(count: 2).onEnded {
+            handleDoubleTap()
+        })
         .contextMenu {
             if bookmark != nil {
                 Button {
@@ -381,17 +381,16 @@ struct StandardListItemView: View {
     
     // MARK: - Actions
 
-    private func openDetailWindow(startsAIParsing: Bool = false) {
+    private func openDetailWindow(startsAIParsing: Bool = false, onDoubleClick: (() -> Void)? = nil) {
         let startedAt = ProcessInfo.processInfo.systemUptime
         Log.info("detail_open cell_tap source=list item_type=\(item.itemType.rawValue)", category: .performance)
         itemDetailState.showItem(
             item.id,
             source: "list",
             requestedAt: startedAt,
-            startsAIParsing: startsAIParsing
+            startsAIParsing: startsAIParsing,
+            onDoubleClick: onDoubleClick
         )
-        openWindow(id: "item-detail")
-        Log.info("detail_open openWindow_return source=list elapsed_ms=\(itemDetailState.elapsedSinceOpenRequestMs())", category: .performance)
     }
     
     private func toggleFavorite() {
@@ -404,6 +403,7 @@ struct StandardListItemView: View {
     }
     
     private func handleDoubleTap() {
+        Log.info("detail_open double_click source=list item_type=\(item.itemType.rawValue)", category: .performance)
         switch item.itemType {
         case .bookmark:
             if let bookmark = bookmark, let url = URL(string: bookmark.url) {

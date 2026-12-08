@@ -1,0 +1,7 @@
+最终 macOS Debug 构建验证
+入口：Seahorse.xcodeproj / Seahorse
+命令：xcodebuild -project Seahorse.xcodeproj -scheme Seahorse -configuration Debug -destination platform=macOS -derivedDataPath /tmp/seahorse-swift6/DerivedData -disableAutomaticPackageResolution CODE_SIGNING_ALLOWED=NO build
+未运行单元测试或项目测试套件。
+原始临时日志：/tmp/seahorse-provider-build.log
+日志SHA256：088e050ecfcc70689666b49c13a2118f947277fc697908b8a3165f13fe52a4e9
+** BUILD SUCCEEDED ** [23.548 sec]

@@ -7,22 +7,15 @@
 
 import Foundation
 
-enum AppLanguage: String, CaseIterable, Identifiable {
+enum AppLanguage: String, CaseIterable, Identifiable, Sendable {
     case english = "English"
     case simplifiedChinese = "简体中文"
     case traditionalChinese = "繁體中文"
     case japanese = "日本語"
     case korean = "한국어"
-    case french = "Français"
-    case german = "Deutsch"
-    case spanish = "Español"
-    case italian = "Italiano"
-    case portuguese = "Português"
-    case russian = "Русский"
-    case arabic = "العربية"
-    
+
     var id: String { rawValue }
-    
+
     var code: String {
         switch self {
         case .english: return "en"
@@ -30,14 +23,18 @@ enum AppLanguage: String, CaseIterable, Identifiable {
         case .traditionalChinese: return "zh-Hant"
         case .japanese: return "ja"
         case .korean: return "ko"
-        case .french: return "fr"
-        case .german: return "de"
-        case .spanish: return "es"
-        case .italian: return "it"
-        case .portuguese: return "pt"
-        case .russian: return "ru"
-        case .arabic: return "ar"
         }
+    }
+
+    static func matching(_ identifier: String) -> AppLanguage {
+        let code = identifier.replacingOccurrences(of: "_", with: "-").lowercased()
+        if code.hasPrefix("zh-hant") || code.hasPrefix("zh-tw") || code.hasPrefix("zh-hk") || code.hasPrefix("zh-mo") {
+            return .traditionalChinese
+        }
+        if code.hasPrefix("zh") { return .simplifiedChinese }
+        if code.hasPrefix("ja") { return .japanese }
+        if code.hasPrefix("ko") { return .korean }
+        return .english
     }
 }
 

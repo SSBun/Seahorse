@@ -13,28 +13,14 @@ enum AIError: LocalizedError {
     case invalidURL(String)
     case invalidResponse
     case missingAPIKey
+    case missingProvider
     case missingBaseURL
     case networkError(Error)
     case apiError(String)
     case webFetchError(String)
     
     var errorDescription: String? {
-        switch self {
-        case .invalidURL(let url):
-            return "Invalid API URL: '\(url)'. Must be a valid URL (e.g., https://api.openai.com/v1)"
-        case .invalidResponse:
-            return "Invalid response from API"
-        case .missingAPIKey:
-            return "API key is not configured. Please set it in Settings > AI"
-        case .missingBaseURL:
-            return "Base URL is not configured"
-        case .networkError(let error):
-            return "Network error: \(error.localizedDescription)"
-        case .apiError(let message):
-            return "API error: \(message)"
-        case .webFetchError(let message):
-            return "Failed to fetch web content: \(message)"
-        }
+        StoredAIError(self).message()
     }
 }
 
@@ -104,25 +90,26 @@ actor AIManager {
         }
     }
 
-    nonisolated private func getImageSettings() async -> ImageAISettings {
-        await MainActor.run {
+    nonisolated private func getImageSettings() async throws -> ImageAISettings {
+        try await MainActor.run {
             let settings = AISettings.shared
-            let provider = settings.selectedImageProvider
+            guard let provider = settings.selectedImageProvider else {
+                throw AIError.missingProvider
+            }
             switch provider.kind {
             case .openAICodex:
                 return ImageAISettings(
                     provider: provider.kind,
                     apiToken: "",
                     apiBaseURL: "",
-                    model: settings.codexImageModel
+                    model: settings.imageModel(for: provider)
                 )
             case .openAICompatible:
                 return ImageAISettings(
                     provider: provider.kind,
                     apiToken: settings.token(for: provider.id),
                     apiBaseURL: provider.apiBaseURL,
-                    model: settings.imageModel
-                )
+                    model: settings.imageModel(for: provider)                )
             case .claudeCompatible:
                 preconditionFailure("Claude-compatible providers cannot be selected for image generation")
             }
@@ -421,7 +408,7 @@ actor AIManager {
     ) async throws -> Data {
         Log.info("Starting cover image generation for bookmark: \"\(title)\"", category: .ai)
 
-        let settings = await getImageSettings()
+        let settings = try await getImageSettings()
         Log.debug("Image settings — model: \(settings.model)", category: .ai)
 
         var promptParts = ["Generate a visually appealing cover image for a bookmark/link collection app."]

@@ -1,372 +1,172 @@
 #if os(macOS)
 import SwiftUI
 
-/// Manages the saved model providers used by the bookmark Agent.
+/// Displays saved connections for either bookmark AI or image generation.
 struct AgentProvidersSettingsView: View {
     @StateObject private var settings = AISettings.shared
-    @State private var codexStatus = CodexConnectionStatus(state: .disconnected, error: nil)
-    @State private var codexModels: [CodexModelDescriptor] = []
-    @State private var isConnectingCodex = false
-    @State private var codexModelPicker: CodexModelPickerPurpose?
+    @Binding var codexStatus: CodexConnectionStatus
+    let purpose: AgentProviderPurpose
+    let onEditorDismiss: () -> Void
+
     @State private var editingProvider: AgentProviderProfile?
-    @State private var editingToken = ""
-    @State private var providerPendingDeletion: AgentProviderProfile?
-    @State private var isConfirmingDeletion = false
-    @State private var alertMessage = ""
-    @State private var isShowingAlert = false
-    @State private var codexConnectionTask: Task<Void, Never>?
+    @State private var providerPendingRemoval: AgentProviderProfile?
+    @Environment(\.locale) private var locale
+    @State private var errorMessage: LocalizedMessage = ""
+    @State private var isShowingError = false
+
+    private var providers: [AgentProviderProfile] {
+        settings.providers(for: purpose)
+    }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            VStack(alignment: .leading, spacing: 10) {
-                Text("Agent Providers")
-                    .font(.headline)
-
+        VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                Text(LocalizedStringKey(purpose.title))
+                    .font(.system(size: 13, weight: .semibold))
+                Spacer()
                 Menu("Add Provider", systemImage: "plus") {
                     ForEach(AgentProviderKind.configurableKinds, id: \.self) { kind in
-                        Button(kind.displayName) {
-                            addProvider(kind)
+                        if purpose == .agent || kind.supportsImageGeneration {
+                            Button(LocalizedStringKey(kind.displayName)) {
+                                editingProvider = kind == .openAICodex
+                                    ? settings.agentProviders.first(where: { $0.kind == kind }) ?? .codex
+                                    : .make(kind: kind)
+                            }
+                            .disabled(kind == .openAICodex && providers.contains(where: { $0.kind == kind }))
                         }
                     }
                 }
+                .fixedSize()
+                .accessibilityLabel("Add \(purpose.title) Provider")
             }
 
-            ForEach(settings.agentProviders) { provider in
+            if providers.isEmpty {
+                Text("Add a provider to get started.")
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.vertical, 12)
+            }
+
+            ForEach(providers) { provider in
                 providerCard(provider)
             }
 
-            Text("The selected provider powers the bookmark Agent.")
+            Text(LocalizedStringKey(purpose == .agent
+                 ? "The selected provider powers the bookmark Agent and AI parsing."
+                 : "The selected provider generates bookmark cover images."))
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }
-        .task {
-            await refreshCodexStatus()
-            await refreshCodexModels()
-        }
-        .onDisappear {
-            codexConnectionTask?.cancel()
-        }
-        .sheet(item: $editingProvider) { provider in
+        .sheet(item: $editingProvider, onDismiss: onEditorDismiss) { provider in
             NavigationStack {
                 AgentProviderEditorView(
                     provider: provider,
-                    token: editingToken,
-                    onSave: settings.saveAgentProvider
+                    token: settings.token(for: provider.id),
+                    purpose: purpose,
+                    imageModel: settings.imageModel(for: provider),
+                    onConnectionChange: { status in
+                        codexStatus = status
+                        if status.state == .disconnected {
+                            settings.selectFallbackProvidersAfterCodexDisconnect()
+                        }
+                    },
+                    onSave: { profile, token in
+                        try settings.saveProvider(profile, token: token, for: purpose)
+                    }
                 )
             }
-        }
-        .sheet(item: $codexModelPicker) { purpose in
-            CodexModelPickerView(
-                models: purpose == .image
-                    ? codexModels.filter(\.supportsImageGeneration)
-                    : codexModels,
-                selectedModelID: purpose == .image
-                    ? settings.codexImageModel
-                    : settings.agentProviders.first(where: {
-                        $0.id == AgentProviderProfile.codexID
-                    })?.model ?? "",
-                onSelect: { model in
-                    if purpose == .image {
-                        settings.codexImageModel = model.id
-                    } else {
-                        settings.updateCodexModel(model.id)
-                    }
-                    codexModelPicker = nil
-                }
-            )
+            .liveAppLanguage()
         }
         .confirmationDialog(
-            "Delete Provider?",
-            isPresented: $isConfirmingDeletion,
-            presenting: providerPendingDeletion
+            "Remove Provider?",
+            isPresented: Binding(
+                get: { providerPendingRemoval != nil },
+                set: { if !$0 { providerPendingRemoval = nil } }
+            ),
+            presenting: providerPendingRemoval
         ) { provider in
-            Button("Delete \(provider.name)", role: .destructive) {
-                deleteProvider(provider)
+            Button("Remove \(provider.name)", role: .destructive) {
+                removeProvider(provider)
             }
         } message: { provider in
-            Text("This removes \(provider.name) and its saved API token.")
-        }
-        .onChange(of: isConfirmingDeletion) { _, isPresented in
-            if !isPresented {
-                providerPendingDeletion = nil
+            if provider.kind == .openAICodex {
+                Text("Remove this provider from \(Localization.string(purpose.title, locale: locale))? Connections used in the other section are kept. This does not sign out of ChatGPT.")
+            } else {
+                Text("Remove this provider from \(Localization.string(purpose.title, locale: locale))? Connections used in the other section are kept.")
             }
         }
-        .alert("Agent Providers", isPresented: $isShowingAlert) {
+        .alert("Provider", isPresented: $isShowingError) {
             Button("OK", role: .cancel) {}
         } message: {
-            Text(alertMessage)
+            LocalizedMessageText(errorMessage)
         }
     }
 
     private func providerCard(_ provider: AgentProviderProfile) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
+        let isSelected = settings.selectedProviderID(for: purpose) == provider.id
+        let model = purpose == .agent ? provider.model : settings.imageModel(for: provider)
+        return HStack(spacing: 12) {
             Button {
-                settings.selectAgentProvider(provider.id)
+                settings.selectProvider(provider.id, for: purpose)
             } label: {
-                HStack(spacing: 10) {
-                    Image(
-                        systemName: settings.selectedAgentProviderID == provider.id
-                            ? "checkmark.circle.fill"
-                            : "circle"
-                    )
-                    .foregroundStyle(
-                        settings.selectedAgentProviderID == provider.id
-                            ? Color.accentColor
-                            : Color.secondary
-                    )
-
-                    VStack(alignment: .leading, spacing: 2) {
+                HStack(spacing: 12) {
+                    Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
+                        .foregroundStyle(isSelected ? Color.accentColor : .secondary)
+                    VStack(alignment: .leading, spacing: 4) {
                         Text(provider.name)
-                            .font(.body)
-                        Text(providerSubtitle(provider))
+                            .font(.system(size: 13, weight: .medium))
+                        Text("\(Localization.string(provider.kind.displayName, locale: locale)) · \(model)")
                             .font(.caption)
-                            .foregroundStyle(providerSubtitleColor(provider))
+                            .foregroundStyle(.secondary)
+                            .lineLimit(2)
+                        if provider.kind == .openAICodex {
+                            Text(LocalizedStringKey(codexStatus.state.displayName))
+                                .font(.caption)
+                                .foregroundStyle(codexStatus.state == .connected ? .green : .secondary)
+                        }
                     }
+                    Spacer(minLength: 0)
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(.rect)
             }
             .buttonStyle(.plain)
             .disabled(provider.kind == .openAICodex && codexStatus.state != .connected)
+            .accessibilityLabel("Use \(provider.name) for \(Localization.string(purpose.title, locale: locale))")
+            .accessibilityValue(isSelected ? Text("Selected") : Text("Not selected"))
+            .accessibilityHint("\(provider.kind.displayName), \(model)")
 
-            if provider.kind == .openAICodex {
-                VStack(alignment: .leading, spacing: 4) {
-                    Button("Agent: \(provider.model)") {
-                        codexModelPicker = .agent
-                    }
-                    Button("Image: \(settings.codexImageModel)") {
-                        codexModelPicker = .image
-                    }
+            Menu("Provider Actions", systemImage: "ellipsis") {
+                Button("Configure", systemImage: "slider.horizontal.3") {
+                    editingProvider = provider
                 }
-                .disabled(codexModels.isEmpty)
-
-                if isConnectingCodex {
-                    ProgressView()
-                        .controlSize(.small)
-                        .accessibilityLabel("Connecting Codex")
+                Button("Remove", systemImage: "trash", role: .destructive) {
+                    providerPendingRemoval = provider
                 }
-                Button(codexStatus.state == .connected ? "Disconnect" : "Connect") {
-                    if codexStatus.state == .connected {
-                        disconnectCodex()
-                    } else {
-                        connectCodex()
-                    }
-                }
-                .disabled(isConnectingCodex)
-            } else {
-                Menu("Provider Actions", systemImage: "ellipsis.circle") {
-                    Button("Edit", systemImage: "pencil") {
-                        editProvider(provider)
-                    }
-                    Button("Delete", systemImage: "trash", role: .destructive) {
-                        providerPendingDeletion = provider
-                        isConfirmingDeletion = true
-                    }
-                }
-                .labelStyle(.iconOnly)
             }
+            .labelStyle(.iconOnly)
+            .menuStyle(.borderlessButton)
+            .menuIndicator(.hidden)
+            .fixedSize()
+            .help("Configure or remove \(provider.name)")
         }
-        .padding(10)
-        .background(Color(nsColor: .controlBackgroundColor))
+        .padding(12)
+        .background(isSelected ? Color.accentColor.opacity(0.08) : Color.primary.opacity(0.025))
         .clipShape(.rect(cornerRadius: 8))
-    }
-
-    private func providerSubtitle(_ provider: AgentProviderProfile) -> String {
-        if provider.kind != .openAICodex {
-            return "\(provider.kind.displayName) · \(provider.model)"
-        }
-        switch codexStatus.state {
-        case .connected:
-            return "Connected · \(provider.model)"
-        case .connecting:
-            return "Waiting for browser sign-in"
-        case .failed:
-            return codexStatus.error ?? "Connection failed"
-        case .disconnected:
-            return "Not connected"
+        .overlay {
+            RoundedRectangle(cornerRadius: 8)
+                .strokeBorder(isSelected ? Color.accentColor.opacity(0.45) : Color.primary.opacity(0.1))
         }
     }
 
-    private func providerSubtitleColor(_ provider: AgentProviderProfile) -> Color {
-        guard provider.kind == .openAICodex else { return .secondary }
-        switch codexStatus.state {
-        case .connected:
-            return .green
-        case .connecting:
-            return .orange
-        case .failed:
-            return .red
-        case .disconnected:
-            return .secondary
-        }
-    }
-
-    private func addProvider(_ kind: AgentProviderKind) {
-        editingToken = ""
-        editingProvider = .make(kind: kind)
-    }
-
-    private func editProvider(_ provider: AgentProviderProfile) {
-        editingToken = settings.token(for: provider.id)
-        editingProvider = provider
-    }
-
-    private func deleteProvider(_ provider: AgentProviderProfile) {
+    private func removeProvider(_ provider: AgentProviderProfile) {
         do {
-            try settings.removeAgentProvider(provider.id)
+            try settings.removeProvider(provider.id, from: purpose)
         } catch {
-            showAlert(error.localizedDescription)
+            errorMessage = LocalizedMessage(error)
+            isShowingError = true
         }
-        providerPendingDeletion = nil
-    }
-
-    private func connectCodex() {
-        codexConnectionTask?.cancel()
-        isConnectingCodex = true
-        codexStatus = CodexConnectionStatus(state: .connecting, error: nil)
-        codexConnectionTask = Task {
-            defer { isConnectingCodex = false }
-            do {
-                let service = AgentService()
-                let authorizationURL = try await service.startCodexConnection()
-                guard NSWorkspace.shared.open(authorizationURL) else {
-                    throw AgentServiceError.helper("Could not open the Codex sign-in page.")
-                }
-
-                for _ in 0..<600 {
-                    try await Task.sleep(for: .milliseconds(500))
-                    codexStatus = try await service.codexConnectionStatus()
-                    switch codexStatus.state {
-                    case .connected:
-                        settings.selectAgentProvider(AgentProviderProfile.codexID)
-                        showAlert("Codex is connected and selected for the bookmark Agent.")
-                        return
-                    case .failed:
-                        throw AgentServiceError.helper(codexStatus.error ?? "Codex sign-in failed.")
-                    case .connecting, .disconnected:
-                        continue
-                    }
-                }
-                throw AgentServiceError.helper("Codex sign-in timed out. Please try again.")
-            } catch is CancellationError {
-                return
-            } catch {
-                codexStatus = CodexConnectionStatus(state: .failed, error: error.localizedDescription)
-                showAlert(error.localizedDescription)
-            }
-        }
-    }
-
-    private func disconnectCodex() {
-        codexConnectionTask?.cancel()
-        isConnectingCodex = true
-        codexConnectionTask = Task {
-            defer { isConnectingCodex = false }
-            do {
-                try await AgentService().disconnectCodex()
-                codexStatus = CodexConnectionStatus(state: .disconnected, error: nil)
-                selectFallbackProvidersAfterCodexDisconnect()
-            } catch {
-                showAlert(error.localizedDescription)
-            }
-        }
-    }
-
-    private func refreshCodexStatus() async {
-        do {
-            codexStatus = try await AgentService().codexConnectionStatus()
-            if codexStatus.state == .disconnected {
-                selectFallbackProvidersAfterCodexDisconnect()
-            }
-        } catch {
-            codexStatus = CodexConnectionStatus(state: .failed, error: error.localizedDescription)
-        }
-    }
-
-    private func refreshCodexModels() async {
-        do {
-            codexModels = try await AgentService().codexModels()
-        } catch {
-            showAlert(error.localizedDescription)
-        }
-    }
-
-    private func selectFallbackProvidersAfterCodexDisconnect() {
-        if settings.selectedAgentProviderID == AgentProviderProfile.codexID,
-           let fallback = settings.agentProviders.first(where: { $0.kind != .openAICodex }) {
-            settings.selectAgentProvider(fallback.id)
-        }
-        if settings.selectedImageProviderID == AgentProviderProfile.codexID,
-           let fallback = settings.imageGenerationProviders.first(where: { $0.kind == .openAICompatible }) {
-            settings.selectImageProvider(fallback.id)
-        }
-    }
-
-    private func showAlert(_ message: String) {
-        alertMessage = message
-        isShowingAlert = true
-    }
-}
-
-private enum CodexModelPickerPurpose: String, Identifiable {
-    case agent
-    case image
-
-    var id: String { rawValue }
-}
-
-private struct CodexModelPickerView: View {
-    @Environment(\.dismiss) private var dismiss
-    @State private var searchText = ""
-
-    let models: [CodexModelDescriptor]
-    let selectedModelID: String
-    let onSelect: (CodexModelDescriptor) -> Void
-
-    private var filteredModels: [CodexModelDescriptor] {
-        guard !searchText.isEmpty else { return models }
-        return models.filter {
-            $0.name.localizedCaseInsensitiveContains(searchText)
-                || $0.id.localizedCaseInsensitiveContains(searchText)
-        }
-    }
-
-    var body: some View {
-        NavigationStack {
-            List(filteredModels) { model in
-                Button {
-                    onSelect(model)
-                } label: {
-                    HStack {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(model.name)
-                            Text(model.id)
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                        }
-                        Spacer()
-                        if model.supportsImageGeneration {
-                            Image(systemName: "photo")
-                                .foregroundStyle(.secondary)
-                                .help("Supports image generation")
-                        }
-                        if model.id == selectedModelID {
-                            Image(systemName: "checkmark")
-                                .foregroundStyle(.tint)
-                        }
-                    }
-                    .contentShape(.rect)
-                }
-                .buttonStyle(.plain)
-            }
-            .searchable(text: $searchText, prompt: "Search Codex models")
-            .navigationTitle("Codex Model")
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Done", action: dismiss.callAsFunction)
-                }
-            }
-        }
-        .frame(minWidth: 460, minHeight: 420)
+        providerPendingRemoval = nil
     }
 }
 #endif

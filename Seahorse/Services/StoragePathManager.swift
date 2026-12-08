@@ -98,8 +98,8 @@ class StoragePathManager: ObservableObject {
         openPanel.canChooseDirectories = true
         openPanel.canCreateDirectories = true
         openPanel.allowsMultipleSelection = false
-        openPanel.title = "Choose Storage Location"
-        openPanel.message = "Select a folder to store your bookmarks and settings"
+        openPanel.title = Localization.string("Choose Storage Location")
+        openPanel.message = Localization.string("Select a folder to store your bookmarks and settings")
         
         openPanel.begin { response in
             guard response == .OK, let url = openPanel.urls.first else {
@@ -161,7 +161,7 @@ class StoragePathManager: ObservableObject {
             } catch {
                 Log.error("❌ Migration failed: \(error)", category: .storage)
                 DispatchQueue.main.async {
-                    self.showErrorAlert(message: "Failed to create new storage directory: \(error.localizedDescription)")
+                    self.showErrorAlert(message: Localization.format("Failed to create new storage directory: %@", error.localizedDescription))
                 }
                 completion(false)
             }
@@ -228,34 +228,34 @@ class StoragePathManager: ObservableObject {
     
     private func showRestartAlert(migrationResult: MigrationResult?) {
         let alert = NSAlert()
-        alert.messageText = "Restart Required"
+        alert.messageText = Localization.string("Restart Required")
         
-        var infoText = "The storage location has been changed."
+        var infoText = Localization.string("The storage location has been changed.")
         
         if let result = migrationResult {
             if result.migratedFiles > 0 {
-                infoText += "\n\n✅ Successfully migrated \(result.migratedFiles) data file(s) to the new location."
+                infoText += "\n\n" + Localization.format("✅ Successfully migrated %lld data file(s) to the new location.", result.migratedFiles)
             }
             
             if result.skippedFiles > 0 {
-                infoText += "\n\n⚠️ Skipped \(result.skippedFiles) file(s) (not found or already exists in new location)."
+                infoText += "\n\n" + Localization.format("⚠️ Skipped %lld file(s) (not found or already exists in new location).", result.skippedFiles)
             }
             
             if !result.errors.isEmpty {
-                infoText += "\n\n❌ Errors:\n" + result.errors.joined(separator: "\n")
+                infoText += "\n\n" + Localization.string("❌ Errors:") + "\n" + result.errors.joined(separator: "\n")
             }
             
             if !result.hasData {
-                infoText += "\n\nℹ️ No existing data found to migrate."
+                infoText += "\n\n" + Localization.string("ℹ️ No existing data found to migrate.")
             }
         }
         
-        infoText += "\n\nPlease restart Seahorse for the changes to take effect."
+        infoText += "\n\n" + Localization.string("Please restart Seahorse for the changes to take effect.")
         
         alert.informativeText = infoText
         alert.alertStyle = .informational
-        alert.addButton(withTitle: "Quit Now")
-        alert.addButton(withTitle: "Later")
+        alert.addButton(withTitle: Localization.string("Quit Now"))
+        alert.addButton(withTitle: Localization.string("Later"))
         
         let response = alert.runModal()
         if response == .alertFirstButtonReturn {
@@ -265,10 +265,10 @@ class StoragePathManager: ObservableObject {
     
     private func showErrorAlert(message: String) {
         let alert = NSAlert()
-        alert.messageText = "Storage Location Error"
+        alert.messageText = Localization.string("Storage Location Error")
         alert.informativeText = message
         alert.alertStyle = .critical
-        alert.addButton(withTitle: "OK")
+        alert.addButton(withTitle: Localization.string("OK"))
         alert.runModal()
     }
 }

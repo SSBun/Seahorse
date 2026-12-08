@@ -1,86 +1,253 @@
 #if os(macOS)
 import SwiftUI
 
-/// Edits one compatible Agent provider without exposing its token to persistence.
+/// Keeps provider edits local until Save; explicit ChatGPT connection actions use the shared account.
 struct AgentProviderEditorView: View {
     @Environment(\.dismiss) private var dismiss
-
     @State private var provider: AgentProviderProfile
     @State private var token: String
-    @State private var errorMessage = ""
+    @Environment(\.locale) private var locale
+    @State private var errorMessage: LocalizedMessage = ""
+    @State private var codexStatus = CodexConnectionStatus(state: .disconnected, error: nil)
+    @State private var codexModels: [CodexModelDescriptor] = []
+    @State private var isConnecting = false
+    @State private var isShowingModels = false
+    @State private var connectionTask: Task<Void, Never>?
 
+    private let purpose: AgentProviderPurpose
+    private let onConnectionChange: (CodexConnectionStatus) -> Void
     private let onSave: (AgentProviderProfile, String) throws -> Void
 
     init(
         provider: AgentProviderProfile,
         token: String,
+        purpose: AgentProviderPurpose,
+        imageModel: String,
+        onConnectionChange: @escaping (CodexConnectionStatus) -> Void,
         onSave: @escaping (AgentProviderProfile, String) throws -> Void
     ) {
-        _provider = State(initialValue: provider)
+        var draft = provider
+        if purpose == .imageGeneration { draft.imageModel = imageModel }
+        _provider = State(initialValue: draft)
         _token = State(initialValue: token)
+        self.purpose = purpose
+        self.onConnectionChange = onConnectionChange
         self.onSave = onSave
+    }
+
+    private var selectedModel: Binding<String> {
+        Binding(
+            get: { purpose == .agent ? provider.model : provider.imageModel ?? "" },
+            set: {
+                if purpose == .agent { provider.model = $0 } else { provider.imageModel = $0 }
+            }
+        )
+    }
+
+    private var availableModels: [CodexModelDescriptor] {
+        codexModels.filter { purpose == .agent || $0.supportsImageGeneration }
     }
 
     var body: some View {
         Form {
-            LabeledContent("Type", value: provider.kind.displayName)
+            Section {
+                LabeledContent("Type") { Text(LocalizedStringKey(provider.kind.displayName)) }
+                TextField("Name", text: $provider.name)
+                if provider.kind == .openAICodex {
+                    codexConfiguration
+                } else {
+                    TextField("API Base URL", text: $provider.apiBaseURL)
+                    SecureField("API Key", text: $token)
+                    TextField(LocalizedStringKey(purpose == .agent ? "Model" : "Image Model"), text: selectedModel)
+                }
+            } footer: {
+                Text(LocalizedStringKey(purpose == .agent
+                     ? "This model is used for the bookmark Agent and AI parsing."
+                     : "This model is used for generating bookmark cover images."))
+            }
 
-            TextField("Name", text: $provider.name)
-            TextField("API Base URL", text: $provider.apiBaseURL)
-            SecureField("API Token", text: $token)
-            TextField("Model", text: $provider.model)
+            if provider.kind == .openAICodex {
+                Section {
+                    Text("The ChatGPT connection is shared by AI and image generation. Connecting or disconnecting takes effect immediately; model changes are applied when you save.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            } else if provider.isEnabledForAgent == nil || provider.isEnabledForImageGeneration == nil
+                        || (provider.isEnabled(for: .agent) && provider.isEnabled(for: .imageGeneration)) {
+                Section {
+                    Text("If this connection is used in both sections, its name, address, and API key are shared. Each section keeps its own model.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            }
 
             if !errorMessage.isEmpty {
-                Text(errorMessage)
+                LocalizedMessageText(errorMessage)
                     .font(.caption)
                     .foregroundStyle(.red)
+                    .textSelection(.enabled)
             }
         }
         .formStyle(.grouped)
-        .frame(width: 440)
-        .navigationTitle(provider.name)
+        .frame(width: 480, height: 440)
+        .navigationTitle(String(
+            format: Localization.string("Configure %@", locale: locale),
+            Localization.string(provider.kind.displayName, locale: locale)
+        ))
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
                 Button("Cancel", action: dismiss.callAsFunction)
+                    .keyboardShortcut(.cancelAction)
             }
             ToolbarItem(placement: .confirmationAction) {
                 Button("Save", action: save)
+                    .keyboardShortcut(.defaultAction)
+                    .disabled(isConnecting || (provider.kind == .openAICodex && codexStatus.state != .connected))
+            }
+        }
+        .task {
+            guard provider.kind == .openAICodex else { return }
+            do {
+                let status = try await AgentService().codexConnectionStatus()
+                try Task.checkCancellation()
+                updateConnection(status)
+                codexModels = try await AgentService().codexModels()
+            } catch is CancellationError {
+                return
+            } catch {
+                guard !Task.isCancelled else { return }
+                errorMessage = LocalizedMessage(error)
+                if codexStatus.state != .connected {
+                    updateConnection(CodexConnectionStatus(state: .failed, error: error.localizedDescription))
+                }
+            }
+        }
+        .sheet(isPresented: $isShowingModels) {
+            CodexModelPickerView(
+                models: availableModels,
+                selectedModelID: selectedModel.wrappedValue,
+                onSelect: { model in
+                    selectedModel.wrappedValue = model.id
+                    isShowingModels = false
+                }
+            )
+            .liveAppLanguage()
+        }
+        .onDisappear { connectionTask?.cancel() }
+    }
+
+    private var codexConfiguration: some View {
+        Group {
+            HStack {
+                Text("Connection")
+                Spacer()
+                HStack {
+                    if isConnecting {
+                        ProgressView().controlSize(.small)
+                    }
+                    Text(LocalizedStringKey(codexStatus.state.displayName))
+                        .foregroundStyle(codexStatus.state == .connected ? Color.green : .secondary)
+                    Button(LocalizedStringKey(codexStatus.state == .connected ? "Disconnect" : "Connect")) {
+                        changeConnection()
+                    }
+                    .disabled(isConnecting)
+                    .accessibilityLabel(LocalizedStringKey(codexStatus.state == .connected ? "Disconnect ChatGPT" : "Connect ChatGPT"))
+                }
+            }
+            HStack {
+                Text(LocalizedStringKey(purpose == .agent ? "Model" : "Image Model"))
+                Spacer()
+                Button(selectedModel.wrappedValue) { isShowingModels = true }
+                    .disabled(availableModels.isEmpty)
+                    .accessibilityLabel(LocalizedStringKey(purpose == .agent ? "Choose AI Model" : "Choose Image Model"))
+            }
+        }
+    }
+
+    private func updateConnection(_ status: CodexConnectionStatus) {
+        codexStatus = status
+        onConnectionChange(status)
+    }
+
+    private func changeConnection() {
+        connectionTask?.cancel()
+        errorMessage = ""
+        isConnecting = true
+        let isDisconnecting = codexStatus.state == .connected
+        connectionTask = Task {
+            defer { isConnecting = false }
+            do {
+                let service = AgentService()
+                if isDisconnecting {
+                    try await service.disconnectCodex()
+                    updateConnection(CodexConnectionStatus(state: .disconnected, error: nil))
+                    return
+                }
+                let authorizationURL = try await service.startCodexConnection()
+                try Task.checkCancellation()
+                guard NSWorkspace.shared.open(authorizationURL) else {
+                    throw AgentServiceError.helper("Could not open the ChatGPT sign-in page.")
+                }
+                updateConnection(CodexConnectionStatus(state: .connecting, error: nil))
+                for _ in 0..<600 {
+                    try await Task.sleep(for: .milliseconds(500))
+                    let status = try await service.codexConnectionStatus()
+                    try Task.checkCancellation()
+                    updateConnection(status)
+                    switch status.state {
+                    case .connected:
+                        codexModels = try await service.codexModels()
+                        return
+                    case .failed:
+                        throw AgentServiceError.helper(status.error ?? "ChatGPT sign-in failed.")
+                    case .connecting, .disconnected:
+                        continue
+                    }
+                }
+                throw AgentServiceError.helper("ChatGPT sign-in timed out. Please try again.")
+            } catch is CancellationError {
+                return
+            } catch {
+                guard !Task.isCancelled else { return }
+                errorMessage = LocalizedMessage(error)
+                // A model-list failure must not turn an established connection into a failed login.
+                if codexStatus.state != .connected {
+                    updateConnection(CodexConnectionStatus(state: .failed, error: error.localizedDescription))
+                }
             }
         }
     }
 
     private func save() {
         provider.name = provider.name.trimmingCharacters(in: .whitespacesAndNewlines)
-        provider.apiBaseURL = provider.apiBaseURL.trimmingCharacters(in: .whitespacesAndNewlines)
-        provider.model = provider.model.trimmingCharacters(in: .whitespacesAndNewlines)
-        token = token.trimmingCharacters(in: .whitespacesAndNewlines)
-
+        selectedModel.wrappedValue = selectedModel.wrappedValue.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !provider.name.isEmpty else {
             errorMessage = "Enter a provider name."
             return
         }
-        guard
-            let url = URL(string: provider.apiBaseURL),
-            url.scheme != nil,
-            url.host != nil
-        else {
-            errorMessage = "Enter a valid API Base URL."
-            return
-        }
-        guard !token.isEmpty else {
-            errorMessage = "Enter an API token."
-            return
-        }
-        guard !provider.model.isEmpty else {
+        guard !selectedModel.wrappedValue.isEmpty else {
             errorMessage = "Enter a model name."
             return
         }
-
+        if provider.kind != .openAICodex {
+            provider.apiBaseURL = provider.apiBaseURL.trimmingCharacters(in: .whitespacesAndNewlines)
+            token = token.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard let url = URL(string: provider.apiBaseURL),
+                  ["http", "https"].contains(url.scheme?.lowercased() ?? ""),
+                  url.host != nil else {
+                errorMessage = "Enter a valid HTTP or HTTPS API Base URL."
+                return
+            }
+            guard !token.isEmpty else {
+                errorMessage = "Enter an API key."
+                return
+            }
+        }
         do {
             try onSave(provider, token)
             dismiss()
         } catch {
-            errorMessage = error.localizedDescription
+            errorMessage = LocalizedMessage(error)
         }
     }
 }

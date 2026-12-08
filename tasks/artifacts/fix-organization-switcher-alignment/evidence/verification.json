@@ -1,0 +1,18 @@
+{
+  "source": "Seahorse/Views/Settings/OrganizationSettingsView.swift",
+  "sha256": "a9e74497d2bbdc395b8f35dbfe020cba9fa7076d37403b0653a8d8becd946c75",
+  "before": {
+    "switchX": 856,
+    "listX": 812,
+    "offsetPt": 44
+  },
+  "after": {
+    "switchX": 812,
+    "listX": 812,
+    "offsetPt": 0
+  },
+  "build": "BUILD SUCCEEDED [69.552 sec]",
+  "log": "/tmp/seahorse-switcher-alignment-build.log",
+  "tests": "未运行",
+  "runtime": "当前管理源码的原生隔离预览，既有Debug依赖，未启动完整应用"
+}

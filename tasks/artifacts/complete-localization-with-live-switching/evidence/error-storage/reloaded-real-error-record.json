@@ -1,0 +1,15 @@
+{
+  "bookmarkId": "B7680C92-2F54-4525-BB88-5264BB18189D",
+  "bookmarkTitle": "Save",
+  "createdAt": 817983824.020163,
+  "failure": {
+    "code": "missingProvider"
+  },
+  "id": "C684F157-1672-4390-8B13-D087C417BD5A",
+  "status": {
+    "failed": {
+      "_0": "Add or select a provider in Settings > AI."
+    }
+  },
+  "style": "editorial"
+}

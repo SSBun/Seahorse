@@ -1,0 +1,63 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "unify-settings-tab-heights",
+  "files": [
+    {
+      "path": "Seahorse/Views/Settings/SettingsView.swift",
+      "sha256": "8ae85b1c136c781b32a3984684fc41b35f3133ab95a974ce4ee2e5475258e7eb",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "a05353631496c948700ecdd6ee204ae4f31ee434"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "a05353631496c948700ecdd6ee204ae4f31ee434",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Settings/SettingsWindowSizing.swift",
+      "sha256": "20e4bdef4327b1950eea456e48872faa42efa2d1e2fea6cff472400127179dc6",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/unify-settings-tab-heights/evidence/animation-summary.json",
+      "sha256": "2843f008247553c6b864577f930d22923a3abfe22fe3c123914b673bd5a54db2",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/unify-settings-tab-heights/evidence/height-animation.csv",
+      "sha256": "10b50a948fdcd49e2844168feb95abc204ed011058e1a763c4d59f1e5a3acf5c",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/unify-settings-tab-heights/evidence/organization.png",
+      "sha256": "89bea7992384b73bccb22326efdd527ae4fe709bcb1a811d4cd9cdc23ef656ab",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/unify-settings-tab-heights/evidence/window-sizes.json",
+      "sha256": "62545958b09d7db175d771850dfc3710e7aed598c6eed1a451e7a8015e56b358",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

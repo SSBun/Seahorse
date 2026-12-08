@@ -42,6 +42,15 @@ enum CodexConnectionState: String, Decodable, Sendable {
     case connecting
     case connected
     case failed
+
+    var displayName: String {
+        switch self {
+        case .disconnected: "Not connected"
+        case .connecting: "Waiting for browser sign-in"
+        case .connected: "Connected"
+        case .failed: "Connection unavailable"
+        }
+    }
 }
 
 struct CodexConnectionStatus: Decodable, Equatable, Sendable {
@@ -250,7 +259,9 @@ actor AgentService {
         let helper = try await liveHelperConfiguration()
         return try await MainActor.run {
             let aiSettings = AISettings.shared
-            let provider = aiSettings.selectedAgentProvider
+            guard let provider = aiSettings.selectedAgentProvider else {
+                throw AIError.missingProvider
+            }
             switch provider.kind {
             case .openAICodex:
                 return AgentServiceConfiguration(

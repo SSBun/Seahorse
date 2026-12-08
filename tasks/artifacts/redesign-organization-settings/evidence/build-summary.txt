@@ -1,0 +1,26 @@
+Debug 构建，未执行测试。CODE_SIGNING_ALLOWED=NO。
+/tmp/seahorse-organization-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/DerivedSources/GeneratedAssetSymbols.swift:61:14: warning: The "seahorse_icon" image asset name resolves to the symbol "seahorseIcon" which already exists. Try renaming the asset.
+/tmp/seahorse-organization-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/DerivedSources/GeneratedAssetSymbols.swift:61:14: warning: The "seahorse_icon" image asset name resolves to the symbol "seahorseIcon" which already exists. Try renaming the asset.
+/tmp/seahorse-organization-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/DerivedSources/GeneratedAssetSymbols.swift:61:14: warning: The "seahorse_icon" image asset name resolves to the symbol "seahorseIcon" which already exists. Try renaming the asset.
+/Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/AddItems/AddBookmarkView.swift:326:13: warning: immutable value 'resolvedIcon' was never used; consider replacing with '_' or removing it
+/Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/AddItems/AddImageView.swift:125:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+/Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/AddItems/AddImageView.swift:469:17: warning: no calls to throwing functions occur within 'try' expression
+/Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/AddItems/AddImageView.swift:471:15: warning: 'catch' block is unreachable because no errors are thrown in 'do' block
+/Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/AddItems/AddTextView.swift:258:17: warning: no calls to throwing functions occur within 'try' expression
+/Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/AddItems/AddTextView.swift:260:15: warning: 'catch' block is unreachable because no errors are thrown in 'do' block
+/tmp/seahorse-organization-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/DerivedSources/GeneratedAssetSymbols.swift:61:14: warning: The "seahorse_icon" image asset name resolves to the symbol "seahorseIcon" which already exists. Try renaming the asset.
+/Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/Cards/StandardCardView.swift:591:28: warning: 'ImageResource' is deprecated: This type conflicts with `GeneratedAssetSymbols.ImageResource` in Swift 5.9. Renamed to avoid issues in the future.
+/tmp/seahorse-organization-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/DerivedSources/GeneratedAssetSymbols.swift:61:14: warning: The "seahorse_icon" image asset name resolves to the symbol "seahorseIcon" which already exists. Try renaming the asset.
+/Users/caishilin/Desktop/personal/Seahorse/Seahorse/Services/NotificationService.swift:87:41: warning: consider using asynchronous alternative function
+/Users/caishilin/Desktop/personal/Seahorse/Seahorse/Services/PasteHandler.swift:344:17: warning: no calls to throwing functions occur within 'try' expression
+/Users/caishilin/Desktop/personal/Seahorse/Seahorse/Services/PasteHandler.swift:346:15: warning: 'catch' block is unreachable because no errors are thrown in 'do' block
+/Users/caishilin/Desktop/personal/Seahorse/Seahorse/Services/PasteHandler.swift:396:17: warning: no calls to throwing functions occur within 'try' expression
+/Users/caishilin/Desktop/personal/Seahorse/Seahorse/Services/PasteHandler.swift:398:15: warning: 'catch' block is unreachable because no errors are thrown in 'do' block
+/Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/Previews/ImageViewer.swift:32:34: warning: result of call to 'foregroundStyle' is unused
+/Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/Previews/ItemDetailView.swift:741:26: warning: result of call to 'loadObject(ofClass:completionHandler:)' is unused
+2026-12-03 14:12:35.980 appintentsmetadataprocessor[57033:95234536] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+** BUILD SUCCEEDED ** [56.013 sec]
+
+关联本地化辅助函数更新后再次构建：
+** BUILD SUCCEEDED ** [49.482 sec]
+日志：/tmp/seahorse-organization-build-recheck.log

@@ -1,0 +1,3 @@
+      - [114] AXMenuItem "Seahorse 소개" [id=orderFrontStandardAboutPanel: actions=[cancel,press,pick]]
+      - [116] AXMenuItem "설정…" [id=menuAction: actions=[cancel,press,pick]]
+      - [134] AXMenuItem "Seahorse 종료" [id=terminate: actions=[cancel,press,pick]]

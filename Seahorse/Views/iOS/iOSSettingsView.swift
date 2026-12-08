@@ -12,18 +12,24 @@ struct iOSSettingsView: View {
     @EnvironmentObject var dataStorage: DataStorage
     @EnvironmentObject var appearanceManager: AppearanceManager
     @StateObject private var aiSettings = AISettings.shared
+    @ObservedObject private var languageManager = LanguageManager.shared
     @State private var isImporting = false
-    @State private var importError: String?
-    @State private var importSuccess: String?
+    @State private var importError: LocalizedMessage?
+    @State private var importSuccess: LocalizedStringKey?
     @State private var isImportingInProgress = false
 
     var body: some View {
         NavigationStack {
             List {
                 Section("Appearance") {
+                    Picker("App Language", selection: $languageManager.appLanguage) {
+                        ForEach(AppLanguage.allCases) { language in
+                            Text(verbatim: language.rawValue).tag(language)
+                        }
+                    }
                     Picker("Theme", selection: $appearanceManager.selectedMode) {
                         ForEach(AppearanceMode.allCases, id: \.self) { mode in
-                            Text(mode.rawValue).tag(mode)
+                            Text(LocalizedStringKey(mode.rawValue)).tag(mode)
                         }
                     }
                 }
@@ -72,7 +78,7 @@ struct iOSSettingsView: View {
             .alert("Import Error", isPresented: .constant(importError != nil)) {
                 Button("OK") { importError = nil }
             } message: {
-                Text(importError ?? "")
+                LocalizedMessageText(importError ?? "")
             }
             .alert("Import Successful", isPresented: .constant(importSuccess != nil)) {
                 Button("OK") { importSuccess = nil }
@@ -94,7 +100,7 @@ struct iOSSettingsView: View {
                 importFromFolder(url, accessed: accessing)
             }
         case .failure(let error):
-            importError = error.localizedDescription
+            importError = LocalizedMessage(error)
         }
     }
 
@@ -121,7 +127,7 @@ struct iOSSettingsView: View {
             } catch {
                 await MainActor.run {
                     isImportingInProgress = false
-                    importError = "Import failed: \(error.localizedDescription)"
+                    importError = LocalizedMessage(error, prefix: "Import failed: %@")
                 }
             }
         }
@@ -139,7 +145,7 @@ struct iOSSettingsView: View {
             } catch {
                 await MainActor.run {
                     isImportingInProgress = false
-                    importError = "Import failed: \(error.localizedDescription)"
+                    importError = LocalizedMessage(error, prefix: "Import failed: %@")
                 }
             }
         }
@@ -247,9 +253,11 @@ struct iOSSettingsView: View {
             }
 
             isImportingInProgress = false
-            var msg = "Imported \(items.count) items, \(categories.count) categories, \(tags.count) tags, \(smartCollections.count) smart collections"
-            if imagesCopied > 0 { msg += ", \(imagesCopied) images" }
-            importSuccess = msg
+            if imagesCopied > 0 {
+                importSuccess = "Imported \(items.count) items, \(categories.count) categories, \(tags.count) tags, \(smartCollections.count) smart collections, \(imagesCopied) images"
+            } else {
+                importSuccess = "Imported \(items.count) items, \(categories.count) categories, \(tags.count) tags, \(smartCollections.count) smart collections"
+            }
         }
     }
 }

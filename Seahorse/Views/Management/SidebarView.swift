@@ -89,6 +89,7 @@ struct SidebarView: View {
         .frame(minWidth: 200, idealWidth: 220)
         .sheet(isPresented: $showingSmartCollectionEditor) {
             SmartCollectionEditorView(smartCollection: editingSmartCollection)
+                .liveAppLanguage()
                 .environmentObject(dataStorage)
         }
         .onReceive(NotificationCenter.default.publisher(for: NSNotification.Name("EditSmartCollection"))) { notification in
@@ -183,7 +184,7 @@ struct SidebarView: View {
                 Image(systemName: category.icon)
                     .foregroundStyle(category.color)
                     .frame(width: 16, height: 16)
-                Text(category.name)
+                category.displayTitle
                 Spacer()
             }
         }

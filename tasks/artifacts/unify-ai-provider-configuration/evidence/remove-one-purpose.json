@@ -1,0 +1,120 @@
+{
+  "观察": "通过实际界面确认从AI区域移除共享连接，图片区域保留。",
+  "提供方区域": [
+    {
+      "name": "AI",
+      "native_id": {
+        "kind": "ax_identifier",
+        "value": "com_apple_SwiftUI_Settings_window"
+      },
+      "role": "window"
+    },
+    {
+      "available_actions": [
+        "Scroll"
+      ],
+      "ref_id": "@sna1eeyxwm9fy:e1",
+      "role": "scrollarea"
+    },
+    {
+      "name": "AI Providers",
+      "role": "statictext",
+      "value": "AI Providers"
+    },
+    {
+      "available_actions": [
+        "Click",
+        "SetFocus",
+        "Expand",
+        "Collapse"
+      ],
+      "description": "Add AI Providers Provider",
+      "name": "Add Provider",
+      "native_id": {
+        "kind": "ax_identifier",
+        "value": "plus"
+      },
+      "ref_id": "@sna1eeyxwm9fy:e2",
+      "role": "menubutton"
+    },
+    {
+      "name": "Add a provider to get started.",
+      "role": "statictext",
+      "value": "Add a provider to get started."
+    },
+    {
+      "name": "The selected provider powers the bookmark Agent and AI parsing.",
+      "role": "statictext",
+      "value": "The selected provider powers the bookmark Agent and AI parsing."
+    },
+    {
+      "name": "Image Generation",
+      "role": "statictext",
+      "value": "Image Generation"
+    },
+    {
+      "available_actions": [
+        "Click",
+        "SetFocus",
+        "Expand",
+        "Collapse"
+      ],
+      "description": "Add Image Generation Provider",
+      "name": "Add Provider",
+      "native_id": {
+        "kind": "ax_identifier",
+        "value": "plus"
+      },
+      "ref_id": "@sna1eeyxwm9fy:e3",
+      "role": "menubutton"
+    },
+    {
+      "available_actions": [
+        "Click",
+        "SetFocus"
+      ],
+      "name": "Use Shared API for Image Generation",
+      "ref_id": "@sna1eeyxwm9fy:e4",
+      "role": "button",
+      "states": [
+        "selected"
+      ],
+      "value": "Selected"
+    },
+    {
+      "available_actions": [
+        "Click",
+        "SetFocus",
+        "Expand",
+        "Collapse"
+      ],
+      "name": "Provider Actions",
+      "native_id": {
+        "kind": "ax_identifier",
+        "value": "ellipsis"
+      },
+      "ref_id": "@sna1eeyxwm9fy:e5",
+      "role": "menubutton"
+    },
+    {
+      "name": "The selected provider generates bookmark cover images.",
+      "role": "statictext",
+      "value": "The selected provider generates bookmark cover images."
+    }
+  ],
+  "保存的配置": [
+    {
+      "isEnabledForAgent": false,
+      "apiBaseURL": "https://api.openai.com/v1",
+      "isEnabledForImageGeneration": true,
+      "kind": "openai-compatible",
+      "imageModel": "gpt-image-2",
+      "model": "gpt-4o-mini",
+      "id": "provider-verification-shared-20261203",
+      "name": "Shared API"
+    }
+  ],
+  "AI当前选择": "",
+  "图片当前选择": "provider-verification-shared-20261203",
+  "共享示例Keychain条目仍存在": true
+}

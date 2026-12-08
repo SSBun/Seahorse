@@ -1,0 +1,23 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "rename-anthropic-provider-label",
+  "files": [
+    {
+      "path": "Seahorse/Models/AgentProviderKind.swift",
+      "sha256": "31ee3c0136361cccfb2bb8f7847ca06cbcd31b573c4209be1cf4a6b02613f581",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "97fa882db5d607f38b0b51103f052870afff6fa3"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "97fa882db5d607f38b0b51103f052870afff6fa3",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}

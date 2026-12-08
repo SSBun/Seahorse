@@ -1,0 +1,1752 @@
+--- before/Seahorse/Views/Management/CategoryManagementView.swift
++++ after/Seahorse/Views/Management/CategoryManagementView.swift
+@@ -44,166 +44,166 @@
+     var body: some View {
+         ScrollView {
+             VStack(alignment: .leading, spacing: 24) {
+-                // Add New Category Section
+-                VStack(alignment: .leading, spacing: 10) {
+-                    Text("Add New Category")
+-                        .font(.system(size: 13, weight: .semibold))
+-                    
+-                    VStack(alignment: .leading, spacing: 12) {
+-                        TextField("Category name", text: $newCategoryName)
+-                            .textFieldStyle(.roundedBorder)
+-                            .font(.system(size: 12))
+-                        
+-                        Button(editingCategory == nil ? "Add" : "Update") {
++                SettingsSection {
++                    // Add New Category Section
++                    VStack(alignment: .leading, spacing: 10) {
++                        Text("Add New Category")
++                            .font(.system(size: 13, weight: .semibold))
++
++                        VStack(alignment: .leading, spacing: 12) {
++                            TextField("Category name", text: $newCategoryName)
++                                .textFieldStyle(.roundedBorder)
++                                .font(.system(size: 12))
++
++                            Button(editingCategory == nil ? "Add" : "Update") {
++                                if editingCategory != nil {
++                                    updateCategory()
++                                } else {
++                                    addCategory()
++                                }
++                            }
++                            .disabled(newCategoryName.isEmpty)
++
+                             if editingCategory != nil {
+-                                updateCategory()
+-                            } else {
+-                                addCategory()
+-                            }
+-                        }
+-                        .disabled(newCategoryName.isEmpty)
+-                        
+-                        if editingCategory != nil {
+-                            Button("Cancel") {
+-                                cancelEditing()
+-                            }
+-                            .buttonStyle(.bordered)
+-                        }
+-                    }
+-                    
+-                    // Icon Picker
+-                    VStack(alignment: .leading, spacing: 8) {
+-                        Text("Icon")
+-                            .font(.system(size: 11))
+-                            .foregroundStyle(.secondary)
+-
+-                        Button(action: {
+-                            showingIconPicker = true
+-                        }) {
++                                Button("Cancel") {
++                                    cancelEditing()
++                                }
++                                .buttonStyle(.bordered)
++                            }
++                        }
++
++                        // Icon Picker
++                        VStack(alignment: .leading, spacing: 8) {
++                            Text("Icon")
++                                .font(.system(size: 11))
++                                .foregroundStyle(.secondary)
++
++                            Button(action: {
++                                showingIconPicker = true
++                            }) {
++                                HStack(spacing: 12) {
++                                    Image(systemName: selectedIcon)
++                                        .font(.system(size: 24))
++                                        .frame(width: 48, height: 48)
++                                        .background(Color(NSColor.controlBackgroundColor))
++                                        .cornerRadius(8)
++
++                                    VStack(alignment: .leading, spacing: 2) {
++                                        Text("Selected Icon")
++                                            .font(.system(size: 12, weight: .medium))
++                                        Text(selectedIcon)
++                                            .font(.system(size: 11))
++                                            .foregroundStyle(.secondary)
++                                            .lineLimit(1)
++                                    }
++
++                                    Spacer()
++
++                                    Image(systemName: "chevron.right")
++                                        .font(.system(size: 12))
++                                        .foregroundStyle(.secondary)
++                                }
++                                .padding(12)
++                                .background(Color(NSColor.controlBackgroundColor).opacity(0.5))
++                                .cornerRadius(8)
++                            }
++                            .buttonStyle(.plain)
++                            .sheet(isPresented: $showingIconPicker) {
++                                IconPickerSheet(selectedIcon: $selectedIcon)
++                                    .frame(width: 360, height: 480)
++                            }
++                        }
++
++                        // Color Picker
++                        VStack(alignment: .leading, spacing: 8) {
++                            Text("Color")
++                                .font(.system(size: 11))
++                                .foregroundStyle(.secondary)
++
+                             HStack(spacing: 12) {
+-                                Image(systemName: selectedIcon)
+-                                    .font(.system(size: 24))
+-                                    .frame(width: 48, height: 48)
+-                                    .background(Color(NSColor.controlBackgroundColor))
+-                                    .cornerRadius(8)
+-
+-                                VStack(alignment: .leading, spacing: 2) {
+-                                    Text("Selected Icon")
+-                                        .font(.system(size: 12, weight: .medium))
+-                                    Text(selectedIcon)
+-                                        .font(.system(size: 11))
+-                                        .foregroundStyle(.secondary)
+-                                        .lineLimit(1)
+-                                }
+-
+-                                Spacer()
+-
+-                                Image(systemName: "chevron.right")
+-                                    .font(.system(size: 12))
+-                                    .foregroundStyle(.secondary)
+-                            }
+-                            .padding(12)
+-                            .background(Color(NSColor.controlBackgroundColor).opacity(0.5))
+-                            .cornerRadius(8)
+-                        }
+-                        .buttonStyle(.plain)
+-                        .sheet(isPresented: $showingIconPicker) {
+-                            IconPickerSheet(selectedIcon: $selectedIcon)
+-                                .frame(width: 360, height: 480)
+-                        }
+-                    }
+-                    
+-                    // Color Picker
+-                    VStack(alignment: .leading, spacing: 8) {
+-                        Text("Color")
+-                            .font(.system(size: 11))
+-                            .foregroundStyle(.secondary)
+-                        
+-                        HStack(spacing: 12) {
+-                            ForEach(availableColors, id: \.self) { color in
+-                                Circle()
+-                                    .fill(color)
+-                                    .frame(width: 32, height: 32)
+-                                    .overlay(
+-                                        Circle()
+-                                            .stroke(Color.primary, lineWidth: selectedColor == color ? 3 : 0)
+-                                    )
+-                                    .onTapGesture {
+-                                        selectedColor = color
+-                                    }
++                                ForEach(availableColors, id: \.self) { color in
++                                    Circle()
++                                        .fill(color)
++                                        .frame(width: 32, height: 32)
++                                        .overlay(
++                                            Circle()
++                                                .stroke(Color.primary, lineWidth: selectedColor == color ? 3 : 0)
++                                        )
++                                        .onTapGesture {
++                                            selectedColor = color
++                                        }
++                                }
+                             }
+                         }
+                     }
+                 }
+-                
+-                Divider()
+-                
+-                // Existing Categories
+-                VStack(alignment: .leading, spacing: 10) {
+-                    HStack {
+-                        Text("Existing Categories")
+-                            .font(.system(size: 13, weight: .semibold))
+-
+-                        Spacer()
+-
+-                        Text("Drag to reorder")
+-                            .font(.system(size: 10))
+-                            .foregroundStyle(.secondary)
++
++                SettingsSection {
++                    // Existing Categories
++                    VStack(alignment: .leading, spacing: 10) {
++                        HStack {
++                            Text("Existing Categories")
++                                .font(.system(size: 13, weight: .semibold))
++
++                            Spacer()
++
++                            Text("Drag to reorder")
++                                .font(.system(size: 10))
++                                .foregroundStyle(.secondary)
++                        }
++
++                        List {
++                            ForEach(visibleCategories) { category in
++                                HStack {
++                                    Image(systemName: category.icon)
++                                        .foregroundStyle(category.color)
++                                        .frame(width: 20)
++
++                                    Text(category.name)
++                                        .font(.system(size: 13))
++
++                                    if isDefaultCategory(category) {
++                                        Text("(Default)")
++                                            .font(.system(size: 10))
++                                            .foregroundStyle(.secondary)
++                                    }
++
++                                    if !isDefaultCategory(category) {
++                                        Button(action: {
++                                            startEditing(category)
++                                        }) {
++                                            Image(systemName: "pencil")
++                                                .font(.system(size: 12))
++                                        }
++                                        .buttonStyle(.borderless)
++
++                                        Button(action: {
++                                            categoryToDelete = category
++                                            showingDeleteConfirmation = true
++                                        }) {
++                                            Image(systemName: "trash")
++                                                .font(.system(size: 12))
++                                                .foregroundStyle(.red)
++                                        }
++                                        .buttonStyle(.borderless)
++                                    }
++                                }
++                                .padding(.vertical, 4)
++                                .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))
++                                .listRowSeparator(.hidden)
++                                .listRowBackground(editingCategory?.id == category.id ? Color.accentColor.opacity(0.1) : Color.clear)
++                            }
++                            .onMove { source, destination in
++                                dataStorage.reorderCategories(fromOffsets: source, toOffset: destination)
++                            }
++                        }
++                        .listStyle(.plain)
++                        .scrollContentBackground(.hidden)
++                        .environment(\.defaultMinListRowHeight, 32)
++                        .frame(minHeight: 200)
++                        .padding(.horizontal, -8)
+                     }
+-
+-                    List {
+-                        ForEach(visibleCategories) { category in
+-                            HStack {
+-                                Image(systemName: category.icon)
+-                                    .foregroundStyle(category.color)
+-                                    .frame(width: 20)
+-
+-                                Text(category.name)
+-                                    .font(.system(size: 13))
+-
+-                                if isDefaultCategory(category) {
+-                                    Text("(Default)")
+-                                        .font(.system(size: 10))
+-                                        .foregroundStyle(.secondary)
+-                                }
+-
+-                                if !isDefaultCategory(category) {
+-                                    Button(action: {
+-                                        startEditing(category)
+-                                    }) {
+-                                        Image(systemName: "pencil")
+-                                            .font(.system(size: 12))
+-                                    }
+-                                    .buttonStyle(.borderless)
+-
+-                                    Button(action: {
+-                                        categoryToDelete = category
+-                                        showingDeleteConfirmation = true
+-                                    }) {
+-                                        Image(systemName: "trash")
+-                                            .font(.system(size: 12))
+-                                            .foregroundStyle(.red)
+-                                    }
+-                                    .buttonStyle(.borderless)
+-                                }
+-                            }
+-                            .padding(.vertical, 4)
+-                            .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))
+-                            .listRowSeparator(.hidden)
+-                            .listRowBackground(editingCategory?.id == category.id ? Color.accentColor.opacity(0.1) : Color.clear)
+-                        }
+-                        .onMove { source, destination in
+-                            dataStorage.reorderCategories(fromOffsets: source, toOffset: destination)
+-                        }
+-                    }
+-                    .listStyle(.plain)
+-                    .scrollContentBackground(.hidden)
+-                    .environment(\.defaultMinListRowHeight, 32)
+-                    .frame(minHeight: 200)
+-                    .padding(.horizontal, -8)
+                 }
+-                
+-                Spacer()
+             }
+             .frame(maxWidth: .infinity, alignment: .leading)
+             .padding(30)
+--- before/Seahorse/Views/Management/TagManagementView.swift
++++ after/Seahorse/Views/Management/TagManagementView.swift
+@@ -26,125 +26,125 @@
+     var body: some View {
+         ScrollView {
+             VStack(alignment: .leading, spacing: 24) {
+-                // Add New Tag Section
+-                VStack(alignment: .leading, spacing: 10) {
+-                    Text("Add New Tag")
+-                        .font(.system(size: 13, weight: .semibold))
+-                    
+-                    VStack(alignment: .leading, spacing: 12) {
+-                        TextField("Tag name", text: $newTagName)
+-                            .textFieldStyle(.roundedBorder)
+-                            .font(.system(size: 12))
+-                        
+-                        Button(editingTag == nil ? "Add" : "Update") {
++                SettingsSection {
++                    // Add New Tag Section
++                    VStack(alignment: .leading, spacing: 10) {
++                        Text("Add New Tag")
++                            .font(.system(size: 13, weight: .semibold))
++
++                        VStack(alignment: .leading, spacing: 12) {
++                            TextField("Tag name", text: $newTagName)
++                                .textFieldStyle(.roundedBorder)
++                                .font(.system(size: 12))
++
++                            Button(editingTag == nil ? "Add" : "Update") {
++                                if editingTag != nil {
++                                    updateTag()
++                                } else {
++                                    addTag()
++                                }
++                            }
++                            .disabled(newTagName.isEmpty)
++
+                             if editingTag != nil {
+-                                updateTag()
+-                            } else {
+-                                addTag()
+-                            }
+-                        }
+-                        .disabled(newTagName.isEmpty)
+-                        
+-                        if editingTag != nil {
+-                            Button("Cancel") {
+-                                cancelEditing()
+-                            }
+-                            .buttonStyle(.bordered)
+-                        }
+-                    }
+-                    
+-                    // Color Picker
+-                    VStack(alignment: .leading, spacing: 8) {
+-                        Text("Color")
+-                            .font(.system(size: 11))
+-                            .foregroundStyle(.secondary)
+-                        
+-                        HStack(spacing: 12) {
+-                            ForEach(availableColors, id: \.self) { color in
+-                                Circle()
+-                                    .fill(color)
+-                                    .frame(width: 32, height: 32)
+-                                    .overlay(
+-                                        Circle()
+-                                            .stroke(Color.primary, lineWidth: selectedColor == color ? 3 : 0)
+-                                    )
+-                                    .onTapGesture {
+-                                        selectedColor = color
+-                                    }
++                                Button("Cancel") {
++                                    cancelEditing()
++                                }
++                                .buttonStyle(.bordered)
++                            }
++                        }
++
++                        // Color Picker
++                        VStack(alignment: .leading, spacing: 8) {
++                            Text("Color")
++                                .font(.system(size: 11))
++                                .foregroundStyle(.secondary)
++
++                            HStack(spacing: 12) {
++                                ForEach(availableColors, id: \.self) { color in
++                                    Circle()
++                                        .fill(color)
++                                        .frame(width: 32, height: 32)
++                                        .overlay(
++                                            Circle()
++                                                .stroke(Color.primary, lineWidth: selectedColor == color ? 3 : 0)
++                                        )
++                                        .onTapGesture {
++                                            selectedColor = color
++                                        }
++                                }
+                             }
+                         }
+                     }
+                 }
+-                
+-                Divider()
+-                
+-                // Existing Tags
+-                VStack(alignment: .leading, spacing: 10) {
+-                    HStack {
+-                        Text("Existing Tags")
+-                            .font(.system(size: 13, weight: .semibold))
+-                        
+-                        Spacer()
+-                        
+-                        if !dataStorage.tags.isEmpty {
+-                            Text("Drag to reorder")
+-                                .font(.system(size: 10))
++
++                SettingsSection {
++                    // Existing Tags
++                    VStack(alignment: .leading, spacing: 10) {
++                        HStack {
++                            Text("Existing Tags")
++                                .font(.system(size: 13, weight: .semibold))
++
++                            Spacer()
++
++                            if !dataStorage.tags.isEmpty {
++                                Text("Drag to reorder")
++                                    .font(.system(size: 10))
++                                    .foregroundStyle(.secondary)
++                            }
++                        }
++
++                        if dataStorage.tags.isEmpty {
++                            Text("No tags yet. Add your first tag above.")
++                                .font(.system(size: 12))
+                                 .foregroundStyle(.secondary)
+-                        }
+-                    }
+-                    
+-                    if dataStorage.tags.isEmpty {
+-                        Text("No tags yet. Add your first tag above.")
+-                            .font(.system(size: 12))
+-                            .foregroundStyle(.secondary)
+-                            .padding(.vertical, 20)
+-                    } else {
+-                        List {
+-                            ForEach(dataStorage.tags) { tag in
+-                                HStack {
+-                                    Circle()
+-                                        .fill(tag.color)
+-                                        .frame(width: 12, height: 12)
+-                                    
+-                                    Text(tag.name)
+-                                        .font(.system(size: 13))
+-                                    
+-                                    Button(action: {
+-                                        startEditing(tag)
+-                                    }) {
+-                                        Image(systemName: "pencil")
+-                                            .font(.system(size: 12))
++                                .padding(.vertical, 20)
++                        } else {
++                            List {
++                                ForEach(dataStorage.tags) { tag in
++                                    HStack {
++                                        Circle()
++                                            .fill(tag.color)
++                                            .frame(width: 12, height: 12)
++
++                                        Text(tag.name)
++                                            .font(.system(size: 13))
++
++                                        Button(action: {
++                                            startEditing(tag)
++                                        }) {
++                                            Image(systemName: "pencil")
++                                                .font(.system(size: 12))
++                                        }
++                                        .buttonStyle(.borderless)
++
++                                        Button(action: {
++                                            tagToDelete = tag
++                                            showingDeleteConfirmation = true
++                                        }) {
++                                            Image(systemName: "trash")
++                                                .font(.system(size: 12))
++                                                .foregroundStyle(.red)
++                                        }
++                                        .buttonStyle(.borderless)
+                                     }
+-                                    .buttonStyle(.borderless)
+-                                    
+-                                    Button(action: {
+-                                        tagToDelete = tag
+-                                        showingDeleteConfirmation = true
+-                                    }) {
+-                                        Image(systemName: "trash")
+-                                            .font(.system(size: 12))
+-                                            .foregroundStyle(.red)
+-                                    }
+-                                    .buttonStyle(.borderless)
+-                                }
+-                                .padding(.vertical, 4)
+-                                .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))
+-                                .listRowSeparator(.hidden)
+-                                .listRowBackground(editingTag?.id == tag.id ? Color.accentColor.opacity(0.1) : Color.clear)
+-                            }
+-                            .onMove { source, destination in
+-                                dataStorage.reorderTags(fromOffsets: source, toOffset: destination)
+-                            }
+-                        }
+-                        .listStyle(.plain)
+-                        .scrollContentBackground(.hidden)
+-                        .environment(\.defaultMinListRowHeight, 32)
+-                        .frame(minHeight: 200)
+-                        .padding(.horizontal, -8)
++                                    .padding(.vertical, 4)
++                                    .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))
++                                    .listRowSeparator(.hidden)
++                                    .listRowBackground(editingTag?.id == tag.id ? Color.accentColor.opacity(0.1) : Color.clear)
++                                }
++                                .onMove { source, destination in
++                                    dataStorage.reorderTags(fromOffsets: source, toOffset: destination)
++                                }
++                            }
++                            .listStyle(.plain)
++                            .scrollContentBackground(.hidden)
++                            .environment(\.defaultMinListRowHeight, 32)
++                            .frame(minHeight: 200)
++                            .padding(.horizontal, -8)
++                        }
+                     }
+                 }
+-                
+-                Spacer()
+             }
+             .frame(maxWidth: .infinity, alignment: .leading)
+             .padding(30)
+--- before/Seahorse/Views/Settings/AISettingsView.swift
++++ after/Seahorse/Views/Settings/AISettingsView.swift
+@@ -14,115 +14,115 @@
+     var body: some View {
+         ScrollView {
+             VStack(alignment: .leading, spacing: 24) {
+-                AgentProvidersSettingsView()
+-
+-                Divider()
+-
+-                // Image Generation
+-                VStack(alignment: .leading, spacing: 10) {
+-                    Text("Image Generation")
+-                        .font(.system(size: 13, weight: .semibold))
+-
+-                    Picker(
+-                        "Provider",
+-                        selection: Binding(
+-                            get: { aiSettings.selectedImageProviderID },
+-                            set: { aiSettings.selectImageProvider($0) }
+-                        )
+-                    ) {
+-                        ForEach(aiSettings.imageGenerationProviders) { provider in
+-                            Text(provider.name).tag(provider.id)
+-                        }
+-                    }
+-                    .pickerStyle(.menu)
+-                    .labelsHidden()
+-                    .frame(maxWidth: 300, alignment: .leading)
+-                    .accessibilityLabel("Image Generation Provider")
+-
+-                    if aiSettings.selectedImageProvider.kind == .openAICodex {
+-                        Text("Uses Codex model \(aiSettings.codexImageModel) and the ChatGPT connection configured above.")
+-                            .font(.system(size: 11))
+-                            .foregroundStyle(.secondary)
+-                    } else {
+-                        TextField("Image Model", text: $aiSettings.imageModel)
+-                            .textFieldStyle(.roundedBorder)
+-                            .font(.system(size: 12))
+-
+-                        Text("Model for generating cover images (e.g., gpt-image-2)")
+-                            .font(.system(size: 11))
+-                            .foregroundStyle(.secondary)
+-                    }
++                SettingsSection {
++                    AgentProvidersSettingsView()
+                 }
+ 
+-                Divider()
++                SettingsSection {
++                    // Image Generation
++                    VStack(alignment: .leading, spacing: 10) {
++                        Text("Image Generation")
++                            .font(.system(size: 13, weight: .semibold))
+ 
+-                // Auto AI Parsing
+-                VStack(alignment: .leading, spacing: 10) {
+-                    Toggle("Auto AI Parsing", isOn: $aiSettings.autoParsingEnabled)
+-                        .font(.system(size: 13, weight: .semibold))
++                        Picker(
++                            "Provider",
++                            selection: Binding(
++                                get: { aiSettings.selectedImageProviderID },
++                                set: { aiSettings.selectImageProvider($0) }
++                            )
++                        ) {
++                            ForEach(aiSettings.imageGenerationProviders) { provider in
++                                Text(provider.name).tag(provider.id)
++                            }
++                        }
++                        .pickerStyle(.menu)
++                        .labelsHidden()
++                        .frame(maxWidth: 300, alignment: .leading)
++                        .accessibilityLabel("Image Generation Provider")
+ 
+-                    Text("Automatically parse new bookmarks with AI to refine title, generate summary, and suggest tags")
+-                        .font(.system(size: 11))
+-                        .foregroundStyle(.secondary)
++                        if aiSettings.selectedImageProvider.kind == .openAICodex {
++                            Text("Uses Codex model \(aiSettings.codexImageModel) and the ChatGPT connection configured above.")
++                                .font(.system(size: 11))
++                                .foregroundStyle(.secondary)
++                        } else {
++                            TextField("Image Model", text: $aiSettings.imageModel)
++                                .textFieldStyle(.roundedBorder)
++                                .font(.system(size: 12))
+ 
+-                    if aiSettings.autoParsingEnabled {
+-                        VStack(alignment: .leading, spacing: 8) {
+-                            Toggle("Create New Tags", isOn: $aiSettings.autoParsingCreateTags)
+-                                .font(.system(size: 12))
+-                            Text("Allow AI to create at most two new tags when an existing tag does not fit")
++                            Text("Model for generating cover images (e.g., gpt-image-2)")
+                                 .font(.system(size: 11))
+                                 .foregroundStyle(.secondary)
+                         }
+                     }
+                 }
+ 
+-                Divider()
+-                
+-                // AI Language Setting
+-                VStack(alignment: .leading, spacing: 10) {
+-                    Text(L10n.aiParsingLanguage)
+-                        .font(.system(size: 13, weight: .semibold))
++                SettingsSection("Parsing") {
++                    // Auto AI Parsing
++                    VStack(alignment: .leading, spacing: 10) {
++                        Toggle("Auto AI Parsing", isOn: $aiSettings.autoParsingEnabled)
++                            .font(.system(size: 13, weight: .semibold))
+ 
+-                    Picker("", selection: $aiSettings.aiLanguage) {
+-                        ForEach(AILanguage.allCases) { language in
+-                            Text(language.rawValue).tag(language)
++                        Text("Automatically parse new bookmarks with AI to refine title, generate summary, and suggest tags")
++                            .font(.system(size: 11))
++                            .foregroundStyle(.secondary)
++
++                        if aiSettings.autoParsingEnabled {
++                            VStack(alignment: .leading, spacing: 8) {
++                                Toggle("Create New Tags", isOn: $aiSettings.autoParsingCreateTags)
++                                    .font(.system(size: 12))
++                                Text("Allow AI to create at most two new tags when an existing tag does not fit")
++                                    .font(.system(size: 11))
++                                    .foregroundStyle(.secondary)
++                            }
+                         }
+                     }
+-                    .pickerStyle(.menu)
+-                    .labelsHidden()
+-                    .frame(maxWidth: 300, alignment: .leading)
+-                    .accessibilityLabel(L10n.aiParsingLanguage)
+-                    .accessibilityHint(L10n.aiParsingLanguageHint)
+ 
+-                    Text(L10n.aiParsingLanguageHint)
+-                        .font(.system(size: 11))
+-                        .foregroundStyle(.secondary)
++                    Divider()
++
++                    // AI Language Setting
++                    VStack(alignment: .leading, spacing: 10) {
++                        Text(L10n.aiParsingLanguage)
++                            .font(.system(size: 13, weight: .semibold))
++
++                        Picker("", selection: $aiSettings.aiLanguage) {
++                            ForEach(AILanguage.allCases) { language in
++                                Text(language.rawValue).tag(language)
++                            }
++                        }
++                        .pickerStyle(.menu)
++                        .labelsHidden()
++                        .frame(maxWidth: 300, alignment: .leading)
++                        .accessibilityLabel(L10n.aiParsingLanguage)
++                        .accessibilityHint(L10n.aiParsingLanguageHint)
++
++                        Text(L10n.aiParsingLanguageHint)
++                            .font(.system(size: 11))
++                            .foregroundStyle(.secondary)
++                    }
++
++                    Divider()
++
++                    // Additional Parsing Instructions
++                    VStack(alignment: .leading, spacing: 10) {
++                        Text("Additional Parsing Instructions")
++                            .font(.system(size: 13, weight: .semibold))
++
++                        TextEditor(text: $aiSettings.additionalParsingInstructions)
++                            .font(.system(size: 12, design: .monospaced))
++                            .frame(height: 120)
++                            .padding(4)
++                            .background(Color(NSColor.controlBackgroundColor))
++                            .cornerRadius(6)
++
++                        Text("Optional preferences for language, tone, or emphasis. Core JSON, category, and tag rules always take priority.")
++                            .font(.system(size: 11))
++                            .foregroundStyle(.secondary)
++                    }
+                 }
+ 
+-                Divider()
+-
+-                // Additional Parsing Instructions
+-                VStack(alignment: .leading, spacing: 10) {
+-                    Text("Additional Parsing Instructions")
+-                        .font(.system(size: 13, weight: .semibold))
+-                    
+-                    TextEditor(text: $aiSettings.additionalParsingInstructions)
+-                        .font(.system(size: 12, design: .monospaced))
+-                        .frame(height: 120)
+-                        .padding(4)
+-                        .background(Color(NSColor.controlBackgroundColor))
+-                        .cornerRadius(6)
+-                    
+-                    Text("Optional preferences for language, tone, or emphasis. Core JSON, category, and tag rules always take priority.")
+-                        .font(.system(size: 11))
+-                        .foregroundStyle(.secondary)
++                SettingsSection {
++                    MCPSettingsSectionView()
+                 }
+-
+-                Divider()
+-
+-                MCPSettingsSectionView()
+-
+-                Spacer()
+             }
+             .frame(maxWidth: .infinity, alignment: .leading)
+             .padding(30)
+--- before/Seahorse/Views/Settings/AdvancedSettingsView.swift
++++ after/Seahorse/Views/Settings/AdvancedSettingsView.swift
+@@ -19,176 +19,178 @@
+     var body: some View {
+         ScrollView {
+             VStack(alignment: .leading, spacing: 24) {
+-                // Copy Detection Section
+-                VStack(alignment: .leading, spacing: 16) {
+-                    Text("Copy Detection")
+-                        .font(.system(size: 16, weight: .semibold))
+-
+-                    // Enable/Disable Switch
+-                    VStack(alignment: .leading, spacing: 8) {
+-                        VStack(alignment: .leading, spacing: 4) {
+-                            Text("Enable Copy Detection")
+-                                .font(.system(size: 13, weight: .medium))
+-
+-                            Text("Automatically save items when you copy the same content twice within the time window")
+-                                .font(.system(size: 11))
+-                                .foregroundStyle(.secondary)
+-                        }
+-
+-                        Toggle("", isOn: $copyMonitor.isEnabled)
+-                            .accessibilityLabel("Enable Copy Detection")
+-                            .toggleStyle(LeadingSettingsToggleStyle())
+-                            .disabled(!copyMonitor.hasAccessibilityPermission)
+-                    }
+-                    .padding(.vertical, 8)
+-
+-                    // Permission Status
+-                    if !copyMonitor.hasAccessibilityPermission {
+-                        permissionWarningView
+-                    } else {
+-                        permissionGrantedView
++                SettingsSection {
++                    // Copy Detection Section
++                    VStack(alignment: .leading, spacing: 16) {
++                        Text("Copy Detection")
++                            .font(.system(size: 13, weight: .semibold))
++
++                        // Enable/Disable Switch
++                        VStack(alignment: .leading, spacing: 8) {
++                            VStack(alignment: .leading, spacing: 4) {
++                                Text("Enable Copy Detection")
++                                    .font(.system(size: 13, weight: .medium))
++
++                                Text("Automatically save items when you copy the same content twice within the time window")
++                                    .font(.system(size: 11))
++                                    .foregroundStyle(.secondary)
++                            }
++
++                            Toggle("", isOn: $copyMonitor.isEnabled)
++                                .accessibilityLabel("Enable Copy Detection")
++                                .toggleStyle(LeadingSettingsToggleStyle())
++                                .disabled(!copyMonitor.hasAccessibilityPermission)
++                        }
++                        .padding(.vertical, 8)
++
++                        // Permission Status
++                        if !copyMonitor.hasAccessibilityPermission {
++                            permissionWarningView
++                        } else {
++                            permissionGrantedView
++                        }
++
++                        // Time Window Slider
++                        if copyMonitor.isEnabled && copyMonitor.hasAccessibilityPermission {
++                            Divider()
++                            VStack(alignment: .leading, spacing: 12) {
++                                HStack {
++                                    Text("Double Copy Time Window")
++                                        .font(.system(size: 13, weight: .medium))
++
++                                    Spacer()
++
++                                    Text(String(format: "%.1fs", copyMonitor.timeWindow))
++                                        .font(.system(size: 13, weight: .medium))
++                                        .foregroundStyle(.secondary)
++                                        .monospacedDigit()
++                                }
++
++                                Slider(
++                                    value: $copyMonitor.timeWindow,
++                                    in: 0.2...5.0,
++                                    step: 0.2
++                                )
++
++                                HStack {
++                                    Text("0.2s")
++                                        .font(.system(size: 10))
++                                        .foregroundStyle(.secondary)
++
++                                    Spacer()
++
++                                    Text("5s")
++                                        .font(.system(size: 10))
++                                        .foregroundStyle(.secondary)
++                                }
++
++                                Text("Items will be saved when you copy the same content twice within this time window")
++                                    .font(.system(size: 11))
++                                    .foregroundStyle(.secondary)
++                            }
++                            .padding(.vertical, 8)
++
++                            Divider()
++
++                            // Feedback Setting
++                            VStack(alignment: .leading, spacing: 8) {
++                                VStack(alignment: .leading, spacing: 4) {
++                                    Text("Success Feedback")
++                                        .font(.system(size: 13, weight: .medium))
++
++                                    Text("Play sound and haptic feedback when an item is saved")
++                                        .font(.system(size: 11))
++                                        .foregroundStyle(.secondary)
++                                }
++
++                                Toggle("", isOn: $copyMonitor.enableFeedback)
++                                    .accessibilityLabel("Success Feedback")
++                                    .toggleStyle(LeadingSettingsToggleStyle())
++                            }
++                        }
+                     }
+ 
+                     Divider()
+ 
+-                    // Time Window Slider
+-                    if copyMonitor.isEnabled && copyMonitor.hasAccessibilityPermission {
+-                        VStack(alignment: .leading, spacing: 12) {
+-                            HStack {
+-                                Text("Double Copy Time Window")
++                    // Permission Information Section
++                    VStack(alignment: .leading, spacing: 12) {
++                        Text("Why Accessibility Permission?")
++                            .font(.system(size: 13, weight: .semibold))
++
++                        VStack(alignment: .leading, spacing: 8) {
++                            permissionInfoRow(
++                                icon: "keyboard",
++                                title: "Global Keyboard Monitoring",
++                                description: "To detect Cmd+C shortcuts even when Seahorse is in the background"
++                            )
++
++                            permissionInfoRow(
++                                icon: "lock.shield",
++                                title: "Privacy & Security",
++                                description: "We only monitor keyboard events, not the content you type. Your privacy is protected."
++                            )
++
++                            permissionInfoRow(
++                                icon: "checkmark.circle",
++                                title: "System Protected",
++                                description: "macOS requires explicit permission for keyboard monitoring to ensure security"
++                            )
++                        }
++                    }
++                }
++
++                SettingsSection("Saving Items") {
++                    // Duplicate Bookmark Section
++                    VStack(alignment: .leading, spacing: 16) {
++                        Text("Duplicate Bookmarks")
++                            .font(.system(size: 13, weight: .semibold))
++
++                        VStack(alignment: .leading, spacing: 8) {
++                            VStack(alignment: .leading, spacing: 4) {
++                                Text("Update Added Time When Collected Again")
+                                     .font(.system(size: 13, weight: .medium))
+ 
+-                                Spacer()
+-
+-                                Text(String(format: "%.1fs", copyMonitor.timeWindow))
++                                Text("Move the existing bookmark to the top by updating its added time without replacing its content")
++                                    .font(.system(size: 11))
++                                    .foregroundStyle(.secondary)
++                            }
++
++                            Toggle("", isOn: $updateDuplicateBookmarkAddedDate)
++                                .accessibilityLabel("Update Added Time When Collected Again")
++                                .toggleStyle(LeadingSettingsToggleStyle())
++                        }
++                        .padding(.vertical, 8)
++                    }
++
++                    Divider()
++
++                    // System Notifications Section
++                    VStack(alignment: .leading, spacing: 16) {
++                        Text("System Notifications")
++                            .font(.system(size: 13, weight: .semibold))
++
++                        VStack(alignment: .leading, spacing: 8) {
++                            VStack(alignment: .leading, spacing: 4) {
++                                Text("Show Notification When Saving Items")
+                                     .font(.system(size: 13, weight: .medium))
+-                                    .foregroundStyle(.secondary)
+-                                    .monospacedDigit()
+-                            }
+-
+-                            Slider(
+-                                value: $copyMonitor.timeWindow,
+-                                in: 0.2...5.0,
+-                                step: 0.2
+-                            )
+-
+-                            HStack {
+-                                Text("0.2s")
+-                                    .font(.system(size: 10))
+-                                    .foregroundStyle(.secondary)
+-
+-                                Spacer()
+-
+-                                Text("5s")
+-                                    .font(.system(size: 10))
+-                                    .foregroundStyle(.secondary)
+-                            }
+-
+-                            Text("Items will be saved when you copy the same content twice within this time window")
+-                                .font(.system(size: 11))
+-                                .foregroundStyle(.secondary)
++
++                                Text("Display a system notification at the top right when a new item is saved")
++                                    .font(.system(size: 11))
++                                    .foregroundStyle(.secondary)
++                            }
++
++                            Toggle("", isOn: $isNotificationEnabled)
++                                .accessibilityLabel("Show Notification When Saving Items")
++                                .toggleStyle(LeadingSettingsToggleStyle())
++                                .onChange(of: isNotificationEnabled) { oldValue, newValue in
++                                    if newValue {
++                                        NotificationService.shared.requestAuthorization()
++                                    }
++                                }
+                         }
+                         .padding(.vertical, 8)
+-
+-                        // Feedback Setting
+-                        VStack(alignment: .leading, spacing: 8) {
+-                            VStack(alignment: .leading, spacing: 4) {
+-                                Text("Success Feedback")
+-                                    .font(.system(size: 13, weight: .medium))
+-
+-                                Text("Play sound and haptic feedback when an item is saved")
+-                                    .font(.system(size: 11))
+-                                    .foregroundStyle(.secondary)
+-                            }
+-
+-                            Toggle("", isOn: $copyMonitor.enableFeedback)
+-                                .accessibilityLabel("Success Feedback")
+-                                .toggleStyle(LeadingSettingsToggleStyle())
+-                        }
+                     }
+                 }
+-
+-                Divider()
+-
+-                // Permission Information Section
+-                VStack(alignment: .leading, spacing: 12) {
+-                    Text("Why Accessibility Permission?")
+-                        .font(.system(size: 13, weight: .semibold))
+-
+-                    VStack(alignment: .leading, spacing: 8) {
+-                        permissionInfoRow(
+-                            icon: "keyboard",
+-                            title: "Global Keyboard Monitoring",
+-                            description: "To detect Cmd+C shortcuts even when Seahorse is in the background"
+-                        )
+-
+-                        permissionInfoRow(
+-                            icon: "lock.shield",
+-                            title: "Privacy & Security",
+-                            description: "We only monitor keyboard events, not the content you type. Your privacy is protected."
+-                        )
+-
+-                        permissionInfoRow(
+-                            icon: "checkmark.circle",
+-                            title: "System Protected",
+-                            description: "macOS requires explicit permission for keyboard monitoring to ensure security"
+-                        )
+-                    }
+-                }
+-
+-                Divider()
+-
+-                // Duplicate Bookmark Section
+-                VStack(alignment: .leading, spacing: 16) {
+-                    Text("Duplicate Bookmarks")
+-                        .font(.system(size: 16, weight: .semibold))
+-
+-                    VStack(alignment: .leading, spacing: 8) {
+-                        VStack(alignment: .leading, spacing: 4) {
+-                            Text("Update Added Time When Collected Again")
+-                                .font(.system(size: 13, weight: .medium))
+-
+-                            Text("Move the existing bookmark to the top by updating its added time without replacing its content")
+-                                .font(.system(size: 11))
+-                                .foregroundStyle(.secondary)
+-                        }
+-
+-                        Toggle("", isOn: $updateDuplicateBookmarkAddedDate)
+-                            .accessibilityLabel("Update Added Time When Collected Again")
+-                            .toggleStyle(LeadingSettingsToggleStyle())
+-                    }
+-                    .padding(.vertical, 8)
+-                }
+-
+-                Divider()
+-
+-                // System Notifications Section
+-                VStack(alignment: .leading, spacing: 16) {
+-                    Text("System Notifications")
+-                        .font(.system(size: 16, weight: .semibold))
+-
+-                    VStack(alignment: .leading, spacing: 8) {
+-                        VStack(alignment: .leading, spacing: 4) {
+-                            Text("Show Notification When Saving Items")
+-                                .font(.system(size: 13, weight: .medium))
+-
+-                            Text("Display a system notification at the top right when a new item is saved")
+-                                .font(.system(size: 11))
+-                                .foregroundStyle(.secondary)
+-                        }
+-
+-                        Toggle("", isOn: $isNotificationEnabled)
+-                            .accessibilityLabel("Show Notification When Saving Items")
+-                            .toggleStyle(LeadingSettingsToggleStyle())
+-                            .onChange(of: isNotificationEnabled) { oldValue, newValue in
+-                                if newValue {
+-                                    NotificationService.shared.requestAuthorization()
+-                                }
+-                            }
+-                    }
+-                    .padding(.vertical, 8)
+-                }
+-
+             }
+             .frame(maxWidth: .infinity, alignment: .leading)
+             .padding(30)
+--- before/Seahorse/Views/Settings/AgentProvidersSettingsView.swift
++++ after/Seahorse/Views/Settings/AgentProvidersSettingsView.swift
+@@ -17,10 +17,10 @@
+     @State private var codexConnectionTask: Task<Void, Never>?
+ 
+     var body: some View {
+-        VStack(alignment: .leading, spacing: 10) {
++        VStack(alignment: .leading, spacing: 16) {
+             VStack(alignment: .leading, spacing: 10) {
+                 Text("Agent Providers")
+-                    .font(.headline)
++                    .font(.system(size: 13, weight: .semibold))
+ 
+                 Menu("Add Provider", systemImage: "plus") {
+                     ForEach(AgentProviderKind.configurableKinds, id: \.self) { kind in
+@@ -32,7 +32,8 @@
+             }
+ 
+             ForEach(settings.agentProviders) { provider in
+-                providerCard(provider)
++                Divider()
++                providerRow(provider)
+             }
+ 
+             Text("The selected provider powers the bookmark Agent.")
+@@ -98,7 +99,7 @@
+         }
+     }
+ 
+-    private func providerCard(_ provider: AgentProviderProfile) -> some View {
++    private func providerRow(_ provider: AgentProviderProfile) -> some View {
+         VStack(alignment: .leading, spacing: 10) {
+             Button {
+                 settings.selectAgentProvider(provider.id)
+@@ -165,9 +166,7 @@
+                 .labelStyle(.iconOnly)
+             }
+         }
+-        .padding(10)
+-        .background(Color(nsColor: .controlBackgroundColor))
+-        .clipShape(.rect(cornerRadius: 8))
++        .padding(.vertical, 4)
+     }
+ 
+     private func providerSubtitle(_ provider: AgentProviderProfile) -> String {
+--- before/Seahorse/Views/Settings/BasicSettingsView.swift
++++ after/Seahorse/Views/Settings/BasicSettingsView.swift
+@@ -24,268 +24,274 @@
+     var body: some View {
+         ScrollView {
+             VStack(alignment: .leading, spacing: 24) {
+-                // App Language Setting
+-                VStack(alignment: .leading, spacing: 10) {
+-                    Text(L10n.appLanguage)
+-                        .font(.system(size: 13, weight: .semibold))
+-                    
+-                    Picker("", selection: $languageManager.appLanguage) {
+-                        ForEach(AppLanguage.allCases) { language in
+-                            Text(language.rawValue).tag(language)
+-                        }
+-                    }
+-                    .pickerStyle(.menu)
+-                    .labelsHidden()
+-                    .frame(maxWidth: 300, alignment: .leading)
+-                    .onChange(of: languageManager.appLanguage) { _, _ in
+-                        showRestartAlert = true
+-                    }
+-                    .accessibilityLabel(L10n.appLanguage)
+-                    .accessibilityHint(L10n.appLanguageHint)
+-                    
+-                    Text(L10n.appLanguageHint)
+-                        .font(.system(size: 11))
+-                        .foregroundStyle(.secondary)
++                SettingsSection("General") {
++                    // App Language Setting
++                    VStack(alignment: .leading, spacing: 10) {
++                        Text(L10n.appLanguage)
++                            .font(.system(size: 13, weight: .semibold))
++
++                        Picker("", selection: $languageManager.appLanguage) {
++                            ForEach(AppLanguage.allCases) { language in
++                                Text(language.rawValue).tag(language)
++                            }
++                        }
++                        .pickerStyle(.menu)
++                        .labelsHidden()
++                        .frame(maxWidth: 300, alignment: .leading)
++                        .onChange(of: languageManager.appLanguage) { _, _ in
++                            showRestartAlert = true
++                        }
++                        .accessibilityLabel(L10n.appLanguage)
++                        .accessibilityHint(L10n.appLanguageHint)
++
++                        Text(L10n.appLanguageHint)
++                            .font(.system(size: 11))
++                            .foregroundStyle(.secondary)
++                    }
++
++                    Divider()
++
++                    // Startup Setting
++                    VStack(alignment: .leading, spacing: 10) {
++                        VStack(alignment: .leading, spacing: 8) {
++                            VStack(alignment: .leading, spacing: 4) {
++                                Text(L10n.launchAtLogin)
++                                    .font(.system(size: 13, weight: .semibold))
++
++                                Text(L10n.launchAtLoginHint)
++                                    .font(.system(size: 11))
++                                    .foregroundStyle(.secondary)
++                            }
++
++                            Toggle("", isOn: $startupManager.launchAtLogin)
++                                .toggleStyle(LeadingSettingsToggleStyle())
++                                .accessibilityLabel(L10n.launchAtLogin)
++                                .accessibilityHint(L10n.launchAtLoginHint)
++                        }
++                    }
+                 }
+-                
+-                Divider()
+-                
+-                // Startup Setting
+-                VStack(alignment: .leading, spacing: 10) {
+-                    Text(L10n.startup)
+-                        .font(.system(size: 13, weight: .semibold))
+-                    
+-                    VStack(alignment: .leading, spacing: 8) {
+-                        VStack(alignment: .leading, spacing: 4) {
+-                            Text(L10n.launchAtLogin)
+-                                .font(.system(size: 13, weight: .medium))
+-                            
+-                            Text(L10n.launchAtLoginHint)
+-                                .font(.system(size: 11))
+-                                .foregroundStyle(.secondary)
+-                        }
+-                        
+-                        Toggle("", isOn: $startupManager.launchAtLogin)
+-                            .toggleStyle(LeadingSettingsToggleStyle())
+-                            .accessibilityLabel(L10n.launchAtLogin)
+-                            .accessibilityHint(L10n.launchAtLoginHint)
+-                    }
+-                }
+-                
+-                Divider()
+-
+-                // Appearance Setting
+-                VStack(alignment: .leading, spacing: 10) {
+-                    Text(L10n.appearance)
+-                        .font(.system(size: 13, weight: .semibold))
+-
+-                    Picker("", selection: $appearanceManager.selectedMode) {
+-                        ForEach(AppearanceMode.allCases, id: \.self) { mode in
+-                            Text(mode.rawValue).tag(mode)
+-                        }
+-                    }
+-                    .pickerStyle(.segmented)
+-                    .labelsHidden()
+-                    .frame(maxWidth: 300, alignment: .leading)
+-                    .accessibilityLabel(L10n.appearance)
+-                }
+-
+-                Divider()
+-
+-                // Card Style Setting
+-                VStack(alignment: .leading, spacing: 16) {
+-                    Text(L10n.cardStyle)
+-                        .font(.system(size: 13, weight: .semibold))
+-
+-                    // Grid Column Count
+-                    VStack(alignment: .leading, spacing: 8) {
+-                        Text("Grid Column Count")
+-                            .font(.system(size: 12, weight: .medium))
+-
+-                        HStack(spacing: 12) {
+-                            Toggle("Auto", isOn: $appearanceManager.isAutoColumnCount)
+-                                .toggleStyle(LeadingSettingsToggleStyle())
+-
+-                            if !appearanceManager.isAutoColumnCount {
+-                                Picker("", selection: $appearanceManager.gridColumnCount) {
+-                                    ForEach(2...6, id: \.self) { count in
+-                                        Text("\(count)").tag(count)
+-                                    }
+-                                }
+-                                .pickerStyle(.segmented)
+-                            }
+-                        }
+-                    }
+-
+-                    // Minimum Card Width (only when Auto is on)
+-                    if appearanceManager.isAutoColumnCount {
+-                        VStack(alignment: .leading, spacing: 8) {
+-                            Text("Min Card Width")
+-                                .font(.system(size: 12, weight: .medium))
+-
+-                            HStack(spacing: 8) {
+-                                TextField("", value: Binding(
+-                                    get: { Int(appearanceManager.cardMinWidth) },
+-                                    set: { appearanceManager.cardMinWidth = CGFloat($0) }
+-                                ), format: .number)
+-                                .textFieldStyle(.roundedBorder)
+-                                .frame(width: 70)
+-                                .multilineTextAlignment(.leading)
+-
+-                                Text("pt")
+-                                    .font(.system(size: 12))
+-                                    .foregroundStyle(.secondary)
+-                            }
+-                        }
+-
+-                        VStack(alignment: .leading, spacing: 8) {
+-                            Text("Card Spacing")
+-                                .font(.system(size: 12, weight: .medium))
+-
+-                            HStack(spacing: 8) {
+-                                TextField("", value: Binding(
+-                                    get: { Int(appearanceManager.cardPadding) },
+-                                    set: { appearanceManager.cardPadding = CGFloat($0) }
+-                                ), format: .number)
+-                                .textFieldStyle(.roundedBorder)
+-                                .frame(width: 70)
+-                                .multilineTextAlignment(.leading)
+-
+-                                Text("pt")
+-                                    .font(.system(size: 12))
+-                                    .foregroundStyle(.secondary)
+-                            }
+-                        }
+-                    }
+-
+-                    Divider()
+-
+-                    // Card Aspect Ratio
+-                    VStack(alignment: .leading, spacing: 8) {
+-                        Text("Card Aspect Ratio")
+-                            .font(.system(size: 12, weight: .medium))
+-
+-                        Picker("", selection: $appearanceManager.cardAspectRatio) {
+-                            ForEach(CardAspectRatio.allCases, id: \.self) { ratio in
+-                                Text(ratio.rawValue).tag(ratio)
++
++                SettingsSection {
++                    // Appearance Setting
++                    VStack(alignment: .leading, spacing: 10) {
++                        Text(L10n.appearance)
++                            .font(.system(size: 13, weight: .semibold))
++
++                        Picker("", selection: $appearanceManager.selectedMode) {
++                            ForEach(AppearanceMode.allCases, id: \.self) { mode in
++                                Text(mode.rawValue).tag(mode)
+                             }
+                         }
+                         .pickerStyle(.segmented)
+                         .labelsHidden()
++                        .frame(maxWidth: 300, alignment: .leading)
++                        .accessibilityLabel(L10n.appearance)
++                    }
++
++                    Divider()
++
++                    // Card Style Setting
++                    VStack(alignment: .leading, spacing: 16) {
++                        Text(L10n.cardStyle)
++                            .font(.system(size: 13, weight: .semibold))
++
++                        // Grid Column Count
++                        VStack(alignment: .leading, spacing: 8) {
++                            Text("Grid Column Count")
++                                .font(.system(size: 12, weight: .medium))
++
++                            HStack(spacing: 12) {
++                                Toggle("Auto", isOn: $appearanceManager.isAutoColumnCount)
++                                    .toggleStyle(LeadingSettingsToggleStyle())
++
++                                if !appearanceManager.isAutoColumnCount {
++                                    Picker("", selection: $appearanceManager.gridColumnCount) {
++                                        ForEach(2...6, id: \.self) { count in
++                                            Text("\(count)").tag(count)
++                                        }
++                                    }
++                                    .pickerStyle(.segmented)
++                                }
++                            }
++                        }
++
++                        // Minimum Card Width (only when Auto is on)
++                        if appearanceManager.isAutoColumnCount {
++                            Divider()
++                            VStack(alignment: .leading, spacing: 8) {
++                                Text("Min Card Width")
++                                    .font(.system(size: 12, weight: .medium))
++
++                                HStack(spacing: 8) {
++                                    TextField(
++                                        "",
++                                        value: Binding(
++                                            get: { Int(appearanceManager.cardMinWidth) },
++                                            set: { appearanceManager.cardMinWidth = CGFloat($0) }
++                                        ), format: .number
++                                    )
++                                    .textFieldStyle(.roundedBorder)
++                                    .frame(width: 70)
++                                    .multilineTextAlignment(.leading)
++
++                                    Text("pt")
++                                        .font(.system(size: 12))
++                                        .foregroundStyle(.secondary)
++                                }
++                            }
++
++                            Divider()
++
++                            VStack(alignment: .leading, spacing: 8) {
++                                Text("Card Spacing")
++                                    .font(.system(size: 12, weight: .medium))
++
++                                HStack(spacing: 8) {
++                                    TextField(
++                                        "",
++                                        value: Binding(
++                                            get: { Int(appearanceManager.cardPadding) },
++                                            set: { appearanceManager.cardPadding = CGFloat($0) }
++                                        ), format: .number
++                                    )
++                                    .textFieldStyle(.roundedBorder)
++                                    .frame(width: 70)
++                                    .multilineTextAlignment(.leading)
++
++                                    Text("pt")
++                                        .font(.system(size: 12))
++                                        .foregroundStyle(.secondary)
++                                }
++                            }
++                        }
++
++                        Divider()
++
++                        // Card Aspect Ratio
++                        VStack(alignment: .leading, spacing: 8) {
++                            Text("Card Aspect Ratio")
++                                .font(.system(size: 12, weight: .medium))
++
++                            Picker("", selection: $appearanceManager.cardAspectRatio) {
++                                ForEach(CardAspectRatio.allCases, id: \.self) { ratio in
++                                    Text(ratio.rawValue).tag(ratio)
++                                }
++                            }
++                            .pickerStyle(.segmented)
++                            .labelsHidden()
++                        }
+                     }
+                 }
+ 
+-                Divider()
+-
+-                // Preference Folder
+-                VStack(alignment: .leading, spacing: 10) {
+-                    Text(L10n.preferenceFolder)
+-                        .font(.system(size: 13, weight: .semibold))
+-
+-                    VStack(alignment: .leading, spacing: 8) {
+-                        Text(storagePathManager.getDisplayPath())
+-                            .font(.system(size: 12))
++                SettingsSection("Data") {
++                    // Preference Folder
++                    VStack(alignment: .leading, spacing: 10) {
++                        Text(L10n.preferenceFolder)
++                            .font(.system(size: 13, weight: .semibold))
++
++                        VStack(alignment: .leading, spacing: 8) {
++                            Text(storagePathManager.getDisplayPath())
++                                .font(.system(size: 12))
++                                .foregroundStyle(.secondary)
++                                .padding(.horizontal, 10)
++                                .padding(.vertical, 6)
++                                .frame(maxWidth: .infinity, alignment: .leading)
++                                .background(Color(NSColor.controlBackgroundColor))
++                                .cornerRadius(6)
++
++                            HStack(spacing: 8) {
++                                Button(L10n.changeDots) {
++                                    storagePathManager.changeStorageLocation(dataStorage: dataStorage) { success in
++                                        if !success {
++                                            NotificationCenter.default.post(name: NSNotification.Name("ShowToast"), object: nil, userInfo: ["message": "Failed to change storage location"])
++                                        }
++                                    }
++                                }
++                                .accessibilityLabel(L10n.changeDots)
++
++                                if storagePathManager.customPath != nil {
++                                    Button(L10n.reset) {
++                                        storagePathManager.resetToDefaultLocation()
++                                    }
++                                    .help(L10n.resetToDefaultLocation)
++                                    .accessibilityLabel(L10n.reset)
++                                    .accessibilityHint(L10n.resetToDefaultLocation)
++                                }
++
++                                Button(action: {
++                                    backupData()
++                                }) {
++                                    HStack(spacing: 4) {
++                                        Image(systemName: "archivebox.fill")
++                                        Text("Backup")
++                                    }
++                                }
++                                .disabled(exportImportManager.isBackingUp)
++                                .help("Create backup in data folder")
++                            }
++                        }
++
++                        Text(L10n.storeBookmarksHint)
++                            .font(.system(size: 11))
+                             .foregroundStyle(.secondary)
+-                            .padding(.horizontal, 10)
+-                            .padding(.vertical, 6)
+-                            .frame(maxWidth: .infinity, alignment: .leading)
+-                            .background(Color(NSColor.controlBackgroundColor))
+-                            .cornerRadius(6)
+-
+-                        HStack(spacing: 8) {
+-                            Button(L10n.changeDots) {
+-                                storagePathManager.changeStorageLocation(dataStorage: dataStorage) { success in
+-                                    if !success {
+-                                        NotificationCenter.default.post(name: NSNotification.Name("ShowToast"), object: nil, userInfo: ["message": "Failed to change storage location"])
+-                                    }
+-                                }
+-                            }
+-                            .accessibilityLabel(L10n.changeDots)
+-
+-                            if storagePathManager.customPath != nil {
+-                                Button(L10n.reset) {
+-                                    storagePathManager.resetToDefaultLocation()
+-                                }
+-                                .help(L10n.resetToDefaultLocation)
+-                                .accessibilityLabel(L10n.reset)
+-                                .accessibilityHint(L10n.resetToDefaultLocation)
+-                            }
+-
++
++                        // Backup List
++                        BackupListView()
++                            .environmentObject(dataStorage)
++                            .padding(.top, 8)
++                    }
++
++                    Divider()
++
++                    // Export & Import
++                    VStack(alignment: .leading, spacing: 10) {
++                        Text(L10n.dataManagement)
++                            .font(.system(size: 13, weight: .semibold))
++
++                        HStack(spacing: 12) {
+                             Button(action: {
+-                                backupData()
++                                exportImportManager.exportData(dataStorage: dataStorage)
+                             }) {
+-                                HStack(spacing: 4) {
+-                                    Image(systemName: "archivebox.fill")
+-                                    Text("Backup")
+-                                }
+-                            }
+-                            .disabled(exportImportManager.isBackingUp)
+-                            .help("Create backup in data folder")
+-                        }
+-                    }
+-
+-                    Text(L10n.storeBookmarksHint)
+-                        .font(.system(size: 11))
+-                        .foregroundStyle(.secondary)
+-
+-                    // Backup List
+-                    BackupListView()
+-                        .environmentObject(dataStorage)
+-                        .padding(.top, 8)
++                                HStack(spacing: 6) {
++                                    Image(systemName: "square.and.arrow.up")
++                                    Text(L10n.export)
++                                }
++                                .frame(maxWidth: .infinity)
++                            }
++                            .buttonStyle(.bordered)
++                            .disabled(exportImportManager.isExporting)
++                            .accessibilityLabel(L10n.export)
++
++                            Button(action: {
++                                exportImportManager.importData(dataStorage: dataStorage)
++                            }) {
++                                HStack(spacing: 6) {
++                                    Image(systemName: "square.and.arrow.down")
++                                    Text(L10n.import)
++                                }
++                                .frame(maxWidth: .infinity)
++                            }
++                            .buttonStyle(.bordered)
++                            .disabled(exportImportManager.isImporting)
++                            .accessibilityLabel(L10n.import)
++                        }
++                        .frame(maxWidth: 300, alignment: .leading)
++
++                        Text(L10n.exportHint)
++                            .font(.system(size: 11))
++                            .foregroundStyle(.secondary)
++
++                        if let error = exportImportManager.lastError {
++                            Text(error)
++                                .font(.system(size: 11))
++                                .foregroundStyle(.red)
++                        }
++                    }
+                 }
+-                
+-                Divider()
+-                
+-                FirebaseSyncSettingsView()
+-
+-                Divider()
+-
+-                // Export & Import
+-                VStack(alignment: .leading, spacing: 10) {
+-                    Text(L10n.dataManagement)
+-                        .font(.system(size: 13, weight: .semibold))
+-                    
+-                    HStack(spacing: 12) {
+-                        Button(action: {
+-                            exportImportManager.exportData(dataStorage: dataStorage)
+-                        }) {
+-                            HStack(spacing: 6) {
+-                                Image(systemName: "square.and.arrow.up")
+-                                Text(L10n.export)
+-                            }
+-                            .frame(maxWidth: .infinity)
+-                        }
+-                        .buttonStyle(.bordered)
+-                        .disabled(exportImportManager.isExporting)
+-                        .accessibilityLabel(L10n.export)
+-                        
+-                        Button(action: {
+-                            exportImportManager.importData(dataStorage: dataStorage)
+-                        }) {
+-                            HStack(spacing: 6) {
+-                                Image(systemName: "square.and.arrow.down")
+-                                Text(L10n.import)
+-                            }
+-                            .frame(maxWidth: .infinity)
+-                        }
+-                        .buttonStyle(.bordered)
+-                        .disabled(exportImportManager.isImporting)
+-                        .accessibilityLabel(L10n.import)
+-                    }
+-                    .frame(maxWidth: 300, alignment: .leading)
+-                    
+-                    Text(L10n.exportHint)
+-                        .font(.system(size: 11))
+-                        .foregroundStyle(.secondary)
+-                    
+-                    if let error = exportImportManager.lastError {
+-                        Text(error)
+-                            .font(.system(size: 11))
+-                            .foregroundStyle(.red)
+-                    }
++
++                SettingsSection {
++                    FirebaseSyncSettingsView()
+                 }
+-                
+-                Spacer()
+             }
+             .frame(maxWidth: .infinity, alignment: .leading)
+             .padding(30)
+--- before/Seahorse/Views/Settings/MCPSettingsSectionView.swift
++++ after/Seahorse/Views/Settings/MCPSettingsSectionView.swift
+@@ -29,6 +29,8 @@
+                     }
+             }
+ 
++            Divider()
++
+             HStack(spacing: 8) {
+                 Text("Status")
+                     .font(.system(size: 12, weight: .medium))
+@@ -37,13 +39,19 @@
+                     .foregroundStyle(statusColor)
+             }
+ 
++            Divider()
++
+             valueRow(label: "URL", value: settings.mcpURL) {
+                 copy(settings.mcpURL)
+             }
+ 
++            Divider()
++
+             valueRow(label: "Token", value: settings.externalToken) {
+                 copy(settings.externalToken)
+             }
++
++            Divider()
+ 
+             HStack(spacing: 8) {
+                 Button("Copy Header") {
+--- /dev/null
++++ after/Seahorse/Views/Settings/SettingsSection.swift
+@@ -0,0 +1,39 @@
++#if os(macOS)
++import SwiftUI
++
++/// A native-style grouped settings surface with a consistent content inset.
++struct SettingsSection<Content: View>: View {
++    private let title: LocalizedStringKey?
++    private let content: Content
++
++    init(_ title: LocalizedStringKey? = nil, @ViewBuilder content: () -> Content) {
++        self.title = title
++        self.content = content()
++    }
++
++    var body: some View {
++        VStack(alignment: .leading, spacing: 10) {
++            if let title {
++                Text(title)
++                    .font(.system(size: 13, weight: .semibold))
++                    .padding(.leading, 4)
++            }
++
++            VStack(alignment: .leading, spacing: 16) {
++                content
++            }
++            .frame(maxWidth: .infinity, alignment: .leading)
++            .padding(16)
++            .background {
++                RoundedRectangle(cornerRadius: 12)
++                    .fill(.primary.opacity(0.035))
++            }
++            .overlay {
++                RoundedRectangle(cornerRadius: 12)
++                    .strokeBorder(.primary.opacity(0.06), lineWidth: 1)
++                    .allowsHitTesting(false)
++            }
++        }
++    }
++}
++#endif

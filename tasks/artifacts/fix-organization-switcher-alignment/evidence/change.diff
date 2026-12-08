@@ -1,0 +1,5 @@
+--- OrganizationSettingsView.swift
++++ OrganizationSettingsView.swift
+@@
+-                .frame(width: 240)
++                .frame(width: 240, alignment: .leading)

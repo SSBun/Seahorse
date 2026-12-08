@@ -1,0 +1,14 @@
+[
+  {
+    "path": "Seahorse/Views/Previews/BookmarkDetailContentView.swift",
+    "sha256": "b3bd8b5234270dc178cfec3f27799166b219c4d8573fdb446b1e475dd9e791b0"
+  },
+  {
+    "path": "tasks/artifacts/add-detail-toolbar-hover-tips/evidence/build.log",
+    "sha256": "df5ca16dfd36fd6c030c9e21c20e265c393d746f400d5211fe142bdfffabe26a"
+  },
+  {
+    "path": "tasks/artifacts/add-detail-toolbar-hover-tips/evidence/source-checks.log",
+    "sha256": "f2bb2bb73505e24fab09d9ef4818f8d274a82e94affb27c1f5f82b2e16e7e76a"
+  }
+]

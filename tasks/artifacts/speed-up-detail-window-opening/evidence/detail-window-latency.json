@@ -1,0 +1,583 @@
+{
+  "build": {
+    "configuration": "Debug arm64",
+    "xcode": "26.2 (17C52)",
+    "macOS": "26.5.1",
+    "dylibUUID": "8D0DF0C8-FA9A-344F-86E1-AC3B162728A6",
+    "dylibSHA256": "d7c7d7c7bfdd1efb9cf9270c05cc4eaac3510d520d639071cae70c930fc3ee09",
+    "buildSummary": "** BUILD SUCCEEDED ** [18.512 sec]"
+  },
+  "fixture": "独立 Bundle ID、临时用户数据目录和 418 条书签。Alpha 001 指向今日热榜，Beta 002 指向 example.com。",
+  "method": "用 Cua Driver 确认主窗口在前，发送 AppKit 真实指针路径的鼠标事件，在鼠标松开前记下 mach_absolute_time。ScreenCaptureKit 返回合成帧的 displayTime。逐帧识别详情窗口中央区域的标题，取第一次匹配。系统约 60 Hz。",
+  "measurements": [
+    {
+      "mode": "grid",
+      "scenario": "first",
+      "fixtureTitle": "Alpha 001",
+      "visibleInMs": 56.14,
+      "firstMatchingFrameTicks": 22555267152372,
+      "capture": {
+        "denom": 3,
+        "frames": [
+          [
+            22555231550279,
+            3767757761198732915
+          ],
+          [
+            22555233950419,
+            6807634664587410444
+          ],
+          [
+            22555235950537,
+            6807634664587410444
+          ],
+          [
+            22555237550631,
+            6807634664587410444
+          ],
+          [
+            22555239150725,
+            6807634664587410444
+          ],
+          [
+            22555241950891,
+            6807634664587410444
+          ],
+          [
+            22555244351034,
+            6807634664587410444
+          ],
+          [
+            22555245551100,
+            6807634664587410444
+          ],
+          [
+            22555246351148,
+            6807634664587410444
+          ],
+          [
+            22555247151195,
+            6807634664587410444
+          ],
+          [
+            22555247951242,
+            6807634664587410444
+          ],
+          [
+            22555248751289,
+            6807634664587410444
+          ],
+          [
+            22555249151312,
+            6807634664587410444
+          ],
+          [
+            22555250351383,
+            6807634664587410444
+          ],
+          [
+            22555251551456,
+            6807634664587410444
+          ],
+          [
+            22555252751525,
+            6807634664587410444
+          ],
+          [
+            22555257951830,
+            14799157892560852489
+          ],
+          [
+            22555267152372,
+            12842082375502873174
+          ],
+          [
+            22555277953004,
+            12713455772174934309
+          ],
+          [
+            22555283953356,
+            12713455772174934309
+          ],
+          [
+            22555289953709,
+            12406052653572120583
+          ]
+        ],
+        "mouseUp": 22555265805013,
+        "numer": 125,
+        "recognized": [
+          {
+            "text": [
+              "Alpha 001"
+            ],
+            "ticks": 22555267152372
+          },
+          {
+            "text": [],
+            "ticks": 22555277953004
+          },
+          {
+            "text": [],
+            "ticks": 22555289953709
+          }
+        ],
+        "wallSeconds": 1796646309.684412
+      },
+      "trace": [
+        {
+          "fromMouseUpMs": 12.179,
+          "event": "cell_tap source=grid item_type=bookmark"
+        },
+        {
+          "fromMouseUpMs": 12.254,
+          "event": "showItem source=grid item_type=bookmark elapsed_ms=0.1"
+        },
+        {
+          "fromMouseUpMs": 12.271,
+          "event": "mouse_up_to_request elapsed_ms=12.1"
+        },
+        {
+          "fromMouseUpMs": 16.54,
+          "event": "window_ordered item_type=bookmark elapsed_ms=4.4"
+        },
+        {
+          "fromMouseUpMs": 86.499,
+          "event": "detail_mounted elapsed_ms=74.4"
+        },
+        {
+          "fromMouseUpMs": 271.575,
+          "event": "detail_view_appear item_type=bookmark"
+        },
+        {
+          "fromMouseUpMs": 271.685,
+          "event": "loadItemData_done item_type=bookmark elapsed_ms=0.1"
+        },
+        {
+          "fromMouseUpMs": 271.717,
+          "event": "bookmark_detail_appear"
+        },
+        {
+          "fromMouseUpMs": 538.84,
+          "event": "webview_make_start host=tophub.today"
+        },
+        {
+          "fromMouseUpMs": 708.27,
+          "event": "webview_make_done elapsed_ms=169.4"
+        },
+        {
+          "fromMouseUpMs": 889.752,
+          "event": "webview_load_start"
+        }
+      ]
+    },
+    {
+      "mode": "grid",
+      "scenario": "switch",
+      "fixtureTitle": "Beta 002",
+      "visibleInMs": 55.29,
+      "firstMatchingFrameTicks": 22555627573556,
+      "capture": {
+        "denom": 3,
+        "frames": [
+          [
+            22555601172003,
+            10102961561613947675
+          ],
+          [
+            22555618373017,
+            10102961561613947675
+          ],
+          [
+            22555619173065,
+            14799157892560852489
+          ],
+          [
+            22555627173533,
+            14799157892560852489
+          ],
+          [
+            22555627573556,
+            5539397198388396018
+          ],
+          [
+            22555634773981,
+            12713455772174934309
+          ],
+          [
+            22555636774098,
+            12713455772174934309
+          ]
+        ],
+        "mouseUp": 22555626246612,
+        "numer": 125,
+        "recognized": [
+          {
+            "text": [
+              "Beta 002"
+            ],
+            "ticks": 22555627573556
+          },
+          {
+            "text": [],
+            "ticks": 22555634773981
+          }
+        ],
+        "wallSeconds": 1796646324.7029839
+      },
+      "trace": [
+        {
+          "fromMouseUpMs": 5.4,
+          "event": "cell_tap source=grid item_type=bookmark"
+        },
+        {
+          "fromMouseUpMs": 5.455,
+          "event": "showItem source=grid item_type=bookmark elapsed_ms=0.1"
+        },
+        {
+          "fromMouseUpMs": 5.467,
+          "event": "mouse_up_to_request elapsed_ms=5.4"
+        },
+        {
+          "fromMouseUpMs": 15.341,
+          "event": "window_ordered item_type=bookmark elapsed_ms=9.9"
+        },
+        {
+          "fromMouseUpMs": 69.385,
+          "event": "detail_mounted elapsed_ms=64.0"
+        },
+        {
+          "fromMouseUpMs": 139.757,
+          "event": "detail_view_appear item_type=bookmark"
+        },
+        {
+          "fromMouseUpMs": 139.842,
+          "event": "loadItemData_done item_type=bookmark elapsed_ms=0.1"
+        },
+        {
+          "fromMouseUpMs": 139.865,
+          "event": "bookmark_detail_appear"
+        },
+        {
+          "fromMouseUpMs": 340.166,
+          "event": "webview_make_start host=example.com"
+        },
+        {
+          "fromMouseUpMs": 413.478,
+          "event": "webview_make_done elapsed_ms=73.3"
+        },
+        {
+          "fromMouseUpMs": 480.63,
+          "event": "webview_load_start"
+        }
+      ]
+    },
+    {
+      "mode": "list",
+      "scenario": "first",
+      "fixtureTitle": "Alpha 001",
+      "visibleInMs": 42.43,
+      "firstMatchingFrameTicks": 22557310472842,
+      "capture": {
+        "denom": 3,
+        "frames": [
+          [
+            22557286071402,
+            3980908251676825528
+          ],
+          [
+            22557290871683,
+            3980908251676825528
+          ],
+          [
+            22557291671732,
+            3980908251676825528
+          ],
+          [
+            22557303272417,
+            17525549890016519129
+          ],
+          [
+            22557310472842,
+            12842082375502873174
+          ],
+          [
+            22557320073409,
+            12713455772174934309
+          ],
+          [
+            22557324873691,
+            12713455772174934309
+          ],
+          [
+            22557328873928,
+            12406052653572120583
+          ]
+        ],
+        "mouseUp": 22557309454597,
+        "numer": 125,
+        "recognized": [
+          {
+            "text": [
+              "Alpha 001"
+            ],
+            "ticks": 22557310472842
+          },
+          {
+            "text": [],
+            "ticks": 22557320073409
+          },
+          {
+            "text": [],
+            "ticks": 22557328873928
+          }
+        ],
+        "wallSeconds": 1796646394.837483
+      },
+      "trace": [
+        {
+          "fromMouseUpMs": 10.034,
+          "event": "cell_tap source=list item_type=bookmark"
+        },
+        {
+          "fromMouseUpMs": 10.072,
+          "event": "showItem source=list item_type=bookmark elapsed_ms=0.1"
+        },
+        {
+          "fromMouseUpMs": 10.084,
+          "event": "mouse_up_to_request elapsed_ms=10.0"
+        },
+        {
+          "fromMouseUpMs": 17.1,
+          "event": "window_ordered item_type=bookmark elapsed_ms=7.1"
+        },
+        {
+          "fromMouseUpMs": 68.92,
+          "event": "detail_mounted elapsed_ms=58.9"
+        },
+        {
+          "fromMouseUpMs": 273.064,
+          "event": "detail_view_appear item_type=bookmark"
+        },
+        {
+          "fromMouseUpMs": 273.161,
+          "event": "loadItemData_done item_type=bookmark elapsed_ms=0.1"
+        },
+        {
+          "fromMouseUpMs": 273.192,
+          "event": "bookmark_detail_appear"
+        },
+        {
+          "fromMouseUpMs": 468.02,
+          "event": "webview_make_start host=tophub.today"
+        },
+        {
+          "fromMouseUpMs": 588.486,
+          "event": "webview_make_done elapsed_ms=120.4"
+        },
+        {
+          "fromMouseUpMs": 744.7,
+          "event": "webview_load_start"
+        }
+      ]
+    },
+    {
+      "mode": "list",
+      "scenario": "switch",
+      "fixtureTitle": "Beta 002",
+      "visibleInMs": 45.48,
+      "firstMatchingFrameTicks": 22558071717812,
+      "capture": {
+        "denom": 3,
+        "frames": [
+          [
+            22558042116065,
+            2633655836758571560
+          ],
+          [
+            22558055716866,
+            2633655836758571560
+          ],
+          [
+            22558056916936,
+            2633655836758571560
+          ],
+          [
+            22558057716985,
+            2633655836758571560
+          ],
+          [
+            22558064117363,
+            10102961561613947675
+          ],
+          [
+            22558064917408,
+            17525549890016519129
+          ],
+          [
+            22558071717812,
+            5539397198388396018
+          ],
+          [
+            22558084918591,
+            12713455772174934309
+          ],
+          [
+            22558103319676,
+            2633655836758571560
+          ]
+        ],
+        "mouseUp": 22558070626389,
+        "numer": 125,
+        "recognized": [
+          {
+            "text": [
+              "Beta 002"
+            ],
+            "ticks": 22558071717812
+          },
+          {
+            "text": [],
+            "ticks": 22558084918591
+          },
+          {
+            "text": [],
+            "ticks": 22558103319676
+          }
+        ],
+        "wallSeconds": 1796646426.553347
+      },
+      "trace": [
+        {
+          "fromMouseUpMs": 13.338,
+          "event": "cell_tap source=list item_type=bookmark"
+        },
+        {
+          "fromMouseUpMs": 13.445,
+          "event": "showItem source=list item_type=bookmark elapsed_ms=0.1"
+        },
+        {
+          "fromMouseUpMs": 13.461,
+          "event": "mouse_up_to_request elapsed_ms=13.3"
+        },
+        {
+          "fromMouseUpMs": 20.071,
+          "event": "window_ordered item_type=bookmark elapsed_ms=6.7"
+        },
+        {
+          "fromMouseUpMs": 66.611,
+          "event": "detail_mounted elapsed_ms=53.3"
+        },
+        {
+          "fromMouseUpMs": 148.203,
+          "event": "detail_view_appear item_type=bookmark"
+        },
+        {
+          "fromMouseUpMs": 148.293,
+          "event": "loadItemData_done item_type=bookmark elapsed_ms=0.1"
+        },
+        {
+          "fromMouseUpMs": 148.321,
+          "event": "bookmark_detail_appear"
+        },
+        {
+          "fromMouseUpMs": 281.315,
+          "event": "webview_make_start host=example.com"
+        },
+        {
+          "fromMouseUpMs": 383.273,
+          "event": "webview_make_done elapsed_ms=102.0"
+        },
+        {
+          "fromMouseUpMs": 636.194,
+          "event": "webview_load_start"
+        }
+      ]
+    }
+  ],
+  "doubleClicks": [
+    {
+      "mode": "grid",
+      "trace": [
+        {
+          "fromMouseUpMs": 12.918,
+          "event": "cell_tap source=grid item_type=bookmark"
+        },
+        {
+          "fromMouseUpMs": 12.98,
+          "event": "showItem source=grid item_type=bookmark elapsed_ms=0.1"
+        },
+        {
+          "fromMouseUpMs": 12.991,
+          "event": "mouse_up_to_request elapsed_ms=12.9"
+        },
+        {
+          "fromMouseUpMs": 14.787,
+          "event": "window_ordered item_type=bookmark elapsed_ms=1.9"
+        },
+        {
+          "fromMouseUpMs": 65.346,
+          "event": "detail_mounted elapsed_ms=52.4"
+        },
+        {
+          "fromMouseUpMs": 158.034,
+          "event": "detail_view_appear item_type=bookmark"
+        },
+        {
+          "fromMouseUpMs": 158.1,
+          "event": "loadItemData_done item_type=bookmark elapsed_ms=0.1"
+        },
+        {
+          "fromMouseUpMs": 158.126,
+          "event": "bookmark_detail_appear"
+        },
+        {
+          "fromMouseUpMs": 283.254,
+          "event": "double_click source=grid item_type=bookmark"
+        },
+        {
+          "fromMouseUpMs": 633.539,
+          "event": "webview_make_start host=tophub.today"
+        },
+        {
+          "fromMouseUpMs": 736.753,
+          "event": "webview_make_done elapsed_ms=103.2"
+        },
+        {
+          "fromMouseUpMs": 812.886,
+          "event": "webview_load_start"
+        }
+      ]
+    },
+    {
+      "mode": "list",
+      "trace": [
+        {
+          "fromMouseUpMs": 9.886,
+          "event": "cell_tap source=list item_type=bookmark"
+        },
+        {
+          "fromMouseUpMs": 10.008,
+          "event": "showItem source=list item_type=bookmark elapsed_ms=0.1"
+        },
+        {
+          "fromMouseUpMs": 10.037,
+          "event": "mouse_up_to_request elapsed_ms=9.8"
+        },
+        {
+          "fromMouseUpMs": 17.955,
+          "event": "window_ordered item_type=bookmark elapsed_ms=8.1"
+        },
+        {
+          "fromMouseUpMs": 242.745,
+          "event": "double_click source=list item_type=bookmark"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "四种场景各记录一次成功发送的物理路径合成点击。列表切换前有一次自动化在点击前未能确认窗口，未产生测量数据。",
+    "计时终点是所选资料标题进入合成帧。编辑区与网页在随后加载。",
+    "双击通过应用日志确认回调触发一次。未运行单元测试或项目测试套件。"
+  ]
+}

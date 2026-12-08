@@ -1,0 +1,14 @@
+{
+  "build": "remediation-macos-final.log",
+  "bundleID": "com.csl.cool.Seahorse.LocalizationCheck",
+  "signing": "local ad hoc",
+  "debugDylibSHA256": "70267897c8cae127991855bbcc161af0555ed394776d3c2eb2a47185d6805df7",
+  "sourceDebugDylibSHA256": "70267897c8cae127991855bbcc161af0555ed394776d3c2eb2a47185d6805df7",
+  "resourceSHA256": {
+    "zh-Hans.lproj": "2a4122b642b9828b78d33325887956d1c6f65a6f7a593b3ecace191e059eac07",
+    "ja.lproj": "18bf596b06fc6b2a1e199d3e76da7c244bffb99ad0c30ae2ca669a2ec6b77086",
+    "en.lproj": "5eb825cd28e3583f181fa6cc5bc884edbe3e21ebfb9d70efd7e9584d0ab1ab67",
+    "ko.lproj": "84bbfd345c9cddaf699e3a1c4c48627ab3859cf0bf6f5b5fbaec4b82b7d8ae85",
+    "zh-Hant.lproj": "332b7ee4b93d77376ad483fdd63e0222c639f4e909470f4ab05b94da905622a5"
+  }
+}

@@ -150,18 +150,18 @@ class StatusBarManager: NSObject {
         let menu = NSMenu()
         
         // Quick Actions
-        menu.addItem(withTitle: "Add Bookmark", action: #selector(addBookmark), keyEquivalent: "b").target = self
-        menu.addItem(withTitle: "Add Image", action: #selector(addImage), keyEquivalent: "i").target = self
-        menu.addItem(withTitle: "Add Note", action: #selector(addNote), keyEquivalent: "n").target = self
+        menu.addItem(withTitle: Localization.string("Add Bookmark"), action: #selector(addBookmark), keyEquivalent: "b").target = self
+        menu.addItem(withTitle: Localization.string("Add Image"), action: #selector(addImage), keyEquivalent: "i").target = self
+        menu.addItem(withTitle: Localization.string("Add Note"), action: #selector(addNote), keyEquivalent: "n").target = self
         
         menu.addItem(NSMenuItem.separator())
         
         // Services
-        let parsingTitle = batchParsingService.isRunning ? "Pause Parsing" : "Start Parsing"
+        let parsingTitle = Localization.string(batchParsingService.isRunning ? "Pause Parsing" : "Start Parsing")
         menu.addItem(withTitle: parsingTitle, action: #selector(toggleParsing), keyEquivalent: "").target = self
         
         if batchParsingService.isRunning {
-            let statsItem = NSMenuItem(title: "Parsing: \(batchParsingService.completedCount)/\(batchParsingService.totalCount)", action: nil, keyEquivalent: "")
+            let statsItem = NSMenuItem(title: Localization.format("Parsing: %lld/%lld", batchParsingService.completedCount, batchParsingService.totalCount), action: nil, keyEquivalent: "")
             statsItem.isEnabled = false
             menu.addItem(statsItem)
         }
@@ -169,10 +169,10 @@ class StatusBarManager: NSObject {
         menu.addItem(NSMenuItem.separator())
         
         // App Controls
-        menu.addItem(withTitle: "Open Seahorse", action: #selector(openApp), keyEquivalent: "o").target = self
-        menu.addItem(withTitle: "Settings...", action: #selector(openSettings), keyEquivalent: ",").target = self
+        menu.addItem(withTitle: Localization.string("Open Seahorse"), action: #selector(openApp), keyEquivalent: "o").target = self
+        menu.addItem(withTitle: Localization.string("Settings..."), action: #selector(openSettings), keyEquivalent: ",").target = self
         menu.addItem(NSMenuItem.separator())
-        menu.addItem(withTitle: "Quit", action: #selector(quitApp), keyEquivalent: "q").target = self
+        menu.addItem(withTitle: Localization.string("Quit"), action: #selector(quitApp), keyEquivalent: "q").target = self
         
         statusItem.menu = menu
         statusItem.button?.performClick(nil)

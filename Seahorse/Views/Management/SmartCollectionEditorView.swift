@@ -17,7 +17,7 @@ struct SmartCollectionEditorView: View {
     @State private var customStartDate: Date
     @State private var customEndDate: Date
     @State private var sortOption: SortOption
-    @State private var errorMessage: String?
+    @State private var errorMessage: LocalizedMessage?
 
     init(smartCollection: SmartCollection?) {
         original = smartCollection
@@ -47,14 +47,14 @@ struct SmartCollectionEditorView: View {
                     Picker("Content Type", selection: $itemType) {
                         Text("All").tag(nil as CollectionItemType?)
                         ForEach(CollectionItemType.allCases) { type in
-                            Text(label(for: type)).tag(Optional(type))
+                            Text(LocalizedStringKey(label(for: type))).tag(Optional(type))
                         }
                     }
 
                     Picker("Category", selection: $categoryId) {
                         Text("Any Category").tag(nil as UUID?)
                         ForEach(filterableCategories) { category in
-                            Text(category.name).tag(Optional(category.id))
+                            category.displayTitle.tag(Optional(category.id))
                         }
                     }
 
@@ -62,7 +62,7 @@ struct SmartCollectionEditorView: View {
 
                     Picker("Added", selection: $dateFilter) {
                         ForEach(SmartCollectionDateFilter.allCases) { filter in
-                            Text(label(for: filter)).tag(filter)
+                            Text(LocalizedStringKey(label(for: filter))).tag(filter)
                         }
                     }
 
@@ -106,18 +106,18 @@ struct SmartCollectionEditorView: View {
                 Section("Sort") {
                     Picker("Order", selection: $sortOption) {
                         ForEach(SortOption.allCases) { option in
-                            Text(option.displayName).tag(option)
+                            Text(LocalizedStringKey(option.displayName)).tag(option)
                         }
                     }
                 }
 
                 if let errorMessage {
-                    Text(errorMessage)
+                    LocalizedMessageText(errorMessage)
                         .foregroundStyle(.red)
                 }
             }
             .formStyle(.grouped)
-            .navigationTitle(original == nil ? "New Smart Collection" : "Edit Smart Collection")
+            .navigationTitle(LocalizedStringKey(original == nil ? "New Smart Collection" : "Edit Smart Collection"))
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") { dismiss() }
@@ -174,7 +174,7 @@ struct SmartCollectionEditorView: View {
             }
             dismiss()
         } catch {
-            errorMessage = error.localizedDescription
+            errorMessage = LocalizedMessage(error)
         }
     }
 

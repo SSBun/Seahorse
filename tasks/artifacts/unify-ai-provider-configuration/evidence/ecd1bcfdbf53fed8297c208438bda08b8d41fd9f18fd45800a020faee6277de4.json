@@ -1,0 +1,393 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "unify-ai-provider-configuration",
+  "files": [
+    {
+      "path": "Seahorse/Models/AISettings.swift",
+      "sha256": "87f007d3fdbc7a190b5a58303b2be641e957f264b2a76c9bbc2282380cb9bec4",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "7b9b7801f39cb471bd3e83e46b4965028b9bba92"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "7b9b7801f39cb471bd3e83e46b4965028b9bba92",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Models/AgentProviderKind.swift",
+      "sha256": "77716ad5baa645adf37372004642a9d792b390b7e7aba65958be5cc6abb65bae",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "97fa882db5d607f38b0b51103f052870afff6fa3"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "97fa882db5d607f38b0b51103f052870afff6fa3",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Models/AgentProviderProfile.swift",
+      "sha256": "0e7f746d99592149f4adbf1206268144c44158ef26689628747ea0042a6ab0e9",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "c6825ff694b86ea5949de9269005884f61491620"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "c6825ff694b86ea5949de9269005884f61491620",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Models/AgentProviderPurpose.swift",
+      "sha256": "4a4fcdbfeed9683c4972add4f5c322448441b03412c12afb529fe6cd2e64b437",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "Seahorse/SeahorseApp.swift",
+      "sha256": "b2da2da82b273237fd807db9b3f3d10e9df2c5acdde4d913fd7aa72a5acd0126",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "e749d9870afe1c8eab3b9689337eddda05159d94"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "e749d9870afe1c8eab3b9689337eddda05159d94",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Services/AIManager.swift",
+      "sha256": "2e04087bb59b7b2d8995cb60dcb7f1dc04d4b0f7ab2634274e68355bcb4f8e1b",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "74c2bdce166d27e0b6c74bc9132f56ac5a9fc596"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "74c2bdce166d27e0b6c74bc9132f56ac5a9fc596",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Services/AgentProviderCredentialStore.swift",
+      "sha256": "9461e6d3986a5da2e6e3d9a6eb8959dd2e7566327266e8bcdfca717ac235922c",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "a1b0cdaf9f66cc4904b4cd6ae1919b1246c73f63"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "a1b0cdaf9f66cc4904b4cd6ae1919b1246c73f63",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Services/AgentService.swift",
+      "sha256": "dd7eedeac7ed244625de18a0fae9a5576fc545798b866cd692b0b438c49f036d",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "f2c9e251e6b9c123a635de37f730bdddadd37901"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "f2c9e251e6b9c123a635de37f730bdddadd37901",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Settings/AISettingsView.swift",
+      "sha256": "c249075c6177429d0c4ff42ba3acc74a08175bf34404c24d633541cebeb77d07",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "3a3bcf981f8b62908e7f255bc1f8649748a9b43b"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "3a3bcf981f8b62908e7f255bc1f8649748a9b43b",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Settings/AgentProviderEditorView.swift",
+      "sha256": "030650542e72efd05fae00ae18c9d7ebb8eb015659e0a8c65a53bb174680e52f",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "b24cab8e1ae064bf4e4ac088ff894d5ccc90e6fe"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "b24cab8e1ae064bf4e4ac088ff894d5ccc90e6fe",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Settings/AgentProvidersSettingsView.swift",
+      "sha256": "ce79506e9058fedd1fa50c63addb118040ea7c99d4203a96e81943ca51e23d3f",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "1a142164e63f0709c4687c2a5c77a120e6e1da18"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "1a142164e63f0709c4687c2a5c77a120e6e1da18",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Settings/CodexModelPickerView.swift",
+      "sha256": "2c35b4a6b5db9f17e26a2d3e89c1155bbc043f53b34c5b18e47dc928065c39b4",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "Seahorse/Views/Settings/SettingsSection.swift",
+      "sha256": "002645962cff097692a570be3bd3f4d5c38b2c04e9db585e302f3e6f03eab1bf",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "Seahorse/Views/Settings/SettingsView.swift",
+      "sha256": "c1ed81687b9c74de46643eecb7ecdd6cbd2ddce718f8170d042f60eab145cb3b",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "a05353631496c948700ecdd6ee204ae4f31ee434"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "a05353631496c948700ecdd6ee204ae4f31ee434",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Settings/SettingsWindowSizing.swift",
+      "sha256": "b2fef60c0347259590c12b8a8c17afb86f19a75342025c24552f5aeda557a123",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/unify-ai-provider-configuration/evidence/added-agent-and-models.json",
+      "sha256": "27b433d2bd5aa34f73a566cb98aded4abca09c46b7165ff39093b13085b1e808",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/unify-ai-provider-configuration/evidence/added-image-provider.json",
+      "sha256": "040098f02d6cac15411c01a6c144d9493428b9fca193fcd9682dbb6aa370ee38",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/unify-ai-provider-configuration/evidence/api-panel-validation.json",
+      "sha256": "4b1e73a5ccc08d727c860fc1b2c9db33534ab72df7d8863003aec554ec67951f",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/unify-ai-provider-configuration/evidence/build-summary.txt",
+      "sha256": "5750b7eb7ce1f80d2363e98fd2bf15879e153b34ee7140d446689a5b293f4ce8",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/unify-ai-provider-configuration/evidence/codex-panel.json",
+      "sha256": "67ca92138a2e12c27a609bc185e8936c020b065641b931d3ac8e0cd3c05a9340",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/unify-ai-provider-configuration/evidence/codex-panel.png",
+      "sha256": "3ebe2a800f0648e0e820e22e601f124cf569fb12eac6a95ea04e821fb3fd6620",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/unify-ai-provider-configuration/evidence/empty-after-relaunch.json",
+      "sha256": "3fb3a3d0bd38d6a8f86e80a7ae7abc40b8f0a342089721f5d1eebb85843380c3",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/unify-ai-provider-configuration/evidence/empty-after-relaunch.png",
+      "sha256": "3166af47a188079ab5d7cbe4640b71e56ac93e850d8f6424e7115effee426999",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/unify-ai-provider-configuration/evidence/final-add-flow.json",
+      "sha256": "ffe11f768c9647bc7c64a894fb696c6b0a68f2068b94ffba7ef4a5b9e6fccfd6",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/unify-ai-provider-configuration/evidence/fixture-cleanup.json",
+      "sha256": "b243204ae96c2a9ad345d72805b259363ebc260530b94991a017cae99317f23a",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/unify-ai-provider-configuration/evidence/gui-build-summary.txt",
+      "sha256": "39b0eac9cd834331f4c039e0e28e7cc6d1c1bce641ad36e289ab50c5d5440ac2",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/unify-ai-provider-configuration/evidence/image-api-panel.png",
+      "sha256": "ae1d8a5156d715435aaa80cdd4c2fa8a5f82e523ff1918db068d9039dbce08ab",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/unify-ai-provider-configuration/evidence/image-provider-menu.json",
+      "sha256": "82bb3e1d35afa54e0c2e5a3be401352869966a2e995c7a6f6ed2baa3ee3b526b",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/unify-ai-provider-configuration/evidence/independent-selection.json",
+      "sha256": "fe12fd59f989e7426e3662d7b16dd4a04ecb48ffa1eee8bca67dc20a7a0c3e23",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/unify-ai-provider-configuration/evidence/providers-dark.png",
+      "sha256": "58b6604c9c6eff322030518b153b0df9aae7aba8d11e6f503d895a8db3ba7e71",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/unify-ai-provider-configuration/evidence/providers-empty.png",
+      "sha256": "272c33e438e5c2dfac8c20f7a66da6a806b8a1104d5502a8664d2a737bceb1ad",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/unify-ai-provider-configuration/evidence/providers-light.png",
+      "sha256": "d5b016463cd11ee6a0d19daa71b5eb346d52898b8d9fbda944ff492d9a05de4a",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/unify-ai-provider-configuration/evidence/providers-restored.png",
+      "sha256": "341876b9dc6690eb2516a8a93258fb5d5e4a4a1974d3a465878664114e8601d1",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/unify-ai-provider-configuration/evidence/remove-all-providers.json",
+      "sha256": "168e5175452e863f9e18633f79fe9ab2229ed935249f21c778d839e1b7d47de5",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/unify-ai-provider-configuration/evidence/remove-one-purpose.json",
+      "sha256": "7b994052e8e9862a2e612841f288014021c44dc9ff6485cdd3e121ecca677bc3",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/unify-ai-provider-configuration/evidence/verification-notes.md",
+      "sha256": "625ddecc2778c1adfe3501bcacbfa5c4bc5b16f04e1ad7e540628bef51ebff93",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

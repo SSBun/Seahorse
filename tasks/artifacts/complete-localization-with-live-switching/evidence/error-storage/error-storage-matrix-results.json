@@ -1,0 +1,787 @@
+{
+  "calls": [
+    {
+      "call": 1,
+      "detail": "window 61422 of pid 40209",
+      "line": 1,
+      "ms": 20,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 2,
+      "detail": "window 61390 of pid 40209",
+      "line": 2,
+      "ms": 15,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 3,
+      "detail": "window 61413 of pid 40209",
+      "line": 3,
+      "ms": 16,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 4,
+      "detail": "window 61418 of pid 40209",
+      "line": 4,
+      "ms": 32,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 5,
+      "detail": "window 61420 of pid 40209",
+      "line": 5,
+      "ms": 25,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 6,
+      "detail": "window 61422 of pid 40209",
+      "line": 8,
+      "ms": 25,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 7,
+      "detail": "window_id=61422 pid=40209 elements=38 snapshot_id=s0000033e ui_tree_revision=1796291120669540",
+      "line": null,
+      "ms": 85,
+      "ok": true,
+      "op": "get_window_state"
+    },
+    {
+      "call": 8,
+      "detail": "✅ Performed AXPress on [1] AXPopUpButton \"\". Its menu is open in the accessibility tree.",
+      "line": 11,
+      "ms": 442,
+      "ok": true,
+      "op": "click"
+    },
+    {
+      "call": 9,
+      "detail": "window 61422 of pid 40209",
+      "line": 12,
+      "ms": 12,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 10,
+      "detail": "window_id=61422 pid=40209 elements=44 snapshot_id=s0000033f ui_tree_revision=1796291198523187",
+      "line": null,
+      "ms": 68,
+      "ok": true,
+      "op": "get_window_state"
+    },
+    {
+      "call": 11,
+      "detail": "Sent, effect not verified: Performed AXPress on [3] AXMenuItem \"English\".",
+      "line": 16,
+      "ms": 399,
+      "ok": true,
+      "op": "click"
+    },
+    {
+      "call": 12,
+      "detail": "window 61422 of pid 40209",
+      "line": 18,
+      "ms": 12,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 13,
+      "detail": "window_id=61422 pid=40209 size=1025x1366 elements=38 snapshot_id=s00000340 ui_tree_revision=1796291199663050",
+      "line": null,
+      "ms": 274,
+      "ok": true,
+      "op": "get_window_state"
+    },
+    {
+      "call": 14,
+      "detail": "window 61390 of pid 40209",
+      "line": 19,
+      "ms": 17,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 15,
+      "detail": "window_id=61390 pid=40209 size=1366x911 elements=82 snapshot_id=s00000341 ui_tree_revision=1796291199976025",
+      "line": null,
+      "ms": 295,
+      "ok": true,
+      "op": "get_window_state"
+    },
+    {
+      "call": 16,
+      "detail": "window 61413 of pid 40209",
+      "line": 20,
+      "ms": 20,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 17,
+      "detail": "window_id=61413 pid=40209 size=987x1366 elements=20 snapshot_id=s00000342 ui_tree_revision=1796291200267023",
+      "line": null,
+      "ms": 269,
+      "ok": true,
+      "op": "get_window_state"
+    },
+    {
+      "call": 18,
+      "detail": "window 61418 of pid 40209",
+      "line": 21,
+      "ms": 13,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 19,
+      "detail": "window_id=61418 pid=40209 size=1366x1222 elements=48 snapshot_id=s00000343 ui_tree_revision=1796291200583814",
+      "line": null,
+      "ms": 303,
+      "ok": true,
+      "op": "get_window_state"
+    },
+    {
+      "call": 20,
+      "detail": "window 61420 of pid 40209",
+      "line": 22,
+      "ms": 21,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 21,
+      "detail": "window_id=61420 pid=40209 elements=40 snapshot_id=s00000344 ui_tree_revision=1796291200681378",
+      "line": null,
+      "ms": 75,
+      "ok": true,
+      "op": "get_window_state"
+    },
+    {
+      "call": 22,
+      "detail": "window 61422 of pid 40209",
+      "line": 8,
+      "ms": 10,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 23,
+      "detail": "window_id=61422 pid=40209 elements=38 snapshot_id=s00000345 ui_tree_revision=1796291199663050",
+      "line": null,
+      "ms": 65,
+      "ok": true,
+      "op": "get_window_state"
+    },
+    {
+      "call": 24,
+      "detail": "✅ Performed AXPress on [1] AXPopUpButton \"\". Its menu is open in the accessibility tree.",
+      "line": 11,
+      "ms": 430,
+      "ok": true,
+      "op": "click"
+    },
+    {
+      "call": 25,
+      "detail": "window 61422 of pid 40209",
+      "line": 12,
+      "ms": 12,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 26,
+      "detail": "window_id=61422 pid=40209 elements=44 snapshot_id=s00000346 ui_tree_revision=1796291201264992",
+      "line": null,
+      "ms": 64,
+      "ok": true,
+      "op": "get_window_state"
+    },
+    {
+      "call": 27,
+      "detail": "Sent, effect not verified: Performed AXPress on [4] AXMenuItem \"简体中文\".",
+      "line": 16,
+      "ms": 402,
+      "ok": true,
+      "op": "click"
+    },
+    {
+      "call": 28,
+      "detail": "window 61422 of pid 40209",
+      "line": 18,
+      "ms": 15,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 29,
+      "detail": "window_id=61422 pid=40209 size=1025x1366 elements=38 snapshot_id=s00000347 ui_tree_revision=1796291202376681",
+      "line": null,
+      "ms": 241,
+      "ok": true,
+      "op": "get_window_state"
+    },
+    {
+      "call": 30,
+      "detail": "window 61390 of pid 40209",
+      "line": 19,
+      "ms": 8,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 31,
+      "detail": "window_id=61390 pid=40209 size=1366x911 elements=82 snapshot_id=s00000348 ui_tree_revision=1796291202608278",
+      "line": null,
+      "ms": 222,
+      "ok": true,
+      "op": "get_window_state"
+    },
+    {
+      "call": 32,
+      "detail": "window 61413 of pid 40209",
+      "line": 20,
+      "ms": 9,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 33,
+      "detail": "window_id=61413 pid=40209 size=987x1366 elements=20 snapshot_id=s00000349 ui_tree_revision=1796291202772659",
+      "line": null,
+      "ms": 154,
+      "ok": true,
+      "op": "get_window_state"
+    },
+    {
+      "call": 34,
+      "detail": "window 61418 of pid 40209",
+      "line": 21,
+      "ms": 7,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 35,
+      "detail": "window_id=61418 pid=40209 size=1366x1222 elements=48 snapshot_id=s0000034a ui_tree_revision=1796291202938106",
+      "line": null,
+      "ms": 157,
+      "ok": true,
+      "op": "get_window_state"
+    },
+    {
+      "call": 36,
+      "detail": "window 61420 of pid 40209",
+      "line": 22,
+      "ms": 7,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 37,
+      "detail": "window_id=61420 pid=40209 elements=40 snapshot_id=s0000034b ui_tree_revision=1796291203008171",
+      "line": null,
+      "ms": 62,
+      "ok": true,
+      "op": "get_window_state"
+    },
+    {
+      "call": 38,
+      "detail": "window 61422 of pid 40209",
+      "line": 8,
+      "ms": 7,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 39,
+      "detail": "window_id=61422 pid=40209 elements=38 snapshot_id=s0000034c ui_tree_revision=1796291202376681",
+      "line": null,
+      "ms": 48,
+      "ok": true,
+      "op": "get_window_state"
+    },
+    {
+      "call": 40,
+      "detail": "✅ Performed AXPress on [1] AXPopUpButton \"\". Its menu is open in the accessibility tree.",
+      "line": 11,
+      "ms": 380,
+      "ok": true,
+      "op": "click"
+    },
+    {
+      "call": 41,
+      "detail": "window 61422 of pid 40209",
+      "line": 12,
+      "ms": 15,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 42,
+      "detail": "window_id=61422 pid=40209 elements=44 snapshot_id=s0000034d ui_tree_revision=1796291203538088",
+      "line": null,
+      "ms": 77,
+      "ok": true,
+      "op": "get_window_state"
+    },
+    {
+      "call": 43,
+      "detail": "Sent, effect not verified: Performed AXPress on [5] AXMenuItem \"繁體中文\".",
+      "line": 16,
+      "ms": 401,
+      "ok": true,
+      "op": "click"
+    },
+    {
+      "call": 44,
+      "detail": "window 61422 of pid 40209",
+      "line": 18,
+      "ms": 18,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 45,
+      "detail": "window_id=61422 pid=40209 size=1025x1366 elements=38 snapshot_id=s0000034e ui_tree_revision=1796291204678075",
+      "line": null,
+      "ms": 267,
+      "ok": true,
+      "op": "get_window_state"
+    },
+    {
+      "call": 46,
+      "detail": "window 61390 of pid 40209",
+      "line": 19,
+      "ms": 13,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 47,
+      "detail": "window_id=61390 pid=40209 size=1366x911 elements=82 snapshot_id=s0000034f ui_tree_revision=1796291204895971",
+      "line": null,
+      "ms": 204,
+      "ok": true,
+      "op": "get_window_state"
+    },
+    {
+      "call": 48,
+      "detail": "window 61413 of pid 40209",
+      "line": 20,
+      "ms": 11,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 49,
+      "detail": "window_id=61413 pid=40209 size=987x1366 elements=20 snapshot_id=s00000350 ui_tree_revision=1796291205058321",
+      "line": null,
+      "ms": 150,
+      "ok": true,
+      "op": "get_window_state"
+    },
+    {
+      "call": 50,
+      "detail": "window 61418 of pid 40209",
+      "line": 21,
+      "ms": 10,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 51,
+      "detail": "window_id=61418 pid=40209 size=1366x1222 elements=48 snapshot_id=s00000351 ui_tree_revision=1796291205339863",
+      "line": null,
+      "ms": 271,
+      "ok": true,
+      "op": "get_window_state"
+    },
+    {
+      "call": 52,
+      "detail": "window 61420 of pid 40209",
+      "line": 22,
+      "ms": 10,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 53,
+      "detail": "window_id=61420 pid=40209 elements=40 snapshot_id=s00000352 ui_tree_revision=1796291205414328",
+      "line": null,
+      "ms": 63,
+      "ok": true,
+      "op": "get_window_state"
+    },
+    {
+      "call": 54,
+      "detail": "window 61422 of pid 40209",
+      "line": 8,
+      "ms": 11,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 55,
+      "detail": "window_id=61422 pid=40209 elements=38 snapshot_id=s00000353 ui_tree_revision=1796291204678075",
+      "line": null,
+      "ms": 52,
+      "ok": true,
+      "op": "get_window_state"
+    },
+    {
+      "call": 56,
+      "detail": "✅ Performed AXPress on [1] AXPopUpButton \"\". Its menu is open in the accessibility tree.",
+      "line": 11,
+      "ms": 417,
+      "ok": true,
+      "op": "click"
+    },
+    {
+      "call": 57,
+      "detail": "window 61422 of pid 40209",
+      "line": 12,
+      "ms": 18,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 58,
+      "detail": "window_id=61422 pid=40209 elements=44 snapshot_id=s00000354 ui_tree_revision=1796291205981019",
+      "line": null,
+      "ms": 66,
+      "ok": true,
+      "op": "get_window_state"
+    },
+    {
+      "call": 59,
+      "detail": "Sent, effect not verified: Performed AXPress on [6] AXMenuItem \"日本語\".",
+      "line": 16,
+      "ms": 408,
+      "ok": true,
+      "op": "click"
+    },
+    {
+      "call": 60,
+      "detail": "window 61422 of pid 40209",
+      "line": 18,
+      "ms": 13,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 61,
+      "detail": "window_id=61422 pid=40209 size=1025x1366 elements=38 snapshot_id=s00000355 ui_tree_revision=1796291207056607",
+      "line": null,
+      "ms": 201,
+      "ok": true,
+      "op": "get_window_state"
+    },
+    {
+      "call": 62,
+      "detail": "window 61390 of pid 40209",
+      "line": 19,
+      "ms": 9,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 63,
+      "detail": "window_id=61390 pid=40209 size=1366x911 elements=82 snapshot_id=s00000356 ui_tree_revision=1796291207280474",
+      "line": null,
+      "ms": 213,
+      "ok": true,
+      "op": "get_window_state"
+    },
+    {
+      "call": 64,
+      "detail": "window 61413 of pid 40209",
+      "line": 20,
+      "ms": 14,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 65,
+      "detail": "window_id=61413 pid=40209 size=987x1366 elements=20 snapshot_id=s00000357 ui_tree_revision=1796291207484726",
+      "line": null,
+      "ms": 189,
+      "ok": true,
+      "op": "get_window_state"
+    },
+    {
+      "call": 66,
+      "detail": "window 61418 of pid 40209",
+      "line": 21,
+      "ms": 14,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 67,
+      "detail": "window_id=61418 pid=40209 size=1366x1222 elements=48 snapshot_id=s00000358 ui_tree_revision=1796291207726852",
+      "line": null,
+      "ms": 226,
+      "ok": true,
+      "op": "get_window_state"
+    },
+    {
+      "call": 68,
+      "detail": "window 61420 of pid 40209",
+      "line": 22,
+      "ms": 15,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 69,
+      "detail": "window_id=61420 pid=40209 elements=40 snapshot_id=s00000359 ui_tree_revision=1796291207811528",
+      "line": null,
+      "ms": 69,
+      "ok": true,
+      "op": "get_window_state"
+    },
+    {
+      "call": 70,
+      "detail": "window 61422 of pid 40209",
+      "line": 8,
+      "ms": 14,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 71,
+      "detail": "window_id=61422 pid=40209 elements=38 snapshot_id=s0000035a ui_tree_revision=1796291207056607",
+      "line": null,
+      "ms": 51,
+      "ok": true,
+      "op": "get_window_state"
+    },
+    {
+      "call": 72,
+      "detail": "✅ Performed AXPress on [1] AXPopUpButton \"\". Its menu is open in the accessibility tree.",
+      "line": 11,
+      "ms": 416,
+      "ok": true,
+      "op": "click"
+    },
+    {
+      "call": 73,
+      "detail": "window 61422 of pid 40209",
+      "line": 12,
+      "ms": 14,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 74,
+      "detail": "window_id=61422 pid=40209 elements=44 snapshot_id=s0000035b ui_tree_revision=1796291208372963",
+      "line": null,
+      "ms": 62,
+      "ok": true,
+      "op": "get_window_state"
+    },
+    {
+      "call": 75,
+      "detail": "Sent, effect not verified: Performed AXPress on [7] AXMenuItem \"한국어\".",
+      "line": 16,
+      "ms": 399,
+      "ok": true,
+      "op": "click"
+    },
+    {
+      "call": 76,
+      "detail": "window 61422 of pid 40209",
+      "line": 18,
+      "ms": 13,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 77,
+      "detail": "window_id=61422 pid=40209 size=1025x1366 elements=38 snapshot_id=s0000035c ui_tree_revision=1796291209510184",
+      "line": null,
+      "ms": 271,
+      "ok": true,
+      "op": "get_window_state"
+    },
+    {
+      "call": 78,
+      "detail": "window 61390 of pid 40209",
+      "line": 19,
+      "ms": 15,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 79,
+      "detail": "window_id=61390 pid=40209 size=1366x911 elements=82 snapshot_id=s0000035d ui_tree_revision=1796291209867066",
+      "line": null,
+      "ms": 341,
+      "ok": true,
+      "op": "get_window_state"
+    },
+    {
+      "call": 80,
+      "detail": "window 61413 of pid 40209",
+      "line": 20,
+      "ms": 61,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 81,
+      "detail": "window_id=61413 pid=40209 size=987x1366 elements=20 snapshot_id=s0000035e ui_tree_revision=1796291210194785",
+      "line": null,
+      "ms": 264,
+      "ok": true,
+      "op": "get_window_state"
+    },
+    {
+      "call": 82,
+      "detail": "window 61418 of pid 40209",
+      "line": 21,
+      "ms": 16,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 83,
+      "detail": "window_id=61418 pid=40209 size=1366x1222 elements=48 snapshot_id=s0000035f ui_tree_revision=1796291210432710",
+      "line": null,
+      "ms": 221,
+      "ok": true,
+      "op": "get_window_state"
+    },
+    {
+      "call": 84,
+      "detail": "window 61420 of pid 40209",
+      "line": 22,
+      "ms": 11,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 85,
+      "detail": "window_id=61420 pid=40209 elements=40 snapshot_id=s00000360 ui_tree_revision=1796291210510243",
+      "line": null,
+      "ms": 65,
+      "ok": true,
+      "op": "get_window_state"
+    }
+  ],
+  "console": [],
+  "console_truncated": false,
+  "driver_calls": 85,
+  "elapsed_ms": 12737,
+  "max_calls": 150,
+  "ok": true,
+  "value": [
+    {
+      "basic": "- [0] AXWindow \"Basic\" [id=com_apple_SwiftUI_Settings_window actions=[raise]]\n  - AXStaticText = \"General\"\n  - AXStaticText = \"App Language\"\n  - [1] AXPopUpButton = \"English\" (App Language) [help=\"Language changes apply immediately to all windows.\" actions=[press]]\n  - AXStaticText = \"Language changes apply immediately to all windows.\"\n  - AXStaticText = \"Launch at Login\"\n  - AXStaticText = \"Automatically start Seahorse when you log in to macOS\"\n  - [2] AXCheckBox (Launch at Login) [help=\"Automatically start Seahorse when you log in to macOS\" actions=[press]]\n  - AXStaticText = \"Appearance\"\n  - AXRadioGroup (Appearance)\n    - [3] AXRadioButton (Light) [actions=[press]]\n    - [4] AXRadioButton (Dark) [actions=[press]]\n    - [5] AXRadioButton (System) [actions=[press]]\n  - AXStaticText = \"Card Style\"\n  - AXStaticText = \"Grid Column Count\"\n  - [6] AXCheckBox (Auto) [actions=[press]]\n  - AXStaticText = \"Min Card Width\"\n  - [7] AXTextField = \"280\" [actions=[confirm]]\n  - AXStaticText = \"pt\"\n  - AXStaticText = \"Card Spacing\"\n  - [8] AXTextField = \"20\" [actions=[confirm]]\n  - AXStaticText = \"pt\"\n  - AXStaticText = \"Card Aspect Ratio\"\n    - [9] AXRadioButton (1:1) [actions=[press]]\n    - [10] AXRadioButton (4:3) [actions=[press]]\n    - [11] AXRadioButton (16:9) [actions=[press]]\n    - [12] AXRadioButton (3:2) [actions=[press]]\n  - AXStaticText = \"Data\"\n  - AXStaticText = \"Data Folder\"\n  - AXStaticText = \"~/Library/Application Support/Seahorse\"\n  - [13] AXButton (Change...) [actions=[press]]\n  - [14] AXButton (Backup) [help=\"Create backup in data folder\" actions=[press]]\n  - AXStaticText = \"Store all data (bookmarks, images, settings) in this location\"\n  - AXStaticText = \"Data Management\"\n  - [15] AXButton (Export) [actions=[press]]\n  - [16] AXButton (Import) [actions=[press]]\n  - AXStaticText = \"Export creates a folder with the same structure as Preference Folder. You can use this for migration or backup.\"\n  - AXStaticText = \"Firebase Bookmark Sync\"\n  - AXStaticText = \"Firebase is unavailable in this build.\"\n    - [17] AXButton [actions=[press]]\n    - [18] AXButton [actions=[press]]\n    - [19] AXButton [actions=[press]]\n    - [20] AXButton [actions=[press]]\n  - [21] AXToolbar\n    - [22] AXButton \"Basic\" [actions=[press] custom_actions=[\"다음으로 이동\",\"도구 막대에서 제거\"]]\n    - [23] AXButton \"Organization\" [actions=[press] custom_actions=[\"이전으로 이동\",\"다음으로 이동\",\"도구 막대에서 제거\"]]\n    - [24] AXButton \"AI\" [actions=[press] custom_actions=[\"이전으로 이동\",\"다음으로 이동\",\"도구 막대에서 제거\"]]\n    - [25] AXButton \"Advanced\" [actions=[press] custom_actions=[\"이전으로 이동\",\"다음으로 이동\",\"도구 막대에서 제거\"]]\n    - [26] AXButton \"About\" [actions=[press] custom_actions=[\"이전으로 이동\",\"도구 막대에서 제거\"]]\n  - [27] AXButton [actions=[press]]\n  - [28] AXButton [enabled=false actions=[press]]\n  - [29] AXButton [enabled=false actions=[press]]\n- [30] AXMenuBar [actions=[cancel]] (menus collapsed: run an item with invoke_menu path, or pass query to search menu items)\n  - [31] AXMenuBarItem \"Apple\" [actions=[cancel,press,pick]]\n  - [32] AXMenuBarItem \"Seahorse\" [actions=[cancel,press,pick]]\n  - [33] AXMenuBarItem \"Edit\" [actions=[cancel,press,pick]]\n  - [34] AXMenuBarItem \"View\" [actions=[cancel,press,pick]]\n  - [35] AXMenuBarItem \"Window\" [actions=[cancel,press,pick]]\n  - [36] AXMenuBarItem \"Help\" [actions=[cancel,press,pick]]\n  - [37] AXMenuBarItem [actions=[press]]\n",
+      "chatTitle": "Agent",
+      "chatWindow": 61413,
+      "code": "en",
+      "conversation": "- [0] AXWindow \"Agent\" [id=agent-chat actions=[raise]]\n  - [1] AXStaticText = \"Keep this session\"\n  - AXImage (Error)\n  - AXStaticText = \"Couldn’t complete the request\"\n  - [2] AXButton (Copy response) [help=\"Copy response\" actions=[press]]\n  - [3] AXStaticText = \"Add or select a provider in Settings > AI.\"\n  - AXScrollArea (Message)\n    - [4] AXTextArea = \"Draft stays 中文 한글\" (Message)\n  - AXStaticText = \"Select a provider in Settings\" [help=\"Select a provider in Settings\"]\n  - [5] AXButton (Send message) [id=arrow.up help=\"Send message (⌘Return)\" actions=[press]]\n  - AXStaticText = \"Search your collection · ⌘Return to send\"\n  - [6] AXToolbar\n    - [7] AXButton (New Conversation) [actions=[increment,decrement,delete,cancel,press] custom_actions=[\"도구 막대에서 제거\"]]\n  - [8] AXButton [actions=[press]]\n  - [9] AXButton [actions=[press]]\n  - [10] AXButton [actions=[press]]\n  - [11] AXStaticText = \"Agent\" [actions=[press]]\n- [12] AXMenuBar [actions=[cancel]] (menus collapsed: run an item with invoke_menu path, or pass query to search menu items)\n  - [13] AXMenuBarItem \"Apple\" [actions=[cancel,press,pick]]\n  - [14] AXMenuBarItem \"Seahorse\" [actions=[cancel,press,pick]]\n  - [15] AXMenuBarItem \"Edit\" [actions=[cancel,press,pick]]\n  - [16] AXMenuBarItem \"View\" [actions=[cancel,press,pick]]\n  - [17] AXMenuBarItem \"Window\" [actions=[cancel,press,pick]]\n  - [18] AXMenuBarItem \"Help\" [actions=[cancel,press,pick]]\n  - [19] AXMenuBarItem [actions=[press]]\n",
+      "detail": "- [0] AXWindow \"Item Detail\" [id=item-detail actions=[raise]]\n    - [1] AXButton (Back) [id=chevron.left enabled=false actions=[press]]\n    - [2] AXButton (Forward) [id=chevron.right enabled=false actions=[press]]\n    - [3] AXButton (Safari) [id=safari help=\"Open in Browser\" actions=[press]]\n    - [4] AXButton (Refresh) [id=arrow.clockwise help=\"Refresh\" actions=[press]]\n    - [5] AXButton (Screenshot) [id=camera.viewfinder help=\"Capture snapshot for preview\" actions=[press]]\n    - [6] AXButton (Link) [id=link help=\"Copy Link\" actions=[press]]\n    - [7] AXWebArea (Example Domain)\n      - [8] AXStaticText = \"该域名仅用于文档示例，无需获得许可。这并非一项服务，请勿将其用于测试和监控目的。\"\n      - [9] AXStaticText = \"This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes.\"\n      - [10] AXStaticText = \"هذا النطاق مُخصص للاستخدام في أمثلة التوثيق دون الحاجة إلى إذن. هذه ليست خدمة، يُرجى تجنب الاعتماد عليها لأغراض الاختبار والمراقبة.\"\n      - [11] AXStaticText = \"L’usage de ce domaine est réservé à des exemples de documentation, sans autorisation préalable. Il ne s’agit pas d’un service ; son utilisation à des fins de test ou de surveillance est à éviter.\"\n      - [12] AXStaticText = \"Данный домен предназначен для использования в примерах документации без необходимости получения предварительного разрешения. Это не сервис; не рекомендуется его использование для тестирования и мониторинга.\"\n      - [13] AXStaticText = \"Este dominio está destinado al uso en ejemplos de documentación sin necesidad de permiso. Esto no es un servicio; evitar utilizarlo para realizar pruebas o monitoreos.\"\n      - [14] AXLink \"Learn more\" [actions=[press]]\n    - AXStaticText = \"Details\"\n    - AXStaticText = \"URL & AI Parsing\"\n    - [16] AXTextField = \"https://example.com/localization-0\" [actions=[confirm]]\n    - [17] AXButton (AI Parse) [actions=[press]]\n    - AXStaticText = \"Title\"\n    - [18] AXTextField = \"Save\" [actions=[confirm]]\n    - AXStaticText = \"Favorite\"\n    - [19] AXCheckBox \"Favorite\" [actions=[press,press]]\n    - AXStaticText = \"Category\"\n    - AXStaticText = \"Category\"\n    - [20] AXPopUpButton \"Category\" = \"Help\" [actions=[press]]\n    - AXStaticText = \"Tags\"\n    - AXStaticText = \"#Save\"\n    - [21] AXButton (Close) [id=xmark.circle.fill actions=[press]]\n    - [22] AXTextField = \"Type to add tag...\" [actions=[confirm]]\n    - AXStaticText = \"No tags available\"\n    - AXStaticText = \"Notes\"\n    - [23] AXTextArea = \"User content stays as written.\"\n    - AXStaticText = \"Metadata\"\n    - AXStaticText = \"Type\"\n    - AXStaticText = \"Link\"\n    - AXStaticText = \"Added\"\n    - AXStaticText = \"Dec 3, 2026 at 2:08 PM\"\n    - AXStaticText = \"Modified\"\n    - AXStaticText = \"Dec 3, 2026 at 5:42 PM\"\n    - AXStaticText = \"Domain\"\n    - AXStaticText = \"example.com\"\n    - AXStaticText = \"Preview Image\"\n    - [24] AXMenuButton \"Generate Cover\" [id=sparkles actions=[press]]\n    - AXImage (photo.on.rectangle)\n    - AXStaticText = \"No preview image\"\n    - AXStaticText = \"Drop an image or capture a snapshot to fill this area.\"\n    - AXImage (Next Page)\n    - AXStaticText = \"Drop an image here or capture a snapshot to set the preview.\"\n    - AXStaticText = \"No metadata yet. Add a snapshot or drop an image to set a preview.\"\n      - [25] AXButton [actions=[press]]\n      - [26] AXButton [actions=[press]]\n      - [27] AXButton [actions=[press]]\n      - [28] AXButton [actions=[press]]\n  - [29] AXButton [actions=[press]]\n  - [30] AXButton [actions=[press]]\n  - [31] AXButton [actions=[press]]\n- [32] AXMenuBar [actions=[cancel]] (menus collapsed: run an item with invoke_menu path, or pass query to search menu items)\n  - [33] AXMenuBarItem \"Apple\" [actions=[cancel,press,pick]]\n  - [34] AXMenuBarItem \"Seahorse\" [actions=[cancel,press,pick]]\n  - [35] AXMenuBarItem \"Edit\" [actions=[cancel,press,pick]]\n  - [36] AXMenuBarItem \"View\" [actions=[cancel,press,pick]]\n  - [37] AXMenuBarItem \"Window\" [actions=[cancel,press,pick]]\n  - [38] AXMenuBarItem \"Help\" [actions=[cancel,press,pick]]\n  - [39] AXMenuBarItem [actions=[press]]\n",
+      "detailTitle": "Item Detail",
+      "detailWindow": 61420,
+      "generation": "- [0] AXWindow \"Image Generation\" [id=image-generation actions=[raise]]\n  - AXStaticText = \"Cover Generation\"\n  - [1] AXButton (Clear Completed) [actions=[press]]\n  - AXStaticText = \"Create a cover\"\n  - AXStaticText = \"Save\"\n  - AXStaticText = \"Choose a style\"\n  - [2] AXButton (Generate Cover) [actions=[press]]\n  - AXStaticText = \"Generations\"\n  - [3] AXOpaqueProviderGroup [actions=[scrolltotop,scrolltobottom]]\n    - [4] AXButton (Fixture editorial · 用户内容, Editorial · Completed) [actions=[press]]\n    - [5] AXButton (Apply) [actions=[press]]\n    - [6] AXButton (Fixture minimal · 用户内容, Minimal · Completed) [actions=[press]]\n    - [7] AXButton (Apply) [actions=[press]]\n    - [8] AXButton (Fixture gradient · 用户内容, Gradient · Completed) [actions=[press]]\n    - [9] AXButton (Apply) [actions=[press]]\n    - [10] AXButton (Fixture illustration · 用户内容, Illustration · Completed) [actions=[press]]\n    - [11] AXButton (Apply) [actions=[press]]\n    - [12] AXButton (Fixture cinematic · 用户内容, Cinematic · Completed) [actions=[press]]\n    - [13] AXButton (Apply) [actions=[press]]\n    - [14] AXButton (Fixture surreal · 用户内容, Surreal · Completed) [actions=[press]]\n    - [15] AXButton (Apply) [actions=[press]]\n    - [16] AXButton (Fixture clay3D · 用户内容, Soft 3D · Completed) [actions=[press]]\n    - [17] AXButton (Apply) [actions=[press]]\n    - [18] AXButton (Fixture geometric · 用户内容, Geometric · Completed) [actions=[press]]\n    - [19] AXButton (Apply) [actions=[press]]\n    - [20] AXButton (Failure fixture, Editorial · Interrupted when the app closed) [enabled=false actions=[press]]\n    - [21] AXButton (Close) [actions=[press]]\n    - [22] AXButton (Failure fixture, Editorial · Backend raw message stays as written.) [enabled=false actions=[press]]\n    - [23] AXButton (Close) [actions=[press]]\n    - [24] AXButton (Legacy Chinese provider error, Editorial · Add or select a provider in Settings > AI.) [enabled=false actions=[press]]\n    - [25] AXButton (Close) [actions=[press]]\n    - [26] AXButton (Legacy Japanese API error, Editorial · API error: Backend parameter 原文) [enabled=false actions=[press]]\n    - [27] AXButton (Close) [actions=[press]]\n    - [28] AXButton (Typed API error, Editorial · API error: Backend parameter 原文) [enabled=false actions=[press]]\n    - [29] AXButton (Close) [actions=[press]]\n    - [30] AXButton (Save, Editorial · Add or select a provider in Settings > AI.) [enabled=false actions=[press]]\n    - [31] AXButton (Close) [actions=[press]]\n  - [32] AXOpaqueProviderGroup [actions=[scrolltotop,scrolltobottom]]\n    - [33] AXButton [actions=[press]]\n    - [34] AXButton [actions=[press]]\n    - [35] AXButton [actions=[press]]\n    - [36] AXButton [actions=[press]]\n  - [37] AXButton [actions=[press]]\n  - [38] AXButton [actions=[press]]\n  - [39] AXButton [actions=[press]]\n- [40] AXMenuBar [actions=[cancel]] (menus collapsed: run an item with invoke_menu path, or pass query to search menu items)\n  - [41] AXMenuBarItem \"Apple\" [actions=[cancel,press,pick]]\n  - [42] AXMenuBarItem \"Seahorse\" [actions=[cancel,press,pick]]\n  - [43] AXMenuBarItem \"Edit\" [actions=[cancel,press,pick]]\n  - [44] AXMenuBarItem \"View\" [actions=[cancel,press,pick]]\n  - [45] AXMenuBarItem \"Window\" [actions=[cancel,press,pick]]\n  - [46] AXMenuBarItem \"Help\" [actions=[cancel,press,pick]]\n  - [47] AXMenuBarItem [actions=[press]]\n",
+      "generationTitle": "Image Generation",
+      "generationWindow": 61418,
+      "library": "- [0] AXWindow \"All Bookmarks\" [id=main actions=[raise]]\n    - [1] AXOutline (Sidebar)\n      - [2] AXRow [actions=[showdefaultui,showalternateui]]\n          - [3] AXHeading (LIBRARY) [actions=[press]]\n      - [4] AXRow [actions=[showdefaultui,showalternateui]]\n          - AXStaticText = \"Recent\"\n      - [5] AXRow [actions=[showdefaultui,showalternateui]]\n          - AXStaticText = \"Unorganized\"\n      - [6] AXRow [actions=[showdefaultui,showalternateui]]\n          - AXStaticText = \"Trash\"\n      - [7] AXRow [actions=[showdefaultui,showalternateui]]\n          - [8] AXHeading (CATEGORIES) [actions=[press]]\n      - [9] AXRow [actions=[showdefaultui,showalternateui]]\n          - AXImage (Move)\n          - AXStaticText = \"All Bookmarks\"\n      - [10] AXRow [actions=[showdefaultui,showalternateui]]\n          - AXImage (Favorite)\n          - AXStaticText = \"Favorites\"\n      - [11] AXRow [actions=[showdefaultui,showalternateui]]\n          - AXImage (github.fill)\n          - AXStaticText = \"Github\"\n      - [12] AXRow [actions=[showdefaultui,showalternateui]]\n          - AXImage (Move)\n          - AXStaticText = \"Unclassified\"\n      - [13] AXRow [actions=[showdefaultui,showalternateui]]\n          - AXImage (Move)\n          - AXStaticText = \"Help\"\n      - [14] AXRow [actions=[showdefaultui,showalternateui]]\n          - [15] AXHeading (SMART COLLECTIONS) [help=\"New Smart Collection\" actions=[press] custom_actions=[\"New Smart Collection\"]]\n      - [16] AXRow [actions=[showdefaultui,showalternateui]]\n          - [17] AXHeading (TAGS) [actions=[press]]\n      - [18] AXRow [actions=[showdefaultui,showalternateui]]\n          - AXStaticText = \"Save\"\n    - [19] AXOpaqueProviderGroup [actions=[scrolltotop,scrolltobottom]]\n      - [20] AXImage (Link) [id=link.circle.fill]\n      - [21] AXStaticText = \"日本語の内容 · 한국어 내용 · 中文内容\"\n      - [22] AXButton (Favorite) [id=star actions=[press]]\n      - [23] AXStaticText = \"#help\"\n      - [24] AXStaticText = \"#save\"\n      - [25] AXImage (Link) [id=link]\n      - [26] AXStaticText = \"Link\"\n      - [27] AXImage (Link) [id=link.circle.fill]\n      - [28] AXStaticText = \"User content stays as written.\"\n      - [29] AXButton (Favorite) [id=star actions=[press]]\n      - [30] AXStaticText = \"#help\"\n      - [31] AXStaticText = \"#save\"\n      - [32] AXImage (Link) [id=link]\n      - [33] AXStaticText = \"Link\"\n      - [34] AXImage (Link) [id=link.circle.fill]\n      - [35] AXStaticText = \"Save\"\n      - [36] AXButton (Favorite) [id=star.fill actions=[press]]\n      - [37] AXStaticText = \"#help\"\n      - [38] AXStaticText = \"#save\"\n      - [39] AXImage (Link) [id=link]\n      - [40] AXStaticText = \"Link\"\n  - [41] AXToolbar\n    - [42] AXButton (Hide Sidebar) [actions=[increment,decrement,delete,cancel,press]]\n    - [43] AXMenuButton \"Grid View\" [id=square.grid.2x2 actions=[press]]\n    - [44] AXMenuButton \"Filter\" [id=line.3.horizontal.decrease.circle actions=[press]]\n    - [45] AXMenuButton \"More\" [id=ellipsis.circle help=\"Tools\" actions=[press]]\n      - [46] AXRadioButton (Grid View) [id=square.grid.2x2 actions=[press]]\n      - [47] AXRadioButton (List) [id=list.bullet actions=[press]]\n    - [48] AXMenuButton \"Add\" [id=plus help=\"Add Item\" actions=[press]]\n    - [49] AXButton (Agent) [actions=[increment,decrement,delete,cancel,press] custom_actions=[\"이전으로 이동\",\"다음으로 이동\",\"도구 막대에서 제거\"]]\n    - [50] AXTextField = \"Search\" [actions=[confirm]]\n      - [51] AXButton (검색) [actions=[press]]\n  - [52] AXButton [enabled=false actions=[press]]\n  - [53] AXButton [actions=[press]]\n  - [54] AXButton [actions=[press]]\n  - [55] AXStaticText = \"All Bookmarks\" [actions=[press]]\n  - [56] AXSheet [actions=[raise]]\n    - AXStaticText = \"Add Bookmark\"\n    - [57] AXButton (Close) [id=xmark.circle.fill actions=[press]]\n    - AXStaticText = \"URL\"\n    - [58] AXTextField = \"https://example.com/unsaved-language-check\" [actions=[confirm]]\n    - [59] AXButton (Fetch Info) [actions=[press]]\n    - [60] AXButton (AI Parse) [actions=[press]]\n    - AXStaticText = \"Enter the bookmark URL and click Parse to automatically fetch content and suggestions\"\n    - AXStaticText = \"Preview\"\n    - AXStaticText = \"Unsaved 标题 한글\"\n    - AXImage (Link)\n    - AXImage (Favorite)\n    - AXStaticText = \"#none\"\n    - AXImage (Link)\n    - AXStaticText = \"Link\"\n    - AXStaticText = \"Icon\"\n    - AXStaticText = \"Title\"\n    - [61] AXTextField = \"Unsaved 标题 한글\" [actions=[confirm]]\n    - AXImage (Link)\n    - AXStaticText = \"Summary\"\n    - [62] AXTextArea\n    - AXStaticText = \"Click Parse to generate an AI summary, or write your own...\"\n    - AXStaticText = \"Category\"\n    - [63] AXButton (Github) [actions=[press]]\n    - [64] AXButton (Unclassified) [actions=[press]]\n    - [65] AXButton (Help) [actions=[press]]\n    - AXStaticText = \"Tags\"\n    - [66] AXButton (Save) [actions=[press]]\n    - AXImage (Favorite)\n    - AXStaticText = \"Add to Favorites\"\n    - [67] AXCheckBox [actions=[press,press]]\n      - [68] AXButton [actions=[press]]\n      - [69] AXButton [actions=[press]]\n      - [70] AXButton [actions=[press]]\n      - [71] AXButton [actions=[press]]\n    - [72] AXButton (Cancel) [actions=[press]]\n    - [73] AXButton (Add Bookmark) [actions=[press]]\n- [74] AXMenuBar [actions=[cancel]] (menus collapsed: run an item with invoke_menu path, or pass query to search menu items)\n  - [75] AXMenuBarItem \"Apple\" [actions=[cancel,press,pick]]\n  - [76] AXMenuBarItem \"Seahorse\" [actions=[cancel,press,pick]]\n  - [77] AXMenuBarItem \"Edit\" [actions=[cancel,press,pick]]\n  - [78] AXMenuBarItem \"View\" [actions=[cancel,press,pick]]\n  - [79] AXMenuBarItem \"Window\" [actions=[cancel,press,pick]]\n  - [80] AXMenuBarItem \"Help\" [actions=[cancel,press,pick]]\n  - [81] AXMenuBarItem [actions=[press]]\n",
+      "mainTitle": "All Bookmarks",
+      "mainWindow": 61390,
+      "pid": 40209,
+      "settingsTitle": "Basic",
+      "settingsWindow": 61422
+    },
+    {
+      "basic": "- [0] AXWindow \"基础\" [id=com_apple_SwiftUI_Settings_window actions=[raise]]\n  - AXStaticText = \"通用\"\n  - AXStaticText = \"界面语言\"\n  - [1] AXPopUpButton = \"简体中文\" (界面语言) [help=\"语言切换会立即更新所有窗口，无需重启。\" actions=[press]]\n  - AXStaticText = \"语言切换会立即更新所有窗口，无需重启。\"\n  - AXStaticText = \"登录时启动\"\n  - AXStaticText = \"登录macOS时自动启动Seahorse\"\n  - [2] AXCheckBox (登录时启动) [help=\"登录macOS时自动启动Seahorse\" actions=[press]]\n  - AXStaticText = \"外观\"\n  - AXRadioGroup (外观)\n    - [3] AXRadioButton (浅色) [actions=[press]]\n    - [4] AXRadioButton (深色) [actions=[press]]\n    - [5] AXRadioButton (跟随系统) [actions=[press]]\n  - AXStaticText = \"卡片样式\"\n  - AXStaticText = \"网格列计数\"\n  - [6] AXCheckBox (自动) [actions=[press]]\n  - AXStaticText = \"最小卡片宽度\"\n  - [7] AXTextField = \"280\" [actions=[confirm]]\n  - AXStaticText = \"pt\"\n  - AXStaticText = \"卡间距\"\n  - [8] AXTextField = \"20\" [actions=[confirm]]\n  - AXStaticText = \"pt\"\n  - AXStaticText = \"卡长宽比\"\n    - [9] AXRadioButton (1:1) [actions=[press]]\n    - [10] AXRadioButton (4:3) [actions=[press]]\n    - [11] AXRadioButton (16:9) [actions=[press]]\n    - [12] AXRadioButton (3:2) [actions=[press]]\n  - AXStaticText = \"数据\"\n  - AXStaticText = \"资料文件夹\"\n  - AXStaticText = \"~/Library/Application Support/Seahorse\"\n  - [13] AXButton (更改…) [actions=[press]]\n  - [14] AXButton (备份) [help=\"在数据文件夹中创建备份\" actions=[press]]\n  - AXStaticText = \"在此位置存放所有数据（书签、图片和设置）\"\n  - AXStaticText = \"数据管理\"\n  - [15] AXButton (导出) [actions=[press]]\n  - [16] AXButton (导入) [actions=[press]]\n  - AXStaticText = \"导出会创建与资料文件夹结构相同的文件夹，可用于迁移或备份。\"\n  - AXStaticText = \"Firebase 书签同步\"\n  - AXStaticText = \"此构建不支持 Firebase。\"\n    - [17] AXButton [actions=[press]]\n    - [18] AXButton [actions=[press]]\n    - [19] AXButton [actions=[press]]\n    - [20] AXButton [actions=[press]]\n  - [21] AXToolbar\n    - [22] AXButton \"基础\" [actions=[press] custom_actions=[\"다음으로 이동\",\"도구 막대에서 제거\"]]\n    - [23] AXButton \"管理\" [actions=[press] custom_actions=[\"이전으로 이동\",\"다음으로 이동\",\"도구 막대에서 제거\"]]\n    - [24] AXButton \"AI\" [actions=[press] custom_actions=[\"이전으로 이동\",\"다음으로 이동\",\"도구 막대에서 제거\"]]\n    - [25] AXButton \"高级\" [actions=[press] custom_actions=[\"이전으로 이동\",\"다음으로 이동\",\"도구 막대에서 제거\"]]\n    - [26] AXButton \"关于\" [actions=[press] custom_actions=[\"이전으로 이동\",\"도구 막대에서 제거\"]]\n  - [27] AXButton [actions=[press]]\n  - [28] AXButton [enabled=false actions=[press]]\n  - [29] AXButton [enabled=false actions=[press]]\n- [30] AXMenuBar [actions=[cancel]] (menus collapsed: run an item with invoke_menu path, or pass query to search menu items)\n  - [31] AXMenuBarItem \"Apple\" [actions=[cancel,press,pick]]\n  - [32] AXMenuBarItem \"Seahorse\" [actions=[cancel,press,pick]]\n  - [33] AXMenuBarItem \"编辑\" [actions=[cancel,press,pick]]\n  - [34] AXMenuBarItem \"显示\" [actions=[cancel,press,pick]]\n  - [35] AXMenuBarItem \"窗口\" [actions=[cancel,press,pick]]\n  - [36] AXMenuBarItem \"帮助\" [actions=[cancel,press,pick]]\n  - [37] AXMenuBarItem [actions=[press]]\n",
+      "chatTitle": "助手",
+      "chatWindow": 61413,
+      "code": "zh-Hans",
+      "conversation": "- [0] AXWindow \"助手\" [id=agent-chat actions=[raise]]\n  - [1] AXStaticText = \"Keep this session\"\n  - AXImage (错误)\n  - AXStaticText = \"未能完成请求\"\n  - [2] AXButton (复制回答) [help=\"复制回答\" actions=[press]]\n  - [3] AXStaticText = \"请在“设置 > AI”中添加或选择服务商。\"\n  - AXScrollArea (消息)\n    - [4] AXTextArea = \"Draft stays 中文 한글\" (消息)\n  - AXStaticText = \"请在设置中选择服务商\" [help=\"请在设置中选择服务商\"]\n  - [5] AXButton (发送消息) [id=arrow.up help=\"发送消息（⌘Return）\" actions=[press]]\n  - AXStaticText = \"搜索收藏 · ⌘Return 发送\"\n  - [6] AXToolbar\n    - [7] AXButton (新建会话) [actions=[increment,decrement,delete,cancel,press] custom_actions=[\"도구 막대에서 제거\"]]\n  - [8] AXButton [actions=[press]]\n  - [9] AXButton [actions=[press]]\n  - [10] AXButton [actions=[press]]\n  - [11] AXStaticText = \"助手\" [actions=[press]]\n- [12] AXMenuBar [actions=[cancel]] (menus collapsed: run an item with invoke_menu path, or pass query to search menu items)\n  - [13] AXMenuBarItem \"Apple\" [actions=[cancel,press,pick]]\n  - [14] AXMenuBarItem \"Seahorse\" [actions=[cancel,press,pick]]\n  - [15] AXMenuBarItem \"编辑\" [actions=[cancel,press,pick]]\n  - [16] AXMenuBarItem \"显示\" [actions=[cancel,press,pick]]\n  - [17] AXMenuBarItem \"窗口\" [actions=[cancel,press,pick]]\n  - [18] AXMenuBarItem \"帮助\" [actions=[cancel,press,pick]]\n  - [19] AXMenuBarItem [actions=[press]]\n",
+      "detail": "- [0] AXWindow \"条目详情\" [id=item-detail actions=[raise]]\n    - [1] AXButton (返回) [id=chevron.left enabled=false actions=[press]]\n    - [2] AXButton (前进) [id=chevron.right enabled=false actions=[press]]\n    - [3] AXButton (Safari浏览器) [id=safari help=\"在浏览器中打开\" actions=[press]]\n    - [4] AXButton (刷新) [id=arrow.clockwise help=\"刷新\" actions=[press]]\n    - [5] AXButton (截屏) [id=camera.viewfinder help=\"捕获快照以供预览\" actions=[press]]\n    - [6] AXButton (链接) [id=link help=\"复制链接\" actions=[press]]\n    - [7] AXWebArea (Example Domain)\n      - [8] AXStaticText = \"该域名仅用于文档示例，无需获得许可。这并非一项服务，请勿将其用于测试和监控目的。\"\n      - [9] AXStaticText = \"This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes.\"\n      - [10] AXStaticText = \"هذا النطاق مُخصص للاستخدام في أمثلة التوثيق دون الحاجة إلى إذن. هذه ليست خدمة، يُرجى تجنب الاعتماد عليها لأغراض الاختبار والمراقبة.\"\n      - [11] AXStaticText = \"L’usage de ce domaine est réservé à des exemples de documentation, sans autorisation préalable. Il ne s’agit pas d’un service ; son utilisation à des fins de test ou de surveillance est à éviter.\"\n      - [12] AXStaticText = \"Данный домен предназначен для использования в примерах документации без необходимости получения предварительного разрешения. Это не сервис; не рекомендуется его использование для тестирования и мониторинга.\"\n      - [13] AXStaticText = \"Este dominio está destinado al uso en ejemplos de documentación sin necesidad de permiso. Esto no es un servicio; evitar utilizarlo para realizar pruebas o monitoreos.\"\n      - [14] AXLink \"Learn more\" [actions=[press]]\n    - AXStaticText = \"详情\"\n    - AXStaticText = \"网址与 AI 解析\"\n    - [16] AXTextField = \"https://example.com/localization-0\" [actions=[confirm]]\n    - [17] AXButton (AI解析) [actions=[press]]\n    - AXStaticText = \"标题\"\n    - [18] AXTextField = \"Save\" [actions=[confirm]]\n    - AXStaticText = \"收藏\"\n    - [19] AXCheckBox \"收藏\" [actions=[press,press]]\n    - AXStaticText = \"分类\"\n    - AXStaticText = \"分类\"\n    - [20] AXPopUpButton \"分类\" = \"Help\" [actions=[press]]\n    - AXStaticText = \"标签\"\n    - AXStaticText = \"#Save\"\n    - [21] AXButton (关闭) [id=xmark.circle.fill actions=[press]]\n    - [22] AXTextField = \"输入以添加标签…\" [actions=[confirm]]\n    - AXStaticText = \"没有可用的标签\"\n    - AXStaticText = \"笔记\"\n    - [23] AXTextArea = \"User content stays as written.\"\n    - AXStaticText = \"元数据\"\n    - AXStaticText = \"类型\"\n    - AXStaticText = \"链接\"\n    - AXStaticText = \"已添加\"\n    - AXStaticText = \"2026年12月3日 14:08\"\n    - AXStaticText = \"修改\"\n    - AXStaticText = \"2026年12月3日 17:42\"\n    - AXStaticText = \"域\"\n    - AXStaticText = \"example.com\"\n    - AXStaticText = \"预览图片\"\n    - [24] AXMenuButton \"生成封面\" [id=sparkles actions=[press]]\n    - AXImage (photo.on.rectangle)\n    - AXStaticText = \"无预览图像\"\n    - AXStaticText = \"放下图像或捕获快照以填充该区域。\"\n    - AXImage (下一页)\n    - AXStaticText = \"将图像拖放至此处或捕捉快照以设置预览。\"\n    - AXStaticText = \"还没有元数据。添加快照或放置图像以设置预览。\"\n      - [25] AXButton [actions=[press]]\n      - [26] AXButton [actions=[press]]\n      - [27] AXButton [actions=[press]]\n      - [28] AXButton [actions=[press]]\n  - [29] AXButton [actions=[press]]\n  - [30] AXButton [actions=[press]]\n  - [31] AXButton [actions=[press]]\n- [32] AXMenuBar [actions=[cancel]] (menus collapsed: run an item with invoke_menu path, or pass query to search menu items)\n  - [33] AXMenuBarItem \"Apple\" [actions=[cancel,press,pick]]\n  - [34] AXMenuBarItem \"Seahorse\" [actions=[cancel,press,pick]]\n  - [35] AXMenuBarItem \"编辑\" [actions=[cancel,press,pick]]\n  - [36] AXMenuBarItem \"显示\" [actions=[cancel,press,pick]]\n  - [37] AXMenuBarItem \"窗口\" [actions=[cancel,press,pick]]\n  - [38] AXMenuBarItem \"帮助\" [actions=[cancel,press,pick]]\n  - [39] AXMenuBarItem [actions=[press]]\n",
+      "detailTitle": "条目详情",
+      "detailWindow": 61420,
+      "generation": "- [0] AXWindow \"图片生成\" [id=image-generation actions=[raise]]\n  - AXStaticText = \"封面生成\"\n  - [1] AXButton (清除已完成记录) [actions=[press]]\n  - AXStaticText = \"创建封面\"\n  - AXStaticText = \"Save\"\n  - AXStaticText = \"选择风格\"\n  - [2] AXButton (生成封面) [actions=[press]]\n  - AXStaticText = \"生成记录\"\n  - [3] AXOpaqueProviderGroup [actions=[scrolltotop,scrolltobottom]]\n    - [4] AXButton (Fixture editorial · 用户内容、杂志风 · 已完成) [actions=[press]]\n    - [5] AXButton (应用) [actions=[press]]\n    - [6] AXButton (Fixture minimal · 用户内容、极简 · 已完成) [actions=[press]]\n    - [7] AXButton (应用) [actions=[press]]\n    - [8] AXButton (Fixture gradient · 用户内容、渐变 · 已完成) [actions=[press]]\n    - [9] AXButton (应用) [actions=[press]]\n    - [10] AXButton (Fixture illustration · 用户内容、插画 · 已完成) [actions=[press]]\n    - [11] AXButton (应用) [actions=[press]]\n    - [12] AXButton (Fixture cinematic · 用户内容、电影感 · 已完成) [actions=[press]]\n    - [13] AXButton (应用) [actions=[press]]\n    - [14] AXButton (Fixture surreal · 用户内容、超现实 · 已完成) [actions=[press]]\n    - [15] AXButton (应用) [actions=[press]]\n    - [16] AXButton (Fixture clay3D · 用户内容、柔和 3D · 已完成) [actions=[press]]\n    - [17] AXButton (应用) [actions=[press]]\n    - [18] AXButton (Fixture geometric · 用户内容、几何 · 已完成) [actions=[press]]\n    - [19] AXButton (应用) [actions=[press]]\n    - [20] AXButton (Failure fixture、杂志风 · 应用关闭时生成中断) [enabled=false actions=[press]]\n    - [21] AXButton (关闭) [actions=[press]]\n    - [22] AXButton (Failure fixture、杂志风 · Backend raw message stays as written.) [enabled=false actions=[press]]\n    - [23] AXButton (关闭) [actions=[press]]\n    - [24] AXButton (Legacy Chinese provider error、杂志风 · 请在“设置 > AI”中添加或选择服务商。) [enabled=false actions=[press]]\n    - [25] AXButton (关闭) [actions=[press]]\n    - [26] AXButton (Legacy Japanese API error、杂志风 · API 错误：Backend parameter 原文) [enabled=false actions=[press]]\n    - [27] AXButton (关闭) [actions=[press]]\n    - [28] AXButton (Typed API error、杂志风 · API 错误：Backend parameter 原文) [enabled=false actions=[press]]\n    - [29] AXButton (关闭) [actions=[press]]\n    - [30] AXButton (Save、杂志风 · 请在“设置 > AI”中添加或选择服务商。) [enabled=false actions=[press]]\n    - [31] AXButton (关闭) [actions=[press]]\n  - [32] AXOpaqueProviderGroup [actions=[scrolltotop,scrolltobottom]]\n    - [33] AXButton [actions=[press]]\n    - [34] AXButton [actions=[press]]\n    - [35] AXButton [actions=[press]]\n    - [36] AXButton [actions=[press]]\n  - [37] AXButton [actions=[press]]\n  - [38] AXButton [actions=[press]]\n  - [39] AXButton [actions=[press]]\n- [40] AXMenuBar [actions=[cancel]] (menus collapsed: run an item with invoke_menu path, or pass query to search menu items)\n  - [41] AXMenuBarItem \"Apple\" [actions=[cancel,press,pick]]\n  - [42] AXMenuBarItem \"Seahorse\" [actions=[cancel,press,pick]]\n  - [43] AXMenuBarItem \"编辑\" [actions=[cancel,press,pick]]\n  - [44] AXMenuBarItem \"显示\" [actions=[cancel,press,pick]]\n  - [45] AXMenuBarItem \"窗口\" [actions=[cancel,press,pick]]\n  - [46] AXMenuBarItem \"帮助\" [actions=[cancel,press,pick]]\n  - [47] AXMenuBarItem [actions=[press]]\n",
+      "generationTitle": "图片生成",
+      "generationWindow": 61418,
+      "library": "- [0] AXWindow \"所有书签\" [id=main actions=[raise]]\n    - [1] AXOutline (边栏)\n      - [2] AXRow [actions=[showdefaultui,showalternateui]]\n          - [3] AXHeading (资料库) [actions=[press]]\n      - [4] AXRow [actions=[showdefaultui,showalternateui]]\n          - AXStaticText = \"最近添加\"\n      - [5] AXRow [actions=[showdefaultui,showalternateui]]\n          - AXStaticText = \"待整理\"\n      - [6] AXRow [actions=[showdefaultui,showalternateui]]\n          - AXStaticText = \"回收站\"\n      - [7] AXRow [actions=[showdefaultui,showalternateui]]\n          - [8] AXHeading (分类) [actions=[press]]\n      - [9] AXRow [actions=[showdefaultui,showalternateui]]\n          - AXImage (移动)\n          - AXStaticText = \"所有书签\"\n      - [10] AXRow [actions=[showdefaultui,showalternateui]]\n          - AXImage (个人收藏)\n          - AXStaticText = \"收藏夹\"\n      - [11] AXRow [actions=[showdefaultui,showalternateui]]\n          - AXImage (github.fill)\n          - AXStaticText = \"Github\"\n      - [12] AXRow [actions=[showdefaultui,showalternateui]]\n          - AXImage (移动)\n          - AXStaticText = \"未分类\"\n      - [13] AXRow [actions=[showdefaultui,showalternateui]]\n          - AXImage (移动)\n          - AXStaticText = \"Help\"\n      - [14] AXRow [actions=[showdefaultui,showalternateui]]\n          - [15] AXHeading (智能收藏) [help=\"新智能收藏\" actions=[press] custom_actions=[\"新智能收藏\"]]\n      - [16] AXRow [actions=[showdefaultui,showalternateui]]\n          - [17] AXHeading (标签) [actions=[press]]\n      - [18] AXRow [actions=[showdefaultui,showalternateui]]\n          - AXStaticText = \"Save\"\n    - [19] AXOpaqueProviderGroup [actions=[scrolltotop,scrolltobottom]]\n      - [20] AXImage (链接) [id=link.circle.fill]\n      - [21] AXStaticText = \"日本語の内容 · 한국어 내용 · 中文内容\"\n      - [22] AXButton (个人收藏) [id=star actions=[press]]\n      - [23] AXStaticText = \"#help\"\n      - [24] AXStaticText = \"#save\"\n      - [25] AXImage (链接) [id=link]\n      - [26] AXStaticText = \"链接\"\n      - [27] AXImage (链接) [id=link.circle.fill]\n      - [28] AXStaticText = \"User content stays as written.\"\n      - [29] AXButton (个人收藏) [id=star actions=[press]]\n      - [30] AXStaticText = \"#help\"\n      - [31] AXStaticText = \"#save\"\n      - [32] AXImage (链接) [id=link]\n      - [33] AXStaticText = \"链接\"\n      - [34] AXImage (链接) [id=link.circle.fill]\n      - [35] AXStaticText = \"Save\"\n      - [36] AXButton (个人收藏) [id=star.fill actions=[press]]\n      - [37] AXStaticText = \"#help\"\n      - [38] AXStaticText = \"#save\"\n      - [39] AXImage (链接) [id=link]\n      - [40] AXStaticText = \"链接\"\n  - [41] AXToolbar\n    - [42] AXButton (隐藏边栏) [actions=[increment,decrement,delete,cancel,press]]\n    - [43] AXMenuButton \"网格视图\" [id=square.grid.2x2 actions=[press]]\n    - [44] AXMenuButton \"过滤\" [id=line.3.horizontal.decrease.circle actions=[press]]\n    - [45] AXMenuButton \"更多\" [id=ellipsis.circle help=\"工具\" actions=[press]]\n      - [46] AXRadioButton (网格视图) [id=square.grid.2x2 actions=[press]]\n      - [47] AXRadioButton (列表) [id=list.bullet actions=[press]]\n    - [48] AXMenuButton \"添加\" [id=plus help=\"添加项目\" actions=[press]]\n    - [49] AXButton (助手) [actions=[increment,decrement,delete,cancel,press] custom_actions=[\"이전으로 이동\",\"다음으로 이동\",\"도구 막대에서 제거\"]]\n    - [50] AXTextField = \"搜索\" [actions=[confirm]]\n      - [51] AXButton (검색) [actions=[press]]\n  - [52] AXButton [enabled=false actions=[press]]\n  - [53] AXButton [actions=[press]]\n  - [54] AXButton [actions=[press]]\n  - [55] AXStaticText = \"所有书签\" [actions=[press]]\n  - [56] AXSheet [actions=[raise]]\n    - AXStaticText = \"添加书签\"\n    - [57] AXButton (关闭) [id=xmark.circle.fill actions=[press]]\n    - AXStaticText = \"URL\"\n    - [58] AXTextField = \"https://example.com/unsaved-language-check\" [actions=[confirm]]\n    - [59] AXButton (获取信息) [actions=[press]]\n    - [60] AXButton (AI解析) [actions=[press]]\n    - AXStaticText = \"输入书签URL并点击解析自动获取内容和建议\"\n    - AXStaticText = \"预览\"\n    - AXStaticText = \"Unsaved 标题 한글\"\n    - AXImage (链接)\n    - AXImage (个人收藏)\n    - AXStaticText = \"#none\"\n    - AXImage (链接)\n    - AXStaticText = \"链接\"\n    - AXStaticText = \"图标\"\n    - AXStaticText = \"标题\"\n    - [61] AXTextField = \"Unsaved 标题 한글\" [actions=[confirm]]\n    - AXImage (链接)\n    - AXStaticText = \"摘要\"\n    - [62] AXTextArea\n    - AXStaticText = \"单击解析以生成 AI 摘要，或编写您自己的...\"\n    - AXStaticText = \"分类\"\n    - [63] AXButton (Github) [actions=[press]]\n    - [64] AXButton (未分类) [actions=[press]]\n    - [65] AXButton (Help) [actions=[press]]\n    - AXStaticText = \"标签\"\n    - [66] AXButton (Save) [actions=[press]]\n    - AXImage (个人收藏)\n    - AXStaticText = \"添加到收藏夹\"\n    - [67] AXCheckBox [actions=[press,press]]\n      - [68] AXButton [actions=[press]]\n      - [69] AXButton [actions=[press]]\n      - [70] AXButton [actions=[press]]\n      - [71] AXButton [actions=[press]]\n    - [72] AXButton (取消) [actions=[press]]\n    - [73] AXButton (添加书签) [actions=[press]]\n- [74] AXMenuBar [actions=[cancel]] (menus collapsed: run an item with invoke_menu path, or pass query to search menu items)\n  - [75] AXMenuBarItem \"Apple\" [actions=[cancel,press,pick]]\n  - [76] AXMenuBarItem \"Seahorse\" [actions=[cancel,press,pick]]\n  - [77] AXMenuBarItem \"编辑\" [actions=[cancel,press,pick]]\n  - [78] AXMenuBarItem \"显示\" [actions=[cancel,press,pick]]\n  - [79] AXMenuBarItem \"窗口\" [actions=[cancel,press,pick]]\n  - [80] AXMenuBarItem \"帮助\" [actions=[cancel,press,pick]]\n  - [81] AXMenuBarItem [actions=[press]]\n",
+      "mainTitle": "所有书签",
+      "mainWindow": 61390,
+      "pid": 40209,
+      "settingsTitle": "基础",
+      "settingsWindow": 61422
+    },
+    {
+      "basic": "- [0] AXWindow \"基本\" [id=com_apple_SwiftUI_Settings_window actions=[raise]]\n  - AXStaticText = \"一般\"\n  - AXStaticText = \"介面語言\"\n  - [1] AXPopUpButton = \"繁體中文\" (介面語言) [help=\"語言切換會立即更新所有視窗，無需重新啟動。\" actions=[press]]\n  - AXStaticText = \"語言切換會立即更新所有視窗，無需重新啟動。\"\n  - AXStaticText = \"登入時啟動\"\n  - AXStaticText = \"登入macOS時自動啟動Seahorse\"\n  - [2] AXCheckBox (登入時啟動) [help=\"登入macOS時自動啟動Seahorse\" actions=[press]]\n  - AXStaticText = \"外觀\"\n  - AXRadioGroup (外觀)\n    - [3] AXRadioButton (淺色) [actions=[press]]\n    - [4] AXRadioButton (深色) [actions=[press]]\n    - [5] AXRadioButton (跟隨系統) [actions=[press]]\n  - AXStaticText = \"卡片樣式\"\n  - AXStaticText = \"網格列計數\"\n  - [6] AXCheckBox (自動) [actions=[press]]\n  - AXStaticText = \"最小卡片寬度\"\n  - [7] AXTextField = \"280\" [actions=[confirm]]\n  - AXStaticText = \"pt\"\n  - AXStaticText = \"卡間距\"\n  - [8] AXTextField = \"20\" [actions=[confirm]]\n  - AXStaticText = \"pt\"\n  - AXStaticText = \"卡長寬比\"\n    - [9] AXRadioButton (1:1) [actions=[press]]\n    - [10] AXRadioButton (4:3) [actions=[press]]\n    - [11] AXRadioButton (16:9) [actions=[press]]\n    - [12] AXRadioButton (3:2) [actions=[press]]\n  - AXStaticText = \"資料\"\n  - AXStaticText = \"資料夾\"\n  - AXStaticText = \"~/Library/Application Support/Seahorse\"\n  - [13] AXButton (變更…) [actions=[press]]\n  - [14] AXButton (備份) [help=\"在資料資料夾中建立備份\" actions=[press]]\n  - AXStaticText = \"在此位置存放所有資料（書籤、圖片和設定）\"\n  - AXStaticText = \"資料管理\"\n  - [15] AXButton (匯出) [actions=[press]]\n  - [16] AXButton (匯入) [actions=[press]]\n  - AXStaticText = \"匯出會創建與資料資料夾結構相同的資料夾，可用於遷移或備份。\"\n  - AXStaticText = \"Firebase 書籤同步\"\n  - AXStaticText = \"此構建不支持 Firebase。\"\n    - [17] AXButton [actions=[press]]\n    - [18] AXButton [actions=[press]]\n    - [19] AXButton [actions=[press]]\n    - [20] AXButton [actions=[press]]\n  - [21] AXToolbar\n    - [22] AXButton \"基本\" [actions=[press] custom_actions=[\"다음으로 이동\",\"도구 막대에서 제거\"]]\n    - [23] AXButton \"管理\" [actions=[press] custom_actions=[\"이전으로 이동\",\"다음으로 이동\",\"도구 막대에서 제거\"]]\n    - [24] AXButton \"AI\" [actions=[press] custom_actions=[\"이전으로 이동\",\"다음으로 이동\",\"도구 막대에서 제거\"]]\n    - [25] AXButton \"進階\" [actions=[press] custom_actions=[\"이전으로 이동\",\"다음으로 이동\",\"도구 막대에서 제거\"]]\n    - [26] AXButton \"關於\" [actions=[press] custom_actions=[\"이전으로 이동\",\"도구 막대에서 제거\"]]\n  - [27] AXButton [actions=[press]]\n  - [28] AXButton [enabled=false actions=[press]]\n  - [29] AXButton [enabled=false actions=[press]]\n- [30] AXMenuBar [actions=[cancel]] (menus collapsed: run an item with invoke_menu path, or pass query to search menu items)\n  - [31] AXMenuBarItem \"Apple\" [actions=[cancel,press,pick]]\n  - [32] AXMenuBarItem \"Seahorse\" [actions=[cancel,press,pick]]\n  - [33] AXMenuBarItem \"編輯\" [actions=[cancel,press,pick]]\n  - [34] AXMenuBarItem \"顯示方式\" [actions=[cancel,press,pick]]\n  - [35] AXMenuBarItem \"視窗\" [actions=[cancel,press,pick]]\n  - [36] AXMenuBarItem \"說明\" [actions=[cancel,press,pick]]\n  - [37] AXMenuBarItem [actions=[press]]\n",
+      "chatTitle": "助理",
+      "chatWindow": 61413,
+      "code": "zh-Hant",
+      "conversation": "- [0] AXWindow \"助理\" [id=agent-chat actions=[raise]]\n  - [1] AXStaticText = \"Keep this session\"\n  - AXImage (錯誤)\n  - AXStaticText = \"未能完成請求\"\n  - [2] AXButton (複製回答) [help=\"複製回答\" actions=[press]]\n  - [3] AXStaticText = \"請在“設定 > AI”中添加或選擇供應商。\"\n  - AXScrollArea (訊息)\n    - [4] AXTextArea = \"Draft stays 中文 한글\" (訊息)\n  - AXStaticText = \"請在設定中選擇供應商\" [help=\"請在設定中選擇供應商\"]\n  - [5] AXButton (發送消息) [id=arrow.up help=\"發送消息（⌘Return）\" actions=[press]]\n  - AXStaticText = \"搜索收藏 · ⌘Return 發送\"\n  - [6] AXToolbar\n    - [7] AXButton (新增對話) [actions=[increment,decrement,delete,cancel,press] custom_actions=[\"도구 막대에서 제거\"]]\n  - [8] AXButton [actions=[press]]\n  - [9] AXButton [actions=[press]]\n  - [10] AXButton [actions=[press]]\n  - [11] AXStaticText = \"助理\" [actions=[press]]\n- [12] AXMenuBar [actions=[cancel]] (menus collapsed: run an item with invoke_menu path, or pass query to search menu items)\n  - [13] AXMenuBarItem \"Apple\" [actions=[cancel,press,pick]]\n  - [14] AXMenuBarItem \"Seahorse\" [actions=[cancel,press,pick]]\n  - [15] AXMenuBarItem \"編輯\" [actions=[cancel,press,pick]]\n  - [16] AXMenuBarItem \"顯示方式\" [actions=[cancel,press,pick]]\n  - [17] AXMenuBarItem \"視窗\" [actions=[cancel,press,pick]]\n  - [18] AXMenuBarItem \"說明\" [actions=[cancel,press,pick]]\n  - [19] AXMenuBarItem [actions=[press]]\n",
+      "detail": "- [0] AXWindow \"項目詳細資訊\" [id=item-detail actions=[raise]]\n    - [1] AXButton (返回) [id=chevron.left enabled=false actions=[press]]\n    - [2] AXButton (往前) [id=chevron.right enabled=false actions=[press]]\n    - [3] AXButton (Safari) [id=safari help=\"在瀏覽器中打開\" actions=[press]]\n    - [4] AXButton (重新整理) [id=arrow.clockwise help=\"重新整理\" actions=[press]]\n    - [5] AXButton (截圖) [id=camera.viewfinder help=\"捕獲快照以供預覽\" actions=[press]]\n    - [6] AXButton (連結) [id=link help=\"複製鏈接\" actions=[press]]\n    - [7] AXWebArea (Example Domain)\n      - [8] AXStaticText = \"该域名仅用于文档示例，无需获得许可。这并非一项服务，请勿将其用于测试和监控目的。\"\n      - [9] AXStaticText = \"This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes.\"\n      - [10] AXStaticText = \"هذا النطاق مُخصص للاستخدام في أمثلة التوثيق دون الحاجة إلى إذن. هذه ليست خدمة، يُرجى تجنب الاعتماد عليها لأغراض الاختبار والمراقبة.\"\n      - [11] AXStaticText = \"L’usage de ce domaine est réservé à des exemples de documentation, sans autorisation préalable. Il ne s’agit pas d’un service ; son utilisation à des fins de test ou de surveillance est à éviter.\"\n      - [12] AXStaticText = \"Данный домен предназначен для использования в примерах документации без необходимости получения предварительного разрешения. Это не сервис; не рекомендуется его использование для тестирования и мониторинга.\"\n      - [13] AXStaticText = \"Este dominio está destinado al uso en ejemplos de documentación sin necesidad de permiso. Esto no es un servicio; evitar utilizarlo para realizar pruebas o monitoreos.\"\n      - [14] AXLink \"Learn more\" [actions=[press]]\n    - AXStaticText = \"詳細資訊\"\n    - AXStaticText = \"網址與 AI 解析\"\n    - [16] AXTextField = \"https://example.com/localization-0\" [actions=[confirm]]\n    - [17] AXButton (AI解析) [actions=[press]]\n    - AXStaticText = \"標題\"\n    - [18] AXTextField = \"Save\" [actions=[confirm]]\n    - AXStaticText = \"收藏\"\n    - [19] AXCheckBox \"收藏\" [actions=[press,press]]\n    - AXStaticText = \"分類\"\n    - AXStaticText = \"分類\"\n    - [20] AXPopUpButton \"分類\" = \"Help\" [actions=[press]]\n    - AXStaticText = \"標籤\"\n    - AXStaticText = \"#Save\"\n    - [21] AXButton (關閉) [id=xmark.circle.fill actions=[press]]\n    - [22] AXTextField = \"輸入以添加標籤…\" [actions=[confirm]]\n    - AXStaticText = \"沒有可用的標籤\"\n    - AXStaticText = \"筆記\"\n    - [23] AXTextArea = \"User content stays as written.\"\n    - AXStaticText = \"中繼資料\"\n    - AXStaticText = \"類型\"\n    - AXStaticText = \"連結\"\n    - AXStaticText = \"已新增\"\n    - AXStaticText = \"2026年12月3日 下午2:08\"\n    - AXStaticText = \"修改\"\n    - AXStaticText = \"2026年12月3日 下午5:42\"\n    - AXStaticText = \"域\"\n    - AXStaticText = \"example.com\"\n    - AXStaticText = \"預覽圖片\"\n    - [24] AXMenuButton \"生成封面\" [id=sparkles actions=[press]]\n    - AXImage (photo.on.rectangle)\n    - AXStaticText = \"無預覽影像\"\n    - AXStaticText = \"放下影像或捕捉快照以填滿該區域。\"\n    - AXImage (下一頁)\n    - AXStaticText = \"將影像拖放至此處或捕捉快照以設定預覽。\"\n    - AXStaticText = \"還沒有元資料。新增快照或放置影像以設定預覽。\"\n      - [25] AXButton [actions=[press]]\n      - [26] AXButton [actions=[press]]\n      - [27] AXButton [actions=[press]]\n      - [28] AXButton [actions=[press]]\n  - [29] AXButton [actions=[press]]\n  - [30] AXButton [actions=[press]]\n  - [31] AXButton [actions=[press]]\n- [32] AXMenuBar [actions=[cancel]] (menus collapsed: run an item with invoke_menu path, or pass query to search menu items)\n  - [33] AXMenuBarItem \"Apple\" [actions=[cancel,press,pick]]\n  - [34] AXMenuBarItem \"Seahorse\" [actions=[cancel,press,pick]]\n  - [35] AXMenuBarItem \"編輯\" [actions=[cancel,press,pick]]\n  - [36] AXMenuBarItem \"顯示方式\" [actions=[cancel,press,pick]]\n  - [37] AXMenuBarItem \"視窗\" [actions=[cancel,press,pick]]\n  - [38] AXMenuBarItem \"說明\" [actions=[cancel,press,pick]]\n  - [39] AXMenuBarItem [actions=[press]]\n",
+      "detailTitle": "項目詳細資訊",
+      "detailWindow": 61420,
+      "generation": "- [0] AXWindow \"圖片生成\" [id=image-generation actions=[raise]]\n  - AXStaticText = \"封面生成\"\n  - [1] AXButton (清除已完成記錄) [actions=[press]]\n  - AXStaticText = \"創建封面\"\n  - AXStaticText = \"Save\"\n  - AXStaticText = \"選擇風格\"\n  - [2] AXButton (生成封面) [actions=[press]]\n  - AXStaticText = \"生成記錄\"\n  - [3] AXOpaqueProviderGroup [actions=[scrolltotop,scrolltobottom]]\n    - [4] AXButton (Fixture editorial · 用户内容、雜誌風 · 已完成) [actions=[press]]\n    - [5] AXButton (套用) [actions=[press]]\n    - [6] AXButton (Fixture minimal · 用户内容、極簡 · 已完成) [actions=[press]]\n    - [7] AXButton (套用) [actions=[press]]\n    - [8] AXButton (Fixture gradient · 用户内容、漸變 · 已完成) [actions=[press]]\n    - [9] AXButton (套用) [actions=[press]]\n    - [10] AXButton (Fixture illustration · 用户内容、插畫 · 已完成) [actions=[press]]\n    - [11] AXButton (套用) [actions=[press]]\n    - [12] AXButton (Fixture cinematic · 用户内容、電影感 · 已完成) [actions=[press]]\n    - [13] AXButton (套用) [actions=[press]]\n    - [14] AXButton (Fixture surreal · 用户内容、超現實 · 已完成) [actions=[press]]\n    - [15] AXButton (套用) [actions=[press]]\n    - [16] AXButton (Fixture clay3D · 用户内容、柔和 3D · 已完成) [actions=[press]]\n    - [17] AXButton (套用) [actions=[press]]\n    - [18] AXButton (Fixture geometric · 用户内容、幾何 · 已完成) [actions=[press]]\n    - [19] AXButton (套用) [actions=[press]]\n    - [20] AXButton (Failure fixture、雜誌風 · 套用關閉時生成中斷) [enabled=false actions=[press]]\n    - [21] AXButton (關閉) [actions=[press]]\n    - [22] AXButton (Failure fixture、雜誌風 · Backend raw message stays as written.) [enabled=false actions=[press]]\n    - [23] AXButton (關閉) [actions=[press]]\n    - [24] AXButton (Legacy Chinese provider error、雜誌風 · 請在“設定 > AI”中添加或選擇供應商。) [enabled=false actions=[press]]\n    - [25] AXButton (關閉) [actions=[press]]\n    - [26] AXButton (Legacy Japanese API error、雜誌風 · API 錯誤：Backend parameter 原文) [enabled=false actions=[press]]\n    - [27] AXButton (關閉) [actions=[press]]\n    - [28] AXButton (Typed API error、雜誌風 · API 錯誤：Backend parameter 原文) [enabled=false actions=[press]]\n    - [29] AXButton (關閉) [actions=[press]]\n    - [30] AXButton (Save、雜誌風 · 請在“設定 > AI”中添加或選擇供應商。) [enabled=false actions=[press]]\n    - [31] AXButton (關閉) [actions=[press]]\n  - [32] AXOpaqueProviderGroup [actions=[scrolltotop,scrolltobottom]]\n    - [33] AXButton [actions=[press]]\n    - [34] AXButton [actions=[press]]\n    - [35] AXButton [actions=[press]]\n    - [36] AXButton [actions=[press]]\n  - [37] AXButton [actions=[press]]\n  - [38] AXButton [actions=[press]]\n  - [39] AXButton [actions=[press]]\n- [40] AXMenuBar [actions=[cancel]] (menus collapsed: run an item with invoke_menu path, or pass query to search menu items)\n  - [41] AXMenuBarItem \"Apple\" [actions=[cancel,press,pick]]\n  - [42] AXMenuBarItem \"Seahorse\" [actions=[cancel,press,pick]]\n  - [43] AXMenuBarItem \"編輯\" [actions=[cancel,press,pick]]\n  - [44] AXMenuBarItem \"顯示方式\" [actions=[cancel,press,pick]]\n  - [45] AXMenuBarItem \"視窗\" [actions=[cancel,press,pick]]\n  - [46] AXMenuBarItem \"說明\" [actions=[cancel,press,pick]]\n  - [47] AXMenuBarItem [actions=[press]]\n",
+      "generationTitle": "圖片生成",
+      "generationWindow": 61418,
+      "library": "- [0] AXWindow \"所有書籤\" [id=main actions=[raise]]\n    - [1] AXOutline (側邊欄)\n      - [2] AXRow [actions=[showdefaultui,showalternateui]]\n          - [3] AXHeading (資料庫) [actions=[press]]\n      - [4] AXRow [actions=[showdefaultui,showalternateui]]\n          - AXStaticText = \"最近新增\"\n      - [5] AXRow [actions=[showdefaultui,showalternateui]]\n          - AXStaticText = \"待整理\"\n      - [6] AXRow [actions=[showdefaultui,showalternateui]]\n          - AXStaticText = \"垃圾桶\"\n      - [7] AXRow [actions=[showdefaultui,showalternateui]]\n          - [8] AXHeading (分類) [actions=[press]]\n      - [9] AXRow [actions=[showdefaultui,showalternateui]]\n          - AXImage (搬移)\n          - AXStaticText = \"所有書籤\"\n      - [10] AXRow [actions=[showdefaultui,showalternateui]]\n          - AXImage (喜好項目)\n          - AXStaticText = \"收藏夾\"\n      - [11] AXRow [actions=[showdefaultui,showalternateui]]\n          - AXImage (github.fill)\n          - AXStaticText = \"Github\"\n      - [12] AXRow [actions=[showdefaultui,showalternateui]]\n          - AXImage (搬移)\n          - AXStaticText = \"未分類\"\n      - [13] AXRow [actions=[showdefaultui,showalternateui]]\n          - AXImage (搬移)\n          - AXStaticText = \"Help\"\n      - [14] AXRow [actions=[showdefaultui,showalternateui]]\n          - [15] AXHeading (智慧型收藏) [help=\"新智慧收藏\" actions=[press] custom_actions=[\"新智慧收藏\"]]\n      - [16] AXRow [actions=[showdefaultui,showalternateui]]\n          - [17] AXHeading (標籤) [actions=[press]]\n      - [18] AXRow [actions=[showdefaultui,showalternateui]]\n          - AXStaticText = \"Save\"\n    - [19] AXOpaqueProviderGroup [actions=[scrolltotop,scrolltobottom]]\n      - [20] AXImage (連結) [id=link.circle.fill]\n      - [21] AXStaticText = \"日本語の内容 · 한국어 내용 · 中文内容\"\n      - [22] AXButton (喜好項目) [id=star actions=[press]]\n      - [23] AXStaticText = \"#help\"\n      - [24] AXStaticText = \"#save\"\n      - [25] AXImage (連結) [id=link]\n      - [26] AXStaticText = \"連結\"\n      - [27] AXImage (連結) [id=link.circle.fill]\n      - [28] AXStaticText = \"User content stays as written.\"\n      - [29] AXButton (喜好項目) [id=star actions=[press]]\n      - [30] AXStaticText = \"#help\"\n      - [31] AXStaticText = \"#save\"\n      - [32] AXImage (連結) [id=link]\n      - [33] AXStaticText = \"連結\"\n      - [34] AXImage (連結) [id=link.circle.fill]\n      - [35] AXStaticText = \"Save\"\n      - [36] AXButton (喜好項目) [id=star.fill actions=[press]]\n      - [37] AXStaticText = \"#help\"\n      - [38] AXStaticText = \"#save\"\n      - [39] AXImage (連結) [id=link]\n      - [40] AXStaticText = \"連結\"\n  - [41] AXToolbar\n    - [42] AXButton (隱藏側邊欄) [actions=[increment,decrement,delete,cancel,press]]\n    - [43] AXMenuButton \"格狀顯示方式\" [id=square.grid.2x2 actions=[press]]\n    - [44] AXMenuButton \"過濾\" [id=line.3.horizontal.decrease.circle actions=[press]]\n    - [45] AXMenuButton \"更多\" [id=ellipsis.circle help=\"工具\" actions=[press]]\n      - [46] AXRadioButton (格狀顯示方式) [id=square.grid.2x2 actions=[press]]\n      - [47] AXRadioButton (列表) [id=list.bullet actions=[press]]\n    - [48] AXMenuButton \"加號\" [id=plus help=\"新增項目\" actions=[press]]\n    - [49] AXButton (助理) [actions=[increment,decrement,delete,cancel,press] custom_actions=[\"이전으로 이동\",\"다음으로 이동\",\"도구 막대에서 제거\"]]\n    - [50] AXTextField = \"搜尋\" [actions=[confirm]]\n      - [51] AXButton (검색) [actions=[press]]\n  - [52] AXButton [enabled=false actions=[press]]\n  - [53] AXButton [actions=[press]]\n  - [54] AXButton [actions=[press]]\n  - [55] AXStaticText = \"所有書籤\" [actions=[press]]\n  - [56] AXSheet [actions=[raise]]\n    - AXStaticText = \"新增書籤\"\n    - [57] AXButton (關閉) [id=xmark.circle.fill actions=[press]]\n    - AXStaticText = \"URL\"\n    - [58] AXTextField = \"https://example.com/unsaved-language-check\" [actions=[confirm]]\n    - [59] AXButton (獲取訊息) [actions=[press]]\n    - [60] AXButton (AI解析) [actions=[press]]\n    - AXStaticText = \"輸入書籤URL並點選解析自動取得內容與建議\"\n    - AXStaticText = \"預覽\"\n    - AXStaticText = \"Unsaved 标题 한글\"\n    - AXImage (連結)\n    - AXImage (喜好項目)\n    - AXStaticText = \"#none\"\n    - AXImage (連結)\n    - AXStaticText = \"連結\"\n    - AXStaticText = \"圖標\"\n    - AXStaticText = \"標題\"\n    - [61] AXTextField = \"Unsaved 标题 한글\" [actions=[confirm]]\n    - AXImage (連結)\n    - AXStaticText = \"摘要\"\n    - [62] AXTextArea\n    - AXStaticText = \"按一下解析以產生 AI 摘要，或編寫您自己的...\"\n    - AXStaticText = \"分類\"\n    - [63] AXButton (Github) [actions=[press]]\n    - [64] AXButton (未分類) [actions=[press]]\n    - [65] AXButton (Help) [actions=[press]]\n    - AXStaticText = \"標籤\"\n    - [66] AXButton (Save) [actions=[press]]\n    - AXImage (喜好項目)\n    - AXStaticText = \"加入收藏夾\"\n    - [67] AXCheckBox [actions=[press,press]]\n      - [68] AXButton [actions=[press]]\n      - [69] AXButton [actions=[press]]\n      - [70] AXButton [actions=[press]]\n      - [71] AXButton [actions=[press]]\n    - [72] AXButton (取消) [actions=[press]]\n    - [73] AXButton (新增書籤) [actions=[press]]\n- [74] AXMenuBar [actions=[cancel]] (menus collapsed: run an item with invoke_menu path, or pass query to search menu items)\n  - [75] AXMenuBarItem \"Apple\" [actions=[cancel,press,pick]]\n  - [76] AXMenuBarItem \"Seahorse\" [actions=[cancel,press,pick]]\n  - [77] AXMenuBarItem \"編輯\" [actions=[cancel,press,pick]]\n  - [78] AXMenuBarItem \"顯示方式\" [actions=[cancel,press,pick]]\n  - [79] AXMenuBarItem \"視窗\" [actions=[cancel,press,pick]]\n  - [80] AXMenuBarItem \"說明\" [actions=[cancel,press,pick]]\n  - [81] AXMenuBarItem [actions=[press]]\n",
+      "mainTitle": "所有書籤",
+      "mainWindow": 61390,
+      "pid": 40209,
+      "settingsTitle": "基本",
+      "settingsWindow": 61422
+    },
+    {
+      "basic": "- [0] AXWindow \"基本\" [id=com_apple_SwiftUI_Settings_window actions=[raise]]\n  - AXStaticText = \"一般\"\n  - AXStaticText = \"表示言語\"\n  - [1] AXPopUpButton = \"日本語\" (表示言語) [help=\"表示言語は、開いているすべてのウインドウにすぐ反映されます。\" actions=[press]]\n  - AXStaticText = \"表示言語は、開いているすべてのウインドウにすぐ反映されます。\"\n  - AXStaticText = \"ログイン時に起動\"\n  - AXStaticText = \"macOS にログインすると Seahorse が自動的に起動します\"\n  - [2] AXCheckBox (ログイン時に起動) [help=\"macOS にログインすると Seahorse が自動的に起動します\" actions=[press]]\n  - AXStaticText = \"外観\"\n  - AXRadioGroup (外観)\n    - [3] AXRadioButton (ライト) [actions=[press]]\n    - [4] AXRadioButton (ダーク) [actions=[press]]\n    - [5] AXRadioButton (システム) [actions=[press]]\n  - AXStaticText = \"カードスタイル\"\n  - AXStaticText = \"グリッド列数\"\n  - [6] AXCheckBox (自動) [actions=[press]]\n  - AXStaticText = \"最小カード幅\"\n  - [7] AXTextField = \"280\" [actions=[confirm]]\n  - AXStaticText = \"pt\"\n  - AXStaticText = \"カード間隔\"\n  - [8] AXTextField = \"20\" [actions=[confirm]]\n  - AXStaticText = \"pt\"\n  - AXStaticText = \"カードのアスペクト比\"\n    - [9] AXRadioButton (1:1) [actions=[press]]\n    - [10] AXRadioButton (4:3) [actions=[press]]\n    - [11] AXRadioButton (16:9) [actions=[press]]\n    - [12] AXRadioButton (3:2) [actions=[press]]\n  - AXStaticText = \"データ\"\n  - AXStaticText = \"データフォルダ\"\n  - AXStaticText = \"~/Library/Application Support/Seahorse\"\n  - [13] AXButton (変更…) [actions=[press]]\n  - [14] AXButton (バックアップ) [help=\"データフォルダにバックアップを作成\" actions=[press]]\n  - AXStaticText = \"すべてのデータ（ブックマーク、画像、設定）をこの場所に保存\"\n  - AXStaticText = \"データ管理\"\n  - [15] AXButton (書き出す) [actions=[press]]\n  - [16] AXButton (読み込む) [actions=[press]]\n  - AXStaticText = \"データフォルダと同じ構成のフォルダを書き出します。移行やバックアップに使用できます。\"\n  - AXStaticText = \"Firebase ブックマーク同期\"\n  - AXStaticText = \"このビルドでは Firebase を利用できません。\"\n    - [17] AXButton [actions=[press]]\n    - [18] AXButton [actions=[press]]\n    - [19] AXButton [actions=[press]]\n    - [20] AXButton [actions=[press]]\n  - [21] AXToolbar\n    - [22] AXButton \"基本\" [actions=[press] custom_actions=[\"다음으로 이동\",\"도구 막대에서 제거\"]]\n    - [23] AXButton \"管理\" [actions=[press] custom_actions=[\"이전으로 이동\",\"다음으로 이동\",\"도구 막대에서 제거\"]]\n    - [24] AXButton \"AI\" [actions=[press] custom_actions=[\"이전으로 이동\",\"다음으로 이동\",\"도구 막대에서 제거\"]]\n    - [25] AXButton \"詳細設定\" [actions=[press] custom_actions=[\"이전으로 이동\",\"다음으로 이동\",\"도구 막대에서 제거\"]]\n    - [26] AXButton \"このアプリについて\" [actions=[press] custom_actions=[\"이전으로 이동\",\"도구 막대에서 제거\"]]\n  - [27] AXButton [actions=[press]]\n  - [28] AXButton [enabled=false actions=[press]]\n  - [29] AXButton [enabled=false actions=[press]]\n- [30] AXMenuBar [actions=[cancel]] (menus collapsed: run an item with invoke_menu path, or pass query to search menu items)\n  - [31] AXMenuBarItem \"Apple\" [actions=[cancel,press,pick]]\n  - [32] AXMenuBarItem \"Seahorse\" [actions=[cancel,press,pick]]\n  - [33] AXMenuBarItem \"編集\" [actions=[cancel,press,pick]]\n  - [34] AXMenuBarItem \"表示\" [actions=[cancel,press,pick]]\n  - [35] AXMenuBarItem \"ウインドウ\" [actions=[cancel,press,pick]]\n  - [36] AXMenuBarItem \"ヘルプ\" [actions=[cancel,press,pick]]\n  - [37] AXMenuBarItem [actions=[press]]\n",
+      "chatTitle": "エージェント",
+      "chatWindow": 61413,
+      "code": "ja",
+      "conversation": "- [0] AXWindow \"エージェント\" [id=agent-chat actions=[raise]]\n  - [1] AXStaticText = \"Keep this session\"\n  - AXImage (エラー)\n  - AXStaticText = \"リクエストを完了できませんでした\"\n  - [2] AXButton (回答をコピー) [help=\"回答をコピー\" actions=[press]]\n  - [3] AXStaticText = \"「設定 > AI」でプロバイダを追加または選択してください。\"\n  - AXScrollArea (メッセージ)\n    - [4] AXTextArea = \"Draft stays 中文 한글\" (メッセージ)\n  - AXStaticText = \"設定でプロバイダを選択してください\" [help=\"設定でプロバイダを選択してください\"]\n  - [5] AXButton (メッセージを送信) [id=arrow.up help=\"メッセージを送信（⌘Return）\" actions=[press]]\n  - AXStaticText = \"コレクションを検索 · ⌘Return で送信\"\n  - [6] AXToolbar\n    - [7] AXButton (新しい会話) [actions=[increment,decrement,delete,cancel,press] custom_actions=[\"도구 막대에서 제거\"]]\n  - [8] AXButton [actions=[press]]\n  - [9] AXButton [actions=[press]]\n  - [10] AXButton [actions=[press]]\n  - [11] AXStaticText = \"エージェント\" [actions=[press]]\n- [12] AXMenuBar [actions=[cancel]] (menus collapsed: run an item with invoke_menu path, or pass query to search menu items)\n  - [13] AXMenuBarItem \"Apple\" [actions=[cancel,press,pick]]\n  - [14] AXMenuBarItem \"Seahorse\" [actions=[cancel,press,pick]]\n  - [15] AXMenuBarItem \"編集\" [actions=[cancel,press,pick]]\n  - [16] AXMenuBarItem \"表示\" [actions=[cancel,press,pick]]\n  - [17] AXMenuBarItem \"ウインドウ\" [actions=[cancel,press,pick]]\n  - [18] AXMenuBarItem \"ヘルプ\" [actions=[cancel,press,pick]]\n  - [19] AXMenuBarItem [actions=[press]]\n",
+      "detail": "- [0] AXWindow \"項目の詳細\" [id=item-detail actions=[raise]]\n    - [1] AXButton (戻る) [id=chevron.left enabled=false actions=[press]]\n    - [2] AXButton (進む) [id=chevron.right enabled=false actions=[press]]\n    - [3] AXButton (Safari) [id=safari help=\"ブラウザで開く\" actions=[press]]\n    - [4] AXButton (更新) [id=arrow.clockwise help=\"再読み込み\" actions=[press]]\n    - [5] AXButton (スクリーンショット) [id=camera.viewfinder help=\"プレビュー用にスナップショットをキャプチャする\" actions=[press]]\n    - [6] AXButton (リンク) [id=link help=\"リンクをコピー\" actions=[press]]\n    - [7] AXWebArea (Example Domain)\n      - [8] AXStaticText = \"该域名仅用于文档示例，无需获得许可。这并非一项服务，请勿将其用于测试和监控目的。\"\n      - [9] AXStaticText = \"This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes.\"\n      - [10] AXStaticText = \"هذا النطاق مُخصص للاستخدام في أمثلة التوثيق دون الحاجة إلى إذن. هذه ليست خدمة، يُرجى تجنب الاعتماد عليها لأغراض الاختبار والمراقبة.\"\n      - [11] AXStaticText = \"L’usage de ce domaine est réservé à des exemples de documentation, sans autorisation préalable. Il ne s’agit pas d’un service ; son utilisation à des fins de test ou de surveillance est à éviter.\"\n      - [12] AXStaticText = \"Данный домен предназначен для использования в примерах документации без необходимости получения предварительного разрешения. Это не сервис; не рекомендуется его использование для тестирования и мониторинга.\"\n      - [13] AXStaticText = \"Este dominio está destinado al uso en ejemplos de documentación sin necesidad de permiso. Esto no es un servicio; evitar utilizarlo para realizar pruebas o monitoreos.\"\n      - [14] AXLink \"Learn more\" [actions=[press]]\n    - AXStaticText = \"詳細\"\n    - AXStaticText = \"URL と AI 解析\"\n    - [16] AXTextField = \"https://example.com/localization-0\" [actions=[confirm]]\n    - [17] AXButton (AI解析) [actions=[press]]\n    - AXStaticText = \"タイトル\"\n    - [18] AXTextField = \"Save\" [actions=[confirm]]\n    - AXStaticText = \"お気に入りに追加\"\n    - [19] AXCheckBox \"お気に入りに追加\" [actions=[press,press]]\n    - AXStaticText = \"カテゴリ\"\n    - AXStaticText = \"カテゴリ\"\n    - [20] AXPopUpButton \"カテゴリ\" = \"Help\" [actions=[press]]\n    - AXStaticText = \"タグ\"\n    - AXStaticText = \"#Save\"\n    - [21] AXButton (閉じる) [id=xmark.circle.fill actions=[press]]\n    - [22] AXTextField = \"入力してタグを追加…\" [actions=[confirm]]\n    - AXStaticText = \"利用可能なタグがありません\"\n    - AXStaticText = \"メモ\"\n    - [23] AXTextArea = \"User content stays as written.\"\n    - AXStaticText = \"メタデータ\"\n    - AXStaticText = \"種類\"\n    - AXStaticText = \"リンク\"\n    - AXStaticText = \"追加\"\n    - AXStaticText = \"2026年12月3日 14:08\"\n    - AXStaticText = \"修正\"\n    - AXStaticText = \"2026年12月3日 17:42\"\n    - AXStaticText = \"ドメイン\"\n    - AXStaticText = \"example.com\"\n    - AXStaticText = \"プレビュー画像\"\n    - [24] AXMenuButton \"カバーの生成\" [id=sparkles actions=[press]]\n    - AXImage (photo.on.rectangle)\n    - AXStaticText = \"プレビュー画像なし\"\n    - AXStaticText = \"画像をドロップするか、スナップショットをキャプチャして、この領域を埋める。\"\n    - AXImage (次のページ)\n    - AXStaticText = \"ここに画像をドロップするか、スナップショットをキャプチャしてプレビューを設定する。\"\n    - AXStaticText = \"メタデータはまだない。スナップショットを追加するか、画像をドロップしてプレビューを設定します。\"\n      - [25] AXButton [actions=[press]]\n      - [26] AXButton [actions=[press]]\n      - [27] AXButton [actions=[press]]\n      - [28] AXButton [actions=[press]]\n  - [29] AXButton [actions=[press]]\n  - [30] AXButton [actions=[press]]\n  - [31] AXButton [actions=[press]]\n- [32] AXMenuBar [actions=[cancel]] (menus collapsed: run an item with invoke_menu path, or pass query to search menu items)\n  - [33] AXMenuBarItem \"Apple\" [actions=[cancel,press,pick]]\n  - [34] AXMenuBarItem \"Seahorse\" [actions=[cancel,press,pick]]\n  - [35] AXMenuBarItem \"編集\" [actions=[cancel,press,pick]]\n  - [36] AXMenuBarItem \"表示\" [actions=[cancel,press,pick]]\n  - [37] AXMenuBarItem \"ウインドウ\" [actions=[cancel,press,pick]]\n  - [38] AXMenuBarItem \"ヘルプ\" [actions=[cancel,press,pick]]\n  - [39] AXMenuBarItem [actions=[press]]\n",
+      "detailTitle": "項目の詳細",
+      "detailWindow": 61420,
+      "generation": "- [0] AXWindow \"画像生成\" [id=image-generation actions=[raise]]\n  - AXStaticText = \"カバーの生成\"\n  - [1] AXButton (完了した履歴を消去) [actions=[press]]\n  - AXStaticText = \"カバーを作成する\"\n  - AXStaticText = \"Save\"\n  - AXStaticText = \"スタイルを選択してください\"\n  - [2] AXButton (カバーの生成) [actions=[press]]\n  - AXStaticText = \"生成履歴\"\n  - [3] AXOpaqueProviderGroup [actions=[scrolltotop,scrolltobottom]]\n    - [4] AXButton (Fixture editorial · 用户内容、エディトリアル · 完了) [actions=[press]]\n    - [5] AXButton (適用) [actions=[press]]\n    - [6] AXButton (Fixture minimal · 用户内容、ミニマル · 完了) [actions=[press]]\n    - [7] AXButton (適用) [actions=[press]]\n    - [8] AXButton (Fixture gradient · 用户内容、グラデーション · 完了) [actions=[press]]\n    - [9] AXButton (適用) [actions=[press]]\n    - [10] AXButton (Fixture illustration · 用户内容、イラスト · 完了) [actions=[press]]\n    - [11] AXButton (適用) [actions=[press]]\n    - [12] AXButton (Fixture cinematic · 用户内容、映画風 · 完了) [actions=[press]]\n    - [13] AXButton (適用) [actions=[press]]\n    - [14] AXButton (Fixture surreal · 用户内容、シュール · 完了) [actions=[press]]\n    - [15] AXButton (適用) [actions=[press]]\n    - [16] AXButton (Fixture clay3D · 用户内容、ソフト3D · 完了) [actions=[press]]\n    - [17] AXButton (適用) [actions=[press]]\n    - [18] AXButton (Fixture geometric · 用户内容、幾何学 · 完了) [actions=[press]]\n    - [19] AXButton (適用) [actions=[press]]\n    - [20] AXButton (Failure fixture、エディトリアル · アプリの終了により生成が中断されました) [enabled=false actions=[press]]\n    - [21] AXButton (閉じる) [actions=[press]]\n    - [22] AXButton (Failure fixture、エディトリアル · Backend raw message stays as written.) [enabled=false actions=[press]]\n    - [23] AXButton (閉じる) [actions=[press]]\n    - [24] AXButton (Legacy Chinese provider error、エディトリアル · 「設定 > AI」でプロバイダを追加または選択してください。) [enabled=false actions=[press]]\n    - [25] AXButton (閉じる) [actions=[press]]\n    - [26] AXButton (Legacy Japanese API error、エディトリアル · API エラー：Backend parameter 原文) [enabled=false actions=[press]]\n    - [27] AXButton (閉じる) [actions=[press]]\n    - [28] AXButton (Typed API error、エディトリアル · API エラー：Backend parameter 原文) [enabled=false actions=[press]]\n    - [29] AXButton (閉じる) [actions=[press]]\n    - [30] AXButton (Save、エディトリアル · 「設定 > AI」でプロバイダを追加または選択してください。) [enabled=false actions=[press]]\n    - [31] AXButton (閉じる) [actions=[press]]\n  - [32] AXOpaqueProviderGroup [actions=[scrolltotop,scrolltobottom]]\n    - [33] AXButton [actions=[press]]\n    - [34] AXButton [actions=[press]]\n    - [35] AXButton [actions=[press]]\n    - [36] AXButton [actions=[press]]\n  - [37] AXButton [actions=[press]]\n  - [38] AXButton [actions=[press]]\n  - [39] AXButton [actions=[press]]\n- [40] AXMenuBar [actions=[cancel]] (menus collapsed: run an item with invoke_menu path, or pass query to search menu items)\n  - [41] AXMenuBarItem \"Apple\" [actions=[cancel,press,pick]]\n  - [42] AXMenuBarItem \"Seahorse\" [actions=[cancel,press,pick]]\n  - [43] AXMenuBarItem \"編集\" [actions=[cancel,press,pick]]\n  - [44] AXMenuBarItem \"表示\" [actions=[cancel,press,pick]]\n  - [45] AXMenuBarItem \"ウインドウ\" [actions=[cancel,press,pick]]\n  - [46] AXMenuBarItem \"ヘルプ\" [actions=[cancel,press,pick]]\n  - [47] AXMenuBarItem [actions=[press]]\n",
+      "generationTitle": "画像生成",
+      "generationWindow": 61418,
+      "library": "- [0] AXWindow \"すべてのブックマーク\" [id=main actions=[raise]]\n    - [1] AXOutline (サイドバー)\n      - [2] AXRow [actions=[showdefaultui,showalternateui]]\n          - [3] AXHeading (ライブラリ) [actions=[press]]\n      - [4] AXRow [actions=[showdefaultui,showalternateui]]\n          - AXStaticText = \"最近追加した項目\"\n      - [5] AXRow [actions=[showdefaultui,showalternateui]]\n          - AXStaticText = \"未整理\"\n      - [6] AXRow [actions=[showdefaultui,showalternateui]]\n          - AXStaticText = \"ゴミ箱\"\n      - [7] AXRow [actions=[showdefaultui,showalternateui]]\n          - [8] AXHeading (カテゴリ) [actions=[press]]\n      - [9] AXRow [actions=[showdefaultui,showalternateui]]\n          - AXImage (移動)\n          - AXStaticText = \"すべてのブックマーク\"\n      - [10] AXRow [actions=[showdefaultui,showalternateui]]\n          - AXImage (お気に入り)\n          - AXStaticText = \"お気に入り\"\n      - [11] AXRow [actions=[showdefaultui,showalternateui]]\n          - AXImage (github.fill)\n          - AXStaticText = \"Github\"\n      - [12] AXRow [actions=[showdefaultui,showalternateui]]\n          - AXImage (移動)\n          - AXStaticText = \"未分類\"\n      - [13] AXRow [actions=[showdefaultui,showalternateui]]\n          - AXImage (移動)\n          - AXStaticText = \"Help\"\n      - [14] AXRow [actions=[showdefaultui,showalternateui]]\n          - [15] AXHeading (スマートコレクション) [help=\"新しいスマートコレクション\" actions=[press] custom_actions=[\"新しいスマートコレクション\"]]\n      - [16] AXRow [actions=[showdefaultui,showalternateui]]\n          - [17] AXHeading (タグ) [actions=[press]]\n      - [18] AXRow [actions=[showdefaultui,showalternateui]]\n          - AXStaticText = \"Save\"\n    - [19] AXOpaqueProviderGroup [actions=[scrolltotop,scrolltobottom]]\n      - [20] AXImage (リンク) [id=link.circle.fill]\n      - [21] AXStaticText = \"日本語の内容 · 한국어 내용 · 中文内容\"\n      - [22] AXButton (お気に入り) [id=star actions=[press]]\n      - [23] AXStaticText = \"#help\"\n      - [24] AXStaticText = \"#save\"\n      - [25] AXImage (リンク) [id=link]\n      - [26] AXStaticText = \"リンク\"\n      - [27] AXImage (リンク) [id=link.circle.fill]\n      - [28] AXStaticText = \"User content stays as written.\"\n      - [29] AXButton (お気に入り) [id=star actions=[press]]\n      - [30] AXStaticText = \"#help\"\n      - [31] AXStaticText = \"#save\"\n      - [32] AXImage (リンク) [id=link]\n      - [33] AXStaticText = \"リンク\"\n      - [34] AXImage (リンク) [id=link.circle.fill]\n      - [35] AXStaticText = \"Save\"\n      - [36] AXButton (お気に入り) [id=star.fill actions=[press]]\n      - [37] AXStaticText = \"#help\"\n      - [38] AXStaticText = \"#save\"\n      - [39] AXImage (リンク) [id=link]\n      - [40] AXStaticText = \"リンク\"\n  - [41] AXToolbar\n    - [42] AXButton (サイドバーを非表示) [actions=[increment,decrement,delete,cancel,press]]\n    - [43] AXMenuButton \"グリッド表示\" [id=square.grid.2x2 actions=[press]]\n    - [44] AXMenuButton \"フィルタ\" [id=line.3.horizontal.decrease.circle actions=[press]]\n    - [45] AXMenuButton \"さらに表示\" [id=ellipsis.circle help=\"ツール\" actions=[press]]\n      - [46] AXRadioButton (グリッド表示) [id=square.grid.2x2 actions=[press]]\n      - [47] AXRadioButton (リスト) [id=list.bullet actions=[press]]\n    - [48] AXMenuButton \"追加\" [id=plus help=\"項目の追加\" actions=[press]]\n    - [49] AXButton (エージェント) [actions=[increment,decrement,delete,cancel,press] custom_actions=[\"이전으로 이동\",\"다음으로 이동\",\"도구 막대에서 제거\"]]\n    - [50] AXTextField = \"検索\" [actions=[confirm]]\n      - [51] AXButton (검색) [actions=[press]]\n  - [52] AXButton [enabled=false actions=[press]]\n  - [53] AXButton [actions=[press]]\n  - [54] AXButton [actions=[press]]\n  - [55] AXStaticText = \"すべてのブックマーク\" [actions=[press]]\n  - [56] AXSheet [actions=[raise]]\n    - AXStaticText = \"ブックマークの追加\"\n    - [57] AXButton (閉じる) [id=xmark.circle.fill actions=[press]]\n    - AXStaticText = \"URL\"\n    - [58] AXTextField = \"https://example.com/unsaved-language-check\" [actions=[confirm]]\n    - [59] AXButton (情報のフェッチ) [actions=[press]]\n    - [60] AXButton (AI解析) [actions=[press]]\n    - AXStaticText = \"ブックマーク URL を入力し、[解析] をクリックすると、コンテンツと提案が自動的に取得されます。\"\n    - AXStaticText = \"プレビュー\"\n    - AXStaticText = \"Unsaved 标题 한글\"\n    - AXImage (リンク)\n    - AXImage (お気に入り)\n    - AXStaticText = \"#none\"\n    - AXImage (リンク)\n    - AXStaticText = \"リンク\"\n    - AXStaticText = \"アイコン\"\n    - AXStaticText = \"タイトル\"\n    - [61] AXTextField = \"Unsaved 标题 한글\" [actions=[confirm]]\n    - AXImage (リンク)\n    - AXStaticText = \"要約\"\n    - [62] AXTextArea\n    - AXStaticText = \"[解析]をクリックしてAI概要を生成するか、独自の概要を作成します...\"\n    - AXStaticText = \"カテゴリ\"\n    - [63] AXButton (Github) [actions=[press]]\n    - [64] AXButton (未分類) [actions=[press]]\n    - [65] AXButton (Help) [actions=[press]]\n    - AXStaticText = \"タグ\"\n    - [66] AXButton (Save) [actions=[press]]\n    - AXImage (お気に入り)\n    - AXStaticText = \"お気に入りに追加\"\n    - [67] AXCheckBox [actions=[press,press]]\n      - [68] AXButton [actions=[press]]\n      - [69] AXButton [actions=[press]]\n      - [70] AXButton [actions=[press]]\n      - [71] AXButton [actions=[press]]\n    - [72] AXButton (キャンセル) [actions=[press]]\n    - [73] AXButton (ブックマークの追加) [actions=[press]]\n- [74] AXMenuBar [actions=[cancel]] (menus collapsed: run an item with invoke_menu path, or pass query to search menu items)\n  - [75] AXMenuBarItem \"Apple\" [actions=[cancel,press,pick]]\n  - [76] AXMenuBarItem \"Seahorse\" [actions=[cancel,press,pick]]\n  - [77] AXMenuBarItem \"編集\" [actions=[cancel,press,pick]]\n  - [78] AXMenuBarItem \"表示\" [actions=[cancel,press,pick]]\n  - [79] AXMenuBarItem \"ウインドウ\" [actions=[cancel,press,pick]]\n  - [80] AXMenuBarItem \"ヘルプ\" [actions=[cancel,press,pick]]\n  - [81] AXMenuBarItem [actions=[press]]\n",
+      "mainTitle": "すべてのブックマーク",
+      "mainWindow": 61390,
+      "pid": 40209,
+      "settingsTitle": "基本",
+      "settingsWindow": 61422
+    },
+    {
+      "basic": "- [0] AXWindow \"기본\" [id=com_apple_SwiftUI_Settings_window actions=[raise]]\n  - AXStaticText = \"일반\"\n  - AXStaticText = \"표시 언어\"\n  - [1] AXPopUpButton = \"한국어\" (표시 언어) [help=\"표시 언어는 앱을 다시 시작하지 않아도 열려 있는 모든 창에 즉시 적용됩니다.\" actions=[press]]\n  - AXStaticText = \"표시 언어는 앱을 다시 시작하지 않아도 열려 있는 모든 창에 즉시 적용됩니다.\"\n  - AXStaticText = \"로그인 시 실행\"\n  - AXStaticText = \"macOS에 로그인하면 자동으로 Seahorse를 시작합니다.\"\n  - [2] AXCheckBox (로그인 시 실행) [help=\"macOS에 로그인하면 자동으로 Seahorse를 시작합니다.\" actions=[press]]\n  - AXStaticText = \"외관\"\n  - AXRadioGroup (외관)\n    - [3] AXRadioButton (라이트) [actions=[press]]\n    - [4] AXRadioButton (다크) [actions=[press]]\n    - [5] AXRadioButton (시스템) [actions=[press]]\n  - AXStaticText = \"카드 스타일\"\n  - AXStaticText = \"그리드 열 개수\"\n  - [6] AXCheckBox (자동) [actions=[press]]\n  - AXStaticText = \"최소 카드 너비\"\n  - [7] AXTextField = \"280\" [actions=[confirm]]\n  - AXStaticText = \"pt\"\n  - AXStaticText = \"카드 간격\"\n  - [8] AXTextField = \"20\" [actions=[confirm]]\n  - AXStaticText = \"pt\"\n  - AXStaticText = \"카드 종횡비\"\n    - [9] AXRadioButton (1:1) [actions=[press]]\n    - [10] AXRadioButton (4:3) [actions=[press]]\n    - [11] AXRadioButton (16:9) [actions=[press]]\n    - [12] AXRadioButton (3:2) [actions=[press]]\n  - AXStaticText = \"데이터\"\n  - AXStaticText = \"데이터 폴더\"\n  - AXStaticText = \"~/Library/Application Support/Seahorse\"\n  - [13] AXButton (변경…) [actions=[press]]\n  - [14] AXButton (백업) [help=\"데이터 폴더에 백업 생성\" actions=[press]]\n  - AXStaticText = \"모든 데이터(북마크, 이미지, 설정)를 이 위치에 저장\"\n  - AXStaticText = \"데이터 관리\"\n  - [15] AXButton (내보내기) [actions=[press]]\n  - [16] AXButton (가져오기) [actions=[press]]\n  - AXStaticText = \"내보내면 데이터 폴더와 같은 구조의 폴더가 생성됩니다. 데이터 이전이나 백업에 사용할 수 있습니다.\"\n  - AXStaticText = \"Firebase 북마크 동기화\"\n  - AXStaticText = \"이 빌드에서는 Firebase를 사용할 수 없습니다.\"\n    - [17] AXButton [actions=[press]]\n    - [18] AXButton [actions=[press]]\n    - [19] AXButton [actions=[press]]\n    - [20] AXButton [actions=[press]]\n  - [21] AXToolbar\n    - [22] AXButton \"기본\" [actions=[press] custom_actions=[\"다음으로 이동\",\"도구 막대에서 제거\"]]\n    - [23] AXButton \"관리\" [actions=[press] custom_actions=[\"이전으로 이동\",\"다음으로 이동\",\"도구 막대에서 제거\"]]\n    - [24] AXButton \"AI\" [actions=[press] custom_actions=[\"이전으로 이동\",\"다음으로 이동\",\"도구 막대에서 제거\"]]\n    - [25] AXButton \"고급\" [actions=[press] custom_actions=[\"이전으로 이동\",\"다음으로 이동\",\"도구 막대에서 제거\"]]\n    - [26] AXButton \"정보\" [actions=[press] custom_actions=[\"이전으로 이동\",\"도구 막대에서 제거\"]]\n  - [27] AXButton [actions=[press]]\n  - [28] AXButton [enabled=false actions=[press]]\n  - [29] AXButton [enabled=false actions=[press]]\n- [30] AXMenuBar [actions=[cancel]] (menus collapsed: run an item with invoke_menu path, or pass query to search menu items)\n  - [31] AXMenuBarItem \"Apple\" [actions=[cancel,press,pick]]\n  - [32] AXMenuBarItem \"Seahorse\" [actions=[cancel,press,pick]]\n  - [33] AXMenuBarItem \"편집\" [actions=[cancel,press,pick]]\n  - [34] AXMenuBarItem \"보기\" [actions=[cancel,press,pick]]\n  - [35] AXMenuBarItem \"윈도우\" [actions=[cancel,press,pick]]\n  - [36] AXMenuBarItem \"도움말\" [actions=[cancel,press,pick]]\n  - [37] AXMenuBarItem [actions=[press]]\n",
+      "chatTitle": "에이전트",
+      "chatWindow": 61413,
+      "code": "ko",
+      "conversation": "- [0] AXWindow \"에이전트\" [id=agent-chat actions=[raise]]\n  - [1] AXStaticText = \"Keep this session\"\n  - AXImage (오류)\n  - AXStaticText = \"요청을 완료하지 못했습니다\"\n  - [2] AXButton (응답 복사) [help=\"응답 복사\" actions=[press]]\n  - [3] AXStaticText = \"설정 > AI에서 제공업체를 추가하거나 선택하세요.\"\n  - AXScrollArea (메시지)\n    - [4] AXTextArea = \"Draft stays 中文 한글\" (메시지)\n  - AXStaticText = \"설정에서 제공업체를 선택하세요\" [help=\"설정에서 제공업체를 선택하세요\"]\n  - [5] AXButton (메시지 전송) [id=arrow.up help=\"메시지 전송 (⌘Return)\" actions=[press]]\n  - AXStaticText = \"컬렉션 검색 · ⌘Return으로 전송\"\n  - [6] AXToolbar\n    - [7] AXButton (새 대화) [actions=[increment,decrement,delete,cancel,press] custom_actions=[\"도구 막대에서 제거\"]]\n  - [8] AXButton [actions=[press]]\n  - [9] AXButton [actions=[press]]\n  - [10] AXButton [actions=[press]]\n  - [11] AXStaticText = \"에이전트\" [actions=[press]]\n- [12] AXMenuBar [actions=[cancel]] (menus collapsed: run an item with invoke_menu path, or pass query to search menu items)\n  - [13] AXMenuBarItem \"Apple\" [actions=[cancel,press,pick]]\n  - [14] AXMenuBarItem \"Seahorse\" [actions=[cancel,press,pick]]\n  - [15] AXMenuBarItem \"편집\" [actions=[cancel,press,pick]]\n  - [16] AXMenuBarItem \"보기\" [actions=[cancel,press,pick]]\n  - [17] AXMenuBarItem \"윈도우\" [actions=[cancel,press,pick]]\n  - [18] AXMenuBarItem \"도움말\" [actions=[cancel,press,pick]]\n  - [19] AXMenuBarItem [actions=[press]]\n",
+      "detail": "- [0] AXWindow \"항목 세부 정보\" [id=item-detail actions=[raise]]\n    - [1] AXButton (뒤로) [id=chevron.left enabled=false actions=[press]]\n    - [2] AXButton (앞으로) [id=chevron.right enabled=false actions=[press]]\n    - [3] AXButton (Safari) [id=safari help=\"브라우저에서 열기\" actions=[press]]\n    - [4] AXButton (새로 고침) [id=arrow.clockwise help=\"새로 고침\" actions=[press]]\n    - [5] AXButton (스크린샷) [id=camera.viewfinder help=\"미리보기를 위한 스냅샷 캡처\" actions=[press]]\n    - [6] AXButton (링크) [id=link help=\"링크 복사\" actions=[press]]\n    - [7] AXWebArea (Example Domain)\n      - [8] AXStaticText = \"该域名仅用于文档示例，无需获得许可。这并非一项服务，请勿将其用于测试和监控目的。\"\n      - [9] AXStaticText = \"This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes.\"\n      - [10] AXStaticText = \"هذا النطاق مُخصص للاستخدام في أمثلة التوثيق دون الحاجة إلى إذن. هذه ليست خدمة، يُرجى تجنب الاعتماد عليها لأغراض الاختبار والمراقبة.\"\n      - [11] AXStaticText = \"L’usage de ce domaine est réservé à des exemples de documentation, sans autorisation préalable. Il ne s’agit pas d’un service ; son utilisation à des fins de test ou de surveillance est à éviter.\"\n      - [12] AXStaticText = \"Данный домен предназначен для использования в примерах документации без необходимости получения предварительного разрешения. Это не сервис; не рекомендуется его использование для тестирования и мониторинга.\"\n      - [13] AXStaticText = \"Este dominio está destinado al uso en ejemplos de documentación sin necesidad de permiso. Esto no es un servicio; evitar utilizarlo para realizar pruebas o monitoreos.\"\n      - [14] AXLink \"Learn more\" [actions=[press]]\n    - AXStaticText = \"세부 정보\"\n    - AXStaticText = \"URL 및 AI 분석\"\n    - [16] AXTextField = \"https://example.com/localization-0\" [actions=[confirm]]\n    - [17] AXButton (AI 구문 분석) [actions=[press]]\n    - AXStaticText = \"제목\"\n    - [18] AXTextField = \"Save\" [actions=[confirm]]\n    - AXStaticText = \"즐겨찾기에 추가\"\n    - [19] AXCheckBox \"즐겨찾기에 추가\" [actions=[press,press]]\n    - AXStaticText = \"카테고리\"\n    - AXStaticText = \"카테고리\"\n    - [20] AXPopUpButton \"카테고리\" = \"Help\" [actions=[press]]\n    - AXStaticText = \"태그\"\n    - AXStaticText = \"#Save\"\n    - [21] AXButton (닫기) [id=xmark.circle.fill actions=[press]]\n    - [22] AXTextField = \"입력하여 태그 추가…\" [actions=[confirm]]\n    - AXStaticText = \"사용 가능한 태그가 없습니다.\"\n    - AXStaticText = \"메모\"\n    - [23] AXTextArea = \"User content stays as written.\"\n    - AXStaticText = \"메타데이터\"\n    - AXStaticText = \"유형\"\n    - AXStaticText = \"링크\"\n    - AXStaticText = \"추가됨\"\n    - AXStaticText = \"2026년 12월 3일 오후 2:08\"\n    - AXStaticText = \"수정됨\"\n    - AXStaticText = \"2026년 12월 3일 오후 5:42\"\n    - AXStaticText = \"도메인\"\n    - AXStaticText = \"example.com\"\n    - AXStaticText = \"미리 보기 이미지\"\n    - [24] AXMenuButton \"표지 생성\" [id=sparkles actions=[press]]\n    - AXImage (photo.on.rectangle)\n    - AXStaticText = \"미리보기 이미지 없음\"\n    - AXStaticText = \"이 영역을 채우기 위해 이미지를 드롭하거나 스냅샷을 캡처하세요.\"\n    - AXImage (다음 페이지)\n    - AXStaticText = \"미리보기를 설정하려면 여기에 이미지를 놓거나 스냅샷을 캡처하세요.\"\n    - AXStaticText = \"아직 메타데이터가 없습니다. 스냅샷을 추가하거나 이미지를 드롭하여 미리보기를 설정하세요.\"\n      - [25] AXButton [actions=[press]]\n      - [26] AXButton [actions=[press]]\n      - [27] AXButton [actions=[press]]\n      - [28] AXButton [actions=[press]]\n  - [29] AXButton [actions=[press]]\n  - [30] AXButton [actions=[press]]\n  - [31] AXButton [actions=[press]]\n- [32] AXMenuBar [actions=[cancel]] (menus collapsed: run an item with invoke_menu path, or pass query to search menu items)\n  - [33] AXMenuBarItem \"Apple\" [actions=[cancel,press,pick]]\n  - [34] AXMenuBarItem \"Seahorse\" [actions=[cancel,press,pick]]\n  - [35] AXMenuBarItem \"편집\" [actions=[cancel,press,pick]]\n  - [36] AXMenuBarItem \"보기\" [actions=[cancel,press,pick]]\n  - [37] AXMenuBarItem \"윈도우\" [actions=[cancel,press,pick]]\n  - [38] AXMenuBarItem \"도움말\" [actions=[cancel,press,pick]]\n  - [39] AXMenuBarItem [actions=[press]]\n",
+      "detailTitle": "항목 세부 정보",
+      "detailWindow": 61420,
+      "generation": "- [0] AXWindow \"이미지 생성\" [id=image-generation actions=[raise]]\n  - AXStaticText = \"커버 생성\"\n  - [1] AXButton (완료 내역 지우기) [actions=[press]]\n  - AXStaticText = \"표지 만들기\"\n  - AXStaticText = \"Save\"\n  - AXStaticText = \"스타일을 선택하세요\"\n  - [2] AXButton (표지 생성) [actions=[press]]\n  - AXStaticText = \"생성 내역\"\n  - [3] AXOpaqueProviderGroup [actions=[scrolltotop,scrolltobottom]]\n    - [4] AXButton (Fixture editorial · 用户内容, 에디토리얼 · 완료) [actions=[press]]\n    - [5] AXButton (적용) [actions=[press]]\n    - [6] AXButton (Fixture minimal · 用户内容, 미니멀 · 완료) [actions=[press]]\n    - [7] AXButton (적용) [actions=[press]]\n    - [8] AXButton (Fixture gradient · 用户内容, 그라데이션 · 완료) [actions=[press]]\n    - [9] AXButton (적용) [actions=[press]]\n    - [10] AXButton (Fixture illustration · 用户内容, 일러스트 · 완료) [actions=[press]]\n    - [11] AXButton (적용) [actions=[press]]\n    - [12] AXButton (Fixture cinematic · 用户内容, 영화 스타일 · 완료) [actions=[press]]\n    - [13] AXButton (적용) [actions=[press]]\n    - [14] AXButton (Fixture surreal · 用户内容, 초현실 · 완료) [actions=[press]]\n    - [15] AXButton (적용) [actions=[press]]\n    - [16] AXButton (Fixture clay3D · 用户内容, 소프트 3D · 완료) [actions=[press]]\n    - [17] AXButton (적용) [actions=[press]]\n    - [18] AXButton (Fixture geometric · 用户内容, 기하학 · 완료) [actions=[press]]\n    - [19] AXButton (적용) [actions=[press]]\n    - [20] AXButton (Failure fixture, 에디토리얼 · 앱 종료로 생성이 중단되었습니다.) [enabled=false actions=[press]]\n    - [21] AXButton (닫기) [actions=[press]]\n    - [22] AXButton (Failure fixture, 에디토리얼 · Backend raw message stays as written.) [enabled=false actions=[press]]\n    - [23] AXButton (닫기) [actions=[press]]\n    - [24] AXButton (Legacy Chinese provider error, 에디토리얼 · 설정 > AI에서 제공업체를 추가하거나 선택하세요.) [enabled=false actions=[press]]\n    - [25] AXButton (닫기) [actions=[press]]\n    - [26] AXButton (Legacy Japanese API error, 에디토리얼 · API 오류: Backend parameter 原文) [enabled=false actions=[press]]\n    - [27] AXButton (닫기) [actions=[press]]\n    - [28] AXButton (Typed API error, 에디토리얼 · API 오류: Backend parameter 原文) [enabled=false actions=[press]]\n    - [29] AXButton (닫기) [actions=[press]]\n    - [30] AXButton (Save, 에디토리얼 · 설정 > AI에서 제공업체를 추가하거나 선택하세요.) [enabled=false actions=[press]]\n    - [31] AXButton (닫기) [actions=[press]]\n  - [32] AXOpaqueProviderGroup [actions=[scrolltotop,scrolltobottom]]\n    - [33] AXButton [actions=[press]]\n    - [34] AXButton [actions=[press]]\n    - [35] AXButton [actions=[press]]\n    - [36] AXButton [actions=[press]]\n  - [37] AXButton [actions=[press]]\n  - [38] AXButton [actions=[press]]\n  - [39] AXButton [actions=[press]]\n- [40] AXMenuBar [actions=[cancel]] (menus collapsed: run an item with invoke_menu path, or pass query to search menu items)\n  - [41] AXMenuBarItem \"Apple\" [actions=[cancel,press,pick]]\n  - [42] AXMenuBarItem \"Seahorse\" [actions=[cancel,press,pick]]\n  - [43] AXMenuBarItem \"편집\" [actions=[cancel,press,pick]]\n  - [44] AXMenuBarItem \"보기\" [actions=[cancel,press,pick]]\n  - [45] AXMenuBarItem \"윈도우\" [actions=[cancel,press,pick]]\n  - [46] AXMenuBarItem \"도움말\" [actions=[cancel,press,pick]]\n  - [47] AXMenuBarItem [actions=[press]]\n",
+      "generationTitle": "이미지 생성",
+      "generationWindow": 61418,
+      "library": "- [0] AXWindow \"모든 북마크\" [id=main actions=[raise]]\n    - [1] AXOutline (사이드바)\n      - [2] AXRow [actions=[showdefaultui,showalternateui]]\n          - [3] AXHeading (라이브러리) [actions=[press]]\n      - [4] AXRow [actions=[showdefaultui,showalternateui]]\n          - AXStaticText = \"최근 추가한 항목\"\n      - [5] AXRow [actions=[showdefaultui,showalternateui]]\n          - AXStaticText = \"미정리\"\n      - [6] AXRow [actions=[showdefaultui,showalternateui]]\n          - AXStaticText = \"휴지통\"\n      - [7] AXRow [actions=[showdefaultui,showalternateui]]\n          - [8] AXHeading (카테고리) [actions=[press]]\n      - [9] AXRow [actions=[showdefaultui,showalternateui]]\n          - AXImage (이동)\n          - AXStaticText = \"모든 북마크\"\n      - [10] AXRow [actions=[showdefaultui,showalternateui]]\n          - AXImage (즐겨찾기)\n          - AXStaticText = \"즐겨찾기\"\n      - [11] AXRow [actions=[showdefaultui,showalternateui]]\n          - AXImage (github.fill)\n          - AXStaticText = \"Github\"\n      - [12] AXRow [actions=[showdefaultui,showalternateui]]\n          - AXImage (이동)\n          - AXStaticText = \"미분류\"\n      - [13] AXRow [actions=[showdefaultui,showalternateui]]\n          - AXImage (이동)\n          - AXStaticText = \"Help\"\n      - [14] AXRow [actions=[showdefaultui,showalternateui]]\n          - [15] AXHeading (스마트 컬렉션) [help=\"새로운 스마트 컬렉션\" actions=[press] custom_actions=[\"새로운 스마트 컬렉션\"]]\n      - [16] AXRow [actions=[showdefaultui,showalternateui]]\n          - [17] AXHeading (태그) [actions=[press]]\n      - [18] AXRow [actions=[showdefaultui,showalternateui]]\n          - AXStaticText = \"Save\"\n    - [19] AXOpaqueProviderGroup [actions=[scrolltotop,scrolltobottom]]\n      - [20] AXImage (링크) [id=link.circle.fill]\n      - [21] AXStaticText = \"日本語の内容 · 한국어 내용 · 中文内容\"\n      - [22] AXButton (즐겨찾기) [id=star actions=[press]]\n      - [23] AXStaticText = \"#help\"\n      - [24] AXStaticText = \"#save\"\n      - [25] AXImage (링크) [id=link]\n      - [26] AXStaticText = \"링크\"\n      - [27] AXImage (링크) [id=link.circle.fill]\n      - [28] AXStaticText = \"User content stays as written.\"\n      - [29] AXButton (즐겨찾기) [id=star actions=[press]]\n      - [30] AXStaticText = \"#help\"\n      - [31] AXStaticText = \"#save\"\n      - [32] AXImage (링크) [id=link]\n      - [33] AXStaticText = \"링크\"\n      - [34] AXImage (링크) [id=link.circle.fill]\n      - [35] AXStaticText = \"Save\"\n      - [36] AXButton (즐겨찾기) [id=star.fill actions=[press]]\n      - [37] AXStaticText = \"#help\"\n      - [38] AXStaticText = \"#save\"\n      - [39] AXImage (링크) [id=link]\n      - [40] AXStaticText = \"링크\"\n  - [41] AXToolbar\n    - [42] AXButton (사이드바 가리기) [actions=[increment,decrement,delete,cancel,press]]\n    - [43] AXMenuButton \"격자 보기\" [id=square.grid.2x2 actions=[press]]\n    - [44] AXMenuButton \"필터\" [id=line.3.horizontal.decrease.circle actions=[press]]\n    - [45] AXMenuButton \"더 보기\" [id=ellipsis.circle help=\"도구\" actions=[press]]\n      - [46] AXRadioButton (격자 보기) [id=square.grid.2x2 actions=[press]]\n      - [47] AXRadioButton (목록) [id=list.bullet actions=[press]]\n    - [48] AXMenuButton \"추가\" [id=plus help=\"항목 추가\" actions=[press]]\n    - [49] AXButton (에이전트) [actions=[increment,decrement,delete,cancel,press] custom_actions=[\"이전으로 이동\",\"다음으로 이동\",\"도구 막대에서 제거\"]]\n    - [50] AXTextField = \"검색\" [actions=[confirm]]\n      - [51] AXButton (검색) [actions=[press]]\n  - [52] AXButton [enabled=false actions=[press]]\n  - [53] AXButton [actions=[press]]\n  - [54] AXButton [actions=[press]]\n  - [55] AXStaticText = \"모든 북마크\" [actions=[press]]\n  - [56] AXSheet [actions=[raise]]\n    - AXStaticText = \"북마크 추가\"\n    - [57] AXButton (닫기) [id=xmark.circle.fill actions=[press]]\n    - AXStaticText = \"URL\"\n    - [58] AXTextField = \"https://example.com/unsaved-language-check\" [actions=[confirm]]\n    - [59] AXButton (정보 가져오기) [actions=[press]]\n    - [60] AXButton (AI 구문 분석) [actions=[press]]\n    - AXStaticText = \"북마크 URL을 입력하고 구문 분석을 클릭하여 콘텐츠와 제안을 자동으로 가져옵니다.\"\n    - AXStaticText = \"미리 보기\"\n    - AXStaticText = \"Unsaved 标题 한글\"\n    - AXImage (링크)\n    - AXImage (즐겨찾기)\n    - AXStaticText = \"#none\"\n    - AXImage (링크)\n    - AXStaticText = \"링크\"\n    - AXStaticText = \"아이콘\"\n    - AXStaticText = \"제목\"\n    - [61] AXTextField = \"Unsaved 标题 한글\" [actions=[confirm]]\n    - AXImage (링크)\n    - AXStaticText = \"요약\"\n    - [62] AXTextArea\n    - AXStaticText = \"AI 요약을 생성하려면 구문 분석을 클릭하거나 직접 작성하세요.\"\n    - AXStaticText = \"카테고리\"\n    - [63] AXButton (Github) [actions=[press]]\n    - [64] AXButton (미분류) [actions=[press]]\n    - [65] AXButton (Help) [actions=[press]]\n    - AXStaticText = \"태그\"\n    - [66] AXButton (Save) [actions=[press]]\n    - AXImage (즐겨찾기)\n    - AXStaticText = \"즐겨찾기에 추가\"\n    - [67] AXCheckBox [actions=[press,press]]\n      - [68] AXButton [actions=[press]]\n      - [69] AXButton [actions=[press]]\n      - [70] AXButton [actions=[press]]\n      - [71] AXButton [actions=[press]]\n    - [72] AXButton (취소) [actions=[press]]\n    - [73] AXButton (북마크 추가) [actions=[press]]\n- [74] AXMenuBar [actions=[cancel]] (menus collapsed: run an item with invoke_menu path, or pass query to search menu items)\n  - [75] AXMenuBarItem \"Apple\" [actions=[cancel,press,pick]]\n  - [76] AXMenuBarItem \"Seahorse\" [actions=[cancel,press,pick]]\n  - [77] AXMenuBarItem \"편집\" [actions=[cancel,press,pick]]\n  - [78] AXMenuBarItem \"보기\" [actions=[cancel,press,pick]]\n  - [79] AXMenuBarItem \"윈도우\" [actions=[cancel,press,pick]]\n  - [80] AXMenuBarItem \"도움말\" [actions=[cancel,press,pick]]\n  - [81] AXMenuBarItem [actions=[press]]\n",
+      "mainTitle": "모든 북마크",
+      "mainWindow": 61390,
+      "pid": 40209,
+      "settingsTitle": "기본",
+      "settingsWindow": 61422
+    }
+  ]
+}

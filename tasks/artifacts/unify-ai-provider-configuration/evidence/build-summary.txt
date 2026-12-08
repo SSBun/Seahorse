@@ -1,0 +1,7 @@
+最终 macOS Debug 构建验证
+入口：Seahorse.xcodeproj / Seahorse
+命令：xcodebuild -project Seahorse.xcodeproj -scheme Seahorse -configuration Debug -destination platform=macOS -derivedDataPath /tmp/seahorse-swift6/DerivedData -disableAutomaticPackageResolution CODE_SIGNING_ALLOWED=NO build
+本轮未运行单元测试或项目测试套件。
+最后补丁仅修正移除时的选择回退和未配置提示，未重跑整组GUI。
+日志SHA256：a0508089bad7cf1364c1135d688c5451825da644999609d5117bb3b3049b9c9e
+** BUILD SUCCEEDED ** [12.699 sec]

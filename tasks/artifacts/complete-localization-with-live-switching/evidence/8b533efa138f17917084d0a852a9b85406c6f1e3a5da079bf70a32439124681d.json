@@ -1,0 +1,1394 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "complete-localization-with-live-switching",
+  "files": [
+    {
+      "path": "Seahorse.xcodeproj/project.pbxproj",
+      "sha256": "8323116a0e32365adfa72609b4dd3aa79f0478069a6a2c628d1907cb331c25ca",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "4be6368411164aa9f177a85b2bc47d2e80f65808"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "4be6368411164aa9f177a85b2bc47d2e80f65808",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/ContentView.swift",
+      "sha256": "b335a188ac5c807b92960b0301969de1fbb5c8feae1a201ca81c2c32d58806d4",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "4b6a675b3180bf5ee3f91abd01dd1d44125fb6ea"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "4b6a675b3180bf5ee3f91abd01dd1d44125fb6ea",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Localizable.xcstrings",
+      "sha256": "60d4042000f6101e51b9110dca7f7cb78ad9f3a8a9b1d14b5162f4b6d4cd29d3",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "3d05a6b8983889670ababd1875c82547c868b7d0"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "3d05a6b8983889670ababd1875c82547c868b7d0",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Models/AISettings.swift",
+      "sha256": "87f007d3fdbc7a190b5a58303b2be641e957f264b2a76c9bbc2282380cb9bec4",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "7b9b7801f39cb471bd3e83e46b4965028b9bba92"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "7b9b7801f39cb471bd3e83e46b4965028b9bba92",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Models/AgentProviderProfile.swift",
+      "sha256": "0e7f746d99592149f4adbf1206268144c44158ef26689628747ea0042a6ab0e9",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "c6825ff694b86ea5949de9269005884f61491620"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "c6825ff694b86ea5949de9269005884f61491620",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Models/Category.swift",
+      "sha256": "fe9d6934bc2bdf0c87cf67affc82d5fbfc049b69e3df941f90b91b7a9429ca1a",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "aa2ffd3c8d7529d4af07b41f10a4e0e75844760d"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "aa2ffd3c8d7529d4af07b41f10a4e0e75844760d",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Models/Language.swift",
+      "sha256": "d46548eb578d0bb3ff31f2f7860debfccfe9926f32afe2572665ec3643b70979",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "926c175a90eaae88d93eec83918ba1a03f7335b6"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "926c175a90eaae88d93eec83918ba1a03f7335b6",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/SeahorseApp.swift",
+      "sha256": "281cab05f95c388c75cc0c087e22902e5416597940cd918d61cf4e60bae8dbe7",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "e749d9870afe1c8eab3b9689337eddda05159d94"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "e749d9870afe1c8eab3b9689337eddda05159d94",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Services/AIManager.swift",
+      "sha256": "635231e9b4ec8ef96419e9e15bffef4e357f11d81d8ce073c1aefd9070840005",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "74c2bdce166d27e0b6c74bc9132f56ac5a9fc596"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "74c2bdce166d27e0b6c74bc9132f56ac5a9fc596",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Services/AgentService.swift",
+      "sha256": "dd7eedeac7ed244625de18a0fae9a5576fc545798b866cd692b0b438c49f036d",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "f2c9e251e6b9c123a635de37f730bdddadd37901"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "f2c9e251e6b9c123a635de37f730bdddadd37901",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Services/ExportImportManager.swift",
+      "sha256": "8ce0b4cfbe13042a2e914702fe9e96870a8203904b24857d3b3e514ae6aa8611",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "bc6222a8264248e4c1a7f6a07dafb701755db948"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "bc6222a8264248e4c1a7f6a07dafb701755db948",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Services/GlobalToastManager.swift",
+      "sha256": "ba7ba5f589b645eda43aaf998843659de529f7fe912710f8a3b827c24e54e693",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "a55fa16f30cc2580053f83f679fa7174a0b8451f"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "a55fa16f30cc2580053f83f679fa7174a0b8451f",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Services/ImageGenerationService.swift",
+      "sha256": "b68be6daa8ad03dc8da928b632eefad38b6b0dd7d21f71655dfb2027d697d720",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "86e0018228e434a23ff4f5f80c164581879a7412"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "86e0018228e434a23ff4f5f80c164581879a7412",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Services/LanguageManager.swift",
+      "sha256": "83ee160230cf6e362807d95e4f461b587c5fdc0c2a4ab1fbb5b6511b0c57ec67",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "1c0a704835783decaadaec8a4e3959813cf73201"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "1c0a704835783decaadaec8a4e3959813cf73201",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Services/MCP/MCPSettings.swift",
+      "sha256": "541ff80696e74e7cd302dbdeea1b190832a8047b5e6ce4e31e964cb824454069",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "044c7fd227cc7d149a96a0599191d0c4f26ab04c"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "044c7fd227cc7d149a96a0599191d0c4f26ab04c",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Services/NotificationService.swift",
+      "sha256": "3c477cc103fd885719e16e0112faab58546be2a885686c1495ada2bd66033013",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "4f1a0ac9d2e07773589ab3a542893abd4b15455b"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "4f1a0ac9d2e07773589ab3a542893abd4b15455b",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Services/StatusBarManager.swift",
+      "sha256": "6f79b9a324e205c344d6d289b6013540379548de2d59d6b88edb672cf1eab07a",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "ea13bcff049335b981fef8bff00a7c9d0285a027"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "ea13bcff049335b981fef8bff00a7c9d0285a027",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Services/StoragePathManager.swift",
+      "sha256": "b655ea55de02750c3ea5845b63f6ffbde1b64e008dba1cea39776f7d683118bb",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "023a18c091e708afbb7957af492a7639f446dc45"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "023a18c091e708afbb7957af492a7639f446dc45",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Utilities/Localization.swift",
+      "sha256": "99bafce8f938dc4d72b1c064e1aa8475f1a7b51efcd63aa54685fc2f02fb6067",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "Seahorse/Utilities/LocalizationHelper.swift",
+      "sha256": "7670fcdceda322848399ac37be5a801761258e897725185f62a390179668926d",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "28619f601766ae6196b54e2ba689d8a7fbc73cad"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "28619f601766ae6196b54e2ba689d8a7fbc73cad",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Utilities/LocalizedMessage.swift",
+      "sha256": "64995ff9726ff227279530b1c8bab886fab9b8175edaf92a14d182faaf381f52",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "Seahorse/Utilities/LocalizedWindowTitle.swift",
+      "sha256": "6615f299973aa7b9aaf189704b138459d8c5d6631410dfacd08116a781132443",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "Seahorse/Utilities/MainMenuLocalization.swift",
+      "sha256": "9fcc31bd58d263b6e0453ad6e822f68dc9a4211d40084044114980c629e5fd7b",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "Seahorse/Utilities/StoredAIError.swift",
+      "sha256": "92096058e4a851b03a937a75a7cbcad20558bab9b11308f4c95a3f7be23ad829",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "Seahorse/Utilities/View+LiveAppLanguage.swift",
+      "sha256": "f6524a7d9973aa7a8b9ee9bae775bcec1dda0fbfafded7263e6271bf3ae7432a",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "Seahorse/Views/AddItems/AddBookmarkView.swift",
+      "sha256": "11c67c76152476c6f95ee504372557fd3f8b07bbae898ae9d2c4b62176bafc80",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "3f4ee55c3a4b909377c138cb7e753d394888eac4"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "3f4ee55c3a4b909377c138cb7e753d394888eac4",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/AddItems/AddImageView.swift",
+      "sha256": "18220b3611ac0f3be353ec6d7d9eee984938792a2a818549fe06f43f5b5cb12b",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "19c2935e970a5f8a3bed21b701417fac6432d261"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "19c2935e970a5f8a3bed21b701417fac6432d261",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/AddItems/AddTextView.swift",
+      "sha256": "4b646ea254bd2121f2761e16d2fa8e4c9c4c028ad41bc3b3b611bd3bd836b5a6",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "d0e021085fa6817232da8243dbe2e533084bb873"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "d0e021085fa6817232da8243dbe2e533084bb873",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/AddItems/ImportBookmarksView.swift",
+      "sha256": "4ce85449c76a14c5c67028337b2ec3a1cfa9b86dee8b5633c1d0a3b7afb8a21a",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "65bbab2487b82a6f744aededb244d7303675a56a"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "65bbab2487b82a6f744aededb244d7303675a56a",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/AgentPanelView.swift",
+      "sha256": "ebb950bd65b8728a70c8571c1b8b9eec263a1d095b7ff55925753a468e33108a",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "d7b6a950e7477ed5ebbe4555f4d00c4b25efd308"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "d7b6a950e7477ed5ebbe4555f4d00c4b25efd308",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Cards/RectangleBookmarkCardView.swift",
+      "sha256": "1a6a066f302d6cedfea7878c5727ce2a89f773ddee791682b3115220fd37430e",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "d592164440766ba7ce801dd1f11a1e367cf25eaa"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "d592164440766ba7ce801dd1f11a1e367cf25eaa",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Cards/StandardCardView.swift",
+      "sha256": "f46fc103061d3f3693c78e9794ff541083abbc5bf28321a0c994dde724f38c92",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "c9119b79b1ab90ffd52482077abbdb37568d4d12"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "c9119b79b1ab90ffd52482077abbdb37568d4d12",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Components/AgentChatInput.swift",
+      "sha256": "75c865430390c97ff232d635375fff465130db3b7d6c7aac1e18f94a811a8558",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "Seahorse/Views/Components/BatchOperationView.swift",
+      "sha256": "bab0721c159f300a77286ab20ff92b9fd18ac095ef5baf9ac20ca35c98eeb991",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "9457b44e8e6027c421f7fbefb54fbd5a7ab9fb49"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "9457b44e8e6027c421f7fbefb54fbd5a7ab9fb49",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Components/BookmarkActionPopover.swift",
+      "sha256": "00c295aaf9693fbc21bf4a68f66a443f5f8246f3402b96973cc2c875a95971cf",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "36d0283c8c628228c28fca266606a9abc9f8b5b9"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "36d0283c8c628228c28fca266606a9abc9f8b5b9",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Components/BookmarkParsingDiffView.swift",
+      "sha256": "0322f4b1a9c80b2421f07a7fd7c170aa5a1fde7705a1b04d0bd9e95078507ff4",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "1cddcb9ba15fed22bc815dc4d863513a7156044d"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "1cddcb9ba15fed22bc815dc4d863513a7156044d",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Components/BookmarkParsingProgressView.swift",
+      "sha256": "baa693fd79862e53e6b8f394c7e573c0df2d38a32694491d25ddc4d06053aab5",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "840063a6fa102e242a8a6a0d31bdf50d8d7ed440"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "840063a6fa102e242a8a6a0d31bdf50d8d7ed440",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Components/DiagnosticResultsView.swift",
+      "sha256": "b63b57673e5bf3946ad636685160d7b4a98f210120c9c233be44237ea2f4ff78",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "60cc51439f53989a0d8b69c8a96e2f13d3181e01"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "60cc51439f53989a0d8b69c8a96e2f13d3181e01",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Components/EnrichmentIssuesView.swift",
+      "sha256": "442b1f67ff510d3418c33aadc4ddeef325c8e2329fb19967d58a150666850984",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "5c2d6ff5eb71b72e7bacfcc4658ad05d6b44020b"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "5c2d6ff5eb71b72e7bacfcc4658ad05d6b44020b",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Components/IconPickerSheet.swift",
+      "sha256": "d5a79ce61a4970d24134d4381ab16e958428841387ccb473700103ccb9fe88c3",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "26a80c38ccdfd8ed5895a063089ff9d03d8c5eb2"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "26a80c38ccdfd8ed5895a063089ff9d03d8c5eb2",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Components/SortMenuView.swift",
+      "sha256": "6e96617f44d3bb224800747ff021b7eaaef9a1245968041d867a4d466dc1b8eb",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "5fb09cdd3af89f915bfc72843b59530869d6e835"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "5fb09cdd3af89f915bfc72843b59530869d6e835",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Components/ToastView.swift",
+      "sha256": "5c3beb5f16e91a9556fb4fbaf77b05b99a15fa0dbbdd5df85bff8d5a23a7581a",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "744c5c73db921810139d3c36136e5c58fb20612e"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "744c5c73db921810139d3c36136e5c58fb20612e",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Components/ToolbarView.swift",
+      "sha256": "4493036865d111115f748e84e52c833aeb43c5a52cc85a4514c3781a2435ba17",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "717b959c82b413840ad63e439ee4b1301a161b22"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "717b959c82b413840ad63e439ee4b1301a161b22",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Lists/StandardListItemView.swift",
+      "sha256": "e5b2567002e1b308b8c8b379b046f322b35c058f3c7c29ccdb4119650406925f",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "e8f838ebb33f665df8a568689e7b0c317b871a53"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "e8f838ebb33f665df8a568689e7b0c317b871a53",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Management/CategoryManagementView.swift",
+      "sha256": "6993553ecabdbddc95a63024edc66e4899d611b6049db2cfb7219bd1126e8d6e",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "063f3319f6e2a89094c1ab554784d42242e363e0"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "063f3319f6e2a89094c1ab554784d42242e363e0",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Management/ImageGenerationPanelView.swift",
+      "sha256": "901403a55eff0ea88a2ff27f1759c8d80a22305a19a534be1943168f253dbf2f",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "57b9c61d8d62d8ff5396d6794f285324b92003c9"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "57b9c61d8d62d8ff5396d6794f285324b92003c9",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Management/SidebarView.swift",
+      "sha256": "40ad04bd9f167926732d9db02aaa79686e39d8e46af13c4527899801868f804a",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "3d51417690831f365f6098e87033b03d5878501c"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "3d51417690831f365f6098e87033b03d5878501c",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Management/SmartCollectionEditorView.swift",
+      "sha256": "3e5f4cd1db20d7c5c86e12e7b432ce18e09d172c88103ae043e47a62619e09f8",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "a6ff510f67180ff7e2e277f923041d7f464e32e9"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "a6ff510f67180ff7e2e277f923041d7f464e32e9",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Management/TagManagementView.swift",
+      "sha256": "c0ecae5226fba6cd49023a95cf739f06dff1d43132d80981a110a6c421ac26e9",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "e648d773c7000881f6b9ae70529788c0084dc975"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "e648d773c7000881f6b9ae70529788c0084dc975",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Management/TrashView.swift",
+      "sha256": "1bf80ecc5e335402dea27a5e910b6a9004722d2de34f284e04a6bae64857e6bb",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "6d0a3472e3e7a41487d298b8bccf6ab1894dbe49"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "6d0a3472e3e7a41487d298b8bccf6ab1894dbe49",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Previews/BookmarkDetailContentView.swift",
+      "sha256": "f8ddeb67aa536700d661406b7d12e1d819c16b2af602d25ac049edb723f500d6",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "236e27747319ee5d469233f60093b86ca929fcf5"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "236e27747319ee5d469233f60093b86ca929fcf5",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Previews/BookmarkPreviewView.swift",
+      "sha256": "ca7b9d876d0f5ededb52de46b2c797de3d10a7d3dcfa56575ddacdbbf7960d04",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "87c8d461b4969c7464fa95faad7036874c701fa0"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "87c8d461b4969c7464fa95faad7036874c701fa0",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Previews/ItemDetailView.swift",
+      "sha256": "e72f086e55cbced613a50a901f68a833c8c51e0a89b42297b9033bca916d62b2",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "f7d7518a8a2189db6e4081b92d6c65bbd05840c0"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "f7d7518a8a2189db6e4081b92d6c65bbd05840c0",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Settings/AboutSettingsView.swift",
+      "sha256": "0dfe340fdbe6452a2a8c51bc538ca22cb15b48c5684328be857ec4a49ac3c9e2",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "c75c691b2ad461d7560caf82fd25890e2d555ca4"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "c75c691b2ad461d7560caf82fd25890e2d555ca4",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Settings/AdvancedSettingsView.swift",
+      "sha256": "fff8233effa71af58de2e04fa211ac8ed37e9c85556e8c053a985bf90197aab3",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "b9330421b441232b3fea17008e53bf5d988bfde6"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "b9330421b441232b3fea17008e53bf5d988bfde6",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Settings/AgentProviderEditorView.swift",
+      "sha256": "2c05c3701cbe8afe46d56ca6bfb151dfeac6b5a3784ce3a8e2c7ca8cd05b9e9a",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "b24cab8e1ae064bf4e4ac088ff894d5ccc90e6fe"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "b24cab8e1ae064bf4e4ac088ff894d5ccc90e6fe",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Settings/AgentProvidersSettingsView.swift",
+      "sha256": "9ce0254f32045eaddea9070c122b5caed32ed3991058b7c96fbbda9aa2a1e2b5",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "1a142164e63f0709c4687c2a5c77a120e6e1da18"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "1a142164e63f0709c4687c2a5c77a120e6e1da18",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Settings/BasicSettingsView.swift",
+      "sha256": "c7e20ac0d61e5dcacaa55186d72dd94beed13a267c457afe4d766dc5d8192ab1",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "16a1b0a974e0f52240e6c6959d645aa1c63955eb"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "16a1b0a974e0f52240e6c6959d645aa1c63955eb",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Settings/FirebaseSyncSettingsView.swift",
+      "sha256": "cfa72c707f751236f260d3b96ca26d51b07dd1c50638b17d2bd66d61c29a9826",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "be83301d54582b4de8dc0c937f9896055084467f"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "be83301d54582b4de8dc0c937f9896055084467f",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Settings/MCPSettingsSectionView.swift",
+      "sha256": "6dc874e52042df1fe798f1602d7c8b2adc566fc2ef1c669a8e6bd1ce13d27ecd",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "4a61ebde003e9fb55f42521f42390ea793e839f8"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "4a61ebde003e9fb55f42521f42390ea793e839f8",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Settings/OrganizationSettingsView.swift",
+      "sha256": "534f564064c0fddfc1e086cae36b2ba41f5e2ba2013de5d1e36435d7a6824c9c",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "47f8f2ca12316febe0818ee79e7a91259be0205d"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "47f8f2ca12316febe0818ee79e7a91259be0205d",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Settings/SettingsView.swift",
+      "sha256": "8ae85b1c136c781b32a3984684fc41b35f3133ab95a974ce4ee2e5475258e7eb",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "a05353631496c948700ecdd6ee204ae4f31ee434"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "a05353631496c948700ecdd6ee204ae4f31ee434",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/iOS/iOSContentView.swift",
+      "sha256": "773ab058ac1332ef499eef0c6282c3ae4acf7d2839c404f8242780ee517a0a42",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "a407bea88605b5a830fdde9bece731f79cadea89"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "a407bea88605b5a830fdde9bece731f79cadea89",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/iOS/iOSHomePageView.swift",
+      "sha256": "c8d562e896299d67b00a4333ad84e4da3e52634494ab8c02c65ed2383a244400",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "cebca21071eab195d01ae6ab643523864d332e80"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "cebca21071eab195d01ae6ab643523864d332e80",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/iOS/iOSItemDetailView.swift",
+      "sha256": "37014e84b8b1df4c39d547d794bdbeda4b2f2d798dc6558b1237b7c565a032ac",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "02d0bb25656daea691d840bab61af8d4218418e4"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "02d0bb25656daea691d840bab61af8d4218418e4",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/iOS/iOSItemListRow.swift",
+      "sha256": "cd17e46488ffc5b7bc84775993e1f02aa189e6f564e8df809423b096ca7020f3",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "3eb27d391ce3ffd438f0b294428f7a279daf5714"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "3eb27d391ce3ffd438f0b294428f7a279daf5714",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/iOS/iOSSettingsView.swift",
+      "sha256": "526739c9b64a4f74b3e2c72ad68fcbf36f6591c3d81d9876e83af14dbda9325f",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "21ebf2fe47ce05565a4d43dd536ac72724e282d4"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "21ebf2fe47ce05565a4d43dd536ac72724e282d4",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "tasks/artifacts/complete-localization-with-live-switching/evidence/audit-catalog.py",
+      "sha256": "762b6a9975687d48d3ff0fb4ecf21b0d41bd998d5d6000dbeda9a83fb9c1036f",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/complete-localization-with-live-switching/evidence/compiler-keys.json",
+      "sha256": "8c60ce259f2b78389a0a0e15843c98e9f8257fba7e83d6c48601edf9d72d36bb",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/complete-localization-with-live-switching/evidence/error-storage/build-results.json",
+      "sha256": "5f3e92ac72475cdf76f1c4c19a292895682e88936f59d738cd68c9c7c807b8cd",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/complete-localization-with-live-switching/evidence/error-storage/byte-count-detail-ja.png",
+      "sha256": "26aa02b3bbcc30e4cf39a31d5219e7395d6e41a70dd72381e15d0ab48c9476cd",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/complete-localization-with-live-switching/evidence/error-storage/byte-count-detail-ko.png",
+      "sha256": "a333960f50bd7a5720b72d836eac11cf1dda42491d275e6fc134e2a147501d47",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/complete-localization-with-live-switching/evidence/error-storage/byte-count-detail-matrix-results.json",
+      "sha256": "99e8388b03cec1515d201d50aef4cac3b35c18ac816b7c5e7fc5b7360993c9f1",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/complete-localization-with-live-switching/evidence/error-storage/byte-count-detail-matrix.js",
+      "sha256": "05d1d043420f4eddefb08b6ada2acf4554e8482699dacdeb7a4fc6b5f48e21c9",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/complete-localization-with-live-switching/evidence/error-storage/byte-count-locale-observations.json",
+      "sha256": "420362b273032873963537d0b352b5471dcc37bb68adc762a885e500c0741f2c",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/complete-localization-with-live-switching/evidence/error-storage/catalog-audit.json",
+      "sha256": "a9750a62217e3f2950760bb28373d920056e746743f3ee2e3c68ffb94b207ebc",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/complete-localization-with-live-switching/evidence/error-storage/changed-files.json",
+      "sha256": "a1c20e72c0648a9640198e5c1ce01277a74991ef3223401ca6c2339b5fcd0303",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/complete-localization-with-live-switching/evidence/error-storage/error-storage-before-switch.json",
+      "sha256": "98d6d20955d0e44f017ad8c9bc02d870db717ccc3f225ef88e7b5945846cbd12",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/complete-localization-with-live-switching/evidence/error-storage/error-storage-fixture.json",
+      "sha256": "8e55a9b9c4cbe78ae13e604e1e1b125900315bc823f114e198290f6afe14606a",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/complete-localization-with-live-switching/evidence/error-storage/error-storage-identity.json",
+      "sha256": "62ff6f2bf19ae67ee88770ad5b0bf440f014a31525c130147a7c593762e96201",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/complete-localization-with-live-switching/evidence/error-storage/error-storage-matrix-results.json",
+      "sha256": "a4966bafa7a1de158bc6b0ceefaf9347550464b9cfb7cb07c25e9fa6865efd76",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/complete-localization-with-live-switching/evidence/error-storage/error-storage-matrix.js",
+      "sha256": "16f8e70aded2562903922c52d13cb4d9a162272d66bc185c822b3768d775cee6",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/complete-localization-with-live-switching/evidence/error-storage/error-storage-sheet-ja.png",
+      "sha256": "fa0e0bc14b1f428fc226d8816f9d1bef7e31dc7558ff09c44f2316fdd1ef1aeb",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/complete-localization-with-live-switching/evidence/error-storage/error-storage-sheet-ko.png",
+      "sha256": "73456c6e3d25cca120760b3b658a26778c1a9ff74cec0229c37ccd84cb4e3dcd",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/complete-localization-with-live-switching/evidence/error-storage/error-storage-switch-comparison.json",
+      "sha256": "e68ce9d049707dc07f3e1977ff7053a9f795c5b08ac17d1a8855efb256c3bf99",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/complete-localization-with-live-switching/evidence/error-storage/no-provider-precondition.json",
+      "sha256": "c604008d4a0403d4c50d47a9fdbf4dca5ecb1c226bbfac84a5dd71566bde318b",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/complete-localization-with-live-switching/evidence/error-storage/persisted-real-error.json",
+      "sha256": "f409fe626ccbb68f403a57ab7de8af72023f01c307b2608ab938f4c5d8caffff",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/complete-localization-with-live-switching/evidence/error-storage/real-missing-provider-click.json",
+      "sha256": "73efde895ec483a1cb0c190d49d45adb61bde4e3317dc249ae70f44e501c7dbc",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/complete-localization-with-live-switching/evidence/error-storage/real-missing-provider-record.json",
+      "sha256": "f409fe626ccbb68f403a57ab7de8af72023f01c307b2608ab938f4c5d8caffff",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/complete-localization-with-live-switching/evidence/error-storage/reloaded-error-matrix-results.json",
+      "sha256": "f9d526212d0a0faaf30a10a670ae0bfcd80a8959fe09b34445eb8d051c8c0045",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/complete-localization-with-live-switching/evidence/error-storage/reloaded-error-matrix.js",
+      "sha256": "d0aad9b0b62356d7933cd3cce9a6b96c4318af042c6f3a1712c280caa40abf4e",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/complete-localization-with-live-switching/evidence/error-storage/reloaded-errors-en.png",
+      "sha256": "cb8c3a0b1a18be0ea9597ab662107cfcec9ff40d2fbf88eac299c389a0bf8b39",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/complete-localization-with-live-switching/evidence/error-storage/reloaded-errors-ja.png",
+      "sha256": "5e2e9b5da7c4d6dbd419dd71c2b5f7d8517c4f97ca0f84be51c1b3d9badb01bf",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/complete-localization-with-live-switching/evidence/error-storage/reloaded-real-error-record.json",
+      "sha256": "f409fe626ccbb68f403a57ab7de8af72023f01c307b2608ab938f4c5d8caffff",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/complete-localization-with-live-switching/evidence/error-storage/task-diff.patch",
+      "sha256": "a03248e337505c80434a832cd64cd02f1d92dd01c8b70cb70fad8a22495f08ce",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/complete-localization-with-live-switching/evidence/final03-settings-open.json",
+      "sha256": "2420c733e90a0cf8c409224272c00b2af41a5e72e24854a03d35ae18263a7dad",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/complete-localization-with-live-switching/evidence/persistence-before.json",
+      "sha256": "b6c27d30a464822b62dceb93efb7a608e132382d62c61d3502ec8e973725eb14",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/complete-localization-with-live-switching/evidence/persistence-windows.json",
+      "sha256": "129744d4da55e3ffdc3150b0547a0a80db0d7b197d42d9677ab7db7b00140213",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/complete-localization-with-live-switching/evidence/remediation/presentation-audit.json",
+      "sha256": "eb34424e71fce190650e835b747f1a77293618ab68721c5cf662a9f0b6de90eb",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/complete-localization-with-live-switching/evidence/remediation/remediation-final-detail-matrix-results.json",
+      "sha256": "46617848d1eeb0262ebfe5fc58e71c199f2ee76fbde18759d1810f2ccc9f2bfc",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/complete-localization-with-live-switching/evidence/remediation/remediation-final-matrix-results.json",
+      "sha256": "db10fe3decf79d620a3eec646c42aaa014b0d136798fa954d256d3e50d9a4f5f",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/complete-localization-with-live-switching/evidence/remediation/sheet-ja.png",
+      "sha256": "0015e85f62ad9d68c8b2adb187a65c1f467e1cc06851aba3e22877d1e4c5eb39",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/complete-localization-with-live-switching/evidence/remediation/sheet-ko.png",
+      "sha256": "8eff157019f9f98f25cf47c89d4d923b018a2a0719ed2bd93cd252a48e8b2081",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/complete-localization-with-live-switching/evidence/request-messages.json",
+      "sha256": "0600db080e46ae623310653d087bbd2960f6640b499dcb8eb12e9c142d6e2320",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/complete-localization-with-live-switching/reviews/round-01.md",
+      "sha256": "577bc6a6c68ab1c860beab641dc0dc1c11d305063a75bee5883f6ade79880aad",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/complete-localization-with-live-switching/reviews/round-02.md",
+      "sha256": "30453fb3670883e5dd41501718e1d8d9c3fb3477f530e1266d9f2870c340fde6",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

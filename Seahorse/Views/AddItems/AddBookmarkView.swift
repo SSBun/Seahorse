@@ -26,10 +26,10 @@ struct AddBookmarkView: View {
     @State private var parsingTask: Task<Void, Never>?
     @State private var isFetchingMetadata = false
     @State private var showingError = false
-    @State private var errorMessage = ""
+    @State private var errorMessage: LocalizedMessage = ""
     @State private var wasParsed = false // Track if bookmark was AI-parsed
     @State private var showingToast = false
-    @State private var toastMessage = ""
+    @State private var toastMessage: LocalizedMessage = ""
     
     @State private var showingNewItemsDialog = false
     @State private var suggestedNewCategory: String?
@@ -89,7 +89,7 @@ struct AddBookmarkView: View {
                                     .disabled(urlString.isEmpty || isBusy)
                                     
                                     Button(action: parseURL) {
-                                        Label(parsingSession.isRunning ? "Parsing..." : "AI Parse", systemImage: "sparkles")
+                                        Label(LocalizedStringKey(parsingSession.isRunning ? "Parsing..." : "AI Parse"), systemImage: "sparkles")
                                     }
                                     .buttonStyle(.borderedProminent)
                                     .disabled(urlString.isEmpty || isBusy)
@@ -293,7 +293,7 @@ struct AddBookmarkView: View {
         .alert("Error", isPresented: $showingError) {
             Button("OK", role: .cancel) { }
         } message: {
-            Text(errorMessage)
+            LocalizedMessageText(errorMessage)
         }
         .sheet(isPresented: $showingNewItemsDialog) {
             NewItemsConfirmationView(
@@ -312,6 +312,7 @@ struct AddBookmarkView: View {
                     showingToast = true
                 }
             )
+            .liveAppLanguage()
         }
         .toast(isPresented: $showingToast, message: toastMessage, icon: "checkmark.circle.fill")
     }
@@ -525,7 +526,7 @@ struct AddBookmarkView: View {
             } catch is CancellationError {
                 return
             } catch {
-                errorMessage = error.localizedDescription
+                errorMessage = LocalizedMessage(error)
                 showingError = true
             }
         }
@@ -578,7 +579,7 @@ struct AddBookmarkView: View {
             do {
                 selectedCategoryId = try createCategoryIfNeeded(named: newCategoryName)
             } catch {
-                errorMessage = error.localizedDescription
+                errorMessage = LocalizedMessage(error)
                 showingError = true
                 return
             }
@@ -590,7 +591,7 @@ struct AddBookmarkView: View {
             let newTagIDs = try dataStorage.createTagsIfNeeded(named: selectedNames)
             selectedTagIds.formUnion(newTagIDs)
         } catch {
-            errorMessage = error.localizedDescription
+            errorMessage = LocalizedMessage(error)
             showingError = true
             return
         }
@@ -649,7 +650,7 @@ struct AddBookmarkView: View {
             NotificationCenter.default.post(name: .seahorseDuplicateBookmarkDetected, object: bookmark.id)
             NotificationService.shared.showBookmarkAlreadyCollectedNotification(for: AnyCollectionItem(bookmark))
         } catch {
-            errorMessage = error.localizedDescription
+            errorMessage = LocalizedMessage(error)
             showingError = true
         }
     }
@@ -667,7 +668,7 @@ struct CategorySelectionButton: View {
             HStack(spacing: 6) {
                 Image(systemName: category.icon)
                     .font(.system(size: 12))
-                Text(category.name)
+                category.displayTitle
                     .font(.system(size: 12, weight: .medium))
             }
             .padding(.horizontal, 12)

@@ -1,0 +1,63 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "inline-about-update-menu",
+  "files": [
+    {
+      "path": "Seahorse/Views/Settings/AboutSettingsView.swift",
+      "sha256": "21691a6758377684a7877f028b87a7823d0a3b7b731cc0d55d5cc55f3398a661",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "c75c691b2ad461d7560caf82fd25890e2d555ca4"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "c75c691b2ad461d7560caf82fd25890e2d555ca4",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "tasks/artifacts/inline-about-update-menu/evidence/about.png",
+      "sha256": "920ece772c82dc46159d435587d77b9c82b5b85a860a51bf5877a399f85a771f",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/inline-about-update-menu/evidence/build-summary.txt",
+      "sha256": "9cd0ba9f1c27433695a8bf80e4f2986ea727921c06c2cf2d1a12b225962f8d2b",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/inline-about-update-menu/evidence/changelog-sheet.json",
+      "sha256": "a9265e1aedeadc85c6b93ddde0316fa9b35483d68a233ea89ecabe4a0809c334",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/inline-about-update-menu/evidence/layout.json",
+      "sha256": "ac4a67c6ca108b2bbca511b65859abc35275d0d1370db69514de7a612426e03c",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/inline-about-update-menu/evidence/menu.json",
+      "sha256": "7ac9e60e35528912802ce59169bf574d00e4757835e86cfb324bcaa557bafb84",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+--prepared:/private/tmp/seahorse-localization/verification-v2/Seahorse Localization Check.app/Contents/MacOS/__preview.dylib
+--validated:/private/tmp/seahorse-localization/verification-v2/Seahorse Localization Check.app/Contents/MacOS/__preview.dylib
+--prepared:/private/tmp/seahorse-localization/verification-v2/Seahorse Localization Check.app/Contents/Frameworks/openssl_grpc.framework/Versions/Current/.
+--prepared:/private/tmp/seahorse-localization/verification-v2/Seahorse Localization Check.app/Contents/Frameworks/grpcpp.framework/Versions/Current/.
+--prepared:/private/tmp/seahorse-localization/verification-v2/Seahorse Localization Check.app/Contents/Frameworks/FirebaseFirestoreInternal.framework/Versions/Current/.
+--prepared:/private/tmp/seahorse-localization/verification-v2/Seahorse Localization Check.app/Contents/Frameworks/grpc.framework/Versions/Current/.
+--validated:/private/tmp/seahorse-localization/verification-v2/Seahorse Localization Check.app/Contents/Frameworks/grpcpp.framework/Versions/Current/.
+--validated:/private/tmp/seahorse-localization/verification-v2/Seahorse Localization Check.app/Contents/Frameworks/openssl_grpc.framework/Versions/Current/.
+--validated:/private/tmp/seahorse-localization/verification-v2/Seahorse Localization Check.app/Contents/Frameworks/FirebaseFirestoreInternal.framework/Versions/Current/.
+--validated:/private/tmp/seahorse-localization/verification-v2/Seahorse Localization Check.app/Contents/Frameworks/grpc.framework/Versions/Current/.
+--prepared:/private/tmp/seahorse-localization/verification-v2/Seahorse Localization Check.app/Contents/Frameworks/absl.framework/Versions/Current/.
+--validated:/private/tmp/seahorse-localization/verification-v2/Seahorse Localization Check.app/Contents/Frameworks/absl.framework/Versions/Current/.
+--prepared:/private/tmp/seahorse-localization/verification-v2/Seahorse Localization Check.app/Contents/Frameworks/Sparkle.framework/Versions/Current/.
+--prepared:/private/tmp/seahorse-localization/verification-v2/Seahorse Localization Check.app/Contents/Frameworks/Sparkle.framework/Versions/Current/XPCServices/Downloader.xpc
+--prepared:/private/tmp/seahorse-localization/verification-v2/Seahorse Localization Check.app/Contents/Frameworks/Sparkle.framework/Versions/Current/Updater.app
+--validated:/private/tmp/seahorse-localization/verification-v2/Seahorse Localization Check.app/Contents/Frameworks/Sparkle.framework/Versions/Current/XPCServices/Downloader.xpc
+--prepared:/private/tmp/seahorse-localization/verification-v2/Seahorse Localization Check.app/Contents/Frameworks/Sparkle.framework/Versions/Current/Autoupdate
+--validated:/private/tmp/seahorse-localization/verification-v2/Seahorse Localization Check.app/Contents/Frameworks/Sparkle.framework/Versions/Current/Autoupdate
+--validated:/private/tmp/seahorse-localization/verification-v2/Seahorse Localization Check.app/Contents/Frameworks/Sparkle.framework/Versions/Current/Updater.app
+--prepared:/private/tmp/seahorse-localization/verification-v2/Seahorse Localization Check.app/Contents/Frameworks/Sparkle.framework/Versions/Current/XPCServices/Installer.xpc
+--validated:/private/tmp/seahorse-localization/verification-v2/Seahorse Localization Check.app/Contents/Frameworks/Sparkle.framework/Versions/Current/XPCServices/Installer.xpc
+--validated:/private/tmp/seahorse-localization/verification-v2/Seahorse Localization Check.app/Contents/Frameworks/Sparkle.framework/Versions/Current/.
+--prepared:/private/tmp/seahorse-localization/verification-v2/Seahorse Localization Check.app/Contents/MacOS/Seahorse.debug.dylib
+--validated:/private/tmp/seahorse-localization/verification-v2/Seahorse Localization Check.app/Contents/MacOS/Seahorse.debug.dylib
+/tmp/seahorse-localization/verification-v2/Seahorse Localization Check.app: valid on disk
+/tmp/seahorse-localization/verification-v2/Seahorse Localization Check.app: satisfies its Designated Requirement

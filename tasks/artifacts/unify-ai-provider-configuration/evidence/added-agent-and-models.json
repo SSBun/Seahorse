@@ -1,0 +1,28 @@
+{
+  "观察": "实际GUI新增Agent Provider并保存；普通字段使用语义文本输入，安全字段先获取语义焦点再设置值，无物理键盘事件。随后从隔离偏好域读取持久化结果。",
+  "保存的Provider": [
+    {
+      "imageModel": "verification-image-model",
+      "isEnabledForAgent": false,
+      "isEnabledForImageGeneration": true,
+      "kind": "openai-compatible",
+      "id": "provider-verification-shared-20261203",
+      "apiBaseURL": "https://api.openai.com/v1",
+      "name": "Shared API",
+      "model": "gpt-4o-mini"
+    },
+    {
+      "isEnabledForAgent": true,
+      "isEnabledForImageGeneration": false,
+      "kind": "openai-compatible",
+      "id": "780D0D5B-B98F-4812-9AF1-955EE8B37C38",
+      "apiBaseURL": "https://api.openai.com/v1",
+      "name": "Verification Agent API",
+      "model": "verification-agent-model"
+    }
+  ],
+  "AI当前选择": "780D0D5B-B98F-4812-9AF1-955EE8B37C38",
+  "图片当前选择": "provider-verification-shared-20261203",
+  "真实API请求": false,
+  "真实OAuth连接或断开": false
+}

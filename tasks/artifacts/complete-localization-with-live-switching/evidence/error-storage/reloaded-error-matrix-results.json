@@ -1,0 +1,383 @@
+{
+  "calls": [
+    {
+      "call": 1,
+      "detail": "window 61562 of pid 1724",
+      "line": 1,
+      "ms": 13,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 2,
+      "detail": "window 61560 of pid 1724",
+      "line": 2,
+      "ms": 23,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 3,
+      "detail": "window 61562 of pid 1724",
+      "line": 5,
+      "ms": 14,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 4,
+      "detail": "window_id=61562 pid=1724 elements=38 snapshot_id=s0000038f ui_tree_revision=1796291457506858",
+      "line": null,
+      "ms": 190,
+      "ok": true,
+      "op": "get_window_state"
+    },
+    {
+      "call": 5,
+      "detail": "✅ Performed AXPress on [1] AXPopUpButton \"\". Its menu is open in the accessibility tree.",
+      "line": 7,
+      "ms": 466,
+      "ok": true,
+      "op": "click"
+    },
+    {
+      "call": 6,
+      "detail": "window 61562 of pid 1724",
+      "line": 8,
+      "ms": 11,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 7,
+      "detail": "window_id=61562 pid=1724 elements=44 snapshot_id=s00000390 ui_tree_revision=1796291458090345",
+      "line": null,
+      "ms": 105,
+      "ok": true,
+      "op": "get_window_state"
+    },
+    {
+      "call": 8,
+      "detail": "Sent, effect not verified: Performed AXPress on [3] AXMenuItem \"English\".",
+      "line": 10,
+      "ms": 438,
+      "ok": true,
+      "op": "click"
+    },
+    {
+      "call": 9,
+      "detail": "window 61560 of pid 1724",
+      "line": 12,
+      "ms": 13,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 10,
+      "detail": "window_id=61560 pid=1724 size=1366x1222 elements=46 snapshot_id=s00000391 ui_tree_revision=1796291459279975",
+      "line": null,
+      "ms": 284,
+      "ok": true,
+      "op": "get_window_state"
+    },
+    {
+      "call": 11,
+      "detail": "window 61562 of pid 1724",
+      "line": 5,
+      "ms": 16,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 12,
+      "detail": "window_id=61562 pid=1724 elements=38 snapshot_id=s00000392 ui_tree_revision=1796291459390704",
+      "line": null,
+      "ms": 93,
+      "ok": true,
+      "op": "get_window_state"
+    },
+    {
+      "call": 13,
+      "detail": "✅ Performed AXPress on [1] AXPopUpButton \"\". Its menu is open in the accessibility tree.",
+      "line": 7,
+      "ms": 509,
+      "ok": true,
+      "op": "click"
+    },
+    {
+      "call": 14,
+      "detail": "window 61562 of pid 1724",
+      "line": 8,
+      "ms": 14,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 15,
+      "detail": "window_id=61562 pid=1724 elements=44 snapshot_id=s00000393 ui_tree_revision=1796291460013411",
+      "line": null,
+      "ms": 97,
+      "ok": true,
+      "op": "get_window_state"
+    },
+    {
+      "call": 16,
+      "detail": "Sent, effect not verified: Performed AXPress on [4] AXMenuItem \"简体中文\".",
+      "line": 10,
+      "ms": 425,
+      "ok": true,
+      "op": "click"
+    },
+    {
+      "call": 17,
+      "detail": "window 61560 of pid 1724",
+      "line": 12,
+      "ms": 17,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 18,
+      "detail": "window_id=61560 pid=1724 size=1366x1222 elements=46 snapshot_id=s00000394 ui_tree_revision=1796291461125940",
+      "line": null,
+      "ms": 216,
+      "ok": true,
+      "op": "get_window_state"
+    },
+    {
+      "call": 19,
+      "detail": "window 61562 of pid 1724",
+      "line": 5,
+      "ms": 19,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 20,
+      "detail": "window_id=61562 pid=1724 elements=38 snapshot_id=s00000395 ui_tree_revision=1796291461226920",
+      "line": null,
+      "ms": 80,
+      "ok": true,
+      "op": "get_window_state"
+    },
+    {
+      "call": 21,
+      "detail": "✅ Performed AXPress on [1] AXPopUpButton \"\". Its menu is open in the accessibility tree.",
+      "line": 7,
+      "ms": 462,
+      "ok": true,
+      "op": "click"
+    },
+    {
+      "call": 22,
+      "detail": "window 61562 of pid 1724",
+      "line": 8,
+      "ms": 12,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 23,
+      "detail": "window_id=61562 pid=1724 elements=44 snapshot_id=s00000396 ui_tree_revision=1796291461783519",
+      "line": null,
+      "ms": 81,
+      "ok": true,
+      "op": "get_window_state"
+    },
+    {
+      "call": 24,
+      "detail": "Sent, effect not verified: Performed AXPress on [5] AXMenuItem \"繁體中文\".",
+      "line": 10,
+      "ms": 406,
+      "ok": true,
+      "op": "click"
+    },
+    {
+      "call": 25,
+      "detail": "window 61560 of pid 1724",
+      "line": 12,
+      "ms": 17,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 26,
+      "detail": "window_id=61560 pid=1724 size=1366x1222 elements=46 snapshot_id=s00000397 ui_tree_revision=1796291462923024",
+      "line": null,
+      "ms": 263,
+      "ok": true,
+      "op": "get_window_state"
+    },
+    {
+      "call": 27,
+      "detail": "window 61562 of pid 1724",
+      "line": 5,
+      "ms": 9,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 28,
+      "detail": "window_id=61562 pid=1724 elements=38 snapshot_id=s00000398 ui_tree_revision=1796291463006283",
+      "line": null,
+      "ms": 73,
+      "ok": true,
+      "op": "get_window_state"
+    },
+    {
+      "call": 29,
+      "detail": "✅ Performed AXPress on [1] AXPopUpButton \"\". Its menu is open in the accessibility tree.",
+      "line": 7,
+      "ms": 520,
+      "ok": true,
+      "op": "click"
+    },
+    {
+      "call": 30,
+      "detail": "window 61562 of pid 1724",
+      "line": 8,
+      "ms": 19,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 31,
+      "detail": "window_id=61562 pid=1724 elements=44 snapshot_id=s00000399 ui_tree_revision=1796291463622682",
+      "line": null,
+      "ms": 75,
+      "ok": true,
+      "op": "get_window_state"
+    },
+    {
+      "call": 32,
+      "detail": "Sent, effect not verified: Performed AXPress on [6] AXMenuItem \"日本語\".",
+      "line": 10,
+      "ms": 394,
+      "ok": true,
+      "op": "click"
+    },
+    {
+      "call": 33,
+      "detail": "window 61560 of pid 1724",
+      "line": 12,
+      "ms": 12,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 34,
+      "detail": "window_id=61560 pid=1724 size=1366x1222 elements=46 snapshot_id=s0000039a ui_tree_revision=1796291464586998",
+      "line": null,
+      "ms": 103,
+      "ok": true,
+      "op": "get_window_state"
+    },
+    {
+      "call": 35,
+      "detail": "window 61562 of pid 1724",
+      "line": 5,
+      "ms": 7,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 36,
+      "detail": "window_id=61562 pid=1724 elements=38 snapshot_id=s0000039b ui_tree_revision=1796291464646612",
+      "line": null,
+      "ms": 52,
+      "ok": true,
+      "op": "get_window_state"
+    },
+    {
+      "call": 37,
+      "detail": "✅ Performed AXPress on [1] AXPopUpButton \"\". Its menu is open in the accessibility tree.",
+      "line": 7,
+      "ms": 449,
+      "ok": true,
+      "op": "click"
+    },
+    {
+      "call": 38,
+      "detail": "window 61562 of pid 1724",
+      "line": 8,
+      "ms": 12,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 39,
+      "detail": "window_id=61562 pid=1724 elements=44 snapshot_id=s0000039c ui_tree_revision=1796291465179647",
+      "line": null,
+      "ms": 71,
+      "ok": true,
+      "op": "get_window_state"
+    },
+    {
+      "call": 40,
+      "detail": "Sent, effect not verified: Performed AXPress on [7] AXMenuItem \"한국어\".",
+      "line": 10,
+      "ms": 391,
+      "ok": true,
+      "op": "click"
+    },
+    {
+      "call": 41,
+      "detail": "window 61560 of pid 1724",
+      "line": 12,
+      "ms": 11,
+      "ok": true,
+      "op": "get_app"
+    },
+    {
+      "call": 42,
+      "detail": "window_id=61560 pid=1724 size=1366x1222 elements=46 snapshot_id=s0000039d ui_tree_revision=1796291466254819",
+      "line": null,
+      "ms": 219,
+      "ok": true,
+      "op": "get_window_state"
+    }
+  ],
+  "console": [],
+  "console_truncated": false,
+  "driver_calls": 42,
+  "elapsed_ms": 8991,
+  "max_calls": 100,
+  "ok": true,
+  "value": [
+    {
+      "code": "en",
+      "pid": 1724,
+      "title": "Image Generation",
+      "tree": "- [0] AXWindow \"Image Generation\" [id=image-generation actions=[raise]]\n  - AXStaticText = \"Cover Generation\"\n  - [1] AXButton (Clear Completed) [actions=[press]]\n  - AXStaticText = \"Generations\"\n  - [2] AXOpaqueProviderGroup [actions=[scrolltotop,scrolltobottom]]\n    - [3] AXButton (Fixture editorial · 用户内容, Editorial · Completed) [actions=[press]]\n    - [4] AXButton (Apply) [actions=[press]]\n    - [5] AXButton (Fixture minimal · 用户内容, Minimal · Completed) [actions=[press]]\n    - [6] AXButton (Apply) [actions=[press]]\n    - [7] AXButton (Fixture gradient · 用户内容, Gradient · Completed) [actions=[press]]\n    - [8] AXButton (Apply) [actions=[press]]\n    - [9] AXButton (Fixture illustration · 用户内容, Illustration · Completed) [actions=[press]]\n    - [10] AXButton (Apply) [actions=[press]]\n    - [11] AXButton (Fixture cinematic · 用户内容, Cinematic · Completed) [actions=[press]]\n    - [12] AXButton (Apply) [actions=[press]]\n    - [13] AXButton (Fixture surreal · 用户内容, Surreal · Completed) [actions=[press]]\n    - [14] AXButton (Apply) [actions=[press]]\n    - [15] AXButton (Fixture clay3D · 用户内容, Soft 3D · Completed) [actions=[press]]\n    - [16] AXButton (Apply) [actions=[press]]\n    - [17] AXButton (Fixture geometric · 用户内容, Geometric · Completed) [actions=[press]]\n    - [18] AXButton (Apply) [actions=[press]]\n    - [19] AXButton (Failure fixture, Editorial · Interrupted when the app closed) [enabled=false actions=[press]]\n    - [20] AXButton (Close) [actions=[press]]\n    - [21] AXButton (Failure fixture, Editorial · Backend raw message stays as written.) [enabled=false actions=[press]]\n    - [22] AXButton (Close) [actions=[press]]\n    - [23] AXButton (Legacy Chinese provider error, Editorial · Add or select a provider in Settings > AI.) [enabled=false actions=[press]]\n    - [24] AXButton (Close) [actions=[press]]\n    - [25] AXButton (Legacy Japanese API error, Editorial · API error: Backend parameter 原文) [enabled=false actions=[press]]\n    - [26] AXButton (Close) [actions=[press]]\n    - [27] AXButton (Typed API error, Editorial · API error: Backend parameter 原文) [enabled=false actions=[press]]\n    - [28] AXButton (Close) [actions=[press]]\n    - [29] AXButton (Save, Editorial · Add or select a provider in Settings > AI.) [enabled=false actions=[press]]\n    - [30] AXButton (Close) [actions=[press]]\n    - [31] AXButton [actions=[press]]\n    - [32] AXButton [actions=[press]]\n    - [33] AXButton [actions=[press]]\n    - [34] AXButton [actions=[press]]\n  - [35] AXButton [actions=[press]]\n  - [36] AXButton [actions=[press]]\n  - [37] AXButton [actions=[press]]\n- [38] AXMenuBar [actions=[cancel]] (menus collapsed: run an item with invoke_menu path, or pass query to search menu items)\n  - [39] AXMenuBarItem \"Apple\" [actions=[cancel,press,pick]]\n  - [40] AXMenuBarItem \"Seahorse\" [actions=[cancel,press,pick]]\n  - [41] AXMenuBarItem \"Edit\" [actions=[cancel,press,pick]]\n  - [42] AXMenuBarItem \"View\" [actions=[cancel,press,pick]]\n  - [43] AXMenuBarItem \"Window\" [actions=[cancel,press,pick]]\n  - [44] AXMenuBarItem \"Help\" [actions=[cancel,press,pick]]\n  - [45] AXMenuBarItem [actions=[press]]\n",
+      "window": 61560
+    },
+    {
+      "code": "zh-Hans",
+      "pid": 1724,
+      "title": "图片生成",
+      "tree": "- [0] AXWindow \"图片生成\" [id=image-generation actions=[raise]]\n  - AXStaticText = \"封面生成\"\n  - [1] AXButton (清除已完成记录) [actions=[press]]\n  - AXStaticText = \"生成记录\"\n  - [2] AXOpaqueProviderGroup [actions=[scrolltotop,scrolltobottom]]\n    - [3] AXButton (Fixture editorial · 用户内容、杂志风 · 已完成) [actions=[press]]\n    - [4] AXButton (应用) [actions=[press]]\n    - [5] AXButton (Fixture minimal · 用户内容、极简 · 已完成) [actions=[press]]\n    - [6] AXButton (应用) [actions=[press]]\n    - [7] AXButton (Fixture gradient · 用户内容、渐变 · 已完成) [actions=[press]]\n    - [8] AXButton (应用) [actions=[press]]\n    - [9] AXButton (Fixture illustration · 用户内容、插画 · 已完成) [actions=[press]]\n    - [10] AXButton (应用) [actions=[press]]\n    - [11] AXButton (Fixture cinematic · 用户内容、电影感 · 已完成) [actions=[press]]\n    - [12] AXButton (应用) [actions=[press]]\n    - [13] AXButton (Fixture surreal · 用户内容、超现实 · 已完成) [actions=[press]]\n    - [14] AXButton (应用) [actions=[press]]\n    - [15] AXButton (Fixture clay3D · 用户内容、柔和 3D · 已完成) [actions=[press]]\n    - [16] AXButton (应用) [actions=[press]]\n    - [17] AXButton (Fixture geometric · 用户内容、几何 · 已完成) [actions=[press]]\n    - [18] AXButton (应用) [actions=[press]]\n    - [19] AXButton (Failure fixture、杂志风 · 应用关闭时生成中断) [enabled=false actions=[press]]\n    - [20] AXButton (关闭) [actions=[press]]\n    - [21] AXButton (Failure fixture、杂志风 · Backend raw message stays as written.) [enabled=false actions=[press]]\n    - [22] AXButton (关闭) [actions=[press]]\n    - [23] AXButton (Legacy Chinese provider error、杂志风 · 请在“设置 > AI”中添加或选择服务商。) [enabled=false actions=[press]]\n    - [24] AXButton (关闭) [actions=[press]]\n    - [25] AXButton (Legacy Japanese API error、杂志风 · API 错误：Backend parameter 原文) [enabled=false actions=[press]]\n    - [26] AXButton (关闭) [actions=[press]]\n    - [27] AXButton (Typed API error、杂志风 · API 错误：Backend parameter 原文) [enabled=false actions=[press]]\n    - [28] AXButton (关闭) [actions=[press]]\n    - [29] AXButton (Save、杂志风 · 请在“设置 > AI”中添加或选择服务商。) [enabled=false actions=[press]]\n    - [30] AXButton (关闭) [actions=[press]]\n    - [31] AXButton [actions=[press]]\n    - [32] AXButton [actions=[press]]\n    - [33] AXButton [actions=[press]]\n    - [34] AXButton [actions=[press]]\n  - [35] AXButton [actions=[press]]\n  - [36] AXButton [actions=[press]]\n  - [37] AXButton [actions=[press]]\n- [38] AXMenuBar [actions=[cancel]] (menus collapsed: run an item with invoke_menu path, or pass query to search menu items)\n  - [39] AXMenuBarItem \"Apple\" [actions=[cancel,press,pick]]\n  - [40] AXMenuBarItem \"Seahorse\" [actions=[cancel,press,pick]]\n  - [41] AXMenuBarItem \"编辑\" [actions=[cancel,press,pick]]\n  - [42] AXMenuBarItem \"显示\" [actions=[cancel,press,pick]]\n  - [43] AXMenuBarItem \"窗口\" [actions=[cancel,press,pick]]\n  - [44] AXMenuBarItem \"帮助\" [actions=[cancel,press,pick]]\n  - [45] AXMenuBarItem [actions=[press]]\n",
+      "window": 61560
+    },
+    {
+      "code": "zh-Hant",
+      "pid": 1724,
+      "title": "圖片生成",
+      "tree": "- [0] AXWindow \"圖片生成\" [id=image-generation actions=[raise]]\n  - AXStaticText = \"封面生成\"\n  - [1] AXButton (清除已完成記錄) [actions=[press]]\n  - AXStaticText = \"生成記錄\"\n  - [2] AXOpaqueProviderGroup [actions=[scrolltotop,scrolltobottom]]\n    - [3] AXButton (Fixture editorial · 用户内容、雜誌風 · 已完成) [actions=[press]]\n    - [4] AXButton (套用) [actions=[press]]\n    - [5] AXButton (Fixture minimal · 用户内容、極簡 · 已完成) [actions=[press]]\n    - [6] AXButton (套用) [actions=[press]]\n    - [7] AXButton (Fixture gradient · 用户内容、漸變 · 已完成) [actions=[press]]\n    - [8] AXButton (套用) [actions=[press]]\n    - [9] AXButton (Fixture illustration · 用户内容、插畫 · 已完成) [actions=[press]]\n    - [10] AXButton (套用) [actions=[press]]\n    - [11] AXButton (Fixture cinematic · 用户内容、電影感 · 已完成) [actions=[press]]\n    - [12] AXButton (套用) [actions=[press]]\n    - [13] AXButton (Fixture surreal · 用户内容、超現實 · 已完成) [actions=[press]]\n    - [14] AXButton (套用) [actions=[press]]\n    - [15] AXButton (Fixture clay3D · 用户内容、柔和 3D · 已完成) [actions=[press]]\n    - [16] AXButton (套用) [actions=[press]]\n    - [17] AXButton (Fixture geometric · 用户内容、幾何 · 已完成) [actions=[press]]\n    - [18] AXButton (套用) [actions=[press]]\n    - [19] AXButton (Failure fixture、雜誌風 · 套用關閉時生成中斷) [enabled=false actions=[press]]\n    - [20] AXButton (關閉) [actions=[press]]\n    - [21] AXButton (Failure fixture、雜誌風 · Backend raw message stays as written.) [enabled=false actions=[press]]\n    - [22] AXButton (關閉) [actions=[press]]\n    - [23] AXButton (Legacy Chinese provider error、雜誌風 · 請在“設定 > AI”中添加或選擇供應商。) [enabled=false actions=[press]]\n    - [24] AXButton (關閉) [actions=[press]]\n    - [25] AXButton (Legacy Japanese API error、雜誌風 · API 錯誤：Backend parameter 原文) [enabled=false actions=[press]]\n    - [26] AXButton (關閉) [actions=[press]]\n    - [27] AXButton (Typed API error、雜誌風 · API 錯誤：Backend parameter 原文) [enabled=false actions=[press]]\n    - [28] AXButton (關閉) [actions=[press]]\n    - [29] AXButton (Save、雜誌風 · 請在“設定 > AI”中添加或選擇供應商。) [enabled=false actions=[press]]\n    - [30] AXButton (關閉) [actions=[press]]\n    - [31] AXButton [actions=[press]]\n    - [32] AXButton [actions=[press]]\n    - [33] AXButton [actions=[press]]\n    - [34] AXButton [actions=[press]]\n  - [35] AXButton [actions=[press]]\n  - [36] AXButton [actions=[press]]\n  - [37] AXButton [actions=[press]]\n- [38] AXMenuBar [actions=[cancel]] (menus collapsed: run an item with invoke_menu path, or pass query to search menu items)\n  - [39] AXMenuBarItem \"Apple\" [actions=[cancel,press,pick]]\n  - [40] AXMenuBarItem \"Seahorse\" [actions=[cancel,press,pick]]\n  - [41] AXMenuBarItem \"編輯\" [actions=[cancel,press,pick]]\n  - [42] AXMenuBarItem \"顯示方式\" [actions=[cancel,press,pick]]\n  - [43] AXMenuBarItem \"視窗\" [actions=[cancel,press,pick]]\n  - [44] AXMenuBarItem \"說明\" [actions=[cancel,press,pick]]\n  - [45] AXMenuBarItem [actions=[press]]\n",
+      "window": 61560
+    },
+    {
+      "code": "ja",
+      "pid": 1724,
+      "title": "画像生成",
+      "tree": "- [0] AXWindow \"画像生成\" [id=image-generation actions=[raise]]\n  - AXStaticText = \"カバーの生成\"\n  - [1] AXButton (完了した履歴を消去) [actions=[press]]\n  - AXStaticText = \"生成履歴\"\n  - [2] AXOpaqueProviderGroup [actions=[scrolltotop,scrolltobottom]]\n    - [3] AXButton (Fixture editorial · 用户内容、エディトリアル · 完了) [actions=[press]]\n    - [4] AXButton (適用) [actions=[press]]\n    - [5] AXButton (Fixture minimal · 用户内容、ミニマル · 完了) [actions=[press]]\n    - [6] AXButton (適用) [actions=[press]]\n    - [7] AXButton (Fixture gradient · 用户内容、グラデーション · 完了) [actions=[press]]\n    - [8] AXButton (適用) [actions=[press]]\n    - [9] AXButton (Fixture illustration · 用户内容、イラスト · 完了) [actions=[press]]\n    - [10] AXButton (適用) [actions=[press]]\n    - [11] AXButton (Fixture cinematic · 用户内容、映画風 · 完了) [actions=[press]]\n    - [12] AXButton (適用) [actions=[press]]\n    - [13] AXButton (Fixture surreal · 用户内容、シュール · 完了) [actions=[press]]\n    - [14] AXButton (適用) [actions=[press]]\n    - [15] AXButton (Fixture clay3D · 用户内容、ソフト3D · 完了) [actions=[press]]\n    - [16] AXButton (適用) [actions=[press]]\n    - [17] AXButton (Fixture geometric · 用户内容、幾何学 · 完了) [actions=[press]]\n    - [18] AXButton (適用) [actions=[press]]\n    - [19] AXButton (Failure fixture、エディトリアル · アプリの終了により生成が中断されました) [enabled=false actions=[press]]\n    - [20] AXButton (閉じる) [actions=[press]]\n    - [21] AXButton (Failure fixture、エディトリアル · Backend raw message stays as written.) [enabled=false actions=[press]]\n    - [22] AXButton (閉じる) [actions=[press]]\n    - [23] AXButton (Legacy Chinese provider error、エディトリアル · 「設定 > AI」でプロバイダを追加または選択してください。) [enabled=false actions=[press]]\n    - [24] AXButton (閉じる) [actions=[press]]\n    - [25] AXButton (Legacy Japanese API error、エディトリアル · API エラー：Backend parameter 原文) [enabled=false actions=[press]]\n    - [26] AXButton (閉じる) [actions=[press]]\n    - [27] AXButton (Typed API error、エディトリアル · API エラー：Backend parameter 原文) [enabled=false actions=[press]]\n    - [28] AXButton (閉じる) [actions=[press]]\n    - [29] AXButton (Save、エディトリアル · 「設定 > AI」でプロバイダを追加または選択してください。) [enabled=false actions=[press]]\n    - [30] AXButton (閉じる) [actions=[press]]\n    - [31] AXButton [actions=[press]]\n    - [32] AXButton [actions=[press]]\n    - [33] AXButton [actions=[press]]\n    - [34] AXButton [actions=[press]]\n  - [35] AXButton [actions=[press]]\n  - [36] AXButton [actions=[press]]\n  - [37] AXButton [actions=[press]]\n- [38] AXMenuBar [actions=[cancel]] (menus collapsed: run an item with invoke_menu path, or pass query to search menu items)\n  - [39] AXMenuBarItem \"Apple\" [actions=[cancel,press,pick]]\n  - [40] AXMenuBarItem \"Seahorse\" [actions=[cancel,press,pick]]\n  - [41] AXMenuBarItem \"編集\" [actions=[cancel,press,pick]]\n  - [42] AXMenuBarItem \"表示\" [actions=[cancel,press,pick]]\n  - [43] AXMenuBarItem \"ウインドウ\" [actions=[cancel,press,pick]]\n  - [44] AXMenuBarItem \"ヘルプ\" [actions=[cancel,press,pick]]\n  - [45] AXMenuBarItem [actions=[press]]\n",
+      "window": 61560
+    },
+    {
+      "code": "ko",
+      "pid": 1724,
+      "title": "이미지 생성",
+      "tree": "- [0] AXWindow \"이미지 생성\" [id=image-generation actions=[raise]]\n  - AXStaticText = \"커버 생성\"\n  - [1] AXButton (완료 내역 지우기) [actions=[press]]\n  - AXStaticText = \"생성 내역\"\n  - [2] AXOpaqueProviderGroup [actions=[scrolltotop,scrolltobottom]]\n    - [3] AXButton (Fixture editorial · 用户内容, 에디토리얼 · 완료) [actions=[press]]\n    - [4] AXButton (적용) [actions=[press]]\n    - [5] AXButton (Fixture minimal · 用户内容, 미니멀 · 완료) [actions=[press]]\n    - [6] AXButton (적용) [actions=[press]]\n    - [7] AXButton (Fixture gradient · 用户内容, 그라데이션 · 완료) [actions=[press]]\n    - [8] AXButton (적용) [actions=[press]]\n    - [9] AXButton (Fixture illustration · 用户内容, 일러스트 · 완료) [actions=[press]]\n    - [10] AXButton (적용) [actions=[press]]\n    - [11] AXButton (Fixture cinematic · 用户内容, 영화 스타일 · 완료) [actions=[press]]\n    - [12] AXButton (적용) [actions=[press]]\n    - [13] AXButton (Fixture surreal · 用户内容, 초현실 · 완료) [actions=[press]]\n    - [14] AXButton (적용) [actions=[press]]\n    - [15] AXButton (Fixture clay3D · 用户内容, 소프트 3D · 완료) [actions=[press]]\n    - [16] AXButton (적용) [actions=[press]]\n    - [17] AXButton (Fixture geometric · 用户内容, 기하학 · 완료) [actions=[press]]\n    - [18] AXButton (적용) [actions=[press]]\n    - [19] AXButton (Failure fixture, 에디토리얼 · 앱 종료로 생성이 중단되었습니다.) [enabled=false actions=[press]]\n    - [20] AXButton (닫기) [actions=[press]]\n    - [21] AXButton (Failure fixture, 에디토리얼 · Backend raw message stays as written.) [enabled=false actions=[press]]\n    - [22] AXButton (닫기) [actions=[press]]\n    - [23] AXButton (Legacy Chinese provider error, 에디토리얼 · 설정 > AI에서 제공업체를 추가하거나 선택하세요.) [enabled=false actions=[press]]\n    - [24] AXButton (닫기) [actions=[press]]\n    - [25] AXButton (Legacy Japanese API error, 에디토리얼 · API 오류: Backend parameter 原文) [enabled=false actions=[press]]\n    - [26] AXButton (닫기) [actions=[press]]\n    - [27] AXButton (Typed API error, 에디토리얼 · API 오류: Backend parameter 原文) [enabled=false actions=[press]]\n    - [28] AXButton (닫기) [actions=[press]]\n    - [29] AXButton (Save, 에디토리얼 · 설정 > AI에서 제공업체를 추가하거나 선택하세요.) [enabled=false actions=[press]]\n    - [30] AXButton (닫기) [actions=[press]]\n    - [31] AXButton [actions=[press]]\n    - [32] AXButton [actions=[press]]\n    - [33] AXButton [actions=[press]]\n    - [34] AXButton [actions=[press]]\n  - [35] AXButton [actions=[press]]\n  - [36] AXButton [actions=[press]]\n  - [37] AXButton [actions=[press]]\n- [38] AXMenuBar [actions=[cancel]] (menus collapsed: run an item with invoke_menu path, or pass query to search menu items)\n  - [39] AXMenuBarItem \"Apple\" [actions=[cancel,press,pick]]\n  - [40] AXMenuBarItem \"Seahorse\" [actions=[cancel,press,pick]]\n  - [41] AXMenuBarItem \"편집\" [actions=[cancel,press,pick]]\n  - [42] AXMenuBarItem \"보기\" [actions=[cancel,press,pick]]\n  - [43] AXMenuBarItem \"윈도우\" [actions=[cancel,press,pick]]\n  - [44] AXMenuBarItem \"도움말\" [actions=[cancel,press,pick]]\n  - [45] AXMenuBarItem [actions=[press]]\n",
+      "window": 61560
+    }
+  ]
+}

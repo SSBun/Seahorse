@@ -10,6 +10,16 @@ import Foundation
 import AppKit
 
 
+private struct SmartCollectionImportConflictError: LocalizedError, CustomNSError {
+    let name: String
+    static var errorDomain: String { "Seahorse" }
+    var errorCode: Int { 2 }
+    var errorDescription: String? {
+        Localization.format("A smart collection named ‘%@’ already exists. Rename it before importing.", name)
+    }
+    var errorUserInfo: [String: Any] { [NSLocalizedDescriptionKey: errorDescription ?? ""] }
+}
+
 @MainActor
 class ExportImportManager: ObservableObject {
     static let shared = ExportImportManager()
@@ -18,7 +28,7 @@ class ExportImportManager: ObservableObject {
     @Published var isImporting = false
     @Published var isBackingUp = false
     @Published var isSyncingBookmarkIndex = false
-    @Published var lastError: String?
+    @Published var lastError: LocalizedMessage?
 
     private init() {}
 
@@ -139,7 +149,7 @@ class ExportImportManager: ObservableObject {
                 print("❌ Backup failed: \(error)")
                 await MainActor.run {
                     self.isBackingUp = false
-                    self.lastError = "Backup failed: \(error.localizedDescription)"
+                    self.lastError = LocalizedMessage(error, prefix: "Backup failed: %@")
                     completion(false, nil)
                 }
             }
@@ -174,12 +184,12 @@ class ExportImportManager: ObservableObject {
             } catch {
                 await MainActor.run {
                     self.isSyncingBookmarkIndex = false
-                    self.lastError = "Bookmark page sync failed: \(error.localizedDescription)"
+                    self.lastError = LocalizedMessage(error, prefix: "Bookmark page sync failed: %@")
                     NotificationCenter.default.post(
                         name: NSNotification.Name("ShowToast"),
                         object: nil,
                         userInfo: [
-                            "message": self.lastError ?? "Bookmark page sync failed",
+                            "localizedMessage": self.lastError ?? "Bookmark page sync failed",
                             "icon": "xmark.circle.fill"
                         ]
                     )
@@ -204,7 +214,7 @@ class ExportImportManager: ObservableObject {
             } catch {
                 await MainActor.run {
                     self.isImporting = false
-                    self.lastError = "Restore failed: \(error.localizedDescription)"
+                    self.lastError = LocalizedMessage(error, prefix: "Restore failed: %@")
                     completion(false)
                 }
             }
@@ -218,9 +228,9 @@ class ExportImportManager: ObservableObject {
         openPanel.canChooseDirectories = true
         openPanel.canCreateDirectories = true
         openPanel.allowsMultipleSelection = false
-        openPanel.title = "Export Seahorse Data"
-        openPanel.message = "Choose a folder to export your complete data (including images)"
-        openPanel.prompt = "Export Here"
+        openPanel.title = Localization.string("Export Seahorse Data")
+        openPanel.message = Localization.string("Choose a folder to export your complete data (including images)")
+        openPanel.prompt = Localization.string("Export Here")
         
         openPanel.begin { response in
             guard response == .OK, let url = openPanel.urls.first else { return }
@@ -257,7 +267,7 @@ class ExportImportManager: ObservableObject {
                     print("❌ Export failed: \(error)")
                     await MainActor.run {
                         self.isExporting = false
-                        self.lastError = "Export failed: \(error.localizedDescription)"
+                        self.lastError = LocalizedMessage(error, prefix: "Export failed: %@")
                     }
                 }
             }
@@ -270,9 +280,9 @@ class ExportImportManager: ObservableObject {
         openPanel.canChooseFiles = true
         openPanel.canChooseDirectories = true
         openPanel.allowsMultipleSelection = false
-        openPanel.title = "Import Seahorse Data"
-        openPanel.message = "Choose a Seahorse export folder or JSON file"
-        openPanel.prompt = "Import"
+        openPanel.title = Localization.string("Import Seahorse Data")
+        openPanel.message = Localization.string("Choose a Seahorse export folder or JSON file")
+        openPanel.prompt = Localization.string("Import")
         
         openPanel.begin { response in
             guard response == .OK, let url = openPanel.urls.first else { return }
@@ -305,7 +315,7 @@ class ExportImportManager: ObservableObject {
                 } catch {
                     await MainActor.run {
                         self.isImporting = false
-                        self.lastError = "Import failed: \(error.localizedDescription)"
+                        self.lastError = LocalizedMessage(error, prefix: "Import failed: %@")
                     }
                 }
             }
@@ -361,13 +371,7 @@ class ExportImportManager: ObservableObject {
                     && $0.name.localizedCaseInsensitiveCompare(imported.name) == .orderedSame
             }
         }) {
-            throw NSError(
-                domain: "Seahorse",
-                code: 2,
-                userInfo: [
-                    NSLocalizedDescriptionKey: "A smart collection named ‘\(conflict.name)’ already exists. Rename it before importing."
-                ]
-            )
+            throw SmartCollectionImportConflictError(name: conflict.name)
         }
         var smartCollectionIDs = Set(dataStorage.smartCollections.map(\.id))
         var smartCollectionNames = Set(dataStorage.smartCollections.map { $0.name.lowercased() })

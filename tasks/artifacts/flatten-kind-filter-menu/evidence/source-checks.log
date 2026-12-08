@@ -1,0 +1,14 @@
+仅新增一行pickerStyle(.inline)，其余字节与操作前一致
+保留selectedKind绑定、ForEach类型列表、tag选中状态及LocalizedStringKey标签
+差异空白检查通过
+--- 修改前
++++ 修改后
+@@ -271,6 +271,7 @@
+                                     .tag(kind)
+                             }
+                         }
++                        .pickerStyle(.inline)
+                     } label: {
+                         Label(LocalizedStringKey(selectedKind.rawValue), systemImage: selectedKind.icon)
+                     }
+

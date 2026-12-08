@@ -1,0 +1,46 @@
+Command line invocation:
+    /Applications/Xcode-26.2.0.app/Contents/Developer/usr/bin/xcodebuild -list -project Seahorse.xcodeproj -onlyUsePackageVersionsFromResolvedFile
+
+Resolve Package Graph
+
+Updating from https://github.com/onevcat/Kingfisher.git
+
+Checking out 8.17.1 of package ‘Kingfisher’
+
+
+Resolved source packages:
+  GoogleUtilities: https://github.com/google/GoogleUtilities.git @ 8.1.5
+  Kingfisher: https://github.com/onevcat/Kingfisher.git @ 8.17.1
+  Highlightr: https://github.com/raspu/Highlightr/ @ 2.3.0
+  nanopb: https://github.com/firebase/nanopb.git @ 2.30910.1
+  GoogleAppMeasurement: https://github.com/google/GoogleAppMeasurement.git @ 12.19.2
+  leveldb: https://github.com/firebase/leveldb.git @ 1.22.5
+  Sparkle: https://github.com/sparkle-project/Sparkle @ 2.9.4
+  OpenAI: https://github.com/MacPaw/OpenAI.git @ 0.4.7
+  swift-http-types: https://github.com/apple/swift-http-types @ 1.5.1
+  Firebase: https://github.com/firebase/firebase-ios-sdk.git @ 12.19.3
+  swift-openapi-runtime: https://github.com/apple/swift-openapi-runtime @ 1.8.3
+  GoogleAdsOnDeviceConversion: https://github.com/googleads/google-ads-on-device-conversion-ios-sdk @ 3.7.0
+  abseil: https://github.com/google/abseil-cpp-binary.git @ 1.2024072200.0
+  GTMSessionFetcher: https://github.com/google/gtm-session-fetcher.git @ 5.3.1
+  Promises: https://github.com/google/promises.git @ 2.4.1
+  InteropForGoogle: https://github.com/google/interop-ios-for-google-sdks.git @ 101.0.0
+  ZipArchive: https://github.com/ZipArchive/ZipArchive @ 2.6.0
+  gRPC: https://github.com/google/grpc-binary.git @ 1.69.1
+  AppCheck: https://github.com/google/app-check.git @ 11.3.2
+  GoogleDataTransport: https://github.com/google/GoogleDataTransport.git @ 10.1.1
+
+Information about project "Seahorse":
+    Targets:
+        Seahorse
+        SeahorseTests
+
+    Build Configurations:
+        Debug
+        Release
+
+    If no build configuration is specified and -scheme is not passed then "Release" is used.
+
+    Schemes:
+        Seahorse
+

@@ -15,7 +15,7 @@ import Kingfisher
 
 private struct ImageDetailMetadata {
     let dimensions: String?
-    let fileSize: String?
+    let fileSize: Int64?
     let path: String
 }
 
@@ -27,7 +27,7 @@ private struct TextDetailMetadata {
 
 struct ItemDetailView: View {
     @EnvironmentObject var dataStorage: DataStorage
-    @EnvironmentObject var itemDetailState: ItemDetailState
+    @Environment(ItemDetailState.self) private var itemDetailState
     @Environment(\.dismissWindow) var dismissWindow
     @Environment(\.openWindow) private var openWindow
     
@@ -42,7 +42,7 @@ struct ItemDetailView: View {
     @FocusState private var isTagInputFocused: Bool
     @State private var tagToDelete: Tag?
     @State private var showingDeleteConfirmation = false
-    @State private var alertMessage = ""
+    @State private var alertMessage: LocalizedMessage = ""
     @State private var showingAlert = false
     @State private var isPreviewDropTarget = false
     @State private var titleSaveTask: Task<Void, Never>?
@@ -56,7 +56,9 @@ struct ItemDetailView: View {
     @State private var pendingParsingOutput: BookmarkParsingSessionOutput?
     @State private var pendingParsingDiff: BookmarkParsingDiff?
     @State private var showingParsingDiff = false
-    @State private var parsingMessage: String?
+    @State private var parsingMessage: LocalizedMessage?
+    @State private var parsingFailed = false
+    @Environment(\.locale) private var locale
     @EnvironmentObject var imageGenerationService: ImageGenerationService
     
     // Extract specific item types
@@ -119,16 +121,19 @@ struct ItemDetailView: View {
         .alert("Error", isPresented: $showingAlert) {
             Button("OK", role: .cancel) { }
         } message: {
-            Text(alertMessage)
+            LocalizedMessageText(alertMessage)
         }
         .sheet(isPresented: $showingParsingDiff) {
-            if let diff = pendingParsingDiff {
-                BookmarkParsingDiffView(
-                    diff: diff,
-                    onApply: applyParsingDiff,
-                    onCancel: clearParsingDiff
-                )
+            Group {
+                if let diff = pendingParsingDiff {
+                    BookmarkParsingDiffView(
+                        diff: diff,
+                        onApply: applyParsingDiff,
+                        onCancel: clearParsingDiff
+                    )
+                }
             }
+            .liveAppLanguage()
         }
     }
     
@@ -246,9 +251,9 @@ struct ItemDetailView: View {
 
             Button(action: startAIParsing) {
                 Label(
-                    parsingSession.isRunning
+                    LocalizedStringKey(parsingSession.isRunning
                         ? "Parsing…"
-                        : (parsingMessage?.hasPrefix("Parsing failed") == true ? "Retry" : "AI Parse"),
+                        : (parsingFailed ? "Retry" : "AI Parse")),
                     systemImage: "sparkles"
                 )
                 .frame(maxWidth: .infinity)
@@ -259,10 +264,10 @@ struct ItemDetailView: View {
             BookmarkParsingProgressView(session: parsingSession)
 
             if let parsingMessage {
-                Text(parsingMessage)
+                LocalizedMessageText(parsingMessage)
                     .font(.system(size: 10))
                     .foregroundStyle(
-                        parsingMessage.hasPrefix("Parsing failed") ? Color.red : Color.secondary
+                        parsingFailed ? Color.red : Color.secondary
                     )
             }
         }
@@ -311,7 +316,7 @@ struct ItemDetailView: View {
             
             Picker("Category", selection: $selectedCategoryId) {
                 ForEach(dataStorage.categories) { category in
-                    Text(category.name).tag(category.id as UUID?)
+                    category.displayTitle.tag(category.id as UUID?)
                 }
             }
             .pickerStyle(.menu)
@@ -509,12 +514,12 @@ struct ItemDetailView: View {
                 .foregroundStyle(.secondary)
             
             VStack(alignment: .leading, spacing: 8) {
-                metadataRow(label: "Type", value: itemTypeLabel)
+                metadataRow(label: "Type", value: Localization.string(itemTypeLabel, locale: locale))
                 metadataRow(label: "Added", value: formatDate(item.addedDate))
                 if let modifiedDate = bookmark?.modifiedDate ?? imageItem?.modifiedDate ?? textItem?.modifiedDate {
                     metadataRow(label: "Modified", value: formatDate(modifiedDate))
                 } else {
-                    metadataRow(label: "Modified", value: "Never")
+                    metadataRow(label: "Modified", value: Localization.string("Never", locale: locale))
                 }
                 
                 // Type-specific metadata
@@ -527,7 +532,7 @@ struct ItemDetailView: View {
                         metadataRow(label: "Dimensions", value: dimensions)
                     }
                     if let fileSize = imageDetailMetadata?.fileSize {
-                        metadataRow(label: "File Size", value: fileSize)
+                        metadataRow(label: "File Size", value: fileSize.formatted(.byteCount(style: .file).locale(locale)))
                     }
                     metadataRow(label: "Path", value: imageDetailMetadata?.path ?? imageItem.imagePath)
                 } else if textItem != nil, let metadata = textDetailMetadata {
@@ -539,7 +544,7 @@ struct ItemDetailView: View {
         }
     }
     
-    private func metadataRow(label: String, value: String) -> some View {
+    private func metadataRow(label: LocalizedStringKey, value: String) -> some View {
         HStack(alignment: .top) {
             Text(label)
                 .font(.system(size: 10))
@@ -620,7 +625,7 @@ struct ItemDetailView: View {
         }
     }
     
-    private func ogpRow(label: String, value: String) -> some View {
+    private func ogpRow(label: LocalizedStringKey, value: String) -> some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(label)
                 .font(.system(size: 10))
@@ -838,6 +843,7 @@ struct ItemDetailView: View {
         pendingParsingDiff = nil
         showingParsingDiff = false
         parsingMessage = nil
+        parsingFailed = false
 
         parsingTask = Task {
             do {
@@ -870,7 +876,8 @@ struct ItemDetailView: View {
             } catch is CancellationError {
                 return
             } catch {
-                parsingMessage = "Parsing failed: \(error.localizedDescription)"
+                parsingMessage = LocalizedMessage(error, prefix: "Parsing failed: %@")
+                parsingFailed = true
             }
         }
     }
@@ -896,7 +903,7 @@ struct ItemDetailView: View {
                 do {
                     updated.categoryId = try createCategoryIfNeeded(named: name)
                 } catch {
-                    alertMessage = error.localizedDescription
+                    alertMessage = LocalizedMessage(error)
                     showingAlert = true
                     return
                 }
@@ -909,7 +916,7 @@ struct ItemDetailView: View {
                 )
                 updated.tagIds = resolution.existingTags.map(\.id) + newTagIDs
             } catch {
-                alertMessage = error.localizedDescription
+                alertMessage = LocalizedMessage(error)
                 showingAlert = true
                 return
             }
@@ -926,7 +933,7 @@ struct ItemDetailView: View {
             parsingMessage = "Selected changes applied."
             clearParsingDiff()
         } catch {
-            alertMessage = error.localizedDescription
+            alertMessage = LocalizedMessage(error)
             showingAlert = true
         }
     }
@@ -1087,7 +1094,7 @@ struct ItemDetailView: View {
     }
     
     private func formatDate(_ date: Date) -> String {
-        date.formatted(date: .abbreviated, time: .shortened)
+        date.formatted(Date.FormatStyle(date: .abbreviated, time: .shortened).locale(locale))
     }
 
     private func refreshDetailMetadata() async {
@@ -1122,7 +1129,7 @@ struct ItemDetailView: View {
         isRemote: Bool
     ) -> ImageDetailMetadata {
         var size = knownSize
-        var fileSize: String?
+        var fileSize: Int64?
 
         if !isRemote {
             if size == nil,
@@ -1134,7 +1141,7 @@ struct ItemDetailView: View {
             }
             if let attributes = try? FileManager.default.attributesOfItem(atPath: path),
                let bytes = attributes[.size] as? Int64 {
-                fileSize = ByteCountFormatter.string(fromByteCount: bytes, countStyle: .file)
+                fileSize = bytes
             }
         }
 
@@ -1166,7 +1173,7 @@ struct ItemDetailView: View {
             selectedTagIds.remove(tag.id)
             tagToDelete = nil
         } catch {
-            alertMessage = error.localizedDescription
+            alertMessage = LocalizedMessage(error)
             showingAlert = true
             tagToDelete = nil
         }
@@ -1182,7 +1189,7 @@ struct ItemDetailView: View {
         categoryId: UUID()
     )))
     .environmentObject(DataStorage.shared)
-    .environmentObject(ItemDetailState())
+    .environment(ItemDetailState())
     .environmentObject(ImageGenerationService.shared)
     .frame(width: 1200, height: 800)
 }

@@ -1,0 +1,66 @@
+[
+  {
+    "path": "tasks/artifacts/diagnose-detail-language/evidence/LanguageSceneProbe.swift",
+    "sha256": "f543f9fc5edecf4324b9aa56619779b2c39b3b045d84148985bb2201fea52364"
+  },
+  {
+    "path": "tasks/artifacts/diagnose-detail-language/evidence/labels-zh-Hans.png",
+    "sha256": "e30ff77a1340eaf55a00076481622393c66be5da78e4cf7cdf85d2128396129b"
+  },
+  {
+    "path": "tasks/artifacts/diagnose-detail-language/evidence/labels-en.png",
+    "sha256": "7d1958a2853f790848a85627775b78d29aec151632c983868231112db52104d9"
+  },
+  {
+    "path": "tasks/artifacts/diagnose-detail-language/evidence/probe-bundle-path.txt",
+    "sha256": "810d40eaf8bd5947590db18977d2cc044cc76678a13c708704cf033e294b3f27"
+  },
+  {
+    "path": "tasks/artifacts/diagnose-detail-language/evidence/scene-probe.log",
+    "sha256": "d84487d23d2cb608c42a30ca34a43ed9dc2c6e1c6e66102caaeb516710f38dea"
+  },
+  {
+    "path": "tasks/artifacts/diagnose-detail-language/evidence/runtime-check.log",
+    "sha256": "14e6e55d16a5325a07ac2148fe141b67a8dbd1fa985830456f0ed2cd8d6deb4c"
+  },
+  {
+    "path": "tasks/artifacts/diagnose-detail-language/evidence/missing-resources/labels-zh-Hans.png",
+    "sha256": "7d1958a2853f790848a85627775b78d29aec151632c983868231112db52104d9"
+  },
+  {
+    "path": "tasks/artifacts/diagnose-detail-language/evidence/missing-resources/labels-en.png",
+    "sha256": "7d1958a2853f790848a85627775b78d29aec151632c983868231112db52104d9"
+  },
+  {
+    "path": "tasks/artifacts/diagnose-detail-language/evidence/missing-resources/probe-bundle-path.txt",
+    "sha256": "2031da3241e043718c5b31d77d6fdc4117c650f8e33c715712d2c81ae2a12306"
+  },
+  {
+    "path": "tasks/artifacts/diagnose-detail-language/evidence/missing-resources/scene-probe.log",
+    "sha256": "4a1d6e59d87e5b607830fd3359d7df112d980f9f2301d0e8c22e25b8de0decc1"
+  },
+  {
+    "path": "Seahorse/Models/Language.swift",
+    "sha256": "d46548eb578d0bb3ff31f2f7860debfccfe9926f32afe2572665ec3643b70979"
+  },
+  {
+    "path": "Seahorse/Services/LanguageManager.swift",
+    "sha256": "83ee160230cf6e362807d95e4f461b587c5fdc0c2a4ab1fbb5b6511b0c57ec67"
+  },
+  {
+    "path": "Seahorse/Utilities/Localization.swift",
+    "sha256": "99bafce8f938dc4d72b1c064e1aa8475f1a7b51efcd63aa54685fc2f02fb6067"
+  },
+  {
+    "path": "Seahorse/Localizable.xcstrings",
+    "sha256": "60d4042000f6101e51b9110dca7f7cb78ad9f3a8a9b1d14b5162f4b6d4cd29d3"
+  },
+  {
+    "path": "Seahorse/Views/Previews/ItemDetailView.swift",
+    "sha256": "50ce5d7a5cb227f0d34f57a65c23c94891504ad39cd02f03875ec570ae1530f1"
+  },
+  {
+    "path": "Seahorse/SeahorseApp.swift",
+    "sha256": "774dd7bf6771966a27e12ca48513e186826559f3ab3e2fe09351a3a88d3592a2"
+  }
+]

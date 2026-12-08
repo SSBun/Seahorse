@@ -102,6 +102,7 @@ struct ImageGenerationTask: Codable, Identifiable, Equatable {
     let style: CoverStyle
     let createdAt: Date
     var status: ImageGenerationStatus
+    var failure: StoredAIError?
     var referenceImageFilename: String?
     var imageFilename: String?
     var imageWidth: Int?
@@ -280,13 +281,17 @@ final class ImageGenerationService: ObservableObject {
             Log.info("Cover generation completed for: \"\(bookmark.title)\"", category: .ai)
         } catch {
             Log.error("Cover generation failed: \(error.localizedDescription)", category: .ai)
-            updateStatus(taskId: taskId, status: .failed(error.localizedDescription))
+            let failure = (error as? AIError).map(StoredAIError.init)
+            // 旧版本仍可读取 failed 字符串；新版本使用稳定错误身份在显示时翻译。
+            let fallback = failure?.message(locale: Locale(identifier: "en")) ?? error.localizedDescription
+            updateStatus(taskId: taskId, status: .failed(fallback), failure: failure)
         }
     }
 
-    private func updateStatus(taskId: UUID, status: ImageGenerationStatus) {
+    private func updateStatus(taskId: UUID, status: ImageGenerationStatus, failure: StoredAIError? = nil) {
         if let index = tasks.firstIndex(where: { $0.id == taskId }) {
             tasks[index].status = status
+            tasks[index].failure = failure
             persistTasks()
         }
     }
@@ -304,14 +309,19 @@ final class ImageGenerationService: ObservableObject {
             )
             var changed = false
             for index in loaded.indices {
+                if case .failed(let message) = loaded[index].status, loaded[index].failure == nil {
+                    loaded[index].failure = StoredAIError.recoverLegacy(message)
+                }
                 if !loaded[index].status.isTerminal {
                     loaded[index].status = .failed("Interrupted when the app closed")
+                    loaded[index].failure = nil
                     changed = true
                 }
                 if let filename = loaded[index].imageFilename {
                     let path = StorageManager.shared.resolveImagePath(filename)
                     if loaded[index].status == .completed && !FileManager.default.fileExists(atPath: path) {
                         loaded[index].status = .failed("Generated image file is missing")
+                        loaded[index].failure = nil
                         changed = true
                     }
                 }

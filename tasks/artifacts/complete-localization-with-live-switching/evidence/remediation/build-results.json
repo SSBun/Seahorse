@@ -1,0 +1,16 @@
+[
+  {
+    "log": "remediation-macos-final.log",
+    "sha256": "8de5f660068d84bcfc83dd1439128ad7f733d7ca3ff3baef3c54fc761227a8af",
+    "result": [
+      "** BUILD SUCCEEDED ** [13.556 sec]"
+    ]
+  },
+  {
+    "log": "remediation-ios-final.log",
+    "sha256": "c43ec9710f1d4c0a9c139e561bf5a44b880f9cbb9241c4327d0b69887c610fbc",
+    "result": [
+      "** BUILD SUCCEEDED ** [8.132 sec]"
+    ]
+  }
+]

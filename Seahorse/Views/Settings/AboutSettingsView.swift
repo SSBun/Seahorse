@@ -10,12 +10,14 @@ struct AboutSettingsView: View {
         GeometryReader { geometry in
             ScrollView {
                 aboutContent
-                    .padding(40)
+                    .padding(30)
+                    .settingsContentHeight(.about)
                     .frame(maxWidth: .infinity, minHeight: geometry.size.height)
             }
         }
         .sheet(isPresented: $showingChangelog) {
             ChangelogPanelView(version: updateManager.currentVersion)
+                .liveAppLanguage()
         }
     }
 
@@ -31,31 +33,32 @@ struct AboutSettingsView: View {
             VStack(spacing: 6) {
                 Text("Seahorse")
                     .font(.largeTitle.bold())
-                Text("Version \(updateManager.currentVersion) (\(updateManager.buildNumber))")
-                    .foregroundStyle(.secondary)
-                    .textSelection(.enabled)
+                HStack(spacing: 8) {
+                    Menu("Updates", systemImage: "arrow.triangle.2.circlepath") {
+                        Button("Check for Updates") {
+                            updateManager.checkForUpdates()
+                        }
+                        Button("Show Changelog") {
+                            showingChangelog = true
+                        }
+                    }
+                    .labelStyle(.iconOnly)
+                    .menuStyle(.borderlessButton)
+                    .menuIndicator(.hidden)
+                    .fixedSize()
+                    .help("Updates")
+                    .accessibilityLabel("Updates")
+
+                    Text("Version \(updateManager.currentVersion) (\(updateManager.buildNumber))")
+                        .foregroundStyle(.secondary)
+                        .textSelection(.enabled)
+                }
             }
 
             Link(destination: URL(string: "https://github.com/SSBun/Seahorse")!) {
                 Label("SSBun/Seahorse on GitHub", systemImage: "link")
             }
 
-            Divider()
-                .frame(maxWidth: 280)
-
-            VStack(spacing: 12) {
-                Text("Updates")
-                    .font(.headline)
-                Menu("Updates", systemImage: "arrow.triangle.2.circlepath") {
-                    Button("Check for Updates") {
-                        updateManager.checkForUpdates()
-                    }
-                    Button("Show Changelog") {
-                        showingChangelog = true
-                    }
-                }
-                .fixedSize()
-            }
         }
         .multilineTextAlignment(.center)
     }

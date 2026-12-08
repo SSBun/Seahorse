@@ -332,7 +332,7 @@ struct DiagnosticResultsView: View {
                     selectedBookmarkIds = Set(filteredBookmarks.map { $0.id })
                 }
             }) {
-                Text(selectedBookmarkIds.count == filteredBookmarks.count && !filteredBookmarks.isEmpty ? "Deselect All" : "Select All")
+                Text(LocalizedStringKey(selectedBookmarkIds.count == filteredBookmarks.count && !filteredBookmarks.isEmpty ? "Deselect All" : "Select All"))
                     .font(.system(size: 12))
             }
             .buttonStyle(.bordered)
@@ -473,7 +473,7 @@ struct DiagnosticResultsView: View {
 
     private func resultSectionHeader(title: String, count: Int, color: Color) -> some View {
         HStack {
-            Text(title)
+            Text(LocalizedStringKey(title))
                 .font(.system(size: 12, weight: .semibold))
                 .foregroundStyle(color)
             Text("\(count)")
@@ -565,7 +565,7 @@ struct DiagnosticResultsView: View {
 
             if !deletableFilteredResults.isEmpty,
                selectedResults.count < deletableFilteredResults.count {
-                Button(selectedCategory == .all ? "Select All" : "Select All in Category") {
+                Button(LocalizedStringKey(selectedCategory == .all ? "Select All" : "Select All in Category")) {
                     selectedResults = Set(deletableFilteredResults.map { $0.id })
                 }
                 .buttonStyle(.borderless)
@@ -723,7 +723,7 @@ struct DiagnosticResultRow: View {
                             .font(.system(size: 10))
                             .foregroundStyle(isBroken ? .red : .orange)
 
-                        Text(reason)
+                        Text(LocalizedStringKey(reason))
                             .font(.system(size: 11))
                             .foregroundStyle(isBroken ? .red : .orange)
 
@@ -784,7 +784,7 @@ struct CategoryFilterButton: View {
                 Image(systemName: category.icon)
                     .font(.system(size: 12))
 
-                Text(category.rawValue)
+                Text(LocalizedStringKey(category.rawValue))
                     .font(.system(size: 12, weight: isSelected ? .semibold : .regular))
 
                 Text("\(count)")

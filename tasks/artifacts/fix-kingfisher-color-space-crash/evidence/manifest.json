@@ -1,0 +1,42 @@
+[
+  {
+    "path": "Seahorse.xcodeproj/project.pbxproj",
+    "sha256": "c6a7a5500e0eb267154962195aeafa45a03ebf99002e858eb4f3c62a24ea6db9"
+  },
+  {
+    "path": "Seahorse.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+    "sha256": "b87c64c56a80b5d1ec5f97860c544ad8de63a753cdbd14944e2fdda9f4ff6a3b"
+  },
+  {
+    "path": "tasks/artifacts/fix-kingfisher-color-space-crash/evidence/GraphicsContext-8.6.2.swift",
+    "sha256": "773f3b7aee93a300ffbf816dbbbec82f7980a0f47a6aa0b2464cf6708245c148"
+  },
+  {
+    "path": "tasks/artifacts/fix-kingfisher-color-space-crash/evidence/ImageDecodeDiagnostic.swift",
+    "sha256": "d80f1ee2e8b424d7fa3abab253996c50d6d08dae02c263bae35b8c7490e9a4c9"
+  },
+  {
+    "path": "tasks/artifacts/fix-kingfisher-color-space-crash/evidence/build.log",
+    "sha256": "e0789cf13d0dc2709b7f7c633ce55896ed2c23714295ceb3710a6b9b1f41461d"
+  },
+  {
+    "path": "tasks/artifacts/fix-kingfisher-color-space-crash/evidence/context-comparison.log",
+    "sha256": "8a57212babca3a160b04ec18ec11e54058ecd656b23744f270376118612c6023"
+  },
+  {
+    "path": "tasks/artifacts/fix-kingfisher-color-space-crash/evidence/decode.log",
+    "sha256": "aab94ba7616692a025bef5f1bc30b80d642345df8e7ea3af05de1833096e5ed7"
+  },
+  {
+    "path": "tasks/artifacts/fix-kingfisher-color-space-crash/evidence/main.swift",
+    "sha256": "078570a738c9fc3c10ba322949b32f64df2fc3a52a0c784271308d4378864ec4"
+  },
+  {
+    "path": "tasks/artifacts/fix-kingfisher-color-space-crash/evidence/schemes.log",
+    "sha256": "b1ea4e06baeadb50d74d717169c6d1fffc51ac21352822155edbe64278db5a51"
+  },
+  {
+    "path": "tasks/artifacts/fix-kingfisher-color-space-crash/verification.md",
+    "sha256": "6ded840c276206d08bd738e34e5ab9b5c6f383b55121448e5483375bb9601b39"
+  }
+]

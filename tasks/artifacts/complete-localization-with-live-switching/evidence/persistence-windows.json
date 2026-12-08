@@ -1,0 +1,65 @@
+{
+  "current_space_id": 723,
+  "windows": [
+    {
+      "app_name": "Seahorse",
+      "bounds": {
+        "height": 720.0,
+        "width": 520.0,
+        "x": 1244.0,
+        "y": 501.0
+      },
+      "current_space_id": 3,
+      "is_on_screen": true,
+      "layer": 0,
+      "on_current_space": true,
+      "pid": 95226,
+      "space_ids": [
+        3
+      ],
+      "title": "에이전트",
+      "window_id": 60376,
+      "z_index": 2
+    },
+    {
+      "app_name": "Seahorse",
+      "bounds": {
+        "height": 680.0,
+        "width": 760.0,
+        "x": 1124.0,
+        "y": 521.0
+      },
+      "current_space_id": 3,
+      "is_on_screen": true,
+      "layer": 0,
+      "on_current_space": true,
+      "pid": 95226,
+      "space_ids": [
+        3
+      ],
+      "title": "이미지 생성",
+      "window_id": 60378,
+      "z_index": 1
+    },
+    {
+      "app_name": "Seahorse",
+      "bounds": {
+        "height": 1000.0,
+        "width": 1600.0,
+        "x": 704.0,
+        "y": 361.0
+      },
+      "current_space_id": 3,
+      "is_on_screen": true,
+      "layer": 0,
+      "on_current_space": true,
+      "pid": 95226,
+      "space_ids": [
+        3
+      ],
+      "title": "항목 세부 정보",
+      "window_id": 60379,
+      "z_index": 0
+    }
+  ]
+}

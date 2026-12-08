@@ -1,0 +1,18 @@
+{
+  "bundleID": "com.csl.cool.Seahorse.LocalizationCheck",
+  "signing": "local ad hoc; no distribution validation",
+  "buildLog": "final-macos-05.log",
+  "sourceExecutableSHA256": "f185841684404f166639a5504f6bce4f900a60b5bd25ac960061a7a8fc119173",
+  "sha256": {
+    "Contents/MacOS/Seahorse": "bae22aa6975b4112023a86cd216e4d6c78da504290b52421fd22882552d844b7",
+    "Contents/MacOS/__preview.dylib": "3a5b35f9808da563765a2b2758579116eb77931090157148d620cd33c1b39444",
+    "Contents/MacOS/Seahorse.debug.dylib": "8fafcdf5aa20bd0a102a1efeac257749f50e1487ce2eae309c2579162afb9dd0"
+  },
+  "resources": {
+    "Contents/Resources/zh-Hans.lproj/Localizable.strings": "0a599591cd506f134e2a9bf9984692a98505ffe51c63244444ae555767b91f44",
+    "Contents/Resources/ja.lproj/Localizable.strings": "65bcfff373414d8a277f160043f65aa52512f41d2bedc8b73c4c9899ec2c56a1",
+    "Contents/Resources/en.lproj/Localizable.strings": "cb4c1b0889567ce6951c4f9427f5bb34e29281ce9553c17fc13793e069442d92",
+    "Contents/Resources/ko.lproj/Localizable.strings": "025a5c791080a4c88ab4e86582c5903d5594f704b3541ddf9a6a395928db8382",
+    "Contents/Resources/zh-Hant.lproj/Localizable.strings": "3c0f715342459bf6aed1762b2d4f7262662c7d66d9259b9c5cd8f85fb0703750"
+  }
+}

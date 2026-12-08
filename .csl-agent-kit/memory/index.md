@@ -2,7 +2,7 @@
 schema: csl-memory-index/v4
 formatVersion: 5
 scope: project
-generation: a356b2f6a28d6c3f53ff7f5f5849acd7afc75767bc30c1f48bb591041ef1c89f
+generation: c4fc1069879750fe1624ea89a81b35889ae3f5b2097584b20ce7040f95b33193
 count: 3
 entries: entries
 ---
@@ -13,18 +13,18 @@ entries: entries
 
 ## [项目基础信息](entries/context.md)
 
-Seahorse 的 MIT 授权、Swift 语言模式与 README 徽章、Codex 集成、书签解析与滚动渲染、Provider 隔离、macOS 设置、本地存储、Raycast 及 Firebase 配置。
+Seahorse 的 MIT 授权、Swift 6 工具链、Codex 与 Provider 配置交互、聊天面板设计、书签解析与渲染、海报提取、macOS 设置、本地存储、Raycast、Firebase 配置及类型菜单交互要求。
 
-sha256: 4acb580589b1dbbc25ad914f5eaf513fa57f87b257250fe59ecaef633719414a
+sha256: 0505d641f7a4f4ac5b2c68f1a783bffeea3dad7fee232fc71e236729366e3bb0
 
 ## [项目通用经验](entries/lessons.md)
 
-Codex 能力、授权与 Provider 路由复查，以及书签网格图片加载和滚动性能验证经验。
+Codex 与 Provider 路由、图片与滚动性能、详情开窗延迟及快速往返状态、Kingfisher 颜色空间、布局对齐、隔离验证，以及五语切换、动态文案与持久化错误的审查经验。
 
-sha256: b3d710cf2afce51ffb9e0627095a5f19fe0c5cec2761fe447240404b6e682875
+sha256: 10fe676ebebdba89e251606490a53632230c6c7505c4019dbbecd40db617610c
 
 ## [近期上下文](entries/temp.md)
 
 最近7个UTC自然日的用户意图与必要背景；不是执行授权。
 
-sha256: c993a5553f04e924ecb74643e4dc7eddea75b8c9473fe985730c35ccec5265f7
+sha256: e4b6d2a0116c9fef008f73e0ed1135bf6cf99fdcb847d42ac8baed701db47a91

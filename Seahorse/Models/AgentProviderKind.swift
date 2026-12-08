@@ -12,6 +12,7 @@ enum AgentProviderKind: String, Codable, CaseIterable, Sendable {
     case claudeCompatible = "claude-compatible"
 
     static let configurableKinds: [AgentProviderKind] = [
+        .openAICodex,
         .openAICompatible,
         .claudeCompatible
     ]
@@ -23,7 +24,7 @@ enum AgentProviderKind: String, Codable, CaseIterable, Sendable {
         case .openAICompatible:
             "OpenAI Compatible"
         case .claudeCompatible:
-            "Claude Compatible"
+            "Anthropic Compatible"
         }
     }
 

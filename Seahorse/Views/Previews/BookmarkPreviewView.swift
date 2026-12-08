@@ -112,7 +112,7 @@ struct BookmarkPreviewView: View {
                             .font(.system(size: 11))
                             .foregroundStyle(.secondary)
                         
-                        Text(category.name)
+                        category.displayTitle
                             .font(.system(size: 12))
                             .foregroundStyle(.primary)
                     }

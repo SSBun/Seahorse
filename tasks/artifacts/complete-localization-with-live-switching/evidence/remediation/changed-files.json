@@ -1,0 +1,230 @@
+[
+  {
+    "file": "Seahorse/ContentView.swift",
+    "new": false
+  },
+  {
+    "file": "Seahorse/Localizable.xcstrings",
+    "new": false
+  },
+  {
+    "file": "Seahorse/Models/Language.swift",
+    "new": false
+  },
+  {
+    "file": "Seahorse/SeahorseApp.swift",
+    "new": false
+  },
+  {
+    "file": "Seahorse/Services/LanguageManager.swift",
+    "new": false
+  },
+  {
+    "file": "Seahorse/Services/AIManager.swift",
+    "new": false
+  },
+  {
+    "file": "Seahorse/Services/StatusBarManager.swift",
+    "new": false
+  },
+  {
+    "file": "Seahorse/Services/StoragePathManager.swift",
+    "new": false
+  },
+  {
+    "file": "Seahorse/Services/ExportImportManager.swift",
+    "new": false
+  },
+  {
+    "file": "Seahorse/Services/GlobalToastManager.swift",
+    "new": false
+  },
+  {
+    "file": "Seahorse/Services/NotificationService.swift",
+    "new": false
+  },
+  {
+    "file": "Seahorse/Utilities/LocalizationHelper.swift",
+    "new": false
+  },
+  {
+    "file": "Seahorse/Utilities/Localization.swift",
+    "new": true
+  },
+  {
+    "file": "Seahorse/Utilities/LocalizedMessage.swift",
+    "new": true
+  },
+  {
+    "file": "Seahorse/Utilities/MainMenuLocalization.swift",
+    "new": true
+  },
+  {
+    "file": "Seahorse/Utilities/LocalizedWindowTitle.swift",
+    "new": true
+  },
+  {
+    "file": "Seahorse/Views/AgentPanelView.swift",
+    "new": false
+  },
+  {
+    "file": "Seahorse/Views/Components/AgentChatInput.swift",
+    "new": false
+  },
+  {
+    "file": "Seahorse/Views/Components/SortMenuView.swift",
+    "new": false
+  },
+  {
+    "file": "Seahorse/Views/Components/IconPickerSheet.swift",
+    "new": false
+  },
+  {
+    "file": "Seahorse/Views/Components/BookmarkParsingProgressView.swift",
+    "new": false
+  },
+  {
+    "file": "Seahorse/Views/Components/BookmarkParsingDiffView.swift",
+    "new": false
+  },
+  {
+    "file": "Seahorse/Views/Components/BatchOperationView.swift",
+    "new": false
+  },
+  {
+    "file": "Seahorse/Views/Components/DiagnosticResultsView.swift",
+    "new": false
+  },
+  {
+    "file": "Seahorse/Views/Components/EnrichmentIssuesView.swift",
+    "new": false
+  },
+  {
+    "file": "Seahorse/Views/Components/BookmarkActionPopover.swift",
+    "new": false
+  },
+  {
+    "file": "Seahorse/Views/Components/ToolbarView.swift",
+    "new": false
+  },
+  {
+    "file": "Seahorse/Views/Components/ToastView.swift",
+    "new": false
+  },
+  {
+    "file": "Seahorse/Views/Settings/BasicSettingsView.swift",
+    "new": false
+  },
+  {
+    "file": "Seahorse/Views/Settings/AdvancedSettingsView.swift",
+    "new": false
+  },
+  {
+    "file": "Seahorse/Views/Settings/MCPSettingsSectionView.swift",
+    "new": false
+  },
+  {
+    "file": "Seahorse/Views/Settings/AgentProviderEditorView.swift",
+    "new": false
+  },
+  {
+    "file": "Seahorse/Views/Settings/AgentProvidersSettingsView.swift",
+    "new": false
+  },
+  {
+    "file": "Seahorse/Views/Settings/FirebaseSyncSettingsView.swift",
+    "new": false
+  },
+  {
+    "file": "Seahorse/Views/Settings/OrganizationSettingsView.swift",
+    "new": false
+  },
+  {
+    "file": "Seahorse/Views/Previews/ItemDetailView.swift",
+    "new": false
+  },
+  {
+    "file": "Seahorse/Views/Previews/BookmarkDetailContentView.swift",
+    "new": false
+  },
+  {
+    "file": "Seahorse/Views/Previews/BookmarkPreviewView.swift",
+    "new": false
+  },
+  {
+    "file": "Seahorse/Views/Cards/StandardCardView.swift",
+    "new": false
+  },
+  {
+    "file": "Seahorse/Views/Lists/StandardListItemView.swift",
+    "new": false
+  },
+  {
+    "file": "Seahorse/Views/Management/ImageGenerationPanelView.swift",
+    "new": false
+  },
+  {
+    "file": "Seahorse/Views/Management/SidebarView.swift",
+    "new": false
+  },
+  {
+    "file": "Seahorse/Views/Management/CategoryManagementView.swift",
+    "new": false
+  },
+  {
+    "file": "Seahorse/Views/Management/TagManagementView.swift",
+    "new": false
+  },
+  {
+    "file": "Seahorse/Views/Management/SmartCollectionEditorView.swift",
+    "new": false
+  },
+  {
+    "file": "Seahorse/Views/Management/TrashView.swift",
+    "new": false
+  },
+  {
+    "file": "Seahorse/Views/AddItems/AddBookmarkView.swift",
+    "new": false
+  },
+  {
+    "file": "Seahorse/Views/AddItems/AddImageView.swift",
+    "new": false
+  },
+  {
+    "file": "Seahorse/Views/AddItems/AddTextView.swift",
+    "new": false
+  },
+  {
+    "file": "Seahorse/Views/AddItems/ImportBookmarksView.swift",
+    "new": false
+  },
+  {
+    "file": "Seahorse/Views/iOS/iOSSettingsView.swift",
+    "new": false
+  },
+  {
+    "file": "Seahorse/Views/iOS/iOSHomePageView.swift",
+    "new": false
+  },
+  {
+    "file": "Seahorse/Views/iOS/iOSItemDetailView.swift",
+    "new": false
+  },
+  {
+    "file": "Seahorse/Views/iOS/iOSItemListRow.swift",
+    "new": false
+  },
+  {
+    "file": "Seahorse/Utilities/View+LiveAppLanguage.swift",
+    "new": true
+  },
+  {
+    "file": "Seahorse/Views/Settings/AboutSettingsView.swift",
+    "new": false
+  },
+  {
+    "file": "Seahorse/Views/Cards/RectangleBookmarkCardView.swift",
+    "new": false
+  }
+]

@@ -1,0 +1,191 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "speed-up-detail-window-opening",
+  "files": [
+    {
+      "path": "Seahorse/ContentView.swift",
+      "sha256": "b6e7cf11a83de5d86f18b25435d0064a71811f470f2101b1a1d7b9dc165cccaa",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "4b6a675b3180bf5ee3f91abd01dd1d44125fb6ea"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "4b6a675b3180bf5ee3f91abd01dd1d44125fb6ea",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/SeahorseApp.swift",
+      "sha256": "27dbe0cf2e181dca668dc391a759b361e126f06a2b6ec5d31aa363455fa33bcf",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "e749d9870afe1c8eab3b9689337eddda05159d94"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "e749d9870afe1c8eab3b9689337eddda05159d94",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Utilities/MainMenuLocalization.swift",
+      "sha256": "ab574763311df1648ffecec49695ad5b83bdfc281b12f5755dc80c98db67dbc7",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "Seahorse/Views/AgentPanelView.swift",
+      "sha256": "def7c6add927cf7dd647d71e68ecaf3a1344fd8a5c8b55f0130a35dc3d7bc636",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "d7b6a950e7477ed5ebbe4555f4d00c4b25efd308"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "d7b6a950e7477ed5ebbe4555f4d00c4b25efd308",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Cards/RectangleBookmarkCardView.swift",
+      "sha256": "f57e0616a7f041f97dd37baa22bf55351e9e8580eb82a1cabd0f042dcaeb1e5f",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "d592164440766ba7ce801dd1f11a1e367cf25eaa"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "d592164440766ba7ce801dd1f11a1e367cf25eaa",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Cards/StandardCardView.swift",
+      "sha256": "647c3075c2cac70e1c9e49b90a8dbab74f256589d979219000a6f121709b3a39",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "c9119b79b1ab90ffd52482077abbdb37568d4d12"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "c9119b79b1ab90ffd52482077abbdb37568d4d12",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Components/EnrichmentIssuesView.swift",
+      "sha256": "c334af8f2d07166e48564ab01323a6ea2cfc36bea833f88ffe7e567fc601631f",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "5c2d6ff5eb71b72e7bacfcc4658ad05d6b44020b"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "5c2d6ff5eb71b72e7bacfcc4658ad05d6b44020b",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Lists/StandardListItemView.swift",
+      "sha256": "be5ddb1d4daa31050769998c249e7cb8aa9570463294a1a807b0ca0cc7bc6cb0",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "e8f838ebb33f665df8a568689e7b0c317b871a53"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "e8f838ebb33f665df8a568689e7b0c317b871a53",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Previews/BookmarkDetailContentView.swift",
+      "sha256": "0c2b04e29738f7c63d4277cdabb46a9a0aafc4717d49d990abb9aa628feff3b7",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "236e27747319ee5d469233f60093b86ca929fcf5"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "236e27747319ee5d469233f60093b86ca929fcf5",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Previews/ItemDetailView.swift",
+      "sha256": "50ce5d7a5cb227f0d34f57a65c23c94891504ad39cd02f03875ec570ae1530f1",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "f7d7518a8a2189db6e4081b92d6c65bbd05840c0"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "f7d7518a8a2189db6e4081b92d6c65bbd05840c0",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Previews/ItemDetailWindow.swift",
+      "sha256": "c7c1d76cee8ca3590e135c21431c454f3603d4a67b1af218b95c61472f67cd8c",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/speed-up-detail-window-opening/evidence/detail-window-latency-after-review.json",
+      "sha256": "0cba4cfcf3708e6723b1e3a3b501eaf8b6148648eb31cbe6ab7d3603a45b048c",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/speed-up-detail-window-opening/evidence/window-sequence.swift",
+      "sha256": "ca95126e054a6440882ea3574a4fce69a18739717f877d28c2796612648fdb58",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

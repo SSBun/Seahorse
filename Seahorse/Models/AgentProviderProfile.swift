@@ -10,6 +10,25 @@ struct AgentProviderProfile: Codable, Equatable, Identifiable, Sendable {
     var kind: AgentProviderKind
     var apiBaseURL: String
     var model: String
+    var imageModel: String?
+    var isEnabledForAgent: Bool?
+    var isEnabledForImageGeneration: Bool?
+
+    func isEnabled(for purpose: AgentProviderPurpose) -> Bool {
+        switch purpose {
+        case .agent:
+            isEnabledForAgent ?? true
+        case .imageGeneration:
+            kind.supportsImageGeneration && (isEnabledForImageGeneration ?? true)
+        }
+    }
+
+    mutating func setEnabled(_ enabled: Bool, for purpose: AgentProviderPurpose) {
+        switch purpose {
+        case .agent: isEnabledForAgent = enabled
+        case .imageGeneration: isEnabledForImageGeneration = enabled
+        }
+    }
 
     static let codex = AgentProviderProfile(
         id: codexID,
@@ -46,7 +65,6 @@ struct AgentProviderProfile: Codable, Equatable, Identifiable, Sendable {
     /// Creates the initial profiles from the previous single OpenAI-compatible setting.
     static func initialProfiles(apiBaseURL: String, model: String) -> [AgentProviderProfile] {
         [
-            codex,
             AgentProviderProfile(
                 id: legacyOpenAIID,
                 name: AgentProviderKind.openAICompatible.displayName,

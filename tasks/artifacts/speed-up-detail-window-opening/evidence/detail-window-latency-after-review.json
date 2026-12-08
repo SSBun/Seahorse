@@ -1,0 +1,513 @@
+{
+  "build": {
+    "configuration": "Debug arm64",
+    "xcode": "26.2 (17C52)",
+    "macOS": "26.5.1",
+    "dylibUUID": "21AE8887-00E5-34BD-B377-F6123B32E97D",
+    "dylibSHA256": "8b529e038cbb00501ee51f7d4c9d93a58c2d83277a71a3b9a102759d8ba04e38",
+    "buildSummary": "** BUILD SUCCEEDED ** [40.299 sec]"
+  },
+  "fixture": "独立 Bundle ID、临时用户数据目录和 418 条书签。Alpha 001 指向今日热榜，Beta 002 指向 example.com。",
+  "method": "Cua Driver 核对目标窗口。物理路径注入鼠标松开时记下 mach_absolute_time，用 ScreenCaptureKit 合成时钟定位详情窗口的首帧正确标题。只保存识别结果中的两个测试标题。",
+  "measurements": [
+    {
+      "mode": "grid",
+      "scenario": "first",
+      "fixtureTitle": "Alpha 001",
+      "visibleInMs": 56.55,
+      "firstMatchingFrameTicks": 22572931396423,
+      "mouseUpTicks": 22572930039258,
+      "timebase": {
+        "numer": 125,
+        "denom": 3
+      },
+      "recognizedFrames": [
+        {
+          "ticks": 22572931396423,
+          "recognizesFixtureTitle": true
+        },
+        {
+          "ticks": 22572943397131,
+          "recognizesFixtureTitle": false
+        },
+        {
+          "ticks": 22572963798335,
+          "recognizesFixtureTitle": false
+        }
+      ],
+      "trace": [
+        {
+          "fromMouseUpMs": 11.242,
+          "event": "cell_tap source=grid item_type=bookmark"
+        },
+        {
+          "fromMouseUpMs": 11.346,
+          "event": "showItem source=grid item_type=bookmark elapsed_ms=0.2"
+        },
+        {
+          "fromMouseUpMs": 11.371,
+          "event": "mouse_up_to_request elapsed_ms=11.1"
+        },
+        {
+          "fromMouseUpMs": 16.929,
+          "event": "window_ordered item_type=bookmark elapsed_ms=5.7"
+        },
+        {
+          "fromMouseUpMs": 72.124,
+          "event": "detail_mounted elapsed_ms=61.0"
+        },
+        {
+          "fromMouseUpMs": 338.984,
+          "event": "detail_view_appear item_type=bookmark"
+        },
+        {
+          "fromMouseUpMs": 339.163,
+          "event": "loadItemData_done item_type=bookmark elapsed_ms=0.2"
+        },
+        {
+          "fromMouseUpMs": 339.214,
+          "event": "bookmark_detail_appear"
+        },
+        {
+          "fromMouseUpMs": 720.675,
+          "event": "webview_make_start host=tophub.today"
+        },
+        {
+          "fromMouseUpMs": 937.178,
+          "event": "webview_make_done elapsed_ms=216.5"
+        },
+        {
+          "fromMouseUpMs": 1308.895,
+          "event": "webview_load_start"
+        }
+      ]
+    },
+    {
+      "mode": "grid",
+      "scenario": "switch",
+      "fixtureTitle": "Beta 002",
+      "visibleInMs": 61.11,
+      "firstMatchingFrameTicks": 22573168610444,
+      "mouseUpTicks": 22573167143722,
+      "timebase": {
+        "numer": 125,
+        "denom": 3
+      },
+      "recognizedFrames": [
+        {
+          "ticks": 22573168610444,
+          "recognizesFixtureTitle": true
+        },
+        {
+          "ticks": 22573182611271,
+          "recognizesFixtureTitle": false
+        }
+      ],
+      "trace": [
+        {
+          "fromMouseUpMs": 15.833,
+          "event": "cell_tap source=grid item_type=bookmark"
+        },
+        {
+          "fromMouseUpMs": 15.972,
+          "event": "showItem source=grid item_type=bookmark elapsed_ms=0.2"
+        },
+        {
+          "fromMouseUpMs": 16.004,
+          "event": "mouse_up_to_request elapsed_ms=15.8"
+        },
+        {
+          "fromMouseUpMs": 21.967,
+          "event": "window_ordered item_type=bookmark elapsed_ms=6.1"
+        },
+        {
+          "fromMouseUpMs": 76.096,
+          "event": "detail_mounted elapsed_ms=60.3"
+        },
+        {
+          "fromMouseUpMs": 201.503,
+          "event": "detail_view_appear item_type=bookmark"
+        },
+        {
+          "fromMouseUpMs": 201.582,
+          "event": "loadItemData_done item_type=bookmark elapsed_ms=0.1"
+        },
+        {
+          "fromMouseUpMs": 201.606,
+          "event": "bookmark_detail_appear"
+        },
+        {
+          "fromMouseUpMs": 622.257,
+          "event": "webview_make_start host=example.com"
+        },
+        {
+          "fromMouseUpMs": 713.808,
+          "event": "webview_make_done elapsed_ms=91.5"
+        },
+        {
+          "fromMouseUpMs": 812.712,
+          "event": "webview_load_start"
+        }
+      ]
+    },
+    {
+      "mode": "list",
+      "scenario": "first",
+      "fixtureTitle": "Alpha 001",
+      "visibleInMs": 37.28,
+      "firstMatchingFrameTicks": 22574579893382,
+      "mouseUpTicks": 22574578998563,
+      "timebase": {
+        "numer": 125,
+        "denom": 3
+      },
+      "recognizedFrames": [
+        {
+          "ticks": 22574579893382,
+          "recognizesFixtureTitle": true
+        },
+        {
+          "ticks": 22574587893850,
+          "recognizesFixtureTitle": false
+        },
+        {
+          "ticks": 22574597094389,
+          "recognizesFixtureTitle": false
+        }
+      ],
+      "trace": [
+        {
+          "fromMouseUpMs": 4.97,
+          "event": "cell_tap source=list item_type=bookmark"
+        },
+        {
+          "fromMouseUpMs": 5.055,
+          "event": "showItem source=list item_type=bookmark elapsed_ms=0.1"
+        },
+        {
+          "fromMouseUpMs": 5.065,
+          "event": "mouse_up_to_request elapsed_ms=4.9"
+        },
+        {
+          "fromMouseUpMs": 10.38,
+          "event": "window_ordered item_type=bookmark elapsed_ms=5.4"
+        },
+        {
+          "fromMouseUpMs": 52.56,
+          "event": "detail_mounted elapsed_ms=47.6"
+        },
+        {
+          "fromMouseUpMs": 215.266,
+          "event": "detail_view_appear item_type=bookmark"
+        },
+        {
+          "fromMouseUpMs": 215.351,
+          "event": "loadItemData_done item_type=bookmark elapsed_ms=0.1"
+        },
+        {
+          "fromMouseUpMs": 215.379,
+          "event": "bookmark_detail_appear"
+        },
+        {
+          "fromMouseUpMs": 424.793,
+          "event": "webview_make_start host=tophub.today"
+        },
+        {
+          "fromMouseUpMs": 528.848,
+          "event": "webview_make_done elapsed_ms=104.0"
+        },
+        {
+          "fromMouseUpMs": 694.665,
+          "event": "webview_load_start"
+        }
+      ]
+    },
+    {
+      "mode": "list",
+      "scenario": "switch",
+      "fixtureTitle": "Beta 002",
+      "visibleInMs": 46.44,
+      "firstMatchingFrameTicks": 22577777679484,
+      "mouseUpTicks": 22577776564810,
+      "timebase": {
+        "numer": 125,
+        "denom": 3
+      },
+      "recognizedFrames": [
+        {
+          "ticks": 22577777679484,
+          "recognizesFixtureTitle": true
+        },
+        {
+          "ticks": 22577784879901,
+          "recognizesFixtureTitle": false
+        }
+      ],
+      "trace": [
+        {
+          "fromMouseUpMs": 13.41,
+          "event": "cell_tap source=list item_type=bookmark"
+        },
+        {
+          "fromMouseUpMs": 13.465,
+          "event": "showItem source=list item_type=bookmark elapsed_ms=0.1"
+        },
+        {
+          "fromMouseUpMs": 13.475,
+          "event": "mouse_up_to_request elapsed_ms=13.4"
+        },
+        {
+          "fromMouseUpMs": 21.192,
+          "event": "window_ordered item_type=bookmark elapsed_ms=7.8"
+        },
+        {
+          "fromMouseUpMs": 70.883,
+          "event": "detail_mounted elapsed_ms=57.5"
+        },
+        {
+          "fromMouseUpMs": 147.122,
+          "event": "detail_view_appear item_type=bookmark"
+        },
+        {
+          "fromMouseUpMs": 147.185,
+          "event": "loadItemData_done item_type=bookmark elapsed_ms=0.1"
+        },
+        {
+          "fromMouseUpMs": 147.206,
+          "event": "bookmark_detail_appear"
+        },
+        {
+          "fromMouseUpMs": 316.347,
+          "event": "webview_make_start host=example.com"
+        },
+        {
+          "fromMouseUpMs": 386.793,
+          "event": "webview_make_done elapsed_ms=70.4"
+        },
+        {
+          "fromMouseUpMs": 453.423,
+          "event": "webview_load_start"
+        }
+      ]
+    },
+    {
+      "mode": "list",
+      "scenario": "reopen",
+      "fixtureTitle": "Alpha 001",
+      "visibleInMs": 42.43,
+      "firstMatchingFrameTicks": 22578409316041,
+      "mouseUpTicks": 22578408297824,
+      "timebase": {
+        "numer": 125,
+        "denom": 3
+      },
+      "recognizedFrames": [
+        {
+          "ticks": 22578409316041,
+          "recognizesFixtureTitle": true
+        },
+        {
+          "ticks": 22578414916365,
+          "recognizesFixtureTitle": false
+        },
+        {
+          "ticks": 22578438517731,
+          "recognizesFixtureTitle": false
+        }
+      ],
+      "trace": [
+        {
+          "fromMouseUpMs": 9.176,
+          "event": "cell_tap source=list item_type=bookmark"
+        },
+        {
+          "fromMouseUpMs": 9.219,
+          "event": "showItem source=list item_type=bookmark elapsed_ms=0.1"
+        },
+        {
+          "fromMouseUpMs": 9.23,
+          "event": "mouse_up_to_request elapsed_ms=9.1"
+        },
+        {
+          "fromMouseUpMs": 14.89,
+          "event": "window_ordered item_type=bookmark elapsed_ms=5.7"
+        },
+        {
+          "fromMouseUpMs": 58.998,
+          "event": "detail_mounted elapsed_ms=49.8"
+        },
+        {
+          "fromMouseUpMs": 160.251,
+          "event": "detail_view_appear item_type=bookmark"
+        },
+        {
+          "fromMouseUpMs": 160.322,
+          "event": "loadItemData_done item_type=bookmark elapsed_ms=0.1"
+        },
+        {
+          "fromMouseUpMs": 160.346,
+          "event": "bookmark_detail_appear"
+        },
+        {
+          "fromMouseUpMs": 292.013,
+          "event": "webview_make_start host=tophub.today"
+        },
+        {
+          "fromMouseUpMs": 323.39,
+          "event": "webview_make_done elapsed_ms=31.4"
+        },
+        {
+          "fromMouseUpMs": 371.416,
+          "event": "webview_load_start"
+        },
+        {
+          "fromMouseUpMs": 1847.869,
+          "event": "webview_load_finish elapsed_ms=1476.4"
+        }
+      ]
+    }
+  ],
+  "doubleClicks": [
+    {
+      "mode": "grid",
+      "trace": [
+        {
+          "fromMouseUpMs": 30.028,
+          "event": "cell_tap source=grid item_type=bookmark"
+        },
+        {
+          "fromMouseUpMs": 30.195,
+          "event": "showItem source=grid item_type=bookmark elapsed_ms=0.2"
+        },
+        {
+          "fromMouseUpMs": 30.231,
+          "event": "mouse_up_to_request elapsed_ms=30.0"
+        },
+        {
+          "fromMouseUpMs": 39.156,
+          "event": "window_ordered item_type=bookmark elapsed_ms=9.2"
+        },
+        {
+          "fromMouseUpMs": 218.142,
+          "event": "detail_mounted elapsed_ms=188.1"
+        },
+        {
+          "fromMouseUpMs": 367.658,
+          "event": "detail_view_appear item_type=bookmark"
+        },
+        {
+          "fromMouseUpMs": 367.735,
+          "event": "loadItemData_done item_type=bookmark elapsed_ms=0.1"
+        },
+        {
+          "fromMouseUpMs": 367.759,
+          "event": "bookmark_detail_appear"
+        },
+        {
+          "fromMouseUpMs": 616.279,
+          "event": "double_click source=grid item_type=bookmark"
+        },
+        {
+          "fromMouseUpMs": 1155.234,
+          "event": "webview_make_start host=tophub.today"
+        },
+        {
+          "fromMouseUpMs": 1241.159,
+          "event": "webview_make_done elapsed_ms=85.9"
+        },
+        {
+          "fromMouseUpMs": 1346.782,
+          "event": "webview_load_start"
+        }
+      ]
+    },
+    {
+      "mode": "list",
+      "trace": [
+        {
+          "fromMouseUpMs": 10.917,
+          "event": "cell_tap source=list item_type=bookmark"
+        },
+        {
+          "fromMouseUpMs": 10.994,
+          "event": "showItem source=list item_type=bookmark elapsed_ms=0.1"
+        },
+        {
+          "fromMouseUpMs": 11.013,
+          "event": "mouse_up_to_request elapsed_ms=10.9"
+        },
+        {
+          "fromMouseUpMs": 15.963,
+          "event": "window_ordered item_type=bookmark elapsed_ms=5.1"
+        },
+        {
+          "fromMouseUpMs": 57.522,
+          "event": "detail_mounted elapsed_ms=46.6"
+        },
+        {
+          "fromMouseUpMs": 122.869,
+          "event": "detail_view_appear item_type=bookmark"
+        },
+        {
+          "fromMouseUpMs": 122.938,
+          "event": "loadItemData_done item_type=bookmark elapsed_ms=0.1"
+        },
+        {
+          "fromMouseUpMs": 122.958,
+          "event": "bookmark_detail_appear"
+        },
+        {
+          "fromMouseUpMs": 184.141,
+          "event": "double_click source=list item_type=bookmark"
+        },
+        {
+          "fromMouseUpMs": 442.952,
+          "event": "webview_make_start host=tophub.today"
+        },
+        {
+          "fromMouseUpMs": 478.434,
+          "event": "webview_make_done elapsed_ms=35.5"
+        },
+        {
+          "fromMouseUpMs": 529.757,
+          "event": "webview_load_start"
+        }
+      ]
+    }
+  ],
+  "rapidSwitch": {
+    "method": "将实际 ItemDetailWindow.swift 与最小模型及详情视图替身分别编译运行。正好在延迟挂载前请求 B 并立即切回已挂载的 A，检查原生 Window 的实际视图状态。",
+    "before": {
+      "windowSourceSHA256": "97392b9288c147fb4a0f6af4463eec6064f1d5ad17aa211d8fcbe5a0a1070e58",
+      "exit": 4,
+      "observations": [
+        "detail_open window_ordered item_type=bookmark elapsed_ms=fixture",
+        "detail_open detail_mounted elapsed_ms=fixture",
+        "detail_open window_ordered item_type=bookmark elapsed_ms=fixture",
+        "detail_open window_ordered item_type=bookmark elapsed_ms=fixture",
+        "A→B→A: immediate=false settled=false"
+      ]
+    },
+    "after": {
+      "windowSourceSHA256": "c7c1d76cee8ca3590e135c21431c454f3603d4a67b1af218b95c61472f67cd8c",
+      "exit": 0,
+      "observations": [
+        "detail_open window_ordered item_type=bookmark elapsed_ms=fixture",
+        "detail_open detail_mounted elapsed_ms=fixture",
+        "detail_open window_ordered item_type=bookmark elapsed_ms=fixture",
+        "detail_open window_ordered item_type=bookmark elapsed_ms=fixture",
+        "A→B→A: immediate=true settled=true",
+        "detail_open window_ordered item_type=bookmark elapsed_ms=fixture",
+        "detail_open detail_mounted elapsed_ms=fixture",
+        "detail_open window_ordered item_type=bookmark elapsed_ms=fixture",
+        "detail_open detail_mounted elapsed_ms=fixture",
+        "正常切换、关闭与重开通过"
+      ]
+    }
+  },
+  "limits": [
+    "每个场景一个有效测量，部分列表点击在注入前因工具的覆盖层被拒绝。",
+    "编辑区和网页在首帧后加载。双击为确有回调的书签用例。",
+    "快速序列使用实际窗口类和模拟资料条件，未通过肉眼点击复现该短时间窗。未运行项目测试套件。"
+  ]
+}

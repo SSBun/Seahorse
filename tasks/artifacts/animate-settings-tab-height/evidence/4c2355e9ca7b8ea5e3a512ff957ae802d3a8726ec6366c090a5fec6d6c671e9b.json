@@ -1,0 +1,295 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "animate-settings-tab-height",
+  "files": [
+    {
+      "path": "Seahorse/SeahorseApp.swift",
+      "sha256": "7286db3de72bb6bf8a1831d659b241855efaff9a0c512412ef7eaec38bd25c2f",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "e749d9870afe1c8eab3b9689337eddda05159d94"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "e749d9870afe1c8eab3b9689337eddda05159d94",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Management/CategoryManagementView.swift",
+      "sha256": "82f6feb6a710b719feba805c0ee92246267916d539e0ecb868a014f2224b4f97",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "063f3319f6e2a89094c1ab554784d42242e363e0"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "063f3319f6e2a89094c1ab554784d42242e363e0",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Management/TagManagementView.swift",
+      "sha256": "58b2e1773b736d7bfece163c4aff32042f27164d6ab9a01e6929ebdcc64eb297",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "e648d773c7000881f6b9ae70529788c0084dc975"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "e648d773c7000881f6b9ae70529788c0084dc975",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Settings/AISettingsView.swift",
+      "sha256": "5aa594119d4117746817ff0714c06c13e5b8774ed409436b1d543acee4732fa0",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "3a3bcf981f8b62908e7f255bc1f8649748a9b43b"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "3a3bcf981f8b62908e7f255bc1f8649748a9b43b",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Settings/AboutSettingsView.swift",
+      "sha256": "6250d96d570e73beb3984b748e0f32d6ff518f8c68d3a50e9e76d14f445109c7",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "c75c691b2ad461d7560caf82fd25890e2d555ca4"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "c75c691b2ad461d7560caf82fd25890e2d555ca4",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Settings/AdvancedSettingsView.swift",
+      "sha256": "a784d9c9eb4faac024d937b65e9e766758fb6f4e94c3973c9a310d28eed9aad4",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "b9330421b441232b3fea17008e53bf5d988bfde6"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "b9330421b441232b3fea17008e53bf5d988bfde6",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Settings/BasicSettingsView.swift",
+      "sha256": "584f47aee539fc44554e809d09dacea4f8fc62f2eb5bab4bfb4446fb6177f6f5",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "16a1b0a974e0f52240e6c6959d645aa1c63955eb"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "16a1b0a974e0f52240e6c6959d645aa1c63955eb",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Settings/OrganizationSettingsView.swift",
+      "sha256": "cfd749a21791fc6713afbc6acc084fd0cba43e9bffabf55c91b6a39c062249cb",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "47f8f2ca12316febe0818ee79e7a91259be0205d"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "47f8f2ca12316febe0818ee79e7a91259be0205d",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Settings/SettingsView.swift",
+      "sha256": "c1ed81687b9c74de46643eecb7ecdd6cbd2ddce718f8170d042f60eab145cb3b",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "a05353631496c948700ecdd6ee204ae4f31ee434"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "a05353631496c948700ecdd6ee204ae4f31ee434",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Settings/SettingsWindowSizing.swift",
+      "sha256": "fec5318b846aa3c1eabcf8d29ab0dda2da8ee40397b132fcc192dfd176dcee69",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/animate-settings-tab-height/evidence/about-to-basic.csv",
+      "sha256": "cb326c17ca59b95aa41a11cf3330ca578410bed99d25e30a428de28fc213e449",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/animate-settings-tab-height/evidence/about.png",
+      "sha256": "ffa4fc4381fb6056fc3ec6b29df238f0f73c2be29e2be234e51cc96b8101449d",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/animate-settings-tab-height/evidence/advanced.png",
+      "sha256": "7ba40bca190cc1a365b7c8668b42191507d9972afe8eca1dbab0c3c81e51324a",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/animate-settings-tab-height/evidence/ai.png",
+      "sha256": "efc02e05c349f508d8ba679c45ceb34ec1c25033befc5289de37c3ae6dea1b4d",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/animate-settings-tab-height/evidence/animation-summary.json",
+      "sha256": "1897f173d261b70330ac82531bda9c0204d2ddd12c2b007f30de97c9ca2ed58d",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/animate-settings-tab-height/evidence/basic-to-about.csv",
+      "sha256": "76e05eb2485fe25759f9f9312f0b36305028496530d66490807e35a6a5d5bcef",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/animate-settings-tab-height/evidence/basic.png",
+      "sha256": "c56312bc4dea4c9493d3f83a41a83ac4116bb3529df8f1563652f2c63e4e380b",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/animate-settings-tab-height/evidence/build-summary.txt",
+      "sha256": "b41a0464aec90b31748faf26a4497f378e3eae327495baa9b6e3351918212aa4",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/animate-settings-tab-height/evidence/category-to-tag.csv",
+      "sha256": "20bb608565518a8a38c00c249fc0784f13c130fd6be043c57ea341acdbcb15ee",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/animate-settings-tab-height/evidence/organization.png",
+      "sha256": "3068df2bb87530b59a4db9317e7dad52ce09dfc853ba1cf8aa6315f7019f3a71",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/animate-settings-tab-height/evidence/sample-window.swift",
+      "sha256": "1d31e169e42633778ec9414207a2cf6f5f8738cc5f8e69f18d85019391cd6c72",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/animate-settings-tab-height/evidence/scroll-boundaries.json",
+      "sha256": "086f3acd14691f97580e315b7ab6090b32fa6bb19ee51f6920574e714214ea00",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/animate-settings-tab-height/evidence/small-screen-sizes.json",
+      "sha256": "f995756387e6b716fe40d5db624a5cb72c78f8381f187dd86a7680c9be1d0350",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/animate-settings-tab-height/evidence/source.diff",
+      "sha256": "1f80f1d090339d4f6cede33039ca5e9911835a0b095e6cfe26d0a55ac6e644ee",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/animate-settings-tab-height/evidence/tag-to-category.csv",
+      "sha256": "9e6a0066ca97cd16036d500226f97f4b4d940762e822ee6d9bc8d3b19a7801c3",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/animate-settings-tab-height/evidence/tags.png",
+      "sha256": "be3d61e1a8bfbf6bafc6a5949112e02a57f8b17b8c98035328eb99dd6bd9c977",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

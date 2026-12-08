@@ -1,0 +1,1582 @@
+diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml
+index b1ae20e..0e6fcfe 100644
+--- a/.github/workflows/build.yml
++++ b/.github/workflows/build.yml
+@@ -16,7 +16,7 @@ permissions:
+ 
+ jobs:
+   build:
+-    runs-on: macos-14
++    runs-on: macos-15
+     
+     steps:
+       - name: Checkout code
+@@ -25,7 +25,7 @@ jobs:
+       - name: Setup Xcode
+         uses: maxim-lobanov/setup-xcode@v1
+         with:
+-          xcode-version: latest-stable
++          xcode-version: '26.2'
+ 
+       - name: Setup portable Node
+         uses: actions/setup-node@v4
+diff --git a/README.md b/README.md
+index e7e6b07..bb6e38d 100644
+--- a/README.md
++++ b/README.md
+@@ -7,10 +7,9 @@
+     <a href="https://github.com/SSBun/Seahorse/releases/latest"><img src="https://img.shields.io/github/v/release/SSBun/Seahorse?style=flat-square&amp;color=178b91" alt="GitHub release"></a>
+     <img src="https://img.shields.io/badge/macOS-15.2%2B-123b49?style=flat-square&amp;logo=apple" alt="macOS 15.2+">
+     <img src="https://img.shields.io/badge/Apple_Silicon-arm64-123b49?style=flat-square" alt="Apple Silicon arm64">
+-    <a href="https://www.swift.org/"><img src="https://img.shields.io/badge/Swift-5-F05138?style=flat-square&amp;logo=swift&amp;logoColor=white" alt="Swift 5"></a>
++    <a href="https://www.swift.org/"><img src="https://img.shields.io/badge/Swift-6-F05138?style=flat-square&amp;logo=swift&amp;logoColor=white" alt="Swift 6"></a>
+     <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-178b91?style=flat-square" alt="MIT License"></a>
+     <a href="https://github.com/SSBun/Seahorse/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/SSBun/Seahorse/build.yml?style=flat-square&amp;label=CI%20%28release%29" alt="Release build workflow status"></a>
+-    <a href="#support"><img src="https://img.shields.io/badge/Sponsor-not%20open%20yet-ea4aaa?style=flat-square&amp;logo=githubsponsors&amp;logoColor=white" alt="GitHub Sponsors — not open yet"></a>
+   </p>
+   <p><a href="https://github.com/SSBun/Seahorse/releases/latest"><strong>Download</strong></a> · <a href="https://ssbun.github.io/Seahorse">Website</a> · <a href="#quick-start">Quick start</a></p>
+   <p><a href="README.md">English</a> · <a href="README_ZH.md">简体中文</a> · <a href="docs/i18n/zh-TW/README.md">繁體中文</a> · <a href="docs/i18n/ja/README.md">日本語</a> · <a href="docs/i18n/ko/README.md">한국어</a> · <a href="docs/i18n/de/README.md">Deutsch</a> · <a href="docs/i18n/fr/README.md">Français</a> · <a href="docs/i18n/es/README.md">Español</a> · <a href="docs/i18n/pt-BR/README.md">Português (Brasil)</a> · <a href="docs/i18n/ru/README.md">Русский</a></p>
+@@ -58,7 +57,7 @@ README translations do not guarantee complete app or guide localization. This do
+ 
+ [Release history](CHANGELOG.md) · [Architecture and code navigation](docs/analysis/SUMMARY.md) · [Raycast setup](raycast-extension/README.md) · [Report a problem](https://github.com/SSBun/Seahorse/issues)
+ 
+-For development, use a compatible Xcode with the macOS 15.2 SDK or later. Build the helper with Node.js 22.22.2 and npm, then open `Seahorse.xcodeproj`, select the Seahorse scheme and My Mac, set your signing team, and build. Packaging has additional requirements; inspect `scripts/create-dmg.sh` before running it.
++For development, use Xcode 26 or later with Swift 6.2 or later. The project uses Swift 6 language mode and targets macOS 15.2 or later. Build the helper with Node.js 22.22.2 and npm, then open `Seahorse.xcodeproj`, select the Seahorse scheme and My Mac, set your signing team, and build. Packaging has additional requirements; inspect `scripts/create-dmg.sh` before running it.
+ 
+ ```bash
+ cd MCPHelper
+@@ -70,12 +69,6 @@ open Seahorse.xcodeproj
+ 
+ These commands install helper dependencies and compile its TypeScript. They do not install the macOS app or create a DMG. A fresh app build was not run for this documentation change.
+ 
+-<a id="support"></a>
+-
+-## Support Seahorse
+-
+-The project is configured to use **GitHub Sponsors** for [SSBun](https://github.com/SSBun). The account has not opened its Sponsors page yet, so sponsorship is currently unavailable. Once the owner completes setup, the destination will be `https://github.com/sponsors/SSBun`. Until then, you can support the project by reporting issues, contributing improvements, or sharing it.
+-
+ The CI badge shows the actual **Build and Release** workflow status. This workflow runs for version tags or manual dispatch; it does not indicate that every commit or pull request was tested.
+ 
+ ## License and brand
+diff --git a/README_ZH.md b/README_ZH.md
+index 0eb99af..dbc45d6 100644
+--- a/README_ZH.md
++++ b/README_ZH.md
+@@ -7,10 +7,9 @@
+     <a href="https://github.com/SSBun/Seahorse/releases/latest"><img src="https://img.shields.io/github/v/release/SSBun/Seahorse?style=flat-square&amp;color=178b91" alt="GitHub release"></a>
+     <img src="https://img.shields.io/badge/macOS-15.2%2B-123b49?style=flat-square&amp;logo=apple" alt="macOS 15.2+">
+     <img src="https://img.shields.io/badge/Apple_Silicon-arm64-123b49?style=flat-square" alt="Apple Silicon arm64">
+-    <a href="https://www.swift.org/"><img src="https://img.shields.io/badge/Swift-5-F05138?style=flat-square&amp;logo=swift&amp;logoColor=white" alt="Swift 5"></a>
++    <a href="https://www.swift.org/"><img src="https://img.shields.io/badge/Swift-6-F05138?style=flat-square&amp;logo=swift&amp;logoColor=white" alt="Swift 6"></a>
+     <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-178b91?style=flat-square" alt="MIT 许可证"></a>
+     <a href="https://github.com/SSBun/Seahorse/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/SSBun/Seahorse/build.yml?style=flat-square&amp;label=CI%20%28release%29" alt="发布构建工作流状态"></a>
+-    <a href="#support"><img src="https://img.shields.io/badge/Sponsor-not%20open%20yet-ea4aaa?style=flat-square&amp;logo=githubsponsors&amp;logoColor=white" alt="GitHub Sponsors 尚未开通"></a>
+   </p>
+   <p><a href="https://github.com/SSBun/Seahorse/releases/latest"><strong>下载</strong></a> · <a href="https://ssbun.github.io/Seahorse">官网</a> · <a href="#quick-start">快速开始</a></p>
+   <p><a href="README.md">English</a> · <a href="README_ZH.md">简体中文</a> · <a href="docs/i18n/zh-TW/README.md">繁體中文</a> · <a href="docs/i18n/ja/README.md">日本語</a> · <a href="docs/i18n/ko/README.md">한국어</a> · <a href="docs/i18n/de/README.md">Deutsch</a> · <a href="docs/i18n/fr/README.md">Français</a> · <a href="docs/i18n/es/README.md">Español</a> · <a href="docs/i18n/pt-BR/README.md">Português (Brasil)</a> · <a href="docs/i18n/ru/README.md">Русский</a></p>
+@@ -58,7 +57,7 @@ README 翻译不代表应用或专题指南已完整本地化。本次文档修
+ 
+ [版本记录](CHANGELOG.md) · [架构与代码导航](docs/analysis/SUMMARY.md) · [Raycast 配置](raycast-extension/README.md) · [反馈问题](https://github.com/SSBun/Seahorse/issues)
+ 
+-开发需使用兼容的 Xcode，包含 macOS 15.2 或更高版本 SDK。用 Node.js 22.22.2 和 npm 构建 helper，再打开 `Seahorse.xcodeproj`，选择 Seahorse scheme 和 My Mac，配置签名团队后构建。打包另有条件，运行前请阅读 `scripts/create-dmg.sh`。
++开发需使用 Xcode 26 或更高版本，包含 Swift 6.2 或更高版本编译器。项目使用 Swift 6 语言模式，最低支持 macOS 15.2。用 Node.js 22.22.2 和 npm 构建 helper，再打开 `Seahorse.xcodeproj`，选择 Seahorse scheme 和 My Mac，配置签名团队后构建。打包另有条件，运行前请阅读 `scripts/create-dmg.sh`。
+ 
+ ```bash
+ cd MCPHelper
+@@ -70,12 +69,6 @@ open Seahorse.xcodeproj
+ 
+ 以下命令安装 helper 依赖并编译 TypeScript，不会安装 macOS 应用或生成 DMG。本次文档修改没有重新构建应用。
+ 
+-<a id="support"></a>
+-
+-## 支持 Seahorse
+-
+-项目已配置使用 [SSBun](https://github.com/SSBun) 的 **GitHub Sponsors**。该账号尚未开通 Sponsors 页面，当前暂时无法赞助；所有者完成开通后，目标地址为 `https://github.com/sponsors/SSBun`。在此之前，也欢迎通过反馈问题、贡献改进或分享项目来支持 Seahorse。
+-
+ CI 徽章显示 **Build and Release** 工作流的真实状态。该工作流由版本标签或手动触发，不代表每次提交或每个 PR 都已运行测试。
+ 
+ ## 许可证与品牌
+diff --git a/Seahorse.xcodeproj/project.pbxproj b/Seahorse.xcodeproj/project.pbxproj
+index f43c25c..4be6368 100644
+--- a/Seahorse.xcodeproj/project.pbxproj
++++ b/Seahorse.xcodeproj/project.pbxproj
+@@ -400,7 +400,7 @@
+ 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+ 				SUPPORTS_MACCATALYST = NO;
+ 				SWIFT_EMIT_LOC_STRINGS = YES;
+-				SWIFT_VERSION = 5.0;
++				SWIFT_VERSION = 6.0;
+ 				TARGETED_DEVICE_FAMILY = 1;
+ 			};
+ 			name = Debug;
+@@ -438,7 +438,7 @@
+ 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+ 				SUPPORTS_MACCATALYST = NO;
+ 				SWIFT_EMIT_LOC_STRINGS = YES;
+-				SWIFT_VERSION = 5.0;
++				SWIFT_VERSION = 6.0;
+ 				TARGETED_DEVICE_FAMILY = 1;
+ 			};
+ 			name = Release;
+@@ -453,7 +453,7 @@
+ 				PRODUCT_BUNDLE_IDENTIFIER = com.csl.cool.SeahorseTests;
+ 				PRODUCT_NAME = "$(TARGET_NAME)";
+ 				SUPPORTED_PLATFORMS = macosx;
+-				SWIFT_VERSION = 5.0;
++				SWIFT_VERSION = 6.0;
+ 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Seahorse.app/Contents/MacOS/Seahorse";
+ 			};
+ 			name = Debug;
+@@ -468,7 +468,7 @@
+ 				PRODUCT_BUNDLE_IDENTIFIER = com.csl.cool.SeahorseTests;
+ 				PRODUCT_NAME = "$(TARGET_NAME)";
+ 				SUPPORTED_PLATFORMS = macosx;
+-				SWIFT_VERSION = 5.0;
++				SWIFT_VERSION = 6.0;
+ 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Seahorse.app/Contents/MacOS/Seahorse";
+ 			};
+ 			name = Release;
+diff --git a/Seahorse/Database/JSONStorage.swift b/Seahorse/Database/JSONStorage.swift
+index 2f4c9d9..7938059 100644
+--- a/Seahorse/Database/JSONStorage.swift
++++ b/Seahorse/Database/JSONStorage.swift
+@@ -9,7 +9,9 @@ import Foundation
+ import OSLog
+ 
+ /// JSON-based persistent storage implementation
+-class JSONStorage: DatabaseProtocol {
++/// 数据访问由 queue 的读操作和 barrier 写操作保护；磁盘写入与 generation 由 writeQueue 串行保护。
++/// recoveryState 仅在初始化期间改变，实例发布后只读。
++final class JSONStorage: DatabaseProtocol, @unchecked Sendable {
+     enum RecoveryState: Equatable {
+         case normal
+         case recovered
+@@ -39,7 +41,7 @@ class JSONStorage: DatabaseProtocol {
+     private let queue = DispatchQueue(label: "com.seahorse.database", attributes: .concurrent)
+     private let writeQueue = DispatchQueue(label: "com.seahorse.database.writer")
+     private let saveDelay: TimeInterval
+-    private let writeData: (Data, URL) throws -> Void
++    private let writeData: @Sendable (Data, URL) throws -> Void
+     private var itemsSaveGeneration = 0
+     
+     // File URLs for persistence
+@@ -58,7 +60,7 @@ class JSONStorage: DatabaseProtocol {
+     init(
+         dataDirectory: URL,
+         saveDelay: TimeInterval = 0.25,
+-        writeData: @escaping (Data, URL) throws -> Void = { data, url in
++        writeData: @escaping @Sendable (Data, URL) throws -> Void = { data, url in
+             try data.write(to: url, options: .atomic)
+         }
+     ) {
+diff --git a/Seahorse/Models/AnyCollectionItem.swift b/Seahorse/Models/AnyCollectionItem.swift
+index 013ae79..3c3f2d4 100644
+--- a/Seahorse/Models/AnyCollectionItem.swift
++++ b/Seahorse/Models/AnyCollectionItem.swift
+@@ -8,7 +8,7 @@
+ import Foundation
+ 
+ /// Type-erased wrapper for CollectionItem to enable heterogeneous arrays
+-struct AnyCollectionItem: Identifiable, Codable {
++struct AnyCollectionItem: Identifiable, Codable, Sendable {
+     let id: UUID
+     let itemType: CollectionItemType
+     
+diff --git a/Seahorse/Models/Category.swift b/Seahorse/Models/Category.swift
+index 596f321..aa2ffd3 100644
+--- a/Seahorse/Models/Category.swift
++++ b/Seahorse/Models/Category.swift
+@@ -8,7 +8,7 @@
+ import Foundation
+ import SwiftUI
+ 
+-struct Category: Identifiable, Hashable, Codable {
++struct Category: Identifiable, Hashable, Codable, Sendable {
+     let id: UUID
+     var name: String
+     var icon: String
+diff --git a/Seahorse/Models/CollectionItem.swift b/Seahorse/Models/CollectionItem.swift
+index 0eb1f51..526b1d7 100644
+--- a/Seahorse/Models/CollectionItem.swift
++++ b/Seahorse/Models/CollectionItem.swift
+@@ -8,7 +8,7 @@
+ import Foundation
+ 
+ /// Type of collection item
+-enum CollectionItemType: String, CaseIterable, Codable, Identifiable {
++enum CollectionItemType: String, CaseIterable, Codable, Identifiable, Sendable {
+     case bookmark
+     case image
+     case text
+@@ -17,7 +17,7 @@ enum CollectionItemType: String, CaseIterable, Codable, Identifiable {
+ }
+ 
+ /// Protocol defining common properties for all collection items
+-protocol CollectionItem: Identifiable, Hashable, Codable {
++protocol CollectionItem: Identifiable, Hashable, Codable, Sendable {
+     var id: UUID { get }
+     var categoryId: UUID { get set }
+     var tagIds: [UUID] { get set }
+diff --git a/Seahorse/Models/Tag.swift b/Seahorse/Models/Tag.swift
+index d2f7023..3419b9d 100644
+--- a/Seahorse/Models/Tag.swift
++++ b/Seahorse/Models/Tag.swift
+@@ -8,7 +8,7 @@
+ import Foundation
+ import SwiftUI
+ 
+-struct Tag: Identifiable, Hashable, Codable {
++struct Tag: Identifiable, Hashable, Codable, Sendable {
+     let id: UUID
+     var name: String
+     var colorHex: String // Store color as hex string for persistence
+diff --git a/Seahorse/Models/WebMetadata.swift b/Seahorse/Models/WebMetadata.swift
+index e6cdaae..c575544 100644
+--- a/Seahorse/Models/WebMetadata.swift
++++ b/Seahorse/Models/WebMetadata.swift
+@@ -7,7 +7,7 @@
+ 
+ import Foundation
+ 
+-struct WebMetadata: Codable, Hashable {
++struct WebMetadata: Codable, Hashable, Sendable {
+     var title: String?
+     var description: String?
+     var imageURL: String?
+diff --git a/Seahorse/Services/AIManager.swift b/Seahorse/Services/AIManager.swift
+index 7f59b17..74c2bdc 100644
+--- a/Seahorse/Services/AIManager.swift
++++ b/Seahorse/Services/AIManager.swift
+@@ -39,7 +39,7 @@ enum AIError: LocalizedError {
+ }
+ 
+ /// The structured bookmark fields decoded from one AI response.
+-struct ParsedBookmarkData: Decodable {
++struct ParsedBookmarkData: Decodable, Sendable {
+     let refinedTitle: String
+     let summary: String
+     let suggestedCategoryName: String?
+diff --git a/Seahorse/Services/AgentService.swift b/Seahorse/Services/AgentService.swift
+index fdb9500..f2c9e25 100644
+--- a/Seahorse/Services/AgentService.swift
++++ b/Seahorse/Services/AgentService.swift
+@@ -2,7 +2,7 @@
+ 
+ import Foundation
+ 
+-struct AgentSearchResponse: Codable, Equatable {
++struct AgentSearchResponse: Codable, Equatable, Sendable {
+     let answer: String
+     let bookmarkIDs: [UUID]
+ 
+@@ -37,14 +37,14 @@ struct AgentServiceConfiguration: Sendable {
+     }
+ }
+ 
+-enum CodexConnectionState: String, Decodable {
++enum CodexConnectionState: String, Decodable, Sendable {
+     case disconnected
+     case connecting
+     case connected
+     case failed
+ }
+ 
+-struct CodexConnectionStatus: Decodable, Equatable {
++struct CodexConnectionStatus: Decodable, Equatable, Sendable {
+     let state: CodexConnectionState
+     let error: String?
+ 
+diff --git a/Seahorse/Services/AutoParsingService.swift b/Seahorse/Services/AutoParsingService.swift
+index b34defc..2c98d27 100644
+--- a/Seahorse/Services/AutoParsingService.swift
++++ b/Seahorse/Services/AutoParsingService.swift
+@@ -47,8 +47,8 @@ final class AutoParsingService: ObservableObject {
+     }
+ 
+     deinit {
+-        NotificationCenter.default.removeObserver(self)
+         workerTask?.cancel()
++        NotificationCenter.default.removeObserver(self)
+     }
+ 
+     var failedBookmarkIDs: [UUID] {
+diff --git a/Seahorse/Services/CollectionSearch.swift b/Seahorse/Services/CollectionSearch.swift
+index 429dc88..d019ef7 100644
+--- a/Seahorse/Services/CollectionSearch.swift
++++ b/Seahorse/Services/CollectionSearch.swift
+@@ -1,14 +1,14 @@
+ import Foundation
+ 
+ enum CollectionSearch {
+-    enum Kind: Equatable {
++    enum Kind: Equatable, Sendable {
+         case all
+         case bookmark
+         case image
+         case text
+     }
+ 
+-    enum Order {
++    enum Order: Sendable {
+         case none
+         case nameAscending
+         case newestFirst
+@@ -16,7 +16,7 @@ enum CollectionSearch {
+         case groupBySite
+     }
+ 
+-    struct Criteria {
++    struct Criteria: Sendable {
+         var query = ""
+         var additionalQuery = ""
+         var kind: Kind = .all
+@@ -34,7 +34,7 @@ enum CollectionSearch {
+         var limit: Int?
+     }
+ 
+-    struct Record {
++    struct Record: Sendable {
+         let item: AnyCollectionItem
+         fileprivate let searchText: String
+         fileprivate let sortName: String
+diff --git a/Seahorse/Services/CopyMonitor.swift b/Seahorse/Services/CopyMonitor.swift
+index 51a523c..96ac20a 100644
+--- a/Seahorse/Services/CopyMonitor.swift
++++ b/Seahorse/Services/CopyMonitor.swift
+@@ -17,6 +17,8 @@ import Carbon
+ class CopyMonitor: ObservableObject {
+     static let shared = CopyMonitor(dataStorage: DataStorage.shared)
+ 
++    // 系统 SDK 将这个常量导入为可变全局变量；使用相同的公开选项键。
++    private static let accessibilityPromptKey = "AXTrustedCheckOptionPrompt"
+     private var eventTap: CFMachPort?
+     private var runLoopSource: CFRunLoopSource?
+     private var isMonitoring = false
+@@ -67,9 +69,11 @@ class CopyMonitor: ObservableObject {
+ 
+     private func startPermissionMonitoring() {
+         // Check permission every 2 seconds to detect changes when user returns from System Settings
+-        // Since CopyMonitor is @MainActor, Timer callbacks execute on main thread automatically
++        // 此 Timer 在主线程 RunLoop 安装，回调同步进入 MainActor。
+         permissionCheckTimer = Timer.scheduledTimer(withTimeInterval: 2.0, repeats: true) { [weak self] _ in
+-            self?.updateAccessibilityPermission()
++            MainActor.assumeIsolated {
++                self?.updateAccessibilityPermission()
++            }
+         }
+     }
+ 
+@@ -80,7 +84,7 @@ class CopyMonitor: ObservableObject {
+ 
+     private func updateAccessibilityPermission() {
+         let hadPermission = hasAccessibilityPermission
+-        let options = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: false]
++        let options = [Self.accessibilityPromptKey: false]
+         let hasPermission = AXIsProcessTrustedWithOptions(options as CFDictionary)
+         guard hasPermission != hadPermission else { return }
+         hasAccessibilityPermission = hasPermission
+@@ -123,7 +127,11 @@ class CopyMonitor: ObservableObject {
+                 }
+                 
+                 let monitor = Unmanaged<CopyMonitor>.fromOpaque(userInfo).takeUnretainedValue()
+-                return monitor.handleEvent(proxy: proxy, type: type, event: event)
++                // event tap 的 source 安装在主线程 RunLoop，需要同步返回事件。
++                MainActor.assumeIsolated {
++                    _ = monitor.handleEvent(proxy: proxy, type: type, event: event)
++                }
++                return Unmanaged.passUnretained(event)
+             },
+             userInfo: Unmanaged.passUnretained(self).toOpaque()
+         )
+@@ -147,7 +155,7 @@ class CopyMonitor: ObservableObject {
+         }
+         
+         // Add to run loop
+-        CFRunLoopAddSource(CFRunLoopGetCurrent(), runLoopSource, .commonModes)
++        CFRunLoopAddSource(CFRunLoopGetMain(), runLoopSource, .commonModes)
+         isMonitoring = true
+         
+         Log.info("✅ CopyMonitor started - listening for Cmd+C globally", category: .general)
+@@ -342,17 +350,17 @@ class CopyMonitor: ObservableObject {
+     // MARK: - Permission Management
+     
+     private func checkAccessibilityPermission() -> Bool {
+-        let options = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: false]
++        let options = [Self.accessibilityPromptKey: false]
+         return AXIsProcessTrustedWithOptions(options as CFDictionary)
+     }
+     
+     private func requestAccessibilityPermission() {
+-        let options = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true]
++        let options = [Self.accessibilityPromptKey: true]
+         AXIsProcessTrustedWithOptions(options as CFDictionary)
+         // This will show system dialog requesting permission
+     }
+     
+-    deinit {
++    isolated deinit {
+         // Clean up resources synchronously
+         permissionCheckTimer?.invalidate()
+         if let runLoopSource = runLoopSource {
+diff --git a/Seahorse/Services/MCP/MCPBookmarkBridgeService.swift b/Seahorse/Services/MCP/MCPBookmarkBridgeService.swift
+index deaa67e..2cf158a 100644
+--- a/Seahorse/Services/MCP/MCPBookmarkBridgeService.swift
++++ b/Seahorse/Services/MCP/MCPBookmarkBridgeService.swift
+@@ -1,12 +1,12 @@
+ #if os(macOS)
+ import Foundation
+ 
+-struct MCPBridgeRequest: Decodable {
++struct MCPBridgeRequest: Decodable, Sendable {
+     let action: String
+     let payload: [String: JSONValue]?
+ }
+ 
+-struct MCPBridgeResponse: Encodable {
++struct MCPBridgeResponse: Encodable, Sendable {
+     let ok: Bool
+     let result: JSONValue?
+     let error: MCPBridgeError?
+@@ -20,12 +20,12 @@ struct MCPBridgeResponse: Encodable {
+     }
+ }
+ 
+-struct MCPBridgeError: Encodable {
++struct MCPBridgeError: Encodable, Sendable {
+     let code: String
+     let message: String
+ }
+ 
+-enum JSONValue: Codable {
++enum JSONValue: Codable, Sendable {
+     case string(String)
+     case number(Double)
+     case bool(Bool)
+diff --git a/Seahorse/Services/MCP/MCPBridgeServer.swift b/Seahorse/Services/MCP/MCPBridgeServer.swift
+index aff844b..fc72e9f 100644
+--- a/Seahorse/Services/MCP/MCPBridgeServer.swift
++++ b/Seahorse/Services/MCP/MCPBridgeServer.swift
+@@ -68,6 +68,7 @@ final class MCPBridgeServer {
+     }
+ }
+ 
++@MainActor
+ private final class MCPBridgeConnection {
+     private let connection: NWConnection
+     private let internalToken: String
+@@ -89,13 +90,15 @@ private final class MCPBridgeConnection {
+ 
+     func start(queue: DispatchQueue) {
+         connection.stateUpdateHandler = { [weak self] state in
+-            switch state {
+-            case .ready:
+-                self?.receive()
+-            case .failed, .cancelled:
+-                self?.onClose()
+-            default:
+-                break
++            Task { @MainActor in
++                switch state {
++                case .ready:
++                    self?.receive()
++                case .failed, .cancelled:
++                    self?.onClose()
++                default:
++                    break
++                }
+             }
+         }
+         connection.start(queue: queue)
+@@ -107,34 +110,38 @@ private final class MCPBridgeConnection {
+ 
+     private func receive() {
+         connection.receive(minimumIncompleteLength: 1, maximumLength: 1_048_576) { [weak self] data, _, isComplete, error in
+-            guard let self else { return }
+-
+-            if let data {
+-                self.buffer.append(data)
++            Task { @MainActor in
++                self?.didReceive(data, isComplete: isComplete, error: error)
+             }
++        }
++    }
+ 
+-            if let error {
+-                self.send(status: 500, body: ["error": "Bridge receive failed: \(error.localizedDescription)"])
+-                return
+-            }
++    private func didReceive(_ data: Data?, isComplete: Bool, error: NWError?) {
++        if let data {
++            buffer.append(data)
++        }
+ 
+-            if let request = self.parseRequest() {
+-                self.handle(request)
+-                return
+-            }
++        if let error {
++            send(status: 500, body: ["error": "Bridge receive failed: \(error.localizedDescription)"])
++            return
++        }
+ 
+-            if self.buffer.count > 1_048_576 {
+-                self.send(status: 413, body: ["error": "Request body too large"])
+-                return
+-            }
++        if let request = parseRequest() {
++            handle(request)
++            return
++        }
+ 
+-            if isComplete {
+-                self.send(status: 400, body: ["error": "Malformed HTTP request"])
+-                return
+-            }
++        if buffer.count > 1_048_576 {
++            send(status: 413, body: ["error": "Request body too large"])
++            return
++        }
+ 
+-            self.receive()
++        if isComplete {
++            send(status: 400, body: ["error": "Malformed HTTP request"])
++            return
+         }
++
++        receive()
+     }
+ 
+     private func parseRequest() -> BridgeHTTPRequest? {
+@@ -210,8 +217,10 @@ private final class MCPBridgeConnection {
+         response.append(data)
+ 
+         connection.send(content: response, completion: .contentProcessed { [weak self] _ in
+-            self?.connection.cancel()
+-            self?.onClose()
++            Task { @MainActor in
++                self?.connection.cancel()
++                self?.onClose()
++            }
+         })
+     }
+ }
+diff --git a/Seahorse/Services/NetworkManager.swift b/Seahorse/Services/NetworkManager.swift
+index 8607aae..2551630 100644
+--- a/Seahorse/Services/NetworkManager.swift
++++ b/Seahorse/Services/NetworkManager.swift
+@@ -7,7 +7,7 @@
+ 
+ import Foundation
+ 
+-class NetworkManager {
++final class NetworkManager: Sendable {
+     static let shared = NetworkManager()
+     
+     let session: URLSession
+diff --git a/Seahorse/Services/NotificationService.swift b/Seahorse/Services/NotificationService.swift
+index 2e6f3d1..4f1a0ac 100644
+--- a/Seahorse/Services/NotificationService.swift
++++ b/Seahorse/Services/NotificationService.swift
+@@ -61,39 +61,35 @@ class NotificationService: NSObject, ObservableObject {
+         guard isEnabled else { return }
+         
+         // Check authorization status
+-        notificationCenter.getNotificationSettings { settings in
+-            guard settings.authorizationStatus == .authorized else {
+-                // Request authorization if not yet authorized
+-                DispatchQueue.main.async {
++        notificationCenter.getNotificationSettings { @Sendable settings in
++            let isAuthorized = settings.authorizationStatus == .authorized
++            let alertStyle = settings.alertStyle.rawValue
++            Task { @MainActor in
++                guard isAuthorized else {
+                     self.requestAuthorization()
++                    return
+                 }
+-                return
+-            }
+-            
+-            // Check alert style - if set to "Notification Center only", we can't show banners
+-            // But willPresent delegate should still be called when app is in foreground
+-            Log.info("Notification alert style: \(settings.alertStyle.rawValue)", category: .general)
+-            
+-            // Create notification content
+-            let content = UNMutableNotificationContent()
+-            content.title = title
+-            content.body = body
+-            content.sound = .default
+-            content.categoryIdentifier = categoryIdentifier
+-            
+-            // Create notification request
+-            let request = UNNotificationRequest(
+-                identifier: UUID().uuidString,
+-                content: content,
+-                trigger: nil // Show immediately
+-            )
+-            
+-            // Add notification
+-            self.notificationCenter.add(request) { error in
+-                if let error = error {
+-                    Log.error("Failed to show notification: \(error)", category: .general)
+-                } else {
+-                    Log.info("Notification sent: \(title)", category: .general)
++
++                Log.info("Notification alert style: \(alertStyle)", category: .general)
++
++                let content = UNMutableNotificationContent()
++                content.title = title
++                content.body = body
++                content.sound = .default
++                content.categoryIdentifier = categoryIdentifier
++
++                let request = UNNotificationRequest(
++                    identifier: UUID().uuidString,
++                    content: content,
++                    trigger: nil
++                )
++
++                self.notificationCenter.add(request) { error in
++                    if let error {
++                        Log.error("Failed to show notification: \(error)", category: .general)
++                    } else {
++                        Log.info("Notification sent: \(title)", category: .general)
++                    }
+                 }
+             }
+         }
+@@ -166,7 +162,7 @@ class NotificationService: NSObject, ObservableObject {
+ 
+ extension NotificationService: UNUserNotificationCenterDelegate {
+     // Show notifications even when app is in foreground
+-    func userNotificationCenter(
++    nonisolated func userNotificationCenter(
+         _ center: UNUserNotificationCenter,
+         willPresent notification: UNNotification,
+         withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
+@@ -189,7 +185,7 @@ extension NotificationService: UNUserNotificationCenterDelegate {
+         #endif
+     }
+     
+-    func userNotificationCenter(
++    nonisolated func userNotificationCenter(
+         _ center: UNUserNotificationCenter,
+         didReceive response: UNNotificationResponse,
+         withCompletionHandler completionHandler: @escaping () -> Void
+diff --git a/Seahorse/Services/OpenGraphService.swift b/Seahorse/Services/OpenGraphService.swift
+index 6c7efd4..471ccdc 100644
+--- a/Seahorse/Services/OpenGraphService.swift
++++ b/Seahorse/Services/OpenGraphService.swift
+@@ -7,7 +7,7 @@
+ 
+ import Foundation
+ 
+-class OpenGraphService {
++final class OpenGraphService: Sendable {
+     static let shared = OpenGraphService()
+     
+     private init() {}
+diff --git a/Seahorse/Services/PasteHandler.swift b/Seahorse/Services/PasteHandler.swift
+index 3267db8..0e5a518 100644
+--- a/Seahorse/Services/PasteHandler.swift
++++ b/Seahorse/Services/PasteHandler.swift
+@@ -76,7 +76,7 @@ class PasteHandler: ObservableObject {
+     
+     private func handleURLPaste(_ provider: NSItemProvider) {
+         Log.info("Handling URL paste", category: .paste)
+-        provider.loadItem(forTypeIdentifier: UTType.url.identifier, options: nil) { [weak self] item, error in
++        provider.loadItem(forTypeIdentifier: UTType.url.identifier, options: nil) { @Sendable [weak self] item, error in
+             guard let self = self else { return }
+             
+             if let error = error {
+@@ -93,42 +93,48 @@ class PasteHandler: ObservableObject {
+             }
+             
+             guard let url = urlObject else { return }
+-            let urlString = url.absoluteString
+-            
+-            // Check if it's a file URL (local image)
+-            if url.isFileURL {
+-                let pathExtension = url.pathExtension.lowercased()
+-                let imageExtensions = ["jpg", "jpeg", "png", "gif", "webp", "bmp", "heic", "heif", "tiff"]
+-                
+-                if imageExtensions.contains(pathExtension) {
+-                    self.createImageItemFromLocalPath(url.path)
+-                    return
+-                }
++            Task { @MainActor in
++                self.handleLoadedURL(url)
+             }
+-            
+-            // Check if it's a remote image URL
+-            if let scheme = url.scheme?.lowercased(), (scheme == "http" || scheme == "https") {
+-                let pathExtension = url.pathExtension.lowercased()
+-                let imageExtensions = ["jpg", "jpeg", "png", "gif", "webp", "bmp", "heic", "heif"]
+-                
+-                if imageExtensions.contains(pathExtension) {
+-                    self.createImageItemFromURL(urlString)
+-                    return
+-                }
+-                
+-                // It's a valid web URL -> Bookmark
+-                self.createBookmarkFromURL(urlString)
++        }
++    }
++
++    private func handleLoadedURL(_ url: URL) {
++        let urlString = url.absoluteString
++
++        // Check if it's a file URL (local image)
++        if url.isFileURL {
++            let pathExtension = url.pathExtension.lowercased()
++            let imageExtensions = ["jpg", "jpeg", "png", "gif", "webp", "bmp", "heic", "heif", "tiff"]
++
++            if imageExtensions.contains(pathExtension) {
++                self.createImageItemFromLocalPath(url.path)
+                 return
+             }
+-            
+-            // Fallback: Treat as text
+-            self.createTextItem(from: urlString)
+         }
++
++        // Check if it's a remote image URL
++        if let scheme = url.scheme?.lowercased(), (scheme == "http" || scheme == "https") {
++            let pathExtension = url.pathExtension.lowercased()
++            let imageExtensions = ["jpg", "jpeg", "png", "gif", "webp", "bmp", "heic", "heif"]
++
++            if imageExtensions.contains(pathExtension) {
++                self.createImageItemFromURL(urlString)
++                return
++            }
++
++            // It's a valid web URL -> Bookmark
++            self.createBookmarkFromURL(urlString)
++            return
++        }
++
++        // Fallback: Treat as text
++        self.createTextItem(from: urlString)
+     }
+     
+     private func handleTextPaste(_ provider: NSItemProvider) {
+         Log.info("Handling Text paste", category: .paste)
+-        provider.loadItem(forTypeIdentifier: UTType.plainText.identifier, options: nil) { [weak self] item, error in
++        provider.loadItem(forTypeIdentifier: UTType.plainText.identifier, options: nil) { @Sendable [weak self] item, error in
+             guard let self = self else { return }
+             
+             if let error = error {
+@@ -149,60 +155,66 @@ class PasteHandler: ObservableObject {
+                 return
+             }
+             
+-            Log.info("Loaded text: \(text.prefix(50))...", category: .paste)
+-            
+-            // Check if text is a URL
+-            if let url = URL(string: text) {
+-                if url.scheme == "http" || url.scheme == "https" {
+-                    // Check if it's an image URL by extension or create as bookmark
+-                    let pathExtension = url.pathExtension.lowercased()
+-                    let imageExtensions = ["jpg", "jpeg", "png", "gif", "webp", "bmp", "heic", "heif"]
+-                    
+-                    if imageExtensions.contains(pathExtension) {
+-                        // It's a remote image URL
+-                        self.createImageItemFromURL(text)
+-                    } else {
+-                        // It's a regular URL, create bookmark
+-                        self.createBookmarkFromURL(text)
+-                    }
+-                } else if url.scheme == "file" || url.isFileURL {
+-                    // Local file path
+-                    let filePath = url.path
+-                    let pathExtension = url.pathExtension.lowercased()
+-                    let imageExtensions = ["jpg", "jpeg", "png", "gif", "webp", "bmp", "heic", "heif", "tiff"]
+-                    
+-                    if imageExtensions.contains(pathExtension) {
+-                        // Local image file - copy to storage
+-                        self.createImageItemFromLocalPath(filePath)
+-                    } else {
+-                        // Not an image file, create as text
+-                        self.createTextItem(from: text)
+-                    }
++            Task { @MainActor in
++                self.handleLoadedText(text)
++            }
++        }
++    }
++
++    private func handleLoadedText(_ text: String) {
++        Log.info("Loaded text: \(text.prefix(50))...", category: .paste)
++
++        // Check if text is a URL
++        if let url = URL(string: text) {
++            if url.scheme == "http" || url.scheme == "https" {
++                // Check if it's an image URL by extension or create as bookmark
++                let pathExtension = url.pathExtension.lowercased()
++                let imageExtensions = ["jpg", "jpeg", "png", "gif", "webp", "bmp", "heic", "heif"]
++
++                if imageExtensions.contains(pathExtension) {
++                    // It's a remote image URL
++                    self.createImageItemFromURL(text)
+                 } else {
+-                    // Not http/https/file -> Text
+-                    self.createTextItem(from: text)
++                    // It's a regular URL, create bookmark
++                    self.createBookmarkFromURL(text)
+                 }
+-            } else if text.hasPrefix("/") || text.hasPrefix("~") {
+-                // Might be a local file path without file:// scheme
+-                let expandedPath = NSString(string: text).expandingTildeInPath
+-                let pathExtension = (expandedPath as NSString).pathExtension.lowercased()
++            } else if url.scheme == "file" || url.isFileURL {
++                // Local file path
++                let filePath = url.path
++                let pathExtension = url.pathExtension.lowercased()
+                 let imageExtensions = ["jpg", "jpeg", "png", "gif", "webp", "bmp", "heic", "heif", "tiff"]
+-                
+-                if imageExtensions.contains(pathExtension) && FileManager.default.fileExists(atPath: expandedPath) {
+-                    self.createImageItemFromLocalPath(expandedPath)
++
++                if imageExtensions.contains(pathExtension) {
++                    // Local image file - copy to storage
++                    self.createImageItemFromLocalPath(filePath)
+                 } else {
++                    // Not an image file, create as text
+                     self.createTextItem(from: text)
+                 }
++            } else {
++                // Not http/https/file -> Text
++                self.createTextItem(from: text)
++            }
++        } else if text.hasPrefix("/") || text.hasPrefix("~") {
++            // Might be a local file path without file:// scheme
++            let expandedPath = NSString(string: text).expandingTildeInPath
++            let pathExtension = (expandedPath as NSString).pathExtension.lowercased()
++            let imageExtensions = ["jpg", "jpeg", "png", "gif", "webp", "bmp", "heic", "heif", "tiff"]
++
++            if imageExtensions.contains(pathExtension) && FileManager.default.fileExists(atPath: expandedPath) {
++                self.createImageItemFromLocalPath(expandedPath)
+             } else {
+                 self.createTextItem(from: text)
+             }
++        } else {
++            self.createTextItem(from: text)
+         }
+     }
+     
+     private func handleImagePaste(_ provider: NSItemProvider) {
+         Log.info("Handling Image paste", category: .paste)
+         #if os(macOS)
+-        provider.loadObject(ofClass: NSImage.self) { [weak self] object, error in
++        provider.loadObject(ofClass: NSImage.self) { @Sendable [weak self] object, error in
+             if let error = error {
+                 Log.error("Error loading image object: \(error)", category: .paste)
+                 return
+@@ -213,10 +225,12 @@ class PasteHandler: ObservableObject {
+                 return
+             }
+             Log.info("Loaded image object", category: .paste)
+-            self.createImageItem(from: image)
++            Task { @MainActor in
++                self.createImageItem(from: image)
++            }
+         }
+         #else
+-        provider.loadObject(ofClass: UIImage.self) { [weak self] object, error in
++        provider.loadObject(ofClass: UIImage.self) { @Sendable [weak self] object, error in
+             if let error = error {
+                 Log.error("Error loading image object: \(error)", category: .paste)
+                 return
+@@ -227,7 +241,9 @@ class PasteHandler: ObservableObject {
+                 return
+             }
+             Log.info("Loaded image object", category: .paste)
+-            self.createImageItem(from: image)
++            Task { @MainActor in
++                self.createImageItem(from: image)
++            }
+         }
+         #endif
+     }
+diff --git a/Seahorse/Storage/StorageManager.swift b/Seahorse/Storage/StorageManager.swift
+index be47061..e47a64c 100644
+--- a/Seahorse/Storage/StorageManager.swift
++++ b/Seahorse/Storage/StorageManager.swift
+@@ -10,13 +10,13 @@ import OSLog
+ 
+ /// Centralized storage path management
+ /// Provides unified access to all storage directories
+-class StorageManager {
++final class StorageManager: Sendable {
+     static let shared = StorageManager()
+ 
+     private let storageRoot: URL
+ 
+     // Security-scoped resource
+-    private var securityScopedURL: URL?
++    private let securityScopedURL: URL?
+ 
+     private convenience init() {
+         self.init(resolveStorageDirectory: Self.resolveStorageDirectoryWithAccess)
+diff --git a/Seahorse/Views/Components/BookmarkIconView.swift b/Seahorse/Views/Components/BookmarkIconView.swift
+index 42b09ea..ff975b5 100644
+--- a/Seahorse/Views/Components/BookmarkIconView.swift
++++ b/Seahorse/Views/Components/BookmarkIconView.swift
+@@ -78,7 +78,7 @@ struct BookmarkIconView: View {
+         .task(id: dataImageLoadID) {
+             guard allowsImageLoading, iconString.hasPrefix("data:image") else { return }
+             let decodeTask = Task.detached(priority: .utility) {
+-                DataIconCache.image(for: iconString)
++                await DataIconCache.shared.image(for: iconString)
+             }
+             let decodedImage = await withTaskCancellationHandler {
+                 await decodeTask.value
+@@ -102,10 +102,11 @@ struct BookmarkIconView: View {
+     }
+ }
+ 
+-private enum DataIconCache {
+-    static let cache = NSCache<NSString, NSImage>()
++private actor DataIconCache {
++    static let shared = DataIconCache()
++    private let cache = NSCache<NSString, NSImage>()
+ 
+-    static func image(for value: String) -> NSImage? {
++    func image(for value: String) -> NSImage? {
+         if let cached = cache.object(forKey: value as NSString) {
+             return cached
+         }
+diff --git a/Seahorse/Views/Components/MarkdownTextEditor.swift b/Seahorse/Views/Components/MarkdownTextEditor.swift
+index 67886a7..8fb9db8 100644
+--- a/Seahorse/Views/Components/MarkdownTextEditor.swift
++++ b/Seahorse/Views/Components/MarkdownTextEditor.swift
+@@ -64,6 +64,7 @@ struct MarkdownTextEditor: NSViewRepresentable {
+         Coordinator(self)
+     }
+ 
++    @MainActor
+     class Coordinator: NSObject, NSTextViewDelegate {
+         var parent: MarkdownTextEditor
+         var highlightr: Highlightr?
+diff --git a/Seahorse/Views/Previews/ItemDetailView.swift b/Seahorse/Views/Previews/ItemDetailView.swift
+index 88d79b4..f7d7518 100644
+--- a/Seahorse/Views/Previews/ItemDetailView.swift
++++ b/Seahorse/Views/Previews/ItemDetailView.swift
+@@ -725,9 +725,12 @@ struct ItemDetailView: View {
+     
+     private func handlePreviewDrop(_ providers: [NSItemProvider]) -> Bool {
+         if let imageProvider = providers.first(where: { $0.hasItemConformingToTypeIdentifier(UTType.image.identifier) }) {
+-            imageProvider.loadDataRepresentation(forTypeIdentifier: UTType.image.identifier) { data, _ in
+-                guard let data = data, let image = NSImage(data: data) else { return }
+-                persistPreviewImage(image)
++            imageProvider.loadDataRepresentation(forTypeIdentifier: UTType.image.identifier) { @Sendable data, _ in
++                guard let data else { return }
++                Task { @MainActor in
++                    guard let image = NSImage(data: data) else { return }
++                    persistPreviewImage(image)
++                }
+             }
+             return true
+         }
+@@ -1113,7 +1116,7 @@ struct ItemDetailView: View {
+         }
+     }
+ 
+-    private static func loadImageMetadata(
++    nonisolated private static func loadImageMetadata(
+         path: String,
+         knownSize: CGSize?,
+         isRemote: Bool
+@@ -1140,7 +1143,7 @@ struct ItemDetailView: View {
+         return ImageDetailMetadata(dimensions: dimensions, fileSize: fileSize, path: displayPath)
+     }
+ 
+-    private static func loadTextMetadata(_ content: String) -> TextDetailMetadata {
++    nonisolated private static func loadTextMetadata(_ content: String) -> TextDetailMetadata {
+         var words = 0
+         var insideWord = false
+         for character in content {
+diff --git a/Seahorse/Views/Settings/AgentProvidersSettingsView.swift b/Seahorse/Views/Settings/AgentProvidersSettingsView.swift
+index 6280da8..1a14216 100644
+--- a/Seahorse/Views/Settings/AgentProvidersSettingsView.swift
++++ b/Seahorse/Views/Settings/AgentProvidersSettingsView.swift
+@@ -18,12 +18,10 @@ struct AgentProvidersSettingsView: View {
+ 
+     var body: some View {
+         VStack(alignment: .leading, spacing: 10) {
+-            HStack {
++            VStack(alignment: .leading, spacing: 10) {
+                 Text("Agent Providers")
+                     .font(.headline)
+ 
+-                Spacer()
+-
+                 Menu("Add Provider", systemImage: "plus") {
+                     ForEach(AgentProviderKind.configurableKinds, id: \.self) { kind in
+                         Button(kind.displayName) {
+@@ -34,72 +32,7 @@ struct AgentProvidersSettingsView: View {
+             }
+ 
+             ForEach(settings.agentProviders) { provider in
+-                HStack(spacing: 10) {
+-                    Button {
+-                        settings.selectAgentProvider(provider.id)
+-                    } label: {
+-                        HStack(spacing: 10) {
+-                            Image(
+-                                systemName: settings.selectedAgentProviderID == provider.id
+-                                    ? "checkmark.circle.fill"
+-                                    : "circle"
+-                            )
+-                            .foregroundStyle(
+-                                settings.selectedAgentProviderID == provider.id
+-                                    ? Color.accentColor
+-                                    : Color.secondary
+-                            )
+-
+-                            VStack(alignment: .leading, spacing: 2) {
+-                                Text(provider.name)
+-                                    .font(.body)
+-                                Text(providerSubtitle(provider))
+-                                    .font(.caption)
+-                                    .foregroundStyle(providerSubtitleColor(provider))
+-                            }
+-                        }
+-                        .frame(maxWidth: .infinity, alignment: .leading)
+-                    }
+-                    .buttonStyle(.plain)
+-                    .disabled(provider.kind == .openAICodex && codexStatus.state != .connected)
+-
+-                    if provider.kind == .openAICodex {
+-                        VStack(alignment: .trailing, spacing: 4) {
+-                            Button("Agent: \(provider.model)") {
+-                                codexModelPicker = .agent
+-                            }
+-                            Button("Image: \(settings.codexImageModel)") {
+-                                codexModelPicker = .image
+-                            }
+-                        }
+-                        .disabled(codexModels.isEmpty)
+-
+-                        if isConnectingCodex {
+-                            ProgressView()
+-                                .controlSize(.small)
+-                                .accessibilityLabel("Connecting Codex")
+-                        }
+-                        Button(
+-                            codexStatus.state == .connected ? "Disconnect" : "Connect",
+-                            action: codexStatus.state == .connected ? disconnectCodex : connectCodex
+-                        )
+-                        .disabled(isConnectingCodex)
+-                    } else {
+-                        Menu("Provider Actions", systemImage: "ellipsis.circle") {
+-                            Button("Edit", systemImage: "pencil") {
+-                                editProvider(provider)
+-                            }
+-                            Button("Delete", systemImage: "trash", role: .destructive) {
+-                                providerPendingDeletion = provider
+-                                isConfirmingDeletion = true
+-                            }
+-                        }
+-                        .labelStyle(.iconOnly)
+-                    }
+-                }
+-                .padding(10)
+-                .background(Color(nsColor: .controlBackgroundColor))
+-                .clipShape(.rect(cornerRadius: 8))
++                providerCard(provider)
+             }
+ 
+             Text("The selected provider powers the bookmark Agent.")
+@@ -165,6 +98,78 @@ struct AgentProvidersSettingsView: View {
+         }
+     }
+ 
++    private func providerCard(_ provider: AgentProviderProfile) -> some View {
++        VStack(alignment: .leading, spacing: 10) {
++            Button {
++                settings.selectAgentProvider(provider.id)
++            } label: {
++                HStack(spacing: 10) {
++                    Image(
++                        systemName: settings.selectedAgentProviderID == provider.id
++                            ? "checkmark.circle.fill"
++                            : "circle"
++                    )
++                    .foregroundStyle(
++                        settings.selectedAgentProviderID == provider.id
++                            ? Color.accentColor
++                            : Color.secondary
++                    )
++
++                    VStack(alignment: .leading, spacing: 2) {
++                        Text(provider.name)
++                            .font(.body)
++                        Text(providerSubtitle(provider))
++                            .font(.caption)
++                            .foregroundStyle(providerSubtitleColor(provider))
++                    }
++                }
++                .frame(maxWidth: .infinity, alignment: .leading)
++            }
++            .buttonStyle(.plain)
++            .disabled(provider.kind == .openAICodex && codexStatus.state != .connected)
++
++            if provider.kind == .openAICodex {
++                VStack(alignment: .leading, spacing: 4) {
++                    Button("Agent: \(provider.model)") {
++                        codexModelPicker = .agent
++                    }
++                    Button("Image: \(settings.codexImageModel)") {
++                        codexModelPicker = .image
++                    }
++                }
++                .disabled(codexModels.isEmpty)
++
++                if isConnectingCodex {
++                    ProgressView()
++                        .controlSize(.small)
++                        .accessibilityLabel("Connecting Codex")
++                }
++                Button(codexStatus.state == .connected ? "Disconnect" : "Connect") {
++                    if codexStatus.state == .connected {
++                        disconnectCodex()
++                    } else {
++                        connectCodex()
++                    }
++                }
++                .disabled(isConnectingCodex)
++            } else {
++                Menu("Provider Actions", systemImage: "ellipsis.circle") {
++                    Button("Edit", systemImage: "pencil") {
++                        editProvider(provider)
++                    }
++                    Button("Delete", systemImage: "trash", role: .destructive) {
++                        providerPendingDeletion = provider
++                        isConfirmingDeletion = true
++                    }
++                }
++                .labelStyle(.iconOnly)
++            }
++        }
++        .padding(10)
++        .background(Color(nsColor: .controlBackgroundColor))
++        .clipShape(.rect(cornerRadius: 8))
++    }
++
+     private func providerSubtitle(_ provider: AgentProviderProfile) -> String {
+         if provider.kind != .openAICodex {
+             return "\(provider.kind.displayName) · \(provider.model)"
+diff --git a/SeahorseTests/AgentServiceTests.swift b/SeahorseTests/AgentServiceTests.swift
+index d8c31e9..321875d 100644
+--- a/SeahorseTests/AgentServiceTests.swift
++++ b/SeahorseTests/AgentServiceTests.swift
+@@ -1,6 +1,7 @@
+ #if os(macOS)
+ 
+ import Foundation
++import Synchronization
+ import XCTest
+ @testable import Seahorse
+ 
+@@ -258,7 +259,13 @@ final class AgentServiceTests: XCTestCase {
+ }
+ 
+ private final class AgentURLProtocol: URLProtocol {
+-    static var requestHandler: ((URLRequest) throws -> (HTTPURLResponse, Data))?
++    private typealias RequestHandler = @Sendable (URLRequest) throws -> (HTTPURLResponse, Data)
++    private static let handler = Mutex<RequestHandler?>(nil)
++
++    static var requestHandler: (@Sendable (URLRequest) throws -> (HTTPURLResponse, Data))? {
++        get { handler.withLock { $0 } }
++        set { handler.withLock { $0 = newValue } }
++    }
+ 
+     override class func canInit(with request: URLRequest) -> Bool {
+         true
+diff --git a/SeahorseTests/CollectionSearchBenchmarkTests.swift b/SeahorseTests/CollectionSearchBenchmarkTests.swift
+index cc9dbba..73576e0 100644
+--- a/SeahorseTests/CollectionSearchBenchmarkTests.swift
++++ b/SeahorseTests/CollectionSearchBenchmarkTests.swift
+@@ -2,6 +2,7 @@ import XCTest
+ @testable import Seahorse
+ 
+ final class CollectionSearchBenchmarkTests: XCTestCase {
++    @MainActor
+     func testSearchBenchmarksAtExpectedScales() {
+         for count in [300, 3_000, 10_000] {
+             let items = makeItems(count: count)
+diff --git a/SeahorseTests/JSONStoragePerformanceTests.swift b/SeahorseTests/JSONStoragePerformanceTests.swift
+index 2508c60..037ceab 100644
+--- a/SeahorseTests/JSONStoragePerformanceTests.swift
++++ b/SeahorseTests/JSONStoragePerformanceTests.swift
+@@ -1,4 +1,5 @@
+ import Foundation
++import Synchronization
+ import XCTest
+ @testable import Seahorse
+ 
+@@ -27,17 +28,14 @@ final class JSONStoragePerformanceTests: XCTestCase {
+     }
+ 
+     func testRapidUpdatesCoalesceToOneWriteAndFlushLatestValue() throws {
+-        let lock = NSLock()
+-        var itemWriteCount = 0
++        let itemWriteCount = Mutex(0)
+         let itemsURL = temporaryDirectory.appendingPathComponent("items.json")
+         let storage = JSONStorage(
+             dataDirectory: temporaryDirectory,
+             saveDelay: 10,
+             writeData: { data, url in
+                 if url.lastPathComponent == "items.json" {
+-                    lock.lock()
+-                    itemWriteCount += 1
+-                    lock.unlock()
++                    itemWriteCount.withLock { $0 += 1 }
+                 }
+                 try data.write(to: url, options: .atomic)
+             }
+@@ -52,9 +50,7 @@ final class JSONStoragePerformanceTests: XCTestCase {
+         }
+         storage.forceSaveAllData()
+ 
+-        lock.lock()
+-        let writes = itemWriteCount
+-        lock.unlock()
++        let writes = itemWriteCount.withLock { $0 }
+         let saved = try JSONDecoder().decode([AnyCollectionItem].self, from: Data(contentsOf: itemsURL))
+         XCTAssertEqual(writes, 1)
+         XCTAssertEqual(saved.first?.asBookmark?.title, "20")
+@@ -72,16 +68,13 @@ final class JSONStoragePerformanceTests: XCTestCase {
+         try JSONEncoder().encode(initialItems)
+             .write(to: temporaryDirectory.appendingPathComponent("items.json"))
+ 
+-        let lock = NSLock()
+-        var itemWriteCount = 0
++        let itemWriteCount = Mutex(0)
+         let storage = JSONStorage(
+             dataDirectory: temporaryDirectory,
+             saveDelay: 10,
+             writeData: { data, url in
+                 if url.lastPathComponent == "items.json" {
+-                    lock.lock()
+-                    itemWriteCount += 1
+-                    lock.unlock()
++                    itemWriteCount.withLock { $0 += 1 }
+                 }
+                 try data.write(to: url, options: .atomic)
+             }
+@@ -94,9 +87,7 @@ final class JSONStoragePerformanceTests: XCTestCase {
+ 
+         try storage.updateItems(updatedItems)
+ 
+-        lock.lock()
+-        let writes = itemWriteCount
+-        lock.unlock()
++        let writes = itemWriteCount.withLock { $0 }
+         XCTAssertEqual(writes, 1)
+         XCTAssertEqual(try storage.fetchAllItems().filter { $0.asBookmark?.notes == "updated" }.count, 1_000)
+     }
+diff --git a/docs/i18n/de/README.md b/docs/i18n/de/README.md
+index b0a4e76..fb9071f 100644
+--- a/docs/i18n/de/README.md
++++ b/docs/i18n/de/README.md
+@@ -7,10 +7,9 @@
+     <a href="https://github.com/SSBun/Seahorse/releases/latest"><img src="https://img.shields.io/github/v/release/SSBun/Seahorse?style=flat-square&amp;color=178b91" alt="GitHub release"></a>
+     <img src="https://img.shields.io/badge/macOS-15.2%2B-123b49?style=flat-square&amp;logo=apple" alt="macOS 15.2+">
+     <img src="https://img.shields.io/badge/Apple_Silicon-arm64-123b49?style=flat-square" alt="Apple Silicon arm64">
+-    <a href="https://www.swift.org/"><img src="https://img.shields.io/badge/Swift-5-F05138?style=flat-square&amp;logo=swift&amp;logoColor=white" alt="Swift 5"></a>
++    <a href="https://www.swift.org/"><img src="https://img.shields.io/badge/Swift-6-F05138?style=flat-square&amp;logo=swift&amp;logoColor=white" alt="Swift 6"></a>
+     <a href="../../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-178b91?style=flat-square" alt="MIT-Lizenz"></a>
+     <a href="https://github.com/SSBun/Seahorse/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/SSBun/Seahorse/build.yml?style=flat-square&amp;label=CI%20%28release%29" alt="Status des Release-Builds"></a>
+-    <a href="#support"><img src="https://img.shields.io/badge/Sponsor-not%20open%20yet-ea4aaa?style=flat-square&amp;logo=githubsponsors&amp;logoColor=white" alt="GitHub Sponsors noch nicht eröffnet"></a>
+   </p>
+   <p><a href="https://github.com/SSBun/Seahorse/releases/latest"><strong>Download</strong></a> · <a href="https://ssbun.github.io/Seahorse">Website</a> · <a href="#quick-start">Schnellstart</a></p>
+   <p><a href="../../../README.md">English</a> · <a href="../../../README_ZH.md">简体中文</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../ja/README.md">日本語</a> · <a href="../ko/README.md">한국어</a> · <a href="README.md">Deutsch</a> · <a href="../fr/README.md">Français</a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ru/README.md">Русский</a></p>
+@@ -58,7 +57,7 @@ README-Übersetzungen garantieren keine vollständige Übersetzung der App oder
+ 
+ [Versionsverlauf](../../../CHANGELOG.md) · [Architektur und Code](../../analysis/SUMMARY.md) · [Raycast einrichten](../../../raycast-extension/README.md) · [Problem melden](https://github.com/SSBun/Seahorse/issues)
+ 
+-Nutze ein kompatibles Xcode mit macOS-SDK ab 15.2. Baue den Helper mit Node.js 22.22.2 und npm. Öffne danach `Seahorse.xcodeproj`, wähle das Schema Seahorse und My Mac, setze dein Signierungsteam und baue die App. Die Paketierung hat weitere Voraussetzungen; lies vorher `scripts/create-dmg.sh`.
++Nutze Xcode 26 oder neuer mit Swift 6.2 oder neuer. Das Projekt verwendet den Swift-6-Sprachmodus und unterstützt macOS ab 15.2. Baue den Helper mit Node.js 22.22.2 und npm. Öffne danach `Seahorse.xcodeproj`, wähle das Schema Seahorse und My Mac, setze dein Signierungsteam und baue die App. Die Paketierung hat weitere Voraussetzungen; lies vorher `scripts/create-dmg.sh`.
+ 
+ ```bash
+ cd MCPHelper
+@@ -70,12 +69,6 @@ open Seahorse.xcodeproj
+ 
+ Die folgenden Befehle installieren Helper-Abhängigkeiten und kompilieren TypeScript. Sie installieren weder die macOS-App noch erstellen sie eine DMG. Für diese Dokumentationsänderung wurde die App nicht neu gebaut.
+ 
+-<a id="support"></a>
+-
+-## Seahorse unterstützen
+-
+-Das Projekt ist für **GitHub Sponsors** von [SSBun](https://github.com/SSBun) konfiguriert. Das Konto hat seine Sponsors-Seite noch nicht eröffnet; derzeit sind keine Spenden möglich. Nach der Einrichtung durch den Eigentümer lautet das Ziel `https://github.com/sponsors/SSBun`. Bis dahin helfen auch Fehlerberichte, Verbesserungen und das Teilen des Projekts.
+-
+ Das CI-Badge zeigt den tatsächlichen Status des Workflows **Build and Release**. Er läuft bei Versions-Tags oder manuellem Start und bedeutet nicht, dass jeder Commit oder PR getestet wurde.
+ 
+ ## Lizenz und Marke
+diff --git a/docs/i18n/es/README.md b/docs/i18n/es/README.md
+index 1e75871..b43b260 100644
+--- a/docs/i18n/es/README.md
++++ b/docs/i18n/es/README.md
+@@ -7,10 +7,9 @@
+     <a href="https://github.com/SSBun/Seahorse/releases/latest"><img src="https://img.shields.io/github/v/release/SSBun/Seahorse?style=flat-square&amp;color=178b91" alt="GitHub release"></a>
+     <img src="https://img.shields.io/badge/macOS-15.2%2B-123b49?style=flat-square&amp;logo=apple" alt="macOS 15.2+">
+     <img src="https://img.shields.io/badge/Apple_Silicon-arm64-123b49?style=flat-square" alt="Apple Silicon arm64">
+-    <a href="https://www.swift.org/"><img src="https://img.shields.io/badge/Swift-5-F05138?style=flat-square&amp;logo=swift&amp;logoColor=white" alt="Swift 5"></a>
++    <a href="https://www.swift.org/"><img src="https://img.shields.io/badge/Swift-6-F05138?style=flat-square&amp;logo=swift&amp;logoColor=white" alt="Swift 6"></a>
+     <a href="../../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-178b91?style=flat-square" alt="Licencia MIT"></a>
+     <a href="https://github.com/SSBun/Seahorse/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/SSBun/Seahorse/build.yml?style=flat-square&amp;label=CI%20%28release%29" alt="Estado del flujo de compilación de versiones"></a>
+-    <a href="#support"><img src="https://img.shields.io/badge/Sponsor-not%20open%20yet-ea4aaa?style=flat-square&amp;logo=githubsponsors&amp;logoColor=white" alt="GitHub Sponsors aún no está abierto"></a>
+   </p>
+   <p><a href="https://github.com/SSBun/Seahorse/releases/latest"><strong>Descargar</strong></a> · <a href="https://ssbun.github.io/Seahorse">Sitio web</a> · <a href="#quick-start">Inicio rápido</a></p>
+   <p><a href="../../../README.md">English</a> · <a href="../../../README_ZH.md">简体中文</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../ja/README.md">日本語</a> · <a href="../ko/README.md">한국어</a> · <a href="../de/README.md">Deutsch</a> · <a href="../fr/README.md">Français</a> · <a href="README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ru/README.md">Русский</a></p>
+@@ -58,7 +57,7 @@ Las traducciones del README no garantizan una localización completa de la app o
+ 
+ [Historial](../../../CHANGELOG.md) · [Arquitectura y código](../../analysis/SUMMARY.md) · [Configurar Raycast](../../../raycast-extension/README.md) · [Informar de un problema](https://github.com/SSBun/Seahorse/issues)
+ 
+-Usa un Xcode compatible con SDK de macOS 15.2 o posterior. Compila el helper con Node.js 22.22.2 y npm y abre `Seahorse.xcodeproj`. Elige el esquema Seahorse y My Mac, configura tu equipo de firma y compila. El empaquetado tiene requisitos adicionales; revisa `scripts/create-dmg.sh` antes de ejecutarlo.
++Usa Xcode 26 o posterior con Swift 6.2 o posterior. El proyecto usa el modo de lenguaje Swift 6 y admite macOS 15.2 o posterior. Compila el helper con Node.js 22.22.2 y npm y abre `Seahorse.xcodeproj`. Elige el esquema Seahorse y My Mac, configura tu equipo de firma y compila. El empaquetado tiene requisitos adicionales; revisa `scripts/create-dmg.sh` antes de ejecutarlo.
+ 
+ ```bash
+ cd MCPHelper
+@@ -70,12 +69,6 @@ open Seahorse.xcodeproj
+ 
+ Estos comandos instalan las dependencias del helper y compilan TypeScript. No instalan la app de macOS ni crean un DMG. No se ha vuelto a compilar la app para este cambio documental.
+ 
+-<a id="support"></a>
+-
+-## Apoya Seahorse
+-
+-El proyecto está configurado para **GitHub Sponsors** de [SSBun](https://github.com/SSBun). La cuenta aún no ha abierto su página Sponsors, por lo que actualmente no se puede patrocinar. Cuando el propietario complete la configuración, el destino será `https://github.com/sponsors/SSBun`. Mientras tanto, puedes informar de problemas, aportar mejoras o compartir el proyecto.
+-
+ La insignia CI muestra el estado real del flujo **Build and Release**. Se ejecuta con etiquetas de versión o de forma manual; no significa que cada commit o PR haya pasado pruebas.
+ 
+ ## Licencia y marca
+diff --git a/docs/i18n/fr/README.md b/docs/i18n/fr/README.md
+index d058c70..0260c71 100644
+--- a/docs/i18n/fr/README.md
++++ b/docs/i18n/fr/README.md
+@@ -7,10 +7,9 @@
+     <a href="https://github.com/SSBun/Seahorse/releases/latest"><img src="https://img.shields.io/github/v/release/SSBun/Seahorse?style=flat-square&amp;color=178b91" alt="GitHub release"></a>
+     <img src="https://img.shields.io/badge/macOS-15.2%2B-123b49?style=flat-square&amp;logo=apple" alt="macOS 15.2+">
+     <img src="https://img.shields.io/badge/Apple_Silicon-arm64-123b49?style=flat-square" alt="Apple Silicon arm64">
+-    <a href="https://www.swift.org/"><img src="https://img.shields.io/badge/Swift-5-F05138?style=flat-square&amp;logo=swift&amp;logoColor=white" alt="Swift 5"></a>
++    <a href="https://www.swift.org/"><img src="https://img.shields.io/badge/Swift-6-F05138?style=flat-square&amp;logo=swift&amp;logoColor=white" alt="Swift 6"></a>
+     <a href="../../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-178b91?style=flat-square" alt="Licence MIT"></a>
+     <a href="https://github.com/SSBun/Seahorse/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/SSBun/Seahorse/build.yml?style=flat-square&amp;label=CI%20%28release%29" alt="État du workflow de compilation des versions"></a>
+-    <a href="#support"><img src="https://img.shields.io/badge/Sponsor-not%20open%20yet-ea4aaa?style=flat-square&amp;logo=githubsponsors&amp;logoColor=white" alt="GitHub Sponsors pas encore ouvert"></a>
+   </p>
+   <p><a href="https://github.com/SSBun/Seahorse/releases/latest"><strong>Télécharger</strong></a> · <a href="https://ssbun.github.io/Seahorse">Site web</a> · <a href="#quick-start">Démarrage rapide</a></p>
+   <p><a href="../../../README.md">English</a> · <a href="../../../README_ZH.md">简体中文</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../ja/README.md">日本語</a> · <a href="../ko/README.md">한국어</a> · <a href="../de/README.md">Deutsch</a> · <a href="README.md">Français</a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ru/README.md">Русский</a></p>
+@@ -58,7 +57,7 @@ Les traductions du README ne garantissent pas la traduction complète de l’app
+ 
+ [Historique](../../../CHANGELOG.md) · [Architecture et code](../../analysis/SUMMARY.md) · [Configurer Raycast](../../../raycast-extension/README.md) · [Signaler un problème](https://github.com/SSBun/Seahorse/issues)
+ 
+-Utilisez un Xcode compatible avec un SDK macOS 15.2 ou ultérieur. Compilez le helper avec Node.js 22.22.2 et npm, puis ouvrez `Seahorse.xcodeproj`. Choisissez le schéma Seahorse et My Mac, définissez votre équipe de signature et compilez. L’empaquetage demande des prérequis supplémentaires ; lisez `scripts/create-dmg.sh` avant exécution.
++Utilisez Xcode 26 ou ultérieur avec Swift 6.2 ou ultérieur. Le projet utilise le mode de langage Swift 6 et cible macOS 15.2 ou ultérieur. Compilez le helper avec Node.js 22.22.2 et npm, puis ouvrez `Seahorse.xcodeproj`. Choisissez le schéma Seahorse et My Mac, définissez votre équipe de signature et compilez. L’empaquetage demande des prérequis supplémentaires ; lisez `scripts/create-dmg.sh` avant exécution.
+ 
+ ```bash
+ cd MCPHelper
+@@ -70,12 +69,6 @@ open Seahorse.xcodeproj
+ 
+ Ces commandes installent les dépendances du helper et compilent TypeScript. Elles n’installent pas l’app macOS et ne créent pas de DMG. Aucune nouvelle compilation de l’app n’a été effectuée pour cette modification documentaire.
+ 
+-<a id="support"></a>
+-
+-## Soutenir Seahorse
+-
+-Le projet est configuré pour **GitHub Sponsors** de [SSBun](https://github.com/SSBun). Ce compte n’a pas encore ouvert sa page Sponsors ; le parrainage est donc indisponible. Une fois la configuration terminée par le propriétaire, la destination sera `https://github.com/sponsors/SSBun`. En attendant, vous pouvez signaler des problèmes, proposer des améliorations ou partager le projet.
+-
+ Le badge CI affiche l’état réel du workflow **Build and Release**. Ce workflow est déclenché par les tags de version ou manuellement ; il ne signifie pas que chaque commit ou PR a été testé.
+ 
+ ## Licence et marque
+diff --git a/docs/i18n/ja/README.md b/docs/i18n/ja/README.md
+index 1fd12fc..5e72ad3 100644
+--- a/docs/i18n/ja/README.md
++++ b/docs/i18n/ja/README.md
+@@ -7,10 +7,9 @@
+     <a href="https://github.com/SSBun/Seahorse/releases/latest"><img src="https://img.shields.io/github/v/release/SSBun/Seahorse?style=flat-square&amp;color=178b91" alt="GitHub release"></a>
+     <img src="https://img.shields.io/badge/macOS-15.2%2B-123b49?style=flat-square&amp;logo=apple" alt="macOS 15.2+">
+     <img src="https://img.shields.io/badge/Apple_Silicon-arm64-123b49?style=flat-square" alt="Apple Silicon arm64">
+-    <a href="https://www.swift.org/"><img src="https://img.shields.io/badge/Swift-5-F05138?style=flat-square&amp;logo=swift&amp;logoColor=white" alt="Swift 5"></a>
++    <a href="https://www.swift.org/"><img src="https://img.shields.io/badge/Swift-6-F05138?style=flat-square&amp;logo=swift&amp;logoColor=white" alt="Swift 6"></a>
+     <a href="../../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-178b91?style=flat-square" alt="MIT ライセンス"></a>
+     <a href="https://github.com/SSBun/Seahorse/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/SSBun/Seahorse/build.yml?style=flat-square&amp;label=CI%20%28release%29" alt="リリースビルドの状態"></a>
+-    <a href="#support"><img src="https://img.shields.io/badge/Sponsor-not%20open%20yet-ea4aaa?style=flat-square&amp;logo=githubsponsors&amp;logoColor=white" alt="GitHub Sponsors は未開設です"></a>
+   </p>
+   <p><a href="https://github.com/SSBun/Seahorse/releases/latest"><strong>ダウンロード</strong></a> · <a href="https://ssbun.github.io/Seahorse">公式サイト</a> · <a href="#quick-start">はじめに</a></p>
+   <p><a href="../../../README.md">English</a> · <a href="../../../README_ZH.md">简体中文</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="README.md">日本語</a> · <a href="../ko/README.md">한국어</a> · <a href="../de/README.md">Deutsch</a> · <a href="../fr/README.md">Français</a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ru/README.md">Русский</a></p>
+@@ -58,7 +57,7 @@ README の翻訳はアプリやガイドの完全な翻訳を保証しません
+ 
+ [変更履歴](../../../CHANGELOG.md) · [構造とコード案内](../../analysis/SUMMARY.md) · [Raycast 設定](../../../raycast-extension/README.md) · [問題の報告](https://github.com/SSBun/Seahorse/issues)
+ 
+-macOS 15.2 以降の SDK を含む対応 Xcode が必要です。Node.js 22.22.2 と npm で helper をビルドし、`Seahorse.xcodeproj` を開きます。Seahorse scheme と My Mac を選択し、署名チームを設定してビルドします。配布物の作成には追加条件があるため、先に `scripts/create-dmg.sh` を確認してください。
++開発には Swift 6.2 以降を含む Xcode 26 以降が必要です。プロジェクトは Swift 6 言語モードを使用し、macOS 15.2 以降を対象とします。Node.js 22.22.2 と npm で helper をビルドし、`Seahorse.xcodeproj` を開きます。Seahorse scheme と My Mac を選択し、署名チームを設定してビルドします。配布物の作成には追加条件があるため、先に `scripts/create-dmg.sh` を確認してください。
+ 
+ ```bash
+ cd MCPHelper
+@@ -70,12 +69,6 @@ open Seahorse.xcodeproj
+ 
+ 以下のコマンドは helper の依存関係をインストールし、TypeScript をコンパイルします。macOS アプリのインストールや DMG 作成は行いません。今回の文書変更ではアプリを再ビルドしていません。
+ 
+-<a id="support"></a>
+-
+-## Seahorse を支援する
+-
+-支援先として [SSBun](https://github.com/SSBun) の **GitHub Sponsors** を設定しています。ただし、アカウントの Sponsors ページはまだ開設されておらず、現在は支援できません。所有者が設定を完了すると、支援先は `https://github.com/sponsors/SSBun` になります。それまでは、不具合の報告、改善への貢献、プロジェクトの紹介でも支援できます。
+-
+ CI バッジは **Build and Release** ワークフローの実際の状態を表示します。このワークフローはバージョンタグまたは手動で実行され、すべてのコミットや PR のテスト実施を示すものではありません。
+ 
+ ## ライセンスとブランド
+diff --git a/docs/i18n/ko/README.md b/docs/i18n/ko/README.md
+index cce83ee..feccfd4 100644
+--- a/docs/i18n/ko/README.md
++++ b/docs/i18n/ko/README.md
+@@ -7,10 +7,9 @@
+     <a href="https://github.com/SSBun/Seahorse/releases/latest"><img src="https://img.shields.io/github/v/release/SSBun/Seahorse?style=flat-square&amp;color=178b91" alt="GitHub release"></a>
+     <img src="https://img.shields.io/badge/macOS-15.2%2B-123b49?style=flat-square&amp;logo=apple" alt="macOS 15.2+">
+     <img src="https://img.shields.io/badge/Apple_Silicon-arm64-123b49?style=flat-square" alt="Apple Silicon arm64">
+-    <a href="https://www.swift.org/"><img src="https://img.shields.io/badge/Swift-5-F05138?style=flat-square&amp;logo=swift&amp;logoColor=white" alt="Swift 5"></a>
++    <a href="https://www.swift.org/"><img src="https://img.shields.io/badge/Swift-6-F05138?style=flat-square&amp;logo=swift&amp;logoColor=white" alt="Swift 6"></a>
+     <a href="../../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-178b91?style=flat-square" alt="MIT 라이선스"></a>
+     <a href="https://github.com/SSBun/Seahorse/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/SSBun/Seahorse/build.yml?style=flat-square&amp;label=CI%20%28release%29" alt="릴리스 빌드 상태"></a>
+-    <a href="#support"><img src="https://img.shields.io/badge/Sponsor-not%20open%20yet-ea4aaa?style=flat-square&amp;logo=githubsponsors&amp;logoColor=white" alt="GitHub Sponsors 미개설"></a>
+   </p>
+   <p><a href="https://github.com/SSBun/Seahorse/releases/latest"><strong>다운로드</strong></a> · <a href="https://ssbun.github.io/Seahorse">웹사이트</a> · <a href="#quick-start">시작하기</a></p>
+   <p><a href="../../../README.md">English</a> · <a href="../../../README_ZH.md">简体中文</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../ja/README.md">日本語</a> · <a href="README.md">한국어</a> · <a href="../de/README.md">Deutsch</a> · <a href="../fr/README.md">Français</a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ru/README.md">Русский</a></p>
+@@ -58,7 +57,7 @@ README 번역이 앱이나 가이드의 완전한 현지화를 보장하지는 
+ 
+ [변경 기록](../../../CHANGELOG.md) · [구조 및 코드 안내](../../analysis/SUMMARY.md) · [Raycast 설정](../../../raycast-extension/README.md) · [문제 보고](https://github.com/SSBun/Seahorse/issues)
+ 
+-macOS 15.2 이상 SDK가 포함된 호환 Xcode를 사용하세요. Node.js 22.22.2와 npm으로 helper를 빌드하고 `Seahorse.xcodeproj`를 여세요. Seahorse scheme과 My Mac을 선택하고 서명 팀을 설정한 뒤 빌드하세요. 패키징에는 추가 조건이 있으므로 먼저 `scripts/create-dmg.sh`를 확인하세요.
++Swift 6.2 이상이 포함된 Xcode 26 이상을 사용하세요. 프로젝트는 Swift 6 언어 모드를 사용하며 macOS 15.2 이상을 지원합니다. Node.js 22.22.2와 npm으로 helper를 빌드하고 `Seahorse.xcodeproj`를 여세요. Seahorse scheme과 My Mac을 선택하고 서명 팀을 설정한 뒤 빌드하세요. 패키징에는 추가 조건이 있으므로 먼저 `scripts/create-dmg.sh`를 확인하세요.
+ 
+ ```bash
+ cd MCPHelper
+@@ -70,12 +69,6 @@ open Seahorse.xcodeproj
+ 
+ 아래 명령은 helper 의존성을 설치하고 TypeScript를 컴파일합니다. macOS 앱 설치나 DMG 생성은 하지 않습니다. 이번 문서 변경에서는 앱을 다시 빌드하지 않았습니다.
+ 
+-<a id="support"></a>
+-
+-## Seahorse 지원하기
+-
+-프로젝트는 [SSBun](https://github.com/SSBun)의 **GitHub Sponsors**를 후원 대상으로 설정했습니다. 아직 계정의 Sponsors 페이지가 개설되지 않아 현재는 후원할 수 없습니다. 소유자가 설정을 마치면 후원 주소는 `https://github.com/sponsors/SSBun`이 됩니다. 그전에도 문제 보고, 개선 기여, 프로젝트 공유로 지원할 수 있습니다.
+-
+ CI 배지는 **Build and Release** 워크플로의 실제 상태를 표시합니다. 이 워크플로는 버전 태그 또는 수동 실행으로 시작되며, 모든 커밋이나 PR에서 테스트를 실행했다는 의미는 아닙니다.
+ 
+ ## 라이선스와 브랜드
+diff --git a/docs/i18n/pt-BR/README.md b/docs/i18n/pt-BR/README.md
+index a9f2669..30ae8c7 100644
+--- a/docs/i18n/pt-BR/README.md
++++ b/docs/i18n/pt-BR/README.md
+@@ -7,10 +7,9 @@
+     <a href="https://github.com/SSBun/Seahorse/releases/latest"><img src="https://img.shields.io/github/v/release/SSBun/Seahorse?style=flat-square&amp;color=178b91" alt="GitHub release"></a>
+     <img src="https://img.shields.io/badge/macOS-15.2%2B-123b49?style=flat-square&amp;logo=apple" alt="macOS 15.2+">
+     <img src="https://img.shields.io/badge/Apple_Silicon-arm64-123b49?style=flat-square" alt="Apple Silicon arm64">
+-    <a href="https://www.swift.org/"><img src="https://img.shields.io/badge/Swift-5-F05138?style=flat-square&amp;logo=swift&amp;logoColor=white" alt="Swift 5"></a>
++    <a href="https://www.swift.org/"><img src="https://img.shields.io/badge/Swift-6-F05138?style=flat-square&amp;logo=swift&amp;logoColor=white" alt="Swift 6"></a>
+     <a href="../../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-178b91?style=flat-square" alt="Licença MIT"></a>
+     <a href="https://github.com/SSBun/Seahorse/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/SSBun/Seahorse/build.yml?style=flat-square&amp;label=CI%20%28release%29" alt="Estado do fluxo de compilação de versões"></a>
+-    <a href="#support"><img src="https://img.shields.io/badge/Sponsor-not%20open%20yet-ea4aaa?style=flat-square&amp;logo=githubsponsors&amp;logoColor=white" alt="GitHub Sponsors ainda não está aberto"></a>
+   </p>
+   <p><a href="https://github.com/SSBun/Seahorse/releases/latest"><strong>Baixar</strong></a> · <a href="https://ssbun.github.io/Seahorse">Site</a> · <a href="#quick-start">Início rápido</a></p>
+   <p><a href="../../../README.md">English</a> · <a href="../../../README_ZH.md">简体中文</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../ja/README.md">日本語</a> · <a href="../ko/README.md">한국어</a> · <a href="../de/README.md">Deutsch</a> · <a href="../fr/README.md">Français</a> · <a href="../es/README.md">Español</a> · <a href="README.md">Português (Brasil)</a> · <a href="../ru/README.md">Русский</a></p>
+@@ -58,7 +57,7 @@ Traduções do README não garantem a localização completa do app ou dos guias
+ 
+ [Histórico](../../../CHANGELOG.md) · [Arquitetura e código](../../analysis/SUMMARY.md) · [Configurar Raycast](../../../raycast-extension/README.md) · [Relatar problema](https://github.com/SSBun/Seahorse/issues)
+ 
+-Use um Xcode compatível com SDK macOS 15.2 ou posterior. Compile o helper com Node.js 22.22.2 e npm, depois abra `Seahorse.xcodeproj`. Escolha o esquema Seahorse e My Mac, configure sua equipe de assinatura e compile. O empacotamento tem requisitos adicionais; leia `scripts/create-dmg.sh` antes de executar.
++Use Xcode 26 ou posterior com Swift 6.2 ou posterior. O projeto usa o modo de linguagem Swift 6 e suporta macOS 15.2 ou posterior. Compile o helper com Node.js 22.22.2 e npm, depois abra `Seahorse.xcodeproj`. Escolha o esquema Seahorse e My Mac, configure sua equipe de assinatura e compile. O empacotamento tem requisitos adicionais; leia `scripts/create-dmg.sh` antes de executar.
+ 
+ ```bash
+ cd MCPHelper
+@@ -70,12 +69,6 @@ open Seahorse.xcodeproj
+ 
+ Estes comandos instalam dependências do helper e compilam TypeScript. Não instalam o app macOS nem criam um DMG. O app não foi recompilado para esta alteração documental.
+ 
+-<a id="support"></a>
+-
+-## Apoie o Seahorse
+-
+-O projeto está configurado para **GitHub Sponsors** de [SSBun](https://github.com/SSBun). A conta ainda não abriu sua página Sponsors, então o patrocínio está indisponível no momento. Quando o proprietário concluir a configuração, o destino será `https://github.com/sponsors/SSBun`. Enquanto isso, você pode relatar problemas, contribuir com melhorias ou compartilhar o projeto.
+-
+ O selo CI mostra o estado real do fluxo **Build and Release**. Esse fluxo roda por tags de versão ou acionamento manual; não significa que todo commit ou PR tenha sido testado.
+ 
+ ## Licença e marca
+diff --git a/docs/i18n/ru/README.md b/docs/i18n/ru/README.md
+index b4ed546..9747d8f 100644
+--- a/docs/i18n/ru/README.md
++++ b/docs/i18n/ru/README.md
+@@ -7,10 +7,9 @@
+     <a href="https://github.com/SSBun/Seahorse/releases/latest"><img src="https://img.shields.io/github/v/release/SSBun/Seahorse?style=flat-square&amp;color=178b91" alt="GitHub release"></a>
+     <img src="https://img.shields.io/badge/macOS-15.2%2B-123b49?style=flat-square&amp;logo=apple" alt="macOS 15.2+">
+     <img src="https://img.shields.io/badge/Apple_Silicon-arm64-123b49?style=flat-square" alt="Apple Silicon arm64">
+-    <a href="https://www.swift.org/"><img src="https://img.shields.io/badge/Swift-5-F05138?style=flat-square&amp;logo=swift&amp;logoColor=white" alt="Swift 5"></a>
++    <a href="https://www.swift.org/"><img src="https://img.shields.io/badge/Swift-6-F05138?style=flat-square&amp;logo=swift&amp;logoColor=white" alt="Swift 6"></a>
+     <a href="../../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-178b91?style=flat-square" alt="Лицензия MIT"></a>
+     <a href="https://github.com/SSBun/Seahorse/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/SSBun/Seahorse/build.yml?style=flat-square&amp;label=CI%20%28release%29" alt="Статус сборки выпуска"></a>
+-    <a href="#support"><img src="https://img.shields.io/badge/Sponsor-not%20open%20yet-ea4aaa?style=flat-square&amp;logo=githubsponsors&amp;logoColor=white" alt="GitHub Sponsors ещё не открыт"></a>
+   </p>
+   <p><a href="https://github.com/SSBun/Seahorse/releases/latest"><strong>Скачать</strong></a> · <a href="https://ssbun.github.io/Seahorse">Сайт</a> · <a href="#quick-start">Быстрый старт</a></p>
+   <p><a href="../../../README.md">English</a> · <a href="../../../README_ZH.md">简体中文</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../ja/README.md">日本語</a> · <a href="../ko/README.md">한국어</a> · <a href="../de/README.md">Deutsch</a> · <a href="../fr/README.md">Français</a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="README.md">Русский</a></p>
+@@ -58,7 +57,7 @@
+ 
+ [История версий](../../../CHANGELOG.md) · [Архитектура и код](../../analysis/SUMMARY.md) · [Настройка Raycast](../../../raycast-extension/README.md) · [Сообщить о проблеме](https://github.com/SSBun/Seahorse/issues)
+ 
+-Используйте совместимый Xcode с SDK macOS 15.2 или новее. Соберите helper с Node.js 22.22.2 и npm, затем откройте `Seahorse.xcodeproj`. Выберите схему Seahorse и My Mac, настройте команду подписи и соберите приложение. Упаковка имеет дополнительные требования; сначала прочтите `scripts/create-dmg.sh`.
++Используйте Xcode 26 или новее со Swift 6.2 или новее. Проект использует языковой режим Swift 6 и поддерживает macOS 15.2 или новее. Соберите helper с Node.js 22.22.2 и npm, затем откройте `Seahorse.xcodeproj`. Выберите схему Seahorse и My Mac, настройте команду подписи и соберите приложение. Упаковка имеет дополнительные требования; сначала прочтите `scripts/create-dmg.sh`.
+ 
+ ```bash
+ cd MCPHelper
+@@ -70,12 +69,6 @@ open Seahorse.xcodeproj
+ 
+ Команды ниже устанавливают зависимости helper и компилируют TypeScript. Они не устанавливают приложение macOS и не создают DMG. В рамках этой правки документации приложение не пересобиралось.
+ 
+-<a id="support"></a>
+-
+-## Поддержать Seahorse
+-
+-Проект настроен на **GitHub Sponsors** пользователя [SSBun](https://github.com/SSBun). Аккаунт ещё не открыл страницу Sponsors, поэтому спонсорство пока недоступно. Когда владелец завершит настройку, адресом будет `https://github.com/sponsors/SSBun`. До этого можно сообщать об ошибках, предлагать улучшения или рассказывать о проекте.
+-
+ Значок CI показывает фактический статус процесса **Build and Release**. Он запускается по тегам версий или вручную и не означает, что каждый коммит или PR прошёл тестирование.
+ 
+ ## Лицензия и бренд
+diff --git a/docs/i18n/zh-TW/README.md b/docs/i18n/zh-TW/README.md
+index 9bef659..86a588b 100644
+--- a/docs/i18n/zh-TW/README.md
++++ b/docs/i18n/zh-TW/README.md
+@@ -7,10 +7,9 @@
+     <a href="https://github.com/SSBun/Seahorse/releases/latest"><img src="https://img.shields.io/github/v/release/SSBun/Seahorse?style=flat-square&amp;color=178b91" alt="GitHub release"></a>
+     <img src="https://img.shields.io/badge/macOS-15.2%2B-123b49?style=flat-square&amp;logo=apple" alt="macOS 15.2+">
+     <img src="https://img.shields.io/badge/Apple_Silicon-arm64-123b49?style=flat-square" alt="Apple Silicon arm64">
+-    <a href="https://www.swift.org/"><img src="https://img.shields.io/badge/Swift-5-F05138?style=flat-square&amp;logo=swift&amp;logoColor=white" alt="Swift 5"></a>
++    <a href="https://www.swift.org/"><img src="https://img.shields.io/badge/Swift-6-F05138?style=flat-square&amp;logo=swift&amp;logoColor=white" alt="Swift 6"></a>
+     <a href="../../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-178b91?style=flat-square" alt="MIT 授權條款"></a>
+     <a href="https://github.com/SSBun/Seahorse/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/SSBun/Seahorse/build.yml?style=flat-square&amp;label=CI%20%28release%29" alt="發布建置工作流程狀態"></a>
+-    <a href="#support"><img src="https://img.shields.io/badge/Sponsor-not%20open%20yet-ea4aaa?style=flat-square&amp;logo=githubsponsors&amp;logoColor=white" alt="GitHub Sponsors 尚未開通"></a>
+   </p>
+   <p><a href="https://github.com/SSBun/Seahorse/releases/latest"><strong>下載</strong></a> · <a href="https://ssbun.github.io/Seahorse">官網</a> · <a href="#quick-start">快速開始</a></p>
+   <p><a href="../../../README.md">English</a> · <a href="../../../README_ZH.md">简体中文</a> · <a href="README.md">繁體中文</a> · <a href="../ja/README.md">日本語</a> · <a href="../ko/README.md">한국어</a> · <a href="../de/README.md">Deutsch</a> · <a href="../fr/README.md">Français</a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ru/README.md">Русский</a></p>
+@@ -58,7 +57,7 @@ README 翻譯不代表應用程式或專題指南已完整在地化。本次文
+ 
+ [版本紀錄](../../../CHANGELOG.md) · [架構與程式碼導覽](../../analysis/SUMMARY.md) · [Raycast 設定](../../../raycast-extension/README.md) · [回報問題](https://github.com/SSBun/Seahorse/issues)
+ 
+-開發需使用相容的 Xcode，包含 macOS 15.2 或更新版本 SDK。用 Node.js 22.22.2 與 npm 建置 helper，再開啟 `Seahorse.xcodeproj`，選擇 Seahorse scheme 與 My Mac，設定簽署團隊後建置。封裝另有條件，執行前請閱讀 `scripts/create-dmg.sh`。
++開發需使用 Xcode 26 或更新版本，包含 Swift 6.2 或更新版本編譯器。專案使用 Swift 6 語言模式，最低支援 macOS 15.2。用 Node.js 22.22.2 與 npm 建置 helper，再開啟 `Seahorse.xcodeproj`，選擇 Seahorse scheme 與 My Mac，設定簽署團隊後建置。封裝另有條件，執行前請閱讀 `scripts/create-dmg.sh`。
+ 
+ ```bash
+ cd MCPHelper
+@@ -70,12 +69,6 @@ open Seahorse.xcodeproj
+ 
+ 以下命令安裝 helper 相依套件並編譯 TypeScript，不會安裝 macOS 應用程式或產生 DMG。本次文件修改沒有重新建置應用程式。
+ 
+-<a id="support"></a>
+-
+-## 支持 Seahorse
+-
+-專案已設定使用 [SSBun](https://github.com/SSBun) 的 **GitHub Sponsors**。該帳號尚未開通 Sponsors 頁面，目前暫時無法贊助；擁有者完成開通後，目標網址為 `https://github.com/sponsors/SSBun`。在此之前，也歡迎透過回報問題、貢獻改進或分享專案來支持 Seahorse。
+-
+ CI 徽章顯示 **Build and Release** 工作流程的真實狀態。該流程由版本標籤或手動觸發，不代表每次提交或每個 PR 都已執行測試。
+ 
+ ## 授權與品牌

@@ -9,6 +9,7 @@ import SwiftUI
 struct iOSItemDetailView: View {
     let item: AnyCollectionItem
     @EnvironmentObject var dataStorage: DataStorage
+    @Environment(\.locale) private var locale
 
     var body: some View {
         contentView
@@ -86,7 +87,7 @@ struct iOSItemDetailView: View {
                     HStack(spacing: 4) {
                         Image(systemName: category.icon)
                             .font(.caption2)
-                        Text(category.name)
+                        category.displayTitle
                             .font(.caption)
                     }
                     .foregroundStyle(category.color)
@@ -94,7 +95,7 @@ struct iOSItemDetailView: View {
 
                 Spacer()
 
-                Label(item.addedDate.formatted(date: .abbreviated, time: .shortened), systemImage: "calendar")
+                Label(item.addedDate.formatted(Date.FormatStyle(date: .abbreviated, time: .shortened).locale(locale)), systemImage: "calendar")
                     .font(.caption2)
                     .foregroundStyle(.secondary)
             }
@@ -118,14 +119,14 @@ struct iOSItemDetailView: View {
         .background(Color(.systemGroupedBackground))
     }
 
-    private var navigationTitle: String {
+    private var navigationTitle: Text {
         switch item.itemType {
         case .bookmark:
-            return item.asBookmark?.title ?? "Bookmark"
+            return item.asBookmark.map { Text(verbatim: $0.title) } ?? Text("Bookmark")
         case .image:
-            return "Image"
+            return Text("Image")
         case .text:
-            return "Note"
+            return Text("Note")
         }
     }
 }

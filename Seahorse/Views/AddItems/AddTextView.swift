@@ -22,7 +22,7 @@ struct AddTextView: View {
     @State private var isFavorite = false
     
     @State private var showingError = false
-    @State private var errorMessage = ""
+    @State private var errorMessage: LocalizedMessage = ""
     
     init(editingItem: TextItem? = nil) {
         self.editingItem = editingItem
@@ -32,7 +32,7 @@ struct AddTextView: View {
         VStack(spacing: 0) {
             // Header
             HStack {
-                Text(editingItem == nil ? "Add Text Note" : "Edit Text Note")
+                Text(LocalizedStringKey(editingItem == nil ? "Add Text Note" : "Edit Text Note"))
                     .font(.system(size: 20, weight: .semibold))
                 
                 Spacer()
@@ -195,7 +195,7 @@ struct AddTextView: View {
                 
                 Spacer()
                 
-                Button(editingItem == nil ? "Add Text Note" : "Save Changes") {
+                Button(LocalizedStringKey(editingItem == nil ? "Add Text Note" : "Save Changes")) {
                     saveTextNote()
                 }
                 .keyboardShortcut(.defaultAction)
@@ -220,7 +220,7 @@ struct AddTextView: View {
         .alert("Error", isPresented: $showingError) {
             Button("OK", role: .cancel) { }
         } message: {
-            Text(errorMessage)
+            LocalizedMessageText(errorMessage)
         }
     }
     
@@ -258,7 +258,7 @@ struct AddTextView: View {
                 try dataStorage.updateItem(AnyCollectionItem(updatedItem))
                 dismiss()
             } catch {
-                errorMessage = error.localizedDescription
+                errorMessage = LocalizedMessage(error)
                 showingError = true
             }
         } else {

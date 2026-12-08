@@ -1,0 +1,38 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "cap-settings-window-height",
+  "files": [
+    {
+      "path": "Seahorse/Views/Settings/SettingsWindowSizing.swift",
+      "sha256": "b2fef60c0347259590c12b8a8c17afb86f19a75342025c24552f5aeda557a123",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/cap-settings-window-height/evidence/about.png",
+      "sha256": "408f6d148f9b79406a3afed387a17ea9774360694a19ae6a242fe7cf8d2cdf34",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/cap-settings-window-height/evidence/basic.png",
+      "sha256": "0b53deb986a92a9ca2a58e49342d5dbcff8752fbc185d15fe97c610076ce3207",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/cap-settings-window-height/evidence/window-sizes.json",
+      "sha256": "d032bbd7acd90c8b89b1b7b564d222d6c51bb7892cbd9148f10e2ffbbdf452e0",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

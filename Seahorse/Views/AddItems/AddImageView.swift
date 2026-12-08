@@ -25,7 +25,7 @@ struct AddImageView: View {
     @State private var loadedImage: NSImage? = nil // Image loaded from path
     
     @State private var showingError = false
-    @State private var errorMessage = ""
+    @State private var errorMessage: LocalizedMessage = ""
     
     init(editingItem: ImageItem? = nil) {
         self.editingItem = editingItem
@@ -35,7 +35,7 @@ struct AddImageView: View {
         VStack(spacing: 0) {
             // Header
             HStack {
-                Text(editingItem == nil ? "Add Image" : "Edit Image")
+                Text(LocalizedStringKey(editingItem == nil ? "Add Image" : "Edit Image"))
                     .font(.system(size: 20, weight: .semibold))
                 
                 Spacer()
@@ -239,7 +239,7 @@ struct AddImageView: View {
                 
                 Spacer()
                 
-                Button(editingItem == nil ? "Add Image" : "Save Changes") {
+                Button(LocalizedStringKey(editingItem == nil ? "Add Image" : "Save Changes")) {
                     saveImage()
                 }
                 .keyboardShortcut(.defaultAction)
@@ -264,7 +264,7 @@ struct AddImageView: View {
         .alert("Error", isPresented: $showingError) {
             Button("OK", role: .cancel) { }
         } message: {
-            Text(errorMessage)
+            LocalizedMessageText(errorMessage)
         }
     }
     
@@ -279,7 +279,7 @@ struct AddImageView: View {
                 }
             } else if let error = error {
                 DispatchQueue.main.async {
-                    self.errorMessage = "Failed to paste image: \(error.localizedDescription)"
+                    self.errorMessage = LocalizedMessage(error, prefix: "Failed to paste image: %@")
                     self.showingError = true
                 }
             }
@@ -469,7 +469,7 @@ struct AddImageView: View {
                 try dataStorage.updateItem(AnyCollectionItem(updatedItem))
                 dismiss()
             } catch {
-                errorMessage = error.localizedDescription
+                errorMessage = LocalizedMessage(error)
                 showingError = true
             }
         } else {

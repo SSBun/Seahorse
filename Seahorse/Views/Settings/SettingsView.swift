@@ -17,16 +17,6 @@ enum SettingsTab: String, CaseIterable, Identifiable {
 
     var id: String { rawValue }
 
-    var title: String {
-        switch self {
-        case .basic: return L10n.basic
-        case .organization: return "Organization"
-        case .ai: return "AI"
-        case .advanced: return "Advanced"
-        case .about: return "About"
-        }
-    }
-
     var icon: String {
         switch self {
         case .basic: return "gearshape"
@@ -39,37 +29,65 @@ enum SettingsTab: String, CaseIterable, Identifiable {
 }
 
 struct SettingsView: View {
-    @State private var selectedTab: SettingsTab? = .basic
+    @EnvironmentObject var dataStorage: DataStorage
+    @State private var selectedTab: SettingsTab = .basic
+    @State private var contentHeights: [SettingsContentPage: CGFloat] = [:]
+    @State private var organizationPage = SettingsContentPage.category
+
+    private var preferredHeight: CGFloat {
+        switch selectedTab {
+        case .basic: return contentHeights[.basic] ?? 500
+        case .organization:
+            return (contentHeights[organizationPage] ?? 500) + (contentHeights[.organizationHeader] ?? 44)
+        case .ai: return contentHeights[.ai] ?? 500
+        case .advanced: return contentHeights[.advanced] ?? 500
+        case .about: return contentHeights[.about] ?? 400
+        }
+    }
 
     var body: some View {
-        NavigationSplitView {
-            List(SettingsTab.allCases, selection: $selectedTab) { tab in
-                Label(tab.title, systemImage: tab.icon)
-                    .tag(tab)
-            }
-            .listStyle(.sidebar)
-            .navigationSplitViewColumnWidth(min: 170, ideal: 190, max: 230)
-        } detail: {
-            Group {
-                switch selectedTab ?? .basic {
-                case .basic:
-                    BasicSettingsView()
-                case .organization:
-                    OrganizationSettingsView()
-                case .ai:
-                    AISettingsView()
-                case .advanced:
-                    AdvancedSettingsView()
-                case .about:
-                    AboutSettingsView()
+        TabView(selection: $selectedTab) {
+            BasicSettingsView()
+                .environmentObject(dataStorage)
+                .tabItem {
+                    Label(L10n.basic, systemImage: "gearshape")
                 }
-            }
-            .frame(minWidth: 560, maxWidth: .infinity, maxHeight: .infinity)
-            .navigationTitle((selectedTab ?? .basic).title)
+                .tag(SettingsTab.basic)
+
+            OrganizationSettingsView()
+                .environmentObject(dataStorage)
+                .tabItem {
+                    Label("Organization", systemImage: "folder.badge.gearshape")
+                }
+                .tag(SettingsTab.organization)
+
+            AISettingsView()
+                .tabItem {
+                    Label("AI", systemImage: "sparkles")
+                }
+                .tag(SettingsTab.ai)
+
+            AdvancedSettingsView()
+                .environmentObject(dataStorage)
+                .tabItem {
+                    Label("Advanced", systemImage: "slider.horizontal.3")
+                }
+                .tag(SettingsTab.advanced)
+
+            AboutSettingsView()
+                .tabItem {
+                    Label("About", systemImage: "info.circle")
+                }
+                .tag(SettingsTab.about)
         }
-        .navigationSplitViewStyle(.balanced)
         .toggleStyle(LeadingSettingsToggleStyle())
-        .frame(minWidth: 760, idealWidth: 840, minHeight: 560, idealHeight: 620)
+        .frame(width: 600)
+        .frame(minHeight: 1, idealHeight: 500, maxHeight: .infinity)
+        .onPreferenceChange(SettingsContentHeightsKey.self) { contentHeights = $0 }
+        .onPreferenceChange(SettingsOrganizationPageKey.self) { page in
+            if let page { organizationPage = page }
+        }
+        .background(SettingsWindowSizing(contentHeight: preferredHeight, usesMaximumHeight: selectedTab != .about))
     }
 }
 

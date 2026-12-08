@@ -1,0 +1,40 @@
+{
+  "app": "Seahorse",
+  "complete": true,
+  "ref_count": 2,
+  "snapshot_id": "s2edd22u1co1vb",
+  "tree": {
+    "children": [
+      {
+        "available_actions": [
+          "Click"
+        ],
+        "name": "Check for Updates",
+        "native_id": {
+          "kind": "ax_identifier",
+          "value": "menuAction:"
+        },
+        "ref_id": "@s2edd22u1co1vb:e1",
+        "role": "menuitem"
+      },
+      {
+        "available_actions": [
+          "Click"
+        ],
+        "name": "Show Changelog",
+        "native_id": {
+          "kind": "ax_identifier",
+          "value": "menuAction:"
+        },
+        "ref_id": "@s2edd22u1co1vb:e2",
+        "role": "menuitem"
+      }
+    ],
+    "name": "Updates",
+    "role": "menu"
+  },
+  "window": {
+    "id": "w-52883",
+    "title": "About"
+  }
+}

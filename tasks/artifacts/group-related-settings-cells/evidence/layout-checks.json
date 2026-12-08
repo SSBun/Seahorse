@@ -1,0 +1,66 @@
+{
+  "Basic": {
+    "last_control": "Export",
+    "visible": true,
+    "bounds": {
+      "height": 25.5,
+      "width": 144.0,
+      "x": 339.0,
+      "y": 964.5
+    },
+    "window": {
+      "height": 800.0,
+      "width": 600.0,
+      "x": 293.0,
+      "y": 372.0
+    }
+  },
+  "AI": {
+    "last_control": "Force Restart",
+    "visible": true,
+    "bounds": {
+      "height": 24.5,
+      "width": 127.0,
+      "x": 592.0,
+      "y": 1077.5
+    },
+    "window": {
+      "height": 800.0,
+      "width": 600.0,
+      "x": 293.0,
+      "y": 372.0
+    }
+  },
+  "Advanced": {
+    "last_control": "Show Notification When Saving Items",
+    "visible": true,
+    "bounds": {
+      "height": 16.0,
+      "width": 232.0,
+      "x": 339.0,
+      "y": 1052.0
+    },
+    "window": {
+      "height": 800.0,
+      "width": 600.0,
+      "x": 293.0,
+      "y": 372.0
+    }
+  },
+  "animation": {
+    "from": {
+      "height": 447.0,
+      "width": 600.0,
+      "x": 293.0,
+      "y": 372.0
+    },
+    "to": {
+      "height": 800.0,
+      "width": 600.0,
+      "x": 293.0,
+      "y": 372.0
+    },
+    "different_heights": 18,
+    "maximum_height": 800.0
+  }
+}

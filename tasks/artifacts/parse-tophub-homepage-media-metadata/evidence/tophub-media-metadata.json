@@ -1,0 +1,1297 @@
+{
+  "source": {
+    "url": "https://tophub.today/",
+    "status": 200,
+    "httpContentType": "text/html;charset=utf-8",
+    "responseDate": "Mon, 07 Dec 2026 11:22:28 GMT",
+    "decodedHtmlBytes": 1232582,
+    "decodedHtmlSha256": "da2c06ddac302913c6f5f81c148b2d6ec123a677826350e21f5bf3c66c5ef342",
+    "crossChecks": [
+      {
+        "url": "https://tophub.today/?source=metadata",
+        "status": 200,
+        "httpContentType": "text/html;charset=utf-8",
+        "sameMetadataAndImageInventory": true
+      },
+      {
+        "url": "https://www.tophub.today/",
+        "status": 200,
+        "httpContentType": "text/html;charset=utf-8",
+        "sameMetadataAndImageInventory": true
+      }
+    ]
+  },
+  "page": {
+    "title": "今日热榜官网",
+    "language": "zh-CN",
+    "htmlMetaTags": [
+      {
+        "charset": "utf-8"
+      },
+      {
+        "name": "viewport",
+        "content": "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+      },
+      {
+        "name": "applicable-device",
+        "content": "pc,mobile"
+      },
+      {
+        "name": "title",
+        "content": "今日热榜官网"
+      },
+      {
+        "name": "keywords",
+        "content": "今日热榜,Tophub,热门新闻,今日头条,热搜,热词,新闻聚合,摸鱼"
+      },
+      {
+        "name": "description",
+        "content": "今日热榜提供各站热榜聚合：微信、今日头条、百度、知乎、V2EX、微博、贴吧、豆瓣、天涯、虎扑、Github、抖音...追踪全网热点、简单高效阅读。"
+      },
+      {
+        "property": "og:type",
+        "content": "website"
+      },
+      {
+        "property": "og:title",
+        "content": "今日热榜"
+      },
+      {
+        "property": "og:description",
+        "content": "今日热榜提供各站热榜聚合：微信、今日头条、百度、知乎、V2EX、微博、贴吧、豆瓣、天涯、虎扑、Github、抖音...追踪全网热点、简单高效阅读。"
+      },
+      {
+        "property": "og:url",
+        "content": "https://tophub.today"
+      },
+      {
+        "name": "msapplication-TileColor",
+        "content": "#ffffff"
+      },
+      {
+        "name": "msapplication-TileImage",
+        "content": "https://file.ipadown.com/tophub/assets/images/favicon/ms-icon-144x144.png"
+      },
+      {
+        "name": "theme-color",
+        "content": "#ffffff"
+      },
+      {
+        "name": "google-adsense-account",
+        "content": "ca-pub-3971828807299347"
+      }
+    ],
+    "htmlLinkTags": [
+      {
+        "rel": "preconnect",
+        "href": "https://file.ipadown.com/tophub",
+        "resolvedHref": "https://file.ipadown.com/tophub"
+      },
+      {
+        "rel": "preconnect",
+        "href": "https://s4.zstatic.net/ajax/libs",
+        "resolvedHref": "https://s4.zstatic.net/ajax/libs"
+      },
+      {
+        "rel": "search",
+        "type": "application/opensearchdescription+xml",
+        "href": "/opensearch.xml",
+        "title": "今日热榜",
+        "resolvedHref": "https://tophub.today/opensearch.xml"
+      },
+      {
+        "rel": "stylesheet",
+        "href": "https://file.ipadown.com/tophub/assets/css/app.2025.css?202505150004",
+        "resolvedHref": "https://file.ipadown.com/tophub/assets/css/app.2025.css?202505150004"
+      },
+      {
+        "rel": "apple-touch-icon",
+        "sizes": "57x57",
+        "href": "https://file.ipadown.com/tophub/assets/images/favicon/apple-icon-57x57.png",
+        "resolvedHref": "https://file.ipadown.com/tophub/assets/images/favicon/apple-icon-57x57.png"
+      },
+      {
+        "rel": "apple-touch-icon",
+        "sizes": "60x60",
+        "href": "https://file.ipadown.com/tophub/assets/images/favicon/apple-icon-60x60.png",
+        "resolvedHref": "https://file.ipadown.com/tophub/assets/images/favicon/apple-icon-60x60.png"
+      },
+      {
+        "rel": "apple-touch-icon",
+        "sizes": "72x72",
+        "href": "https://file.ipadown.com/tophub/assets/images/favicon/apple-icon-72x72.png",
+        "resolvedHref": "https://file.ipadown.com/tophub/assets/images/favicon/apple-icon-72x72.png"
+      },
+      {
+        "rel": "apple-touch-icon",
+        "sizes": "76x76",
+        "href": "https://file.ipadown.com/tophub/assets/images/favicon/apple-icon-76x76.png",
+        "resolvedHref": "https://file.ipadown.com/tophub/assets/images/favicon/apple-icon-76x76.png"
+      },
+      {
+        "rel": "apple-touch-icon",
+        "sizes": "114x114",
+        "href": "https://file.ipadown.com/tophub/assets/images/favicon/apple-icon-114x114.png",
+        "resolvedHref": "https://file.ipadown.com/tophub/assets/images/favicon/apple-icon-114x114.png"
+      },
+      {
+        "rel": "apple-touch-icon",
+        "sizes": "120x120",
+        "href": "https://file.ipadown.com/tophub/assets/images/favicon/apple-icon-120x120.png",
+        "resolvedHref": "https://file.ipadown.com/tophub/assets/images/favicon/apple-icon-120x120.png"
+      },
+      {
+        "rel": "apple-touch-icon",
+        "sizes": "144x144",
+        "href": "https://file.ipadown.com/tophub/assets/images/favicon/apple-icon-144x144.png",
+        "resolvedHref": "https://file.ipadown.com/tophub/assets/images/favicon/apple-icon-144x144.png"
+      },
+      {
+        "rel": "apple-touch-icon",
+        "sizes": "152x152",
+        "href": "https://file.ipadown.com/tophub/assets/images/favicon/apple-icon-152x152.png",
+        "resolvedHref": "https://file.ipadown.com/tophub/assets/images/favicon/apple-icon-152x152.png"
+      },
+      {
+        "rel": "apple-touch-icon",
+        "sizes": "180x180",
+        "href": "https://file.ipadown.com/tophub/assets/images/favicon/apple-icon-180x180.png",
+        "resolvedHref": "https://file.ipadown.com/tophub/assets/images/favicon/apple-icon-180x180.png"
+      },
+      {
+        "rel": "icon",
+        "type": "image/png",
+        "sizes": "192x192",
+        "href": "https://file.ipadown.com/tophub/assets/images/favicon/android-icon-192x192.png",
+        "resolvedHref": "https://file.ipadown.com/tophub/assets/images/favicon/android-icon-192x192.png"
+      },
+      {
+        "rel": "icon",
+        "type": "image/png",
+        "sizes": "32x32",
+        "href": "https://file.ipadown.com/tophub/assets/images/favicon/favicon-32x32.png",
+        "resolvedHref": "https://file.ipadown.com/tophub/assets/images/favicon/favicon-32x32.png"
+      },
+      {
+        "rel": "icon",
+        "type": "image/png",
+        "sizes": "96x96",
+        "href": "https://file.ipadown.com/tophub/assets/images/favicon/favicon-96x96.png",
+        "resolvedHref": "https://file.ipadown.com/tophub/assets/images/favicon/favicon-96x96.png"
+      },
+      {
+        "rel": "icon",
+        "type": "image/png",
+        "sizes": "16x16",
+        "href": "https://file.ipadown.com/tophub/assets/images/favicon/favicon-16x16.png",
+        "resolvedHref": "https://file.ipadown.com/tophub/assets/images/favicon/favicon-16x16.png"
+      },
+      {
+        "rel": "manifest",
+        "href": "/manifest.json",
+        "resolvedHref": "https://tophub.today/manifest.json"
+      },
+      {
+        "href": "https://s4.zstatic.net/ajax/libs/webui-popover/1.2.18/jquery.webui-popover.min.css",
+        "rel": "stylesheet",
+        "resolvedHref": "https://s4.zstatic.net/ajax/libs/webui-popover/1.2.18/jquery.webui-popover.min.css"
+      }
+    ],
+    "canonicalLinks": []
+  },
+  "social": {
+    "openGraph": {
+      "og:type": "website",
+      "og:title": "今日热榜",
+      "og:description": "今日热榜提供各站热榜聚合：微信、今日头条、百度、知乎、V2EX、微博、贴吧、豆瓣、天涯、虎扑、Github、抖音...追踪全网热点、简单高效阅读。",
+      "og:url": "https://tophub.today"
+    },
+    "twitterTags": []
+  },
+  "structuredData": {
+    "jsonLdScriptCount": 0,
+    "microdataElementCount": 0,
+    "nonMetaRdfaElementCount": 0
+  },
+  "htmlMedia": {
+    "elementCounts": {
+      "img": 127,
+      "picture": 0,
+      "source": 0,
+      "video": 0,
+      "audio": 0,
+      "track": 0,
+      "iframe": 0,
+      "embed": 0,
+      "object": 0,
+      "svg": 0,
+      "canvas": 0
+    },
+    "uniqueImageSrcCount": 92,
+    "imageFallbackUrls": [
+      "https://file.ipadown.com/tophub/assets/images/noavatar.png",
+      "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+    ],
+    "images": [
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/logo.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {}
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/noavatar.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {
+            "class": "account-i",
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/noavatar.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/logo-idailytoday.svg",
+        "occurrences": 1,
+        "htmlVariants": [
+          {}
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/logo-jishixiezuo.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {}
+        ]
+      },
+      {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Purple126/v4/9b/f8/b2/9bf8b27d-0992-9816-545a-46170865aed1/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-0-0-0-GLES2_U002c0-512MB-85-220-0-0.png/512x512bb.jpg",
+        "occurrences": 1,
+        "htmlVariants": [
+          {}
+        ]
+      },
+      {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Purple116/v4/5d/2c/f7/5d2cf78e-1bee-dcb4-7598-298c403e804b/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-0-0-0-GLES2_U002c0-512MB-85-220-0-0.png/492x0w.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {}
+        ]
+      },
+      {
+        "url": "https://file.ibmwclub.com/remai/assets/images/favicon/android-icon-192x192.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {}
+        ]
+      },
+      {
+        "url": "https://is3-ssl.mzstatic.com/image/thumb/Purple116/v4/59/c0/0f/59c00f2b-e526-617d-712e-fba710c2e8c3/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-0-0-0-GLES2_U002c0-512MB-85-220-0-0.png/512x512bb.jpg",
+        "occurrences": 1,
+        "htmlVariants": [
+          {}
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/logo-tophubdata.svg",
+        "occurrences": 1,
+        "htmlVariants": [
+          {}
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/zhihu.com.png_160x160.png",
+        "occurrences": 2,
+        "htmlVariants": [
+          {
+            "class": "f-g",
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          },
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/s.weibo.com.png_160x160.png",
+        "occurrences": 2,
+        "htmlVariants": [
+          {
+            "class": "f-g",
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          },
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/mp.weixin.qq.com.png_160x160.png",
+        "occurrences": 3,
+        "htmlVariants": [
+          {
+            "class": "f-g",
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          },
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/thepaper.cn.png_160x160.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {
+            "class": "f-g",
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/baidu.com.png_160x160.png",
+        "occurrences": 2,
+        "htmlVariants": [
+          {
+            "class": "f-g",
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          },
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/bilibili.com.png_160x160.png",
+        "occurrences": 3,
+        "htmlVariants": [
+          {
+            "class": "f-g",
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          },
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/36kr.com.png_160x160.png",
+        "occurrences": 2,
+        "htmlVariants": [
+          {
+            "class": "f-g",
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          },
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/daily.zhihu.com.png_160x160.png",
+        "occurrences": 2,
+        "htmlVariants": [
+          {
+            "class": "f-g",
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          },
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/douyin.com.png_160x160.png",
+        "occurrences": 3,
+        "htmlVariants": [
+          {
+            "class": "f-g",
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          },
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/sspai.com.png_160x160.png",
+        "occurrences": 3,
+        "htmlVariants": [
+          {
+            "class": "f-g",
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          },
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/toutiao.com.png_160x160.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {
+            "class": "f-g",
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/52pojie.cn.png_160x160.png",
+        "occurrences": 2,
+        "htmlVariants": [
+          {
+            "class": "f-g",
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          },
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/movie.douban.com.png_160x160.png",
+        "occurrences": 2,
+        "htmlVariants": [
+          {
+            "class": "f-g",
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          },
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/huxiu.com.png_160x160.png",
+        "occurrences": 2,
+        "htmlVariants": [
+          {
+            "class": "f-g",
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          },
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/baike.so.com.png_160x160.png",
+        "occurrences": 2,
+        "htmlVariants": [
+          {
+            "class": "f-g",
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          },
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/tieba.baidu.com.png_160x160.png",
+        "occurrences": 2,
+        "htmlVariants": [
+          {
+            "class": "f-g",
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          },
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/guokr.com.png_160x160.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {
+            "class": "f-g",
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/bbs.hupu.com.png_160x160.png",
+        "occurrences": 3,
+        "htmlVariants": [
+          {
+            "class": "f-g",
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          },
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/kaiyanapp.com.png_160x160.png",
+        "occurrences": 2,
+        "htmlVariants": [
+          {
+            "class": "f-g",
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          },
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/douban.com.png_160x160.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {
+            "class": "f-g",
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/pearvideo.com.png_160x160.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {
+            "class": "f-g",
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/weread.qq.com.png_160x160.png",
+        "occurrences": 2,
+        "htmlVariants": [
+          {
+            "class": "f-g",
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          },
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/jandan.net.png_160x160.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {
+            "class": "f-g",
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/so.m.sm.cn.png_160x160.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {
+            "class": "f-g",
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/newsmth.net.png_160x160.png",
+        "occurrences": 2,
+        "htmlVariants": [
+          {
+            "class": "f-g",
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          },
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/sogou.com.png_160x160.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {
+            "class": "f-g",
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/bbs.tianya.cn.png_160x160.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {
+            "class": "f-g",
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/club.autohome.com.cn.png_160x160.png",
+        "occurrences": 2,
+        "htmlVariants": [
+          {
+            "class": "f-g",
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          },
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/acfun.cn.png_160x160.png",
+        "occurrences": 3,
+        "htmlVariants": [
+          {
+            "class": "f-g",
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          },
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/taobao.com.png_160x160.png",
+        "occurrences": 5,
+        "htmlVariants": [
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/jd.com.png_160x160.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/tophub.today.png_160x160.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/ithome.com.png_160x160.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/juejin.cn.png_160x160.png",
+        "occurrences": 2,
+        "htmlVariants": [
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/jiqizhixin.com.png_160x160.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/qbitai.com.png_160x160.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/readhub.me.png_160x160.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/kuaishou.com.png_160x160.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/view.inews.qq.com.png_160x160.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/remai.today.png_160x160.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/xueqiu.com.png_160x160.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/yicai.com.png_160x160.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/wallstreetcn.com.png_160x160.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/sina.com.cn.png_160x160.png",
+        "occurrences": 2,
+        "htmlVariants": [
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/bbs.pku.edu.cn.png_160x160.png",
+        "occurrences": 2,
+        "htmlVariants": [
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/bbs.byr.cn.png_160x160.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/gaoloumi.cc.png_160x160.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/kdslife.com.png_160x160.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/bbs.xmfish.com.png_160x160.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/guozaoke.com.png_160x160.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/maoyan.com.png_160x160.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/imdb.com.png_160x160.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/v.baidu.com.png_160x160.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/book.douban.com.png_160x160.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/qimao.com.png_160x160.png",
+        "occurrences": 2,
+        "htmlVariants": [
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/taptap.com.png_160x160.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/3dmgame.com.png_160x160.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/gcores.com.png_160x160.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/yystv.cn.png_160x160.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/itunes.apple.com.png_160x160.png",
+        "occurrences": 2,
+        "htmlVariants": [
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/26.y.qq.com.png_160x160.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/music.douban.com.png_160x160.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/dongqiudi.com.png_160x160.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/woshipm.com.png_160x160.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/coffee.pmcaff.com.png_160x160.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/okjike.com.png_160x160.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/producthunt.com.png_160x160.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/github.com.png_160x160.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/blog.csdn.net.png_160x160.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/oschina.net.png_160x160.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/zcool.com.cn.png_160x160.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/ui.cn.png_160x160.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/uisdc.com.png_160x160.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/behance.net.png_160x160.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/ifanr.com.png_160x160.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/app.so.png_160x160.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/dongchedi.com.png_160x160.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/vc.yiche.com.png_160x160.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/bbs.pcauto.com.cn.png_160x160.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/xz.aliyun.com.png_160x160.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/anquanke.com.png_160x160.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/freebuf.com.png_160x160.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      },
+      {
+        "url": "https://file.ipadown.com/tophub/assets/images/media/secpulse.com.png_160x160.png",
+        "occurrences": 1,
+        "htmlVariants": [
+          {
+            "fallbackUrl": "https://file.ipadown.com/tophub/assets/images/nodomain.png"
+          }
+        ]
+      }
+    ]
+  },
+  "webAppManifest": {
+    "response": {
+      "url": "https://tophub.today/manifest.json",
+      "status": 200,
+      "httpContentType": "application/json"
+    },
+    "content": {
+      "name": "今日热榜",
+      "short_name": "今日热榜",
+      "description": "今日热榜提供各站热榜聚合：微信、今日头条、百度、知乎、V2EX、微博、贴吧、豆瓣、天涯、虎扑、Github、抖音...追踪全网热点、简单高效阅读。",
+      "start_url": "/",
+      "scope": "/",
+      "display": "standalone",
+      "orientation": "portrait-primary",
+      "theme_color": "#ffffff",
+      "background_color": "#ffffff",
+      "lang": "zh-CN",
+      "dir": "ltr",
+      "icons": [
+        {
+          "src": "https://file.ipadown.com/tophub/assets/images/favicon/android-icon-36x36.png",
+          "sizes": "36x36",
+          "type": "image/png",
+          "density": "0.75"
+        },
+        {
+          "src": "https://file.ipadown.com/tophub/assets/images/favicon/android-icon-48x48.png",
+          "sizes": "48x48",
+          "type": "image/png",
+          "density": "1.0"
+        },
+        {
+          "src": "https://file.ipadown.com/tophub/assets/images/favicon/android-icon-72x72.png",
+          "sizes": "72x72",
+          "type": "image/png",
+          "density": "1.5"
+        },
+        {
+          "src": "https://file.ipadown.com/tophub/assets/images/favicon/android-icon-96x96.png",
+          "sizes": "96x96",
+          "type": "image/png",
+          "density": "2.0"
+        },
+        {
+          "src": "https://file.ipadown.com/tophub/assets/images/favicon/android-icon-144x144.png",
+          "sizes": "144x144",
+          "type": "image/png",
+          "density": "3.0"
+        },
+        {
+          "src": "https://file.ipadown.com/tophub/assets/images/favicon/android-icon-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "density": "4.0",
+          "purpose": "any maskable"
+        },
+        {
+          "src": "https://file.ipadown.com/tophub/assets/images/favicon/android-icon-512x512.png",
+          "sizes": "512x512",
+          "type": "image/png",
+          "purpose": "any maskable"
+        }
+      ],
+      "categories": [
+        "news",
+        "productivity"
+      ],
+      "prefer_related_applications": false
+    }
+  },
+  "openSearch": {
+    "response": {
+      "url": "https://tophub.today/opensearch.xml",
+      "status": 200,
+      "httpContentType": "text/xml"
+    },
+    "shortName": "今日热榜",
+    "description": "搜索热榜",
+    "inputEncoding": "UTF-8",
+    "image": {
+      "width": "16",
+      "height": "16",
+      "type": "image/x-icon",
+      "url": "https://tophub.today/favicon.ico"
+    },
+    "searchTemplate": {
+      "type": "text/html",
+      "method": "get",
+      "template": "https://tophub.today/search?q={searchTerms}&ref=opensearch"
+    },
+    "searchForm": "https://tophub.today/search"
+  },
+  "faviconFile": {
+    "response": {
+      "url": "https://tophub.today/favicon.ico",
+      "status": 200,
+      "httpContentType": "image/x-icon"
+    },
+    "format": "ICO",
+    "bytes": 4286,
+    "embeddedImages": [
+      {
+        "width": 32,
+        "height": 32,
+        "bitsPerPixel": 32
+      }
+    ]
+  },
+  "stylesheetMedia": {
+    "accessibleStylesheet": "https://s4.zstatic.net/ajax/libs/webui-popover/1.2.18/jquery.webui-popover.min.css",
+    "mediaUrls": [
+      "https://s4.zstatic.net/ajax/libs/webui-popover/img/loading.gif"
+    ]
+  },
+  "assetChecks": [
+    {
+      "url": "https://file.ipadown.com/tophub/assets/images/logo.png",
+      "status": 403,
+      "httpContentType": "text/html"
+    },
+    {
+      "url": "https://file.ipadown.com/tophub/assets/images/favicon/android-icon-192x192.png",
+      "status": 403,
+      "httpContentType": "text/html"
+    },
+    {
+      "url": "https://file.ipadown.com/tophub/assets/images/favicon/android-icon-512x512.png",
+      "status": 403,
+      "httpContentType": "text/html"
+    },
+    {
+      "url": "https://file.ipadown.com/tophub/assets/css/app.2025.css?202505150004",
+      "status": 403,
+      "httpContentType": "text/html"
+    },
+    {
+      "url": "https://s4.zstatic.net/ajax/libs/webui-popover/1.2.18/jquery.webui-popover.min.css",
+      "status": 200,
+      "httpContentType": "text/css"
+    },
+    {
+      "url": "https://s4.zstatic.net/ajax/libs/webui-popover/img/loading.gif",
+      "status": 404,
+      "httpContentType": "text/plain; charset=utf-8"
+    },
+    {
+      "url": "https://file.ipadown.com/tophub/assets/js/app.2025.js?202505150004",
+      "status": 403,
+      "httpContentType": "text/html"
+    }
+  ],
+  "coverage": [
+    "检查范围为首页初始 HTML、Web App Manifest、OpenSearch 与可访问的弹窗样式表。",
+    "主样式表、主脚本、站点标志及部分图标请求返回 HTTP 403。",
+    "favicon.ico 的像素尺寸来自实际文件。正文图片地址来自 HTML，未逐一下载。",
+    "未执行页面脚本或跟随榜单外链。清单仅包含可从声明发现的资源。"
+  ]
+}

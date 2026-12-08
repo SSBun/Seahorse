@@ -1,0 +1,7 @@
+{
+  "runtimeBuild": "final-macos-05",
+  "finalBuild": "final-macos-06",
+  "debugDylibSHA256": "8fafcdf5aa20bd0a102a1efeac257749f50e1487ce2eae309c2579162afb9dd0",
+  "identical": true,
+  "resourceDifference": "最终资源仅补入统一单位 pt；显示值与之前回退值相同。"
+}

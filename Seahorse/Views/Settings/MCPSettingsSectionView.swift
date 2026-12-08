@@ -29,21 +29,29 @@ struct MCPSettingsSectionView: View {
                     }
             }
 
+            Divider()
+
             HStack(spacing: 8) {
                 Text("Status")
                     .font(.system(size: 12, weight: .medium))
-                Text(settings.status.rawValue)
+                Text(LocalizedStringKey(settings.status.rawValue))
                     .font(.system(size: 12))
                     .foregroundStyle(statusColor)
             }
+
+            Divider()
 
             valueRow(label: "URL", value: settings.mcpURL) {
                 copy(settings.mcpURL)
             }
 
+            Divider()
+
             valueRow(label: "Token", value: settings.externalToken) {
                 copy(settings.externalToken)
             }
+
+            Divider()
 
             HStack(spacing: 8) {
                 Button("Copy Header") {
@@ -82,7 +90,7 @@ struct MCPSettingsSectionView: View {
         }
     }
 
-    private func valueRow(label: String, value: String, copyAction: @escaping () -> Void) -> some View {
+    private func valueRow(label: LocalizedStringKey, value: String, copyAction: @escaping () -> Void) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(label)
                 .font(.system(size: 12, weight: .medium))

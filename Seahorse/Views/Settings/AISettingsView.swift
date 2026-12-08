@@ -10,122 +10,118 @@ import SwiftUI
 
 struct AISettingsView: View {
     @StateObject private var aiSettings = AISettings.shared
+    @State private var codexStatus = CodexConnectionStatus(state: .disconnected, error: nil)
     
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
-                AgentProvidersSettingsView()
+                SettingsSection {
+                    AgentProvidersSettingsView(
+                        codexStatus: $codexStatus,
+                        purpose: .agent,
+                        onEditorDismiss: providerEditorDidDismiss
+                    )
+                }
 
-                Divider()
+                SettingsSection {
+                    AgentProvidersSettingsView(
+                        codexStatus: $codexStatus,
+                        purpose: .imageGeneration,
+                        onEditorDismiss: providerEditorDidDismiss
+                    )
+                }
 
-                // Image Generation
-                VStack(alignment: .leading, spacing: 10) {
-                    Text("Image Generation")
-                        .font(.system(size: 13, weight: .semibold))
+                SettingsSection("Parsing") {
+                    // Auto AI Parsing
+                    VStack(alignment: .leading, spacing: 10) {
+                        Toggle("Auto AI Parsing", isOn: $aiSettings.autoParsingEnabled)
+                            .font(.system(size: 13, weight: .semibold))
 
-                    Picker(
-                        "Provider",
-                        selection: Binding(
-                            get: { aiSettings.selectedImageProviderID },
-                            set: { aiSettings.selectImageProvider($0) }
-                        )
-                    ) {
-                        ForEach(aiSettings.imageGenerationProviders) { provider in
-                            Text(provider.name).tag(provider.id)
-                        }
-                    }
-                    .pickerStyle(.menu)
-                    .labelsHidden()
-                    .frame(maxWidth: 300, alignment: .leading)
-                    .accessibilityLabel("Image Generation Provider")
-
-                    if aiSettings.selectedImageProvider.kind == .openAICodex {
-                        Text("Uses Codex model \(aiSettings.codexImageModel) and the ChatGPT connection configured above.")
+                        Text("Automatically parse new bookmarks with AI to refine title, generate summary, and suggest tags")
                             .font(.system(size: 11))
                             .foregroundStyle(.secondary)
-                    } else {
-                        TextField("Image Model", text: $aiSettings.imageModel)
-                            .textFieldStyle(.roundedBorder)
-                            .font(.system(size: 12))
 
-                        Text("Model for generating cover images (e.g., gpt-image-2)")
+                        if aiSettings.autoParsingEnabled {
+                            VStack(alignment: .leading, spacing: 8) {
+                                Toggle("Create New Tags", isOn: $aiSettings.autoParsingCreateTags)
+                                    .font(.system(size: 12))
+                                Text("Allow AI to create at most two new tags when an existing tag does not fit")
+                                    .font(.system(size: 11))
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                    }
+
+                    Divider()
+
+                    // AI Language Setting
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text(L10n.aiParsingLanguage)
+                            .font(.system(size: 13, weight: .semibold))
+
+                        Picker("", selection: $aiSettings.aiLanguage) {
+                            ForEach(AILanguage.allCases) { language in
+                                Text(language.rawValue).tag(language)
+                            }
+                        }
+                        .pickerStyle(.menu)
+                        .labelsHidden()
+                        .frame(maxWidth: 300, alignment: .leading)
+                        .accessibilityLabel(L10n.aiParsingLanguage)
+                        .accessibilityHint(L10n.aiParsingLanguageHint)
+
+                        Text(L10n.aiParsingLanguageHint)
+                            .font(.system(size: 11))
+                            .foregroundStyle(.secondary)
+                    }
+
+                    Divider()
+
+                    // Additional Parsing Instructions
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text("Additional Parsing Instructions")
+                            .font(.system(size: 13, weight: .semibold))
+
+                        TextEditor(text: $aiSettings.additionalParsingInstructions)
+                            .font(.system(size: 12, design: .monospaced))
+                            .frame(height: 120)
+                            .padding(4)
+                            .background(Color(NSColor.controlBackgroundColor))
+                            .cornerRadius(6)
+
+                        Text("Optional preferences for language, tone, or emphasis. Core JSON, category, and tag rules always take priority.")
                             .font(.system(size: 11))
                             .foregroundStyle(.secondary)
                     }
                 }
 
-                Divider()
-
-                // Auto AI Parsing
-                VStack(alignment: .leading, spacing: 10) {
-                    Toggle("Auto AI Parsing", isOn: $aiSettings.autoParsingEnabled)
-                        .font(.system(size: 13, weight: .semibold))
-
-                    Text("Automatically parse new bookmarks with AI to refine title, generate summary, and suggest tags")
-                        .font(.system(size: 11))
-                        .foregroundStyle(.secondary)
-
-                    if aiSettings.autoParsingEnabled {
-                        VStack(alignment: .leading, spacing: 8) {
-                            Toggle("Create New Tags", isOn: $aiSettings.autoParsingCreateTags)
-                                .font(.system(size: 12))
-                            Text("Allow AI to create at most two new tags when an existing tag does not fit")
-                                .font(.system(size: 11))
-                                .foregroundStyle(.secondary)
-                        }
-                    }
+                SettingsSection {
+                    MCPSettingsSectionView()
                 }
-
-                Divider()
-                
-                // AI Language Setting
-                VStack(alignment: .leading, spacing: 10) {
-                    Text(L10n.aiParsingLanguage)
-                        .font(.system(size: 13, weight: .semibold))
-
-                    Picker("", selection: $aiSettings.aiLanguage) {
-                        ForEach(AILanguage.allCases) { language in
-                            Text(language.rawValue).tag(language)
-                        }
-                    }
-                    .pickerStyle(.menu)
-                    .labelsHidden()
-                    .frame(maxWidth: 300, alignment: .leading)
-                    .accessibilityLabel(L10n.aiParsingLanguage)
-                    .accessibilityHint(L10n.aiParsingLanguageHint)
-
-                    Text(L10n.aiParsingLanguageHint)
-                        .font(.system(size: 11))
-                        .foregroundStyle(.secondary)
-                }
-
-                Divider()
-
-                // Additional Parsing Instructions
-                VStack(alignment: .leading, spacing: 10) {
-                    Text("Additional Parsing Instructions")
-                        .font(.system(size: 13, weight: .semibold))
-                    
-                    TextEditor(text: $aiSettings.additionalParsingInstructions)
-                        .font(.system(size: 12, design: .monospaced))
-                        .frame(height: 120)
-                        .padding(4)
-                        .background(Color(NSColor.controlBackgroundColor))
-                        .cornerRadius(6)
-                    
-                    Text("Optional preferences for language, tone, or emphasis. Core JSON, category, and tag rules always take priority.")
-                        .font(.system(size: 11))
-                        .foregroundStyle(.secondary)
-                }
-
-                Divider()
-
-                MCPSettingsSectionView()
-
-                Spacer()
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(30)
+            .settingsContentHeight(.ai)
+        }
+        .task { await refreshCodexStatus() }
+    }
+
+    private func providerEditorDidDismiss() {
+        Task { await refreshCodexStatus() }
+    }
+
+    private func refreshCodexStatus() async {
+        guard aiSettings.agentProviders.contains(where: { $0.kind == .openAICodex }) else { return }
+        do {
+            let status = try await AgentService().codexConnectionStatus()
+            guard !Task.isCancelled else { return }
+            codexStatus = status
+            if status.state == .disconnected {
+                aiSettings.selectFallbackProvidersAfterCodexDisconnect()
+            }
+        } catch {
+            guard !Task.isCancelled else { return }
+            codexStatus = CodexConnectionStatus(state: .failed, error: error.localizedDescription)
         }
     }
 }

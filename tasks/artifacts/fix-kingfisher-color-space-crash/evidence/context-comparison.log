@@ -1,0 +1,7 @@
+8.6.2: exit=-5
+main/GraphicsContext-8.6.2.swift:51: Fatal error: [Kingfisher] Image context cannot be created.
+
+8.17.1: exit=0
+输入：Lab，16 × 16，8 bit
+输出：16 × 16，颜色模型 1
+

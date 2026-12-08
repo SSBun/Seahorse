@@ -46,11 +46,11 @@ struct TrashView: View {
 
             if filteredItems.isEmpty {
                 ContentUnavailableView(
-                    searchText.isEmpty ? "Trash Is Empty" : "No Results",
+                    LocalizedStringKey(searchText.isEmpty ? "Trash Is Empty" : "No Results"),
                     systemImage: searchText.isEmpty ? "trash" : "magnifyingglass",
-                    description: Text(searchText.isEmpty
+                    description: Text(LocalizedStringKey(searchText.isEmpty
                         ? "Deleted items will appear here."
-                        : "No deleted items match your search.")
+                        : "No deleted items match your search."))
                 )
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
@@ -120,11 +120,11 @@ struct TrashView: View {
     private func restore(_ item: AnyCollectionItem) {
         do {
             let result = try dataStorage.restoreItem(item)
-            var message = "Item restored"
+            var message: LocalizedMessage = "Item restored"
             if result.categoryWasReset || result.removedTagCount > 0 {
-                message += " with missing organization removed"
+                message = "Item restored with missing organization removed"
             }
-            GlobalToastManager.shared.show(message: message, icon: "arrow.uturn.backward.circle.fill")
+            GlobalToastManager.shared.show(localizedMessage: message, icon: "arrow.uturn.backward.circle.fill")
         } catch {
             GlobalToastManager.shared.show(message: error.localizedDescription, icon: "xmark.circle.fill")
         }
@@ -135,12 +135,12 @@ struct TrashView: View {
             let results = try dataStorage.restoreItems(ids: Array(selectedIDs))
             let resetCount = results.filter(\.categoryWasReset).count
             let removedTagCount = results.reduce(0) { $0 + $1.removedTagCount }
-            var message = "\(results.count) item(s) restored"
+            var message: LocalizedMessage = "\(results.count) item(s) restored"
             if resetCount > 0 || removedTagCount > 0 {
-                message += "; repaired missing organization"
+                message = "\(results.count) item(s) restored; repaired missing organization"
             }
             selectedIDs.removeAll()
-            GlobalToastManager.shared.show(message: message, icon: "arrow.uturn.backward.circle.fill")
+            GlobalToastManager.shared.show(localizedMessage: message, icon: "arrow.uturn.backward.circle.fill")
         } catch {
             GlobalToastManager.shared.show(message: error.localizedDescription, icon: "xmark.circle.fill")
         }

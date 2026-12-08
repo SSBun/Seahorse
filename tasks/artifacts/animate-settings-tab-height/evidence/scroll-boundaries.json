@@ -1,0 +1,50 @@
+{
+  "Basic": {
+    "name": "Export",
+    "bounds": {
+      "height": 25.5,
+      "width": 144.0,
+      "x": 3290.0,
+      "y": 1244.5
+    },
+    "states": [],
+    "window": {
+      "height": 933.0,
+      "width": 600.0,
+      "x": 3260.0,
+      "y": 437.0
+    }
+  },
+  "AI": {
+    "name": "Force Restart",
+    "bounds": {
+      "height": 24.5,
+      "width": 127.0,
+      "x": 3543.0,
+      "y": 1259.5
+    },
+    "states": [],
+    "window": {
+      "height": 933.0,
+      "width": 600.0,
+      "x": 3260.0,
+      "y": 437.0
+    }
+  },
+  "Advanced": {
+    "name": "Show Notification When Saving Items",
+    "bounds": {
+      "height": 16.0,
+      "width": 232.0,
+      "x": 3290.0,
+      "y": 1266.0
+    },
+    "states": [],
+    "window": {
+      "height": 933.0,
+      "width": 600.0,
+      "x": 3260.0,
+      "y": 437.0
+    }
+  }
+}

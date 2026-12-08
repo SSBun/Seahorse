@@ -1,0 +1,128 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "refine-native-agent-chat-panel",
+  "files": [
+    {
+      "path": "Seahorse/SeahorseApp.swift",
+      "sha256": "b2da2da82b273237fd807db9b3f3d10e9df2c5acdde4d913fd7aa72a5acd0126",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "e749d9870afe1c8eab3b9689337eddda05159d94"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "e749d9870afe1c8eab3b9689337eddda05159d94",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/AgentPanelView.swift",
+      "sha256": "9b7a2a7ceae08d1068bf98c432086cf295741960e2687680bebcdf62350b196f",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "d7b6a950e7477ed5ebbe4555f4d00c4b25efd308"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "d7b6a950e7477ed5ebbe4555f4d00c4b25efd308",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Components/AgentChatInput.swift",
+      "sha256": "35efd7d9279d64b296a0a117c5c6f77e1a8a5d2246bd1a6ca02e40134cd3abbf",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/refine-native-agent-chat-panel/evidence/changes.diff",
+      "sha256": "c8340d266724af3306abdcdf93e63e0dd84c432f0691fe1d818ce311ebbf285d",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/refine-native-agent-chat-panel/evidence/conversation-error-dark.png",
+      "sha256": "1e246503c6fed11ae43e1edcf0e2917ffd19c711232d0b66ed734b2f51ca28a3",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/refine-native-agent-chat-panel/evidence/narrow-dark.png",
+      "sha256": "8fb8e068ca4145a35860c4970e649c0be89ead72929e2728b57a0f03ce2d73c7",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/refine-native-agent-chat-panel/evidence/narrow-light.png",
+      "sha256": "03a9b6f4fe9af2abf276448bc53d923cf3ea4249369a8471aaa8161d63bde869",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/refine-native-agent-chat-panel/evidence/thread-bottom.png",
+      "sha256": "e7d9f5df45fddb12542726d2b967a0b6f3e46ec57cae8fbf10584741d5ff385f",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/refine-native-agent-chat-panel/evidence/thread-history.png",
+      "sha256": "a4843adab57a5af78091e9ff7675305734f7e8c5ca55f6f12eef0ab6b1f1f88a",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/refine-native-agent-chat-panel/evidence/ui-checks.json",
+      "sha256": "420074619ebbba6ab93ce92058e3c325b53733c111dd7cbe27e76cd286d93109",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/refine-native-agent-chat-panel/evidence/verification.log",
+      "sha256": "bdb100372c6c69854cfbcffd7b513cf4d04137dc48ad9c26d114b30b34908ad8",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/refine-native-agent-chat-panel/evidence/welcome-dark.png",
+      "sha256": "172b9c1f7af4211c28028ea4a4b1944c9a3ad1ce1f2007aec73009d8832d574a",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/refine-native-agent-chat-panel/evidence/wide-light.png",
+      "sha256": "98fc57eb26f6689cb99aea1f915d85c08b95e39e922197015aa7fa8629ba6358",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

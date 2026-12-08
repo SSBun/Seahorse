@@ -1,0 +1,306 @@
+diff --git a/Seahorse/Views/Management/CategoryManagementView.swift b/Seahorse/Views/Management/CategoryManagementView.swift
+index 063f331..7ffa77d 100644
+--- a/Seahorse/Views/Management/CategoryManagementView.swift
++++ b/Seahorse/Views/Management/CategoryManagementView.swift
+@@ -207,6 +207,7 @@ struct CategoryManagementView: View {
+             }
+             .frame(maxWidth: .infinity, alignment: .leading)
+             .padding(30)
++            .settingsContentHeight(.category)
+         }
+         .alert("Error", isPresented: $showingAlert) {
+             Button("OK", role: .cancel) { }
+diff --git a/Seahorse/Views/Management/TagManagementView.swift b/Seahorse/Views/Management/TagManagementView.swift
+index e648d77..eb28eec 100644
+--- a/Seahorse/Views/Management/TagManagementView.swift
++++ b/Seahorse/Views/Management/TagManagementView.swift
+@@ -148,6 +148,7 @@ struct TagManagementView: View {
+             }
+             .frame(maxWidth: .infinity, alignment: .leading)
+             .padding(30)
++            .settingsContentHeight(.tag)
+         }
+         .alert("Error", isPresented: $showingAlert) {
+             Button("OK", role: .cancel) { }
+diff --git a/Seahorse/Views/Settings/AISettingsView.swift b/Seahorse/Views/Settings/AISettingsView.swift
+index 3a3bcf9..0408aee 100644
+--- a/Seahorse/Views/Settings/AISettingsView.swift
++++ b/Seahorse/Views/Settings/AISettingsView.swift
+@@ -126,6 +126,7 @@ struct AISettingsView: View {
+             }
+             .frame(maxWidth: .infinity, alignment: .leading)
+             .padding(30)
++            .settingsContentHeight(.ai)
+         }
+     }
+ }
+diff --git a/Seahorse/Views/Settings/AboutSettingsView.swift b/Seahorse/Views/Settings/AboutSettingsView.swift
+index c75c691..2ac6a92 100644
+--- a/Seahorse/Views/Settings/AboutSettingsView.swift
++++ b/Seahorse/Views/Settings/AboutSettingsView.swift
+@@ -10,7 +10,8 @@ struct AboutSettingsView: View {
+         GeometryReader { geometry in
+             ScrollView {
+                 aboutContent
+-                    .padding(40)
++                    .padding(30)
++                    .settingsContentHeight(.about)
+                     .frame(maxWidth: .infinity, minHeight: geometry.size.height)
+             }
+         }
+@@ -41,7 +42,6 @@ struct AboutSettingsView: View {
+             }
+ 
+             Divider()
+-                .frame(maxWidth: 280)
+ 
+             VStack(spacing: 12) {
+                 Text("Updates")
+diff --git a/Seahorse/Views/Settings/AdvancedSettingsView.swift b/Seahorse/Views/Settings/AdvancedSettingsView.swift
+index b933042..9b8d6c3 100644
+--- a/Seahorse/Views/Settings/AdvancedSettingsView.swift
++++ b/Seahorse/Views/Settings/AdvancedSettingsView.swift
+@@ -192,6 +192,7 @@ struct AdvancedSettingsView: View {
+             }
+             .frame(maxWidth: .infinity, alignment: .leading)
+             .padding(30)
++            .settingsContentHeight(.advanced)
+         }
+     }
+ 
+diff --git a/Seahorse/Views/Settings/BasicSettingsView.swift b/Seahorse/Views/Settings/BasicSettingsView.swift
+index 16a1b0a..b246b86 100644
+--- a/Seahorse/Views/Settings/BasicSettingsView.swift
++++ b/Seahorse/Views/Settings/BasicSettingsView.swift
+@@ -289,6 +289,7 @@ struct BasicSettingsView: View {
+             }
+             .frame(maxWidth: .infinity, alignment: .leading)
+             .padding(30)
++            .settingsContentHeight(.basic)
+         }
+         .alert(L10n.restartRequired, isPresented: $showRestartAlert) {
+             Button(L10n.ok, role: .cancel) { }
+diff --git a/Seahorse/Views/Settings/OrganizationSettingsView.swift b/Seahorse/Views/Settings/OrganizationSettingsView.swift
+index 47f8f2c..1d98596 100644
+--- a/Seahorse/Views/Settings/OrganizationSettingsView.swift
++++ b/Seahorse/Views/Settings/OrganizationSettingsView.swift
+@@ -20,6 +20,7 @@ struct OrganizationSettingsView: View {
+             .frame(width: 260, alignment: .leading)
+             .padding(.horizontal, 30)
+             .padding(.top, 20)
++            .settingsContentHeight(.organizationHeader)
+ 
+             ZStack {
+                 CategoryManagementView()
+@@ -34,6 +35,7 @@ struct OrganizationSettingsView: View {
+                     .accessibilityHidden(selection != .tags)
+             }
+         }
++        .preference(key: SettingsOrganizationPageKey.self, value: selection == .categories ? .category : .tag)
+     }
+ }
+ #endif
+diff --git a/Seahorse/Views/Settings/SettingsView.swift b/Seahorse/Views/Settings/SettingsView.swift
+index a053536..500ba68 100644
+--- a/Seahorse/Views/Settings/SettingsView.swift
++++ b/Seahorse/Views/Settings/SettingsView.swift
+@@ -17,16 +17,6 @@ enum SettingsTab: String, CaseIterable, Identifiable {
+ 
+     var id: String { rawValue }
+ 
+-    var title: String {
+-        switch self {
+-        case .basic: return L10n.basic
+-        case .organization: return "Organization"
+-        case .ai: return "AI"
+-        case .advanced: return "Advanced"
+-        case .about: return "About"
+-        }
+-    }
+-
+     var icon: String {
+         switch self {
+         case .basic: return "gearshape"
+@@ -39,37 +29,65 @@ enum SettingsTab: String, CaseIterable, Identifiable {
+ }
+ 
+ struct SettingsView: View {
+-    @State private var selectedTab: SettingsTab? = .basic
++    @EnvironmentObject var dataStorage: DataStorage
++    @State private var selectedTab: SettingsTab = .basic
++    @State private var contentHeights: [SettingsContentPage: CGFloat] = [:]
++    @State private var organizationPage = SettingsContentPage.category
++
++    private var preferredHeight: CGFloat {
++        switch selectedTab {
++        case .basic: return contentHeights[.basic] ?? 500
++        case .organization:
++            return (contentHeights[organizationPage] ?? 500) + (contentHeights[.organizationHeader] ?? 44)
++        case .ai: return contentHeights[.ai] ?? 500
++        case .advanced: return contentHeights[.advanced] ?? 500
++        case .about: return contentHeights[.about] ?? 400
++        }
++    }
+ 
+     var body: some View {
+-        NavigationSplitView {
+-            List(SettingsTab.allCases, selection: $selectedTab) { tab in
+-                Label(tab.title, systemImage: tab.icon)
+-                    .tag(tab)
+-            }
+-            .listStyle(.sidebar)
+-            .navigationSplitViewColumnWidth(min: 170, ideal: 190, max: 230)
+-        } detail: {
+-            Group {
+-                switch selectedTab ?? .basic {
+-                case .basic:
+-                    BasicSettingsView()
+-                case .organization:
+-                    OrganizationSettingsView()
+-                case .ai:
+-                    AISettingsView()
+-                case .advanced:
+-                    AdvancedSettingsView()
+-                case .about:
+-                    AboutSettingsView()
++        TabView(selection: $selectedTab) {
++            BasicSettingsView()
++                .environmentObject(dataStorage)
++                .tabItem {
++                    Label(L10n.basic, systemImage: "gearshape")
++                }
++                .tag(SettingsTab.basic)
++
++            OrganizationSettingsView()
++                .environmentObject(dataStorage)
++                .tabItem {
++                    Label("Organization", systemImage: "folder.badge.gearshape")
++                }
++                .tag(SettingsTab.organization)
++
++            AISettingsView()
++                .tabItem {
++                    Label("AI", systemImage: "sparkles")
++                }
++                .tag(SettingsTab.ai)
++
++            AdvancedSettingsView()
++                .environmentObject(dataStorage)
++                .tabItem {
++                    Label("Advanced", systemImage: "slider.horizontal.3")
++                }
++                .tag(SettingsTab.advanced)
++
++            AboutSettingsView()
++                .tabItem {
++                    Label("About", systemImage: "info.circle")
+                 }
+-            }
+-            .frame(minWidth: 560, maxWidth: .infinity, maxHeight: .infinity)
+-            .navigationTitle((selectedTab ?? .basic).title)
++                .tag(SettingsTab.about)
+         }
+-        .navigationSplitViewStyle(.balanced)
+         .toggleStyle(LeadingSettingsToggleStyle())
+-        .frame(minWidth: 760, idealWidth: 840, minHeight: 560, idealHeight: 620)
++        .frame(width: 600)
++        .frame(minHeight: 1, idealHeight: 500, maxHeight: .infinity)
++        .onPreferenceChange(SettingsContentHeightsKey.self) { contentHeights = $0 }
++        .onPreferenceChange(SettingsOrganizationPageKey.self) { page in
++            if let page { organizationPage = page }
++        }
++        .background(SettingsWindowSizing(contentHeight: preferredHeight))
+     }
+ }
+ 
+diff --git a/Seahorse/Views/Settings/SettingsWindowSizing.swift b/Seahorse/Views/Settings/SettingsWindowSizing.swift
+new file mode 100644
+index 0000000..e226459
+--- /dev/null
++++ b/Seahorse/Views/Settings/SettingsWindowSizing.swift
+@@ -0,0 +1,85 @@
++#if os(macOS)
++import AppKit
++import SwiftUI
++
++/// Measures natural page content independently of the scroll viewport.
++enum SettingsContentPage: Hashable {
++    case basic, category, tag, organizationHeader, ai, advanced, about
++}
++
++struct SettingsContentHeightsKey: PreferenceKey {
++    static let defaultValue: [SettingsContentPage: CGFloat] = [:]
++
++    static func reduce(value: inout [SettingsContentPage: CGFloat], nextValue: () -> [SettingsContentPage: CGFloat]) {
++        value.merge(nextValue(), uniquingKeysWith: { _, new in new })
++    }
++}
++
++struct SettingsOrganizationPageKey: PreferenceKey {
++    static let defaultValue: SettingsContentPage? = nil
++
++    static func reduce(value: inout SettingsContentPage?, nextValue: () -> SettingsContentPage?) {
++        if let page = nextValue() {
++            value = page
++        }
++    }
++}
++
++extension View {
++    func settingsContentHeight(_ page: SettingsContentPage) -> some View {
++        background {
++            GeometryReader { geometry in
++                Color.clear.preference(key: SettingsContentHeightsKey.self, value: [page: geometry.size.height])
++            }
++        }
++    }
++}
++
++/// SwiftUI owns tab selection and measurement; AppKit animates the backing window.
++struct SettingsWindowSizing: NSViewRepresentable {
++    let contentHeight: CGFloat
++
++    func makeNSView(context: Context) -> SizingView {
++        SizingView()
++    }
++
++    func updateNSView(_ nsView: SizingView, context: Context) {
++        guard abs(nsView.contentHeight - contentHeight) > 1 else { return }
++        nsView.contentHeight = contentHeight
++        nsView.scheduleResize()
++    }
++
++    final class SizingView: NSView {
++        var contentHeight: CGFloat = 0
++        private var resizeScheduled = false
++
++        override func viewDidMoveToWindow() {
++            super.viewDidMoveToWindow()
++            scheduleResize()
++        }
++
++        func scheduleResize() {
++            guard !resizeScheduled else { return }
++            resizeScheduled = true
++            DispatchQueue.main.async { [weak self] in
++                guard let self else { return }
++                self.resizeScheduled = false
++                self.resizeWindow()
++            }
++        }
++
++        private func resizeWindow() {
++            guard let window, let screen = window.screen, contentHeight > 0 else { return }
++            let visibleFrame = screen.visibleFrame.insetBy(dx: 0, dy: 8)
++            let chromeHeight = window.frame.height - window.contentLayoutRect.height
++            let frameHeight = min(ceil(contentHeight + chromeHeight), visibleFrame.height)
++            guard abs(window.frame.height - frameHeight) > 1 else { return }
++
++            var frame = window.frame
++            frame.origin.y = min(max(frame.maxY - frameHeight, visibleFrame.minY), visibleFrame.maxY - frameHeight)
++            frame.size.height = frameHeight
++            window.setFrame(frame, display: true, animate: window.isVisible && !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion)
++        }
++    }
++}
++#endif

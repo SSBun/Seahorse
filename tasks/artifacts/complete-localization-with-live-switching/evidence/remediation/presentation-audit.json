@@ -1,0 +1,97 @@
+[
+  {
+    "file": "Seahorse/ContentView.swift",
+    "line": 433,
+    "liveAppLanguage": true
+  },
+  {
+    "file": "Seahorse/ContentView.swift",
+    "line": 438,
+    "liveAppLanguage": true
+  },
+  {
+    "file": "Seahorse/ContentView.swift",
+    "line": 443,
+    "liveAppLanguage": true
+  },
+  {
+    "file": "Seahorse/ContentView.swift",
+    "line": 448,
+    "liveAppLanguage": true
+  },
+  {
+    "file": "Seahorse/ContentView.swift",
+    "line": 453,
+    "liveAppLanguage": true
+  },
+  {
+    "file": "Seahorse/ContentView.swift",
+    "line": 458,
+    "liveAppLanguage": true
+  },
+  {
+    "file": "Seahorse/ContentView.swift",
+    "line": 463,
+    "liveAppLanguage": true
+  },
+  {
+    "file": "Seahorse/Views/Settings/AgentProviderEditorView.swift",
+    "line": 125,
+    "liveAppLanguage": true
+  },
+  {
+    "file": "Seahorse/Views/Settings/AgentProvidersSettingsView.swift",
+    "line": 61,
+    "liveAppLanguage": true
+  },
+  {
+    "file": "Seahorse/Views/Settings/OrganizationSettingsView.swift",
+    "line": 150,
+    "liveAppLanguage": true
+  },
+  {
+    "file": "Seahorse/Views/Settings/AboutSettingsView.swift",
+    "line": 18,
+    "liveAppLanguage": true
+  },
+  {
+    "file": "Seahorse/Views/Cards/RectangleBookmarkCardView.swift",
+    "line": 155,
+    "liveAppLanguage": true
+  },
+  {
+    "file": "Seahorse/Views/Cards/StandardCardView.swift",
+    "line": 466,
+    "liveAppLanguage": true
+  },
+  {
+    "file": "Seahorse/Views/Management/TagManagementView.swift",
+    "line": 81,
+    "liveAppLanguage": true
+  },
+  {
+    "file": "Seahorse/Views/Management/SidebarView.swift",
+    "line": 90,
+    "liveAppLanguage": true
+  },
+  {
+    "file": "Seahorse/Views/Management/CategoryManagementView.swift",
+    "line": 95,
+    "liveAppLanguage": true
+  },
+  {
+    "file": "Seahorse/Views/iOS/iOSHomePageView.swift",
+    "line": 81,
+    "liveAppLanguage": true
+  },
+  {
+    "file": "Seahorse/Views/AddItems/AddBookmarkView.swift",
+    "line": 298,
+    "liveAppLanguage": true
+  },
+  {
+    "file": "Seahorse/Views/Previews/ItemDetailView.swift",
+    "line": 126,
+    "liveAppLanguage": true
+  }
+]

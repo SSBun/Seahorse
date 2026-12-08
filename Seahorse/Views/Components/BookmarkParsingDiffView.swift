@@ -102,7 +102,7 @@ struct BookmarkParsingDiffView: View {
 
     @ViewBuilder
     private func textChange(
-        title: String,
+        title: LocalizedStringKey,
         change: BookmarkParsingChange<String>,
         isSelected: Binding<Bool>
     ) -> some View {
@@ -119,7 +119,7 @@ struct BookmarkParsingDiffView: View {
 
     @ViewBuilder
     private func valueChange(
-        title: String,
+        title: LocalizedStringKey,
         change: BookmarkParsingChange<String>,
         isSelected: Binding<Bool>
     ) -> some View {
@@ -174,7 +174,7 @@ struct BookmarkParsingDiffView: View {
     }
 
     @ViewBuilder
-    private func comparedText(_ label: String, value: String, color: Color) -> some View {
+    private func comparedText(_ label: LocalizedStringKey, value: String, color: Color) -> some View {
         VStack(alignment: .leading, spacing: 3) {
             Text(label)
                 .font(.system(size: 10, weight: .medium))
@@ -191,7 +191,7 @@ struct BookmarkParsingDiffView: View {
     }
 
     @ViewBuilder
-    private func tagRow(_ label: String, names: [String], color: Color) -> some View {
+    private func tagRow(_ label: LocalizedStringKey, names: [String], color: Color) -> some View {
         if !names.isEmpty {
             HStack(alignment: .top, spacing: 8) {
                 Text(label)

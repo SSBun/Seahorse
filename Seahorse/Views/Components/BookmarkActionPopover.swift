@@ -145,7 +145,7 @@ struct CategorySelectionRow: View {
                     .foregroundStyle(category.color)
                     .frame(width: 16, height: 16)
                 
-                Text(category.name)
+                category.displayTitle
                     .font(.system(size: 12))
                 
                 Spacer()

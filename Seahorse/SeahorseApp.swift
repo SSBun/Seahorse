@@ -10,11 +10,13 @@ import OSLog
 
 #if os(macOS)
 import AppKit
+import Observation
 
 @main
 struct SeahorseApp: App {
     // CRITICAL: Initialize StoragePathManager FIRST to establish security-scoped access
     @StateObject private var storagePathManager = StoragePathManager.shared
+    @StateObject private var languageManager = LanguageManager.shared
     @StateObject private var dataStorage = DataStorage.shared
     @StateObject private var batchParsingService = BatchParsingService(dataStorage: DataStorage.shared)
     @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
@@ -33,7 +35,7 @@ struct SeahorseApp: App {
     @StateObject private var mcpHelperManager = MCPHelperManager.shared
 
     // Item Detail Window State - shared across the single window instance
-    @StateObject private var itemDetailState = ItemDetailState()
+    @State private var itemDetailState = ItemDetailState()
 
     init() {
         // Ensure storage path manager is initialized before data storage
@@ -53,16 +55,17 @@ struct SeahorseApp: App {
         Window("Seahorse", id: "main") {
             ContentView(batchParsingService: batchParsingService)
                 .environmentObject(dataStorage)
-                .environmentObject(itemDetailState)
+                .environment(itemDetailState)
                 .environmentObject(autoParsingService)
                 .environmentObject(imageGenerationService)
+                .environment(\.locale, languageManager.locale)
                 .task {
                     // Start monitoring copy events when app launches
                     copyMonitor.startMonitoring()
                     mcpHelperManager.start()
                 }
                 .onAppear {
-                    // Initialize StatusBarManager
+                    DispatchQueue.main.async { itemDetailState.prepareWindow() }
                     if statusBarManager == nil {
                         statusBarManager = StatusBarManager(batchParsingService: batchParsingService)
                     }
@@ -75,70 +78,37 @@ struct SeahorseApp: App {
 
             // Edit menu with import
             CommandGroup(after: .pasteboard) {
-                Button("Import Bookmarks...") {
+                Button(Localization.string("Import Bookmarks...")) {
                     NotificationCenter.default.post(name: NSNotification.Name("ShowImportDialog"), object: nil)
                 }
                 .keyboardShortcut("i", modifiers: [.command, .shift])
             }
         }
 
-        // Item Detail Window - Single window only
-        Window("Item Detail", id: "item-detail") {
-            ItemDetailWindowView()
-                .environmentObject(dataStorage)
-                .environmentObject(itemDetailState)
-                .environmentObject(imageGenerationService)
-        }
-        .defaultSize(width: 1600, height: 1000)
-        .defaultPosition(.center)
-
-        Window("Image Generation", id: "image-generation") {
+        Window(Localization.string("Image Generation"), id: "image-generation") {
             ImageGenerationPanelView(service: imageGenerationService)
                 .environmentObject(dataStorage)
+                .background { LocalizedWindowTitle("Image Generation").frame(width: 0, height: 0) }
+                .environment(\.locale, languageManager.locale)
         }
         .defaultSize(width: 760, height: 680)
         .defaultPosition(.center)
 
-        Window("Agent", id: "agent-chat") {
+        Window(Localization.string("Agent"), id: "agent-chat") {
             AgentPanelView()
                 .environmentObject(dataStorage)
-                .environmentObject(itemDetailState)
+                .environment(itemDetailState)
+                .background { LocalizedWindowTitle("Agent").frame(width: 0, height: 0) }
+                .environment(\.locale, languageManager.locale)
         }
-        .defaultSize(width: 380, height: 680)
+        .defaultSize(width: 520, height: 720)
         .defaultPosition(.center)
 
         // Settings window
         Settings {
             SettingsView()
                 .environmentObject(dataStorage)
-        }
-    }
-}
-
-// MARK: - Item Detail Window View
-
-struct ItemDetailWindowView: View {
-    @EnvironmentObject var dataStorage: DataStorage
-    @EnvironmentObject var itemDetailState: ItemDetailState
-
-    var body: some View {
-        Group {
-            if let itemId = itemDetailState.currentItemId,
-               let item = dataStorage.item(for: itemId) {
-                ItemDetailView(item: item)
-                    .id(item.id)
-            } else {
-                VStack {
-                    Text("Select an item to view details")
-                        .foregroundStyle(.secondary)
-                }
-            }
-        }
-        .onAppear {
-            Log.info("detail_open window_appear source=\(itemDetailState.openRequestSourceName) item_set=\(itemDetailState.currentItemId != nil) elapsed_ms=\(itemDetailState.elapsedSinceOpenRequestMs())", category: .performance)
-        }
-        .onChange(of: itemDetailState.currentItemId) { _, itemId in
-            Log.info("detail_open window_item_change source=\(itemDetailState.openRequestSourceName) has_item=\(itemId != nil) elapsed_ms=\(itemDetailState.elapsedSinceOpenRequestMs())", category: .performance)
+                .environment(\.locale, languageManager.locale)
         }
     }
 }
@@ -148,24 +118,40 @@ struct ItemDetailWindowView: View {
 /// Shared state for the single item detail window
 /// Ensures only one item detail window can exist and tracks the current item
 @MainActor
-final class ItemDetailState: ObservableObject {
-    @Published var currentItemId: UUID?
-    @Published private(set) var parsingRequestItemId: UUID?
-    private var openRequestStartedAt: TimeInterval?
-    private var openRequestSource = "unknown"
-    var openRequestSourceName: String { openRequestSource }
+@Observable
+final class ItemDetailState {
+    private(set) var currentItemId: UUID?
+    private(set) var parsingRequestItemId: UUID?
+    @ObservationIgnored private var openRequestStartedAt: TimeInterval?
+    @ObservationIgnored private let detailWindow = ItemDetailWindow()
+
+    func prepareWindow() {
+        detailWindow.prepare()
+    }
 
     func showItem(
         _ itemId: UUID,
         source: String = "unknown",
         requestedAt: TimeInterval = ProcessInfo.processInfo.systemUptime,
-        startsAIParsing: Bool = false
+        startsAIParsing: Bool = false,
+        onDoubleClick: (() -> Void)? = nil
     ) {
+        guard let item = DataStorage.shared.item(for: itemId) else { return }
         openRequestStartedAt = requestedAt
-        openRequestSource = source
-        Log.info("detail_open showItem source=\(source) item_type_pending=true elapsed_ms=\(elapsedSinceOpenRequestMs())", category: .performance)
-        parsingRequestItemId = startsAIParsing ? itemId : nil
-        currentItemId = itemId
+        Log.info("detail_open showItem source=\(source) item_type=\(item.itemType.rawValue) elapsed_ms=\(elapsedSinceOpenRequestMs())", category: .performance)
+        if onDoubleClick != nil, let event = NSApp.currentEvent,
+           event.type == .leftMouseUp, event.timestamp > 0 {
+            let inputDelay = (requestedAt - event.timestamp) * 1000
+            Log.info("detail_open mouse_up_to_request elapsed_ms=\(String(format: "%.1f", inputDelay))", category: .performance)
+        }
+        let parsingItemId = startsAIParsing ? itemId : nil
+        if parsingRequestItemId != parsingItemId {
+            parsingRequestItemId = parsingItemId
+        }
+        if currentItemId != itemId {
+            currentItemId = itemId
+        }
+        detailWindow.present(item, state: self, onDoubleClick: onDoubleClick)
     }
 
     /// Consumes the one-shot AI parsing request for the displayed bookmark.
@@ -200,6 +186,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
 @main
 struct SeahorseApp: App {
+    @StateObject private var languageManager = LanguageManager.shared
     @StateObject private var dataStorage = DataStorage.shared
     @StateObject private var appearanceManager = AppearanceManager.shared
     @StateObject private var autoParsingService = AutoParsingService(dataStorage: DataStorage.shared)
@@ -215,6 +202,7 @@ struct SeahorseApp: App {
                 .environmentObject(dataStorage)
                 .environmentObject(appearanceManager)
                 .environmentObject(autoParsingService)
+                .environment(\.locale, languageManager.locale)
         }
     }
 }

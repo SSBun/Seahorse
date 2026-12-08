@@ -1,0 +1,35 @@
+{
+  "Basic": {
+    "height": 800.0,
+    "width": 600.0,
+    "x": 817.0,
+    "y": 38.0
+  },
+  "Basic_bottom": {
+    "export_visible": true
+  },
+  "AI": {
+    "height": 800.0,
+    "width": 600.0,
+    "x": 817.0,
+    "y": 38.0
+  },
+  "Advanced": {
+    "height": 800.0,
+    "width": 600.0,
+    "x": 817.0,
+    "y": 38.0
+  },
+  "Organization": {
+    "height": 752.0,
+    "width": 600.0,
+    "x": 817.0,
+    "y": 38.0
+  },
+  "About": {
+    "height": 447.0,
+    "width": 600.0,
+    "x": 817.0,
+    "y": 38.0
+  }
+}

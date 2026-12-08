@@ -51,8 +51,8 @@ class NotificationService: NSObject, ObservableObject {
     
     func showItemSavedNotification(itemType: String, title: String) {
         showNotification(
-            title: "Item Saved",
-            body: "\(itemType): \(title)",
+            title: Localization.string("Item Saved"),
+            body: Localization.format("%@: %@", Localization.string(itemType), title),
             categoryIdentifier: "ITEM_SAVED"
         )
     }
@@ -143,16 +143,16 @@ class NotificationService: NSObject, ObservableObject {
 
     func showBookmarkAlreadyCollectedNotification(for item: AnyCollectionItem) {
         showNotification(
-            title: "Bookmark Already Collected",
-            body: "\(getItemTitle(for: item)) is already in your collection.",
+            title: Localization.string("Bookmark Already Collected"),
+            body: Localization.format("%@ is already in your collection.", getItemTitle(for: item)),
             categoryIdentifier: "BOOKMARK_ALREADY_COLLECTED"
         )
     }
 
     func showBookmarkRefreshedNotification(for item: AnyCollectionItem) {
         showNotification(
-            title: "Bookmark Collected Again",
-            body: "Moved \(getItemTitle(for: item)) to the top by updating its added time.",
+            title: Localization.string("Bookmark Collected Again"),
+            body: Localization.format("Moved %@ to the top by updating its added time.", getItemTitle(for: item)),
             categoryIdentifier: "BOOKMARK_REFRESHED"
         )
     }

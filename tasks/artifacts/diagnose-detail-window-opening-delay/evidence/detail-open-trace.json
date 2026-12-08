@@ -1,0 +1,317 @@
+{
+  "system": "macOS 26.5.1",
+  "build": "Seahorse 本地 Debug 1.15.1 (16)",
+  "sourceHEAD": "a52e754（工作区有未提交源码，HEAD 只作为基线）",
+  "runningProcessId": 71502,
+  "sampleBinaryUuid": "E5B6E474-0DE9-3CA1-BA84-5493FE4601BA",
+  "gridClickTraces": [
+    {
+      "callbackTimestamp": "2026-12-07 19:43:12.298013+0800",
+      "events": [
+        {
+          "fromCallbackMs": 0.0,
+          "message": "cell_tap source=grid item_type=bookmark"
+        },
+        {
+          "fromCallbackMs": 0.7,
+          "message": "showItem source=grid item_type_pending=true elapsed_ms=1.9"
+        },
+        {
+          "fromCallbackMs": 38.2,
+          "message": "openWindow_return source=grid elapsed_ms=39.5"
+        },
+        {
+          "fromCallbackMs": 681.3,
+          "message": "webview_make_start host=其他公开书签"
+        },
+        {
+          "fromCallbackMs": 765.9,
+          "message": "webview_make_done elapsed_ms=84.5"
+        },
+        {
+          "fromCallbackMs": 1027.4,
+          "message": "window_item_change source=grid has_item=true elapsed_ms=1028.6"
+        },
+        {
+          "fromCallbackMs": 1041.2,
+          "message": "detail_view_appear item_type=bookmark"
+        },
+        {
+          "fromCallbackMs": 1041.3,
+          "message": "loadItemData_done item_type=bookmark elapsed_ms=0.1"
+        },
+        {
+          "fromCallbackMs": 1041.4,
+          "message": "bookmark_detail_appear"
+        },
+        {
+          "fromCallbackMs": 2110.7,
+          "message": "webview_load_start"
+        },
+        {
+          "fromCallbackMs": 7648.5,
+          "message": "webview_load_finish elapsed_ms=5537.6"
+        }
+      ]
+    },
+    {
+      "callbackTimestamp": "2026-12-07 19:44:08.225078+0800",
+      "events": [
+        {
+          "fromCallbackMs": 0.0,
+          "message": "cell_tap source=grid item_type=bookmark"
+        },
+        {
+          "fromCallbackMs": 0.3,
+          "message": "showItem source=grid item_type_pending=true elapsed_ms=0.4"
+        },
+        {
+          "fromCallbackMs": 500.2,
+          "message": "webview_make_start host=tophub.today"
+        },
+        {
+          "fromCallbackMs": 560.7,
+          "message": "webview_make_done elapsed_ms=60.5"
+        },
+        {
+          "fromCallbackMs": 831.6,
+          "message": "openWindow_return source=grid elapsed_ms=831.6"
+        },
+        {
+          "fromCallbackMs": 840.2,
+          "message": "window_appear source=grid item_set=true elapsed_ms=840.2"
+        },
+        {
+          "fromCallbackMs": 840.2,
+          "message": "window_item_change source=grid has_item=true elapsed_ms=840.3"
+        },
+        {
+          "fromCallbackMs": 860.5,
+          "message": "detail_view_appear item_type=bookmark"
+        },
+        {
+          "fromCallbackMs": 860.5,
+          "message": "loadItemData_done item_type=bookmark elapsed_ms=0.1"
+        },
+        {
+          "fromCallbackMs": 860.6,
+          "message": "bookmark_detail_appear"
+        },
+        {
+          "fromCallbackMs": 861.8,
+          "message": "detail_view_appear item_type=bookmark"
+        },
+        {
+          "fromCallbackMs": 861.9,
+          "message": "loadItemData_done item_type=bookmark elapsed_ms=0.1"
+        },
+        {
+          "fromCallbackMs": 862.0,
+          "message": "bookmark_detail_appear"
+        },
+        {
+          "fromCallbackMs": 1728.3,
+          "message": "webview_load_start"
+        },
+        {
+          "fromCallbackMs": 3255.9,
+          "message": "webview_load_finish elapsed_ms=1527.6"
+        }
+      ],
+      "bookmark": "https://tophub.today/"
+    },
+    {
+      "callbackTimestamp": "2026-12-07 19:45:19.995147+0800",
+      "events": [
+        {
+          "fromCallbackMs": 0.0,
+          "message": "cell_tap source=grid item_type=bookmark"
+        },
+        {
+          "fromCallbackMs": 0.0,
+          "message": "showItem source=grid item_type_pending=true elapsed_ms=0.1"
+        },
+        {
+          "fromCallbackMs": 497.7,
+          "message": "webview_make_start host=其他公开书签"
+        },
+        {
+          "fromCallbackMs": 571.8,
+          "message": "webview_make_done elapsed_ms=74.1"
+        },
+        {
+          "fromCallbackMs": 868.6,
+          "message": "openWindow_return source=grid elapsed_ms=868.6"
+        },
+        {
+          "fromCallbackMs": 876.5,
+          "message": "window_appear source=grid item_set=true elapsed_ms=876.5"
+        },
+        {
+          "fromCallbackMs": 876.5,
+          "message": "window_item_change source=grid has_item=true elapsed_ms=876.5"
+        },
+        {
+          "fromCallbackMs": 888.1,
+          "message": "detail_view_appear item_type=bookmark"
+        },
+        {
+          "fromCallbackMs": 888.2,
+          "message": "loadItemData_done item_type=bookmark elapsed_ms=0.1"
+        },
+        {
+          "fromCallbackMs": 888.2,
+          "message": "bookmark_detail_appear"
+        },
+        {
+          "fromCallbackMs": 888.7,
+          "message": "detail_view_appear item_type=bookmark"
+        },
+        {
+          "fromCallbackMs": 888.7,
+          "message": "loadItemData_done item_type=bookmark elapsed_ms=0.0"
+        },
+        {
+          "fromCallbackMs": 888.7,
+          "message": "bookmark_detail_appear"
+        },
+        {
+          "fromCallbackMs": 1623.4,
+          "message": "webview_load_start"
+        }
+      ]
+    },
+    {
+      "callbackTimestamp": "2026-12-07 19:45:22.695625+0800",
+      "events": [
+        {
+          "fromCallbackMs": 0.0,
+          "message": "cell_tap source=grid item_type=bookmark"
+        },
+        {
+          "fromCallbackMs": 0.0,
+          "message": "showItem source=grid item_type_pending=true elapsed_ms=0.0"
+        },
+        {
+          "fromCallbackMs": 45.7,
+          "message": "openWindow_return source=grid elapsed_ms=45.7"
+        },
+        {
+          "fromCallbackMs": 514.8,
+          "message": "webview_make_start host=tophub.today"
+        },
+        {
+          "fromCallbackMs": 564.1,
+          "message": "webview_make_done elapsed_ms=49.3"
+        },
+        {
+          "fromCallbackMs": 718.0,
+          "message": "window_item_change source=grid has_item=true elapsed_ms=718.0"
+        },
+        {
+          "fromCallbackMs": 722.6,
+          "message": "detail_view_appear item_type=bookmark"
+        },
+        {
+          "fromCallbackMs": 722.7,
+          "message": "loadItemData_done item_type=bookmark elapsed_ms=0.1"
+        },
+        {
+          "fromCallbackMs": 722.7,
+          "message": "bookmark_detail_appear"
+        },
+        {
+          "fromCallbackMs": 1528.5,
+          "message": "webview_load_finish elapsed_ms=2605.5"
+        },
+        {
+          "fromCallbackMs": 1759.2,
+          "message": "webview_load_start"
+        },
+        {
+          "fromCallbackMs": 3754.7,
+          "message": "webview_load_finish elapsed_ms=1995.4"
+        }
+      ],
+      "bookmark": "https://tophub.today/"
+    },
+    {
+      "callbackTimestamp": "2026-12-07 19:45:27.323087+0800",
+      "events": [
+        {
+          "fromCallbackMs": 0.0,
+          "message": "cell_tap source=grid item_type=bookmark"
+        },
+        {
+          "fromCallbackMs": 0.1,
+          "message": "showItem source=grid item_type_pending=true elapsed_ms=0.1"
+        },
+        {
+          "fromCallbackMs": 34.6,
+          "message": "openWindow_return source=grid elapsed_ms=34.6"
+        }
+      ]
+    }
+  ],
+  "sample": {
+    "durationSeconds": 4,
+    "intervalMilliseconds": 2,
+    "matchedFrames": {
+      "StandardCardView.openDetailWindow": [
+        "11 StandardCardView.openDetailWindow(startsAIParsing:)  (in Seahorse.debug.dylib)"
+      ],
+      "OpenWindowAction.callAsFunction": [
+        "11 OpenWindowAction.callAsFunction(id:)  (in SwiftUI)"
+      ],
+      "SceneNavigationStrategy_Mac.openWindow": [
+        "11 SceneNavigationStrategy_Mac.openWindow(namespace:id:)  (in SwiftUI)"
+      ],
+      "AppWindowsController.showSingleWindow": [
+        "11 AppWindowsController.showSingleWindow(namespace:item:)  (in SwiftUI)"
+      ],
+      "-[NSWindow makeKeyAndOrderFront:]": [
+        "8 -[NSWindow makeKeyAndOrderFront:]  (in AppKit)",
+        "2 -[NSWindow makeKeyAndOrderFront:]  (in AppKit)"
+      ],
+      "NSHostingView.layout()": [
+        "4 @objc NSHostingView.layout()  (in SwiftUI)",
+        "4 NSHostingView.layout()  (in SwiftUI)",
+        "4 closure #1 in NSHostingView.layout()  (in SwiftUI)",
+        "5 @objc NSHostingView.layout()  (in SwiftUI)"
+      ],
+      "ViewGraphRootValueUpdater.render(": [
+        "4 ViewGraphRootValueUpdater.render(interval:updateDisplayList:targetTimestamp:)  (in SwiftUICore)",
+        "3 closure #1 in ViewGraphRootValueUpdater.render(interval:updateDisplayList:targetTimestamp:)  (in SwiftUICore)",
+        "1 closure #1 in ViewGraphRootValueUpdater.render(interval:updateDisplayList:targetTimestamp:)  (in SwiftUICore)",
+        "5 ViewGraphRootValueUpdater.render(interval:updateDisplayList:targetTimestamp:)  (in SwiftUICore)"
+      ],
+      "GraphHost.flushTransactions()": [
+        "19 GraphHost.flushTransactions()  (in SwiftUICore)",
+        "4 implicit closure #2 in implicit closure #1 in GraphHost.flushTransactions()  (in SwiftUICore)"
+      ],
+      "StandardCardView.body.getter": [
+        "11 closure #12 in StandardCardView.body.getter  (in Seahorse.debug.dylib)",
+        "2 StandardCardView.body.getter  (in Seahorse.debug.dylib)",
+        "1 closure #1 in StandardCardView.body.getter  (in Seahorse.debug.dylib)"
+      ],
+      "MainMenuLocalization.refresh(menu:)": [
+        "30 MainMenuLocalization.refresh(menu:)  (in Seahorse.debug.dylib)"
+      ],
+      "-[NSMenuItem accessibilityLabel]": [
+        "27 -[NSMenuItem accessibilityLabel]  (in AppKit)"
+      ],
+      "-[NSMenu _simulateOpening:]": [
+        "27 -[NSMenu _simulateOpening:]  (in AppKit)",
+        "20 __27-[NSMenu _simulateOpening:]_block_invoke  (in AppKit)",
+        "1 -[NSMenu _simulateOpening:]  (in AppKit)",
+        "1 __27-[NSMenu _simulateOpening:]_block_invoke  (in AppKit)"
+      ]
+    }
+  },
+  "notes": [
+    "第五次开窗未记录新的 WebView 或视图出现事件，对应先前已显示的同一条书签。",
+    "切换条目期间若有上一条书签的导航完成事件，日志未携带条目 ID，不能据该记录判定当前页网络耗时。",
+    "计时始于 SwiftUI 单击回调。onAppear 与条目变更记录是视图生命周期事件。未测物理鼠标事件、窗口首个合成帧及 Release 版本。",
+    "调用栈用于确认工作类型，未按调用阶段计算独立耗时。"
+  ]
+}

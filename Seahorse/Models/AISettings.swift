@@ -103,39 +103,44 @@ class AISettings: ObservableObject {
 
         let savedProviders = UserDefaults.standard.data(forKey: Self.agentProvidersKey)
             .flatMap { try? JSONDecoder().decode([AgentProviderProfile].self, from: $0) }
-        var agentProviders = savedProviders ?? AgentProviderProfile.initialProfiles(
-            apiBaseURL: apiBaseURL,
-            model: model
-        )
-        if !agentProviders.contains(where: { $0.id == AgentProviderProfile.codexID }) {
-            agentProviders.insert(.codex, at: 0)
+        let previousProvider = UserDefaults.standard.string(forKey: "ai_agent_provider")
+        let agentProviders: [AgentProviderProfile]
+        if let savedProviders {
+            agentProviders = savedProviders
+        } else if !apiToken.isEmpty {
+            var migratedProviders = AgentProviderProfile.initialProfiles(apiBaseURL: apiBaseURL, model: model)
+            if previousProvider == AgentProviderKind.openAICodex.rawValue {
+                migratedProviders.insert(.codex, at: 0)
+            }
+            agentProviders = migratedProviders
+        } else if previousProvider == AgentProviderKind.openAICodex.rawValue {
+            agentProviders = [.codex]
+        } else {
+            agentProviders = []
         }
 
-        let previousProvider = UserDefaults.standard.string(forKey: "ai_agent_provider")
         let migratedSelection = previousProvider == AgentProviderKind.openAICodex.rawValue
             ? AgentProviderProfile.codexID
             : AgentProviderProfile.legacyOpenAIID
         let savedSelection = UserDefaults.standard.string(forKey: Self.selectedAgentProviderIDKey)
-        var selectedAgentProviderID = agentProviders.contains(where: { $0.id == savedSelection })
-            ? savedSelection ?? migratedSelection
-            : migratedSelection
-        if !agentProviders.contains(where: { $0.id == selectedAgentProviderID }) {
-            selectedAgentProviderID = agentProviders[0].id
-        }
+        let availableAgents = agentProviders.filter { $0.isEnabled(for: .agent) }
+        let preferredAgentID = savedSelection ?? migratedSelection
+        let selectedAgentProviderID = preferredAgentID.isEmpty ? "" : (
+            availableAgents.first(where: { $0.id == preferredAgentID })?.id
+                ?? availableAgents.first?.id ?? ""
+        )
         self.agentProviders = agentProviders
         self.selectedAgentProviderID = selectedAgentProviderID
 
         let savedImageProviderID = UserDefaults.standard.string(forKey: Self.selectedImageProviderIDKey)
-        let defaultImageProviderID = agentProviders.first(where: {
-            $0.id == AgentProviderProfile.legacyOpenAIID && $0.kind.supportsImageGeneration
-        })?.id ?? AgentProviderProfile.codexID
-        if let savedImageProviderID, agentProviders.contains(where: {
-            $0.id == savedImageProviderID && $0.kind.supportsImageGeneration
-        }) {
-            self.selectedImageProviderID = savedImageProviderID
-        } else {
-            self.selectedImageProviderID = defaultImageProviderID
-        }
+        let availableImages = agentProviders.filter { $0.isEnabled(for: .imageGeneration) }
+        let defaultImageProviderID = availableImages.first(where: {
+            $0.id == AgentProviderProfile.legacyOpenAIID
+        })?.id ?? availableImages.first?.id ?? ""
+        self.selectedImageProviderID = savedImageProviderID == "" ? "" : (
+            availableImages.first(where: { $0.id == savedImageProviderID })?.id
+                ?? defaultImageProviderID
+        )
 
         self.imageModel = UserDefaults.standard.string(forKey: "ai_image_model") ?? "gpt-image-2"
         self.codexImageModel = UserDefaults.standard.string(forKey: Self.codexImageModelKey) ?? "gpt-5.4"
@@ -173,35 +178,32 @@ class AISettings: ObservableObject {
     /// The profile currently used by the bookmark Agent.
     ///
     /// - Complexity: O(n), where n is the number of saved providers.
-    var selectedAgentProvider: AgentProviderProfile {
-        agentProviders.first(where: { $0.id == selectedAgentProviderID }) ?? agentProviders[0]
+    var selectedAgentProvider: AgentProviderProfile? {
+        providers(for: .agent).first { $0.id == selectedAgentProviderID }
     }
 
-    /// Selects the provider used by the bookmark Agent.
-    func selectAgentProvider(_ providerID: String) {
-        guard agentProviders.contains(where: { $0.id == providerID }) else { return }
-        selectedAgentProviderID = providerID
+    var selectedImageProvider: AgentProviderProfile? {
+        providers(for: .imageGeneration).first { $0.id == selectedImageProviderID }
     }
 
-    var imageGenerationProviders: [AgentProviderProfile] {
-        agentProviders.filter { $0.kind.supportsImageGeneration }
+    func providers(for purpose: AgentProviderPurpose) -> [AgentProviderProfile] {
+        agentProviders.filter { $0.isEnabled(for: purpose) }
     }
 
-    var selectedImageProvider: AgentProviderProfile {
-        imageGenerationProviders.first(where: { $0.id == selectedImageProviderID })
-            ?? .codex
+    func selectedProviderID(for purpose: AgentProviderPurpose) -> String {
+        purpose == .agent ? selectedAgentProviderID : selectedImageProviderID
     }
 
-    func selectImageProvider(_ providerID: String) {
-        guard imageGenerationProviders.contains(where: { $0.id == providerID }) else { return }
-        selectedImageProviderID = providerID
-    }
-
-    func updateCodexModel(_ model: String) {
-        guard let index = agentProviders.firstIndex(where: { $0.id == AgentProviderProfile.codexID }) else {
-            return
+    func selectProvider(_ providerID: String, for purpose: AgentProviderPurpose) {
+        guard providers(for: purpose).contains(where: { $0.id == providerID }) else { return }
+        switch purpose {
+        case .agent: selectedAgentProviderID = providerID
+        case .imageGeneration: selectedImageProviderID = providerID
         }
-        agentProviders[index].model = model
+    }
+
+    func imageModel(for provider: AgentProviderProfile) -> String {
+        provider.imageModel ?? (provider.kind == .openAICodex ? codexImageModel : imageModel)
     }
 
     /// Returns the Keychain token associated with a compatible provider.
@@ -209,34 +211,71 @@ class AISettings: ObservableObject {
         agentProviderCredentials.token(for: providerID) ?? ""
     }
 
-    /// Saves a compatible provider and selects it for the bookmark Agent.
-    func saveAgentProvider(_ provider: AgentProviderProfile, token: String) throws {
-        guard provider.kind != .openAICodex else { return }
-        try agentProviderCredentials.setToken(token, for: provider.id)
-        if let index = agentProviders.firstIndex(where: { $0.id == provider.id }) {
-            agentProviders[index] = provider
-        } else {
-            agentProviders.append(provider)
+    /// Saves a connection for one purpose without replacing the other purpose's model or membership.
+    func saveProvider(
+        _ provider: AgentProviderProfile,
+        token: String,
+        for purpose: AgentProviderPurpose
+    ) throws {
+        guard purpose != .imageGeneration || provider.kind.supportsImageGeneration else { return }
+        if provider.kind != .openAICodex {
+            try agentProviderCredentials.setToken(token, for: provider.id)
         }
-        selectedAgentProviderID = provider.id
+        var saved = provider
+        if let index = agentProviders.firstIndex(where: { $0.id == provider.id }) {
+            let existing = agentProviders[index]
+            saved.isEnabledForAgent = existing.isEnabledForAgent
+            saved.isEnabledForImageGeneration = existing.isEnabledForImageGeneration
+            if purpose == .imageGeneration {
+                saved.model = existing.model
+            } else {
+                saved.imageModel = existing.imageModel
+            }
+            saved.setEnabled(true, for: purpose)
+            agentProviders[index] = saved
+        } else {
+            saved.isEnabledForAgent = purpose == .agent
+            saved.isEnabledForImageGeneration = purpose == .imageGeneration
+            agentProviders.append(saved)
+        }
+        selectProvider(saved.id, for: purpose)
     }
 
-    /// Removes a compatible provider and its Keychain token.
-    func removeAgentProvider(_ providerID: String) throws {
-        guard
-            let provider = agentProviders.first(where: { $0.id == providerID }),
-            provider.kind != .openAICodex
-        else {
-            return
+    /// Removes one card, retaining credentials while the other purpose still uses the connection.
+    func removeProvider(_ providerID: String, from purpose: AgentProviderPurpose) throws {
+        guard let index = agentProviders.firstIndex(where: { $0.id == providerID }) else { return }
+        var provider = agentProviders[index]
+        provider.setEnabled(false, for: purpose)
+        if provider.isEnabled(for: .agent) || provider.isEnabled(for: .imageGeneration) {
+            agentProviders[index] = provider
+        } else {
+            if provider.kind != .openAICodex {
+                try agentProviderCredentials.removeToken(for: providerID)
+            }
+            agentProviders.remove(at: index)
         }
-        try agentProviderCredentials.removeToken(for: providerID)
-        agentProviders.removeAll { $0.id == providerID }
-        if selectedAgentProviderID == providerID {
-            selectedAgentProviderID = agentProviders.first(where: { $0.kind != .openAICodex })?.id
-                ?? AgentProviderProfile.codexID
+        if selectedAgentProviderID == providerID && !provider.isEnabled(for: .agent) {
+            selectedAgentProviderID = providers(for: .agent).first(where: {
+                $0.kind != .openAICodex
+            })?.id ?? ""
         }
-        if selectedImageProviderID == providerID {
-            selectedImageProviderID = imageGenerationProviders.first?.id ?? AgentProviderProfile.codexID
+        if selectedImageProviderID == providerID && !provider.isEnabled(for: .imageGeneration) {
+            selectedImageProviderID = providers(for: .imageGeneration).first(where: {
+                $0.kind != .openAICodex
+            })?.id ?? ""
+        }
+    }
+
+    func selectFallbackProvidersAfterCodexDisconnect() {
+        if selectedAgentProviderID == AgentProviderProfile.codexID {
+            selectedAgentProviderID = providers(for: .agent).first(where: {
+                $0.kind != .openAICodex
+            })?.id ?? ""
+        }
+        if selectedImageProviderID == AgentProviderProfile.codexID {
+            selectedImageProviderID = providers(for: .imageGeneration).first(where: {
+                $0.kind != .openAICodex
+            })?.id ?? ""
         }
     }
 }

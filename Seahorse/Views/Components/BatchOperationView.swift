@@ -85,7 +85,7 @@ struct BatchOperationView: View {
                     Image(systemName: "tray")
                         .font(.system(size: 32))
                         .foregroundStyle(.secondary)
-                    Text(noneCategoryBookmarks.isEmpty ? "No bookmarks in None category" : "No matching bookmarks")
+                    Text(LocalizedStringKey(noneCategoryBookmarks.isEmpty ? "No bookmarks in None category" : "No matching bookmarks"))
                         .font(.system(size: 13))
                         .foregroundStyle(.secondary)
                 }
@@ -122,7 +122,7 @@ struct BatchOperationView: View {
                         selectedBookmarkIds = Set(filteredBookmarks.map { $0.id })
                     }
                 }) {
-                    Text(selectedBookmarkIds.count == filteredBookmarks.count && !filteredBookmarks.isEmpty ? "Deselect All" : "Select All")
+                    Text(LocalizedStringKey(selectedBookmarkIds.count == filteredBookmarks.count && !filteredBookmarks.isEmpty ? "Deselect All" : "Select All"))
                         .font(.system(size: 12))
                 }
                 .buttonStyle(.bordered)

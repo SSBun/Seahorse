@@ -1,0 +1,5 @@
+六个工具栏按钮动作与Git基线完全一致
+四个目标按钮均在标签内保持28×28矩形区域，带原生help和对应可访问名称
+六个状态文案五语翻译齐全；现有动态LocalizedStringKey条件和窗口locale注入保留
+按钮尺寸数量、工具栏间距和padding保持不变
+git diff --check通过

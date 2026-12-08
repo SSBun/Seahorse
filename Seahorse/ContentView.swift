@@ -27,9 +27,9 @@ enum ItemKind: String, CaseIterable {
 
 struct ContentView: View {
     @EnvironmentObject var dataStorage: DataStorage
-    @EnvironmentObject var itemDetailState: ItemDetailState
     @EnvironmentObject var autoParsingService: AutoParsingService
     @Environment(\.openWindow) private var openWindow
+    @Environment(\.locale) private var locale
 
     // UI State
     @State private var sidebarSelection: SidebarSelection?
@@ -71,20 +71,20 @@ struct ContentView: View {
     }
 
     var navigationTitle: String {
-        guard let sidebarSelection else { return "Bookmarks" }
+        guard let sidebarSelection else { return Localization.string("Bookmarks", locale: locale) }
         switch sidebarSelection {
         case .category(let id):
-            return dataStorage.category(for: id)?.name ?? "Bookmarks"
+            return dataStorage.category(for: id)?.displayName(locale: locale) ?? Localization.string("Bookmarks", locale: locale)
         case .tag(let id):
-            return dataStorage.tag(for: id)?.name ?? "Bookmarks"
+            return dataStorage.tag(for: id)?.name ?? Localization.string("Bookmarks", locale: locale)
         case .smartCollection(let id):
-            return dataStorage.smartCollections.first(where: { $0.id == id })?.name ?? "Smart Collection"
+            return dataStorage.smartCollections.first(where: { $0.id == id })?.name ?? Localization.string("Smart Collection", locale: locale)
         case .recent:
-            return "Recent"
+            return Localization.string("Recent", locale: locale)
         case .unorganized:
-            return "Unorganized"
+            return Localization.string("Unorganized", locale: locale)
         case .trash:
-            return "Trash"
+            return Localization.string("Trash", locale: locale)
         }
     }
 
@@ -266,12 +266,13 @@ struct ContentView: View {
                     Menu {
                         Picker("Kind", selection: $selectedKind) {
                             ForEach(ItemKind.allCases, id: \.self) { kind in
-                                Label(kind.rawValue, systemImage: kind.icon)
+                                Label(LocalizedStringKey(kind.rawValue), systemImage: kind.icon)
                                     .tag(kind)
                             }
                         }
+                        .pickerStyle(.inline)
                     } label: {
-                        Label(selectedKind.rawValue, systemImage: selectedKind.icon)
+                        Label(LocalizedStringKey(selectedKind.rawValue), systemImage: selectedKind.icon)
                     }
 
                     // Sort menu
@@ -431,30 +432,37 @@ struct ContentView: View {
         }
         .sheet(isPresented: $showingAddBookmark) {
             AddBookmarkView()
+                .liveAppLanguage()
                 .environmentObject(dataStorage)
         }
         .sheet(isPresented: $showingAddImage) {
             AddImageView()
+                .liveAppLanguage()
                 .environmentObject(dataStorage)
         }
         .sheet(isPresented: $showingAddText) {
             AddTextView()
+                .liveAppLanguage()
                 .environmentObject(dataStorage)
         }
         .sheet(isPresented: $showingImportDialog) {
             ImportBookmarksView()
+                .liveAppLanguage()
                 .environmentObject(dataStorage)
         }
         .sheet(isPresented: $showingDiagnosticResults) {
             DiagnosticResultsView(diagnosticService: diagnosticService)
+                .liveAppLanguage()
                 .environmentObject(dataStorage)
         }
         .sheet(isPresented: $showingBatchOperation) {
             BatchOperationView(batchParsingService: batchParsingService)
+                .liveAppLanguage()
                 .environmentObject(dataStorage)
         }
         .sheet(isPresented: $showingEnrichmentIssues) {
             EnrichmentIssuesView(autoParsingService: autoParsingService)
+                .liveAppLanguage()
                 .environmentObject(dataStorage)
         }
         .onReceive(NotificationCenter.default.publisher(for: NSNotification.Name("ShowImportDialog"))) { _ in
@@ -470,9 +478,13 @@ struct ContentView: View {
             showingAddText = true
         }
         .onReceive(NotificationCenter.default.publisher(for: NSNotification.Name("ShowToast"))) { notification in
-            let message = notification.userInfo?["message"] as? String ?? ""
             let icon = notification.userInfo?["icon"] as? String ?? "checkmark.circle.fill"
-            GlobalToastManager.shared.show(message: message, icon: icon)
+            if let message = notification.userInfo?["localizedMessage"] as? LocalizedMessage {
+                GlobalToastManager.shared.show(localizedMessage: message, icon: icon)
+            } else {
+                let message = notification.userInfo?["message"] as? String ?? ""
+                GlobalToastManager.shared.show(message: message, icon: icon)
+            }
         }
         .onReceive(NotificationCenter.default.publisher(for: .seahorseBookmarkRefreshed)) { _ in
             GlobalToastManager.shared.show(
@@ -516,14 +528,14 @@ struct ContentView: View {
                 .font(.system(size: 64))
                 .foregroundStyle(.secondary)
 
-            Text(selectedKind == .note ? "No Notes" : "No Bookmarks")
+            Text(LocalizedStringKey(selectedKind == .note ? "No Notes" : "No Bookmarks"))
                 .font(.title2)
                 .fontWeight(.semibold)
 
-            Text(searchText.isEmpty ?
+            Text(LocalizedStringKey(searchText.isEmpty ?
                 (selectedKind == .note ? "Add your first note to get started" : "Add your first bookmark to get started") :
                 (selectedKind == .note ? "No notes match your search" : "No bookmarks match your search")
-            )
+            ))
             .font(.body)
             .foregroundStyle(.secondary)
 

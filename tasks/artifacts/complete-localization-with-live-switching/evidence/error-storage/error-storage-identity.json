@@ -1,0 +1,13 @@
+{
+  "build": "error-storage-macos.log",
+  "bundleID": "com.csl.cool.Seahorse.LocalizationCheck",
+  "debugDylibSHA256": "13f625cef85ce4add8fd61428a41c41a23ab7353e7100b62ea4245d9cf126501",
+  "sourceDebugDylibSHA256": "13f625cef85ce4add8fd61428a41c41a23ab7353e7100b62ea4245d9cf126501",
+  "resources": {
+    "zh-Hans.lproj": "996bdff422a8b05bd324491b03ec02314f46d1cdd09f157a8ca166280b9c6195",
+    "ja.lproj": "4063d0fe375d370ebf9decfde5ad89381b293b0864309ce19f2f2ce2769458d0",
+    "en.lproj": "469d72f549c208de708473b3106096d7a7f4e82c69d7b04dbaf06a163420c433",
+    "ko.lproj": "a56b66c879728f3c5ecc693685349e4ee27089663dfbe77b3c1d3deeb70e2224",
+    "zh-Hant.lproj": "6ad5248e4a27964d45a77196fc37663b36f3a9cabaf8b1dab6b4e2575a4eb23f"
+  }
+}
