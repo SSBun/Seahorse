@@ -1,6 +1,6 @@
 # 任务索引
 
-- [提交全部本地改动](tasks/commit-all-local-changes.md) — In Progress (2026-12-08 12:42)
+- [提交全部本地改动](tasks/commit-all-local-changes.md) — Completed (2026-12-08 12:46)
 
 - [创建全局Apple应用图标制作SOP（macOS首版）](tasks/create-global-apple-app-icon-sop.md) — Completed (2026-12-08 11:56)
 
