@@ -1,0 +1,12 @@
+{
+  "Seahorse/Views/Settings/BasicSettingsView.swift": "6ba1a798712cbd990e498d93fd8a413ba7236f598c4a16ca1837ea19d1398f68",
+  "Seahorse/Views/Settings/AdvancedSettingsView.swift": "00af47f2c5aed540b38212170887a6ca1e74b0930f8067aa584d47277c4458a7",
+  "Seahorse/Views/Settings/AISettingsView.swift": "71588d69ecde9e741db2dcb112e7e412d7ae770e259720ff474ca5ee706249cb",
+  "Seahorse/Views/Settings/MCPSettingsSectionView.swift": "29c48fce204758b97fb248c7658121ddf19c0faa8b8212df744944c2db9e4721",
+  "Seahorse/Views/Settings/SettingsView.swift": "9b03b949e981334a31a10fb8bdca9cbb284f3bfd39cb05262941c5496940db70",
+  "Seahorse/Views/AddItems/AddBookmarkView.swift": "8f3432369ee5c0624c96f8789e070f2c57de2f65929a64fa49e8c453b92274fd",
+  "Seahorse/Views/AddItems/AddImageView.swift": "b8997cfe17b802401b05414581150d0dbf4c48ccc92a990b4918fde5ebd068ad",
+  "Seahorse/Views/AddItems/AddTextView.swift": "696f3be1d8d42bcfabd1f1e6c6556cd5d83499261d339805e4a46d28dd550ed7",
+  "Seahorse/Views/Previews/ItemDetailView.swift": "1d31931bd9bdf0f995bc307f8344f73260aa6aef9fb4b4f1f839396f1ca6e400",
+  "/tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.app/Contents/MacOS/Seahorse.debug.dylib": "0f69fc6a0c9d865c07c3a7ecaf8b25beea001018bef31cb690308e8f1e939d27"
+}

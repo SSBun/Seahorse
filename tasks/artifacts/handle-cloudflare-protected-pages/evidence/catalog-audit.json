@@ -1,0 +1,40 @@
+{
+  "retainedBaselineKeysUnchanged": 817,
+  "taskAddedKeys": [
+    "Apply webpage metadata",
+    "Complete any verification or sign-in below, then use the loaded page.",
+    "Open webpage to verify access",
+    "Original page",
+    "Return to the original website before using this page.",
+    "The loaded page does not match the bookmark URL.",
+    "The webpage changed while it was being read. Try again.",
+    "The webpage has no readable content yet.",
+    "The webpage is still returning an error.",
+    "This website denied direct access. Open the page to verify access or sign in.",
+    "This website requires browser verification.",
+    "Use this page",
+    "Verification is still required. Complete it before using this page.",
+    "Webpage access",
+    "Webpage metadata updated."
+  ],
+  "unrelatedRemovedKeys": [
+    "Batch Operation",
+    "Batch Operation Running",
+    "Bookmark page sync failed",
+    "Bookmark page sync failed: %@",
+    "Sync Mobile Bookmark Page",
+    "Syncing Mobile Bookmark Page"
+  ],
+  "unrelatedAddedKeys": [
+    "Batch Parsing",
+    "Batch Parsing Running"
+  ],
+  "languages": [
+    "en",
+    "zh-Hans",
+    "zh-Hant",
+    "ja",
+    "ko"
+  ],
+  "missing": 0
+}

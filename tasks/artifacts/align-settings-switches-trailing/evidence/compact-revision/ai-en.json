@@ -1,0 +1,1049 @@
+{
+  "executed": 1,
+  "failed_step": null,
+  "observation": {
+    "ok": true,
+    "state": {
+      "app_name": "Native Settings Probe",
+      "element_count": 36,
+      "elements": [
+        {
+          "actions": [
+            "AXRaise"
+          ],
+          "depth": 0,
+          "element_index": 0,
+          "element_token": "s00000158:0",
+          "frame": {
+            "h": 832.0,
+            "w": 600.0,
+            "x": 100.0,
+            "y": 508.0
+          },
+          "label": "Native Settings Probe",
+          "role": "AXWindow",
+          "subrole": "AXStandardWindow",
+          "title": "Native Settings Probe"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 1,
+          "description": "English",
+          "element_index": 1,
+          "element_token": "s00000158:1",
+          "enabled": true,
+          "frame": {
+            "h": 24.0,
+            "w": 68.0,
+            "x": 213.5,
+            "y": 548.0
+          },
+          "label": "English",
+          "parent_index": 0,
+          "role": "AXButton"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 1,
+          "description": "简体中文",
+          "element_index": 2,
+          "element_token": "s00000158:2",
+          "enabled": true,
+          "frame": {
+            "h": 24.0,
+            "w": 76.0,
+            "x": 289.5,
+            "y": 548.0
+          },
+          "label": "简体中文",
+          "parent_index": 0,
+          "role": "AXButton"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 1,
+          "description": "繁體中文",
+          "element_index": 3,
+          "element_token": "s00000158:3",
+          "enabled": true,
+          "frame": {
+            "h": 24.0,
+            "w": 76.0,
+            "x": 373.5,
+            "y": 548.0
+          },
+          "label": "繁體中文",
+          "parent_index": 0,
+          "role": "AXButton"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 1,
+          "description": "日本語",
+          "element_index": 4,
+          "element_token": "s00000158:4",
+          "enabled": true,
+          "frame": {
+            "h": 24.0,
+            "w": 63.0,
+            "x": 457.5,
+            "y": 548.0
+          },
+          "label": "日本語",
+          "parent_index": 0,
+          "role": "AXButton"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 1,
+          "description": "한국어",
+          "element_index": 5,
+          "element_token": "s00000158:5",
+          "enabled": true,
+          "frame": {
+            "h": 24.0,
+            "w": 58.0,
+            "x": 528.5,
+            "y": 548.0
+          },
+          "label": "한국어",
+          "parent_index": 0,
+          "role": "AXButton"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 1,
+          "description": "基础",
+          "element_index": 6,
+          "element_token": "s00000158:6",
+          "enabled": true,
+          "frame": {
+            "h": 24.0,
+            "w": 50.0,
+            "x": 138.0,
+            "y": 586.0
+          },
+          "label": "基础",
+          "parent_index": 0,
+          "role": "AXButton"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 1,
+          "description": "AI",
+          "element_index": 7,
+          "element_token": "s00000158:7",
+          "enabled": true,
+          "frame": {
+            "h": 24.0,
+            "w": 36.5,
+            "x": 196.0,
+            "y": 586.0
+          },
+          "label": "AI",
+          "parent_index": 0,
+          "role": "AXButton"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 1,
+          "description": "高级",
+          "element_index": 8,
+          "element_token": "s00000158:8",
+          "enabled": true,
+          "frame": {
+            "h": 24.0,
+            "w": 50.0,
+            "x": 240.5,
+            "y": 586.0
+          },
+          "label": "高级",
+          "parent_index": 0,
+          "role": "AXButton"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 1,
+          "description": "Permission",
+          "element_index": 9,
+          "element_token": "s00000158:9",
+          "enabled": true,
+          "frame": {
+            "h": 24.0,
+            "w": 90.5,
+            "x": 298.5,
+            "y": 586.0
+          },
+          "label": "Permission",
+          "parent_index": 0,
+          "role": "AXButton"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 1,
+          "description": "MCP busy",
+          "element_index": 10,
+          "element_token": "s00000158:10",
+          "enabled": true,
+          "frame": {
+            "h": 24.0,
+            "w": 85.5,
+            "x": 397.0,
+            "y": 586.0
+          },
+          "label": "MCP busy",
+          "parent_index": 0,
+          "role": "AXButton"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 1,
+          "description": "浅色",
+          "element_index": 11,
+          "element_token": "s00000158:11",
+          "enabled": true,
+          "frame": {
+            "h": 24.0,
+            "w": 50.0,
+            "x": 490.5,
+            "y": 586.0
+          },
+          "label": "浅色",
+          "parent_index": 0,
+          "role": "AXButton"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 1,
+          "description": "深色",
+          "element_index": 12,
+          "element_token": "s00000158:12",
+          "enabled": true,
+          "frame": {
+            "h": 24.0,
+            "w": 50.0,
+            "x": 548.5,
+            "y": 586.0
+          },
+          "label": "深色",
+          "parent_index": 0,
+          "role": "AXButton"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 1,
+          "description": "State",
+          "element_index": 13,
+          "element_token": "s00000158:13",
+          "enabled": true,
+          "frame": {
+            "h": 24.0,
+            "w": 56.0,
+            "x": 606.5,
+            "y": 586.0
+          },
+          "label": "State",
+          "parent_index": 0,
+          "role": "AXButton"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 1,
+          "description": "Add Provider",
+          "element_index": 14,
+          "element_token": "s00000158:14",
+          "enabled": true,
+          "frame": {
+            "h": 24.0,
+            "w": 141.5,
+            "x": 512.5,
+            "y": 662.0
+          },
+          "label": "Add Provider",
+          "parent_index": 0,
+          "role": "AXMenuButton"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 1,
+          "description": "Add Provider",
+          "element_index": 15,
+          "element_token": "s00000158:15",
+          "enabled": true,
+          "frame": {
+            "h": 24.0,
+            "w": 141.5,
+            "x": 512.5,
+            "y": 818.0
+          },
+          "label": "Add Provider",
+          "parent_index": 0,
+          "role": "AXMenuButton"
+        },
+        {
+          "actions": [
+            "AXPress",
+            "AXPress"
+          ],
+          "depth": 1,
+          "element_index": 16,
+          "element_token": "s00000158:16",
+          "enabled": true,
+          "frame": {
+            "h": 20.0,
+            "w": 44.0,
+            "x": 610.0,
+            "y": 1014.0
+          },
+          "label": "Auto AI Parsing",
+          "parent_index": 0,
+          "role": "AXCheckBox",
+          "selected": true,
+          "subrole": "AXSwitch",
+          "title": "Auto AI Parsing",
+          "value": "1"
+        },
+        {
+          "actions": [
+            "AXPress",
+            "AXPress"
+          ],
+          "depth": 1,
+          "element_index": 17,
+          "element_token": "s00000158:17",
+          "enabled": true,
+          "frame": {
+            "h": 20.0,
+            "w": 44.0,
+            "x": 610.0,
+            "y": 1064.5
+          },
+          "label": "Create New Tags",
+          "parent_index": 0,
+          "role": "AXCheckBox",
+          "selected": true,
+          "subrole": "AXSwitch",
+          "title": "Create New Tags",
+          "value": "1"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 1,
+          "description": "AI Parsing Language",
+          "element_index": 18,
+          "element_token": "s00000158:18",
+          "enabled": true,
+          "frame": {
+            "h": 24.0,
+            "w": 110.0,
+            "x": 146.0,
+            "y": 1150.0
+          },
+          "label": "AI Parsing Language",
+          "parent_index": 0,
+          "role": "AXPopUpButton",
+          "value": "English"
+        },
+        {
+          "actions": [
+            "AXShowMenu"
+          ],
+          "depth": 1,
+          "element_index": 19,
+          "element_token": "s00000158:19",
+          "frame": {
+            "h": 120.0,
+            "w": 500.0,
+            "x": 150.0,
+            "y": 1261.0
+          },
+          "parent_index": 0,
+          "role": "AXTextArea"
+        },
+        {
+          "actions": [
+            "AXPress",
+            "AXPress"
+          ],
+          "depth": 1,
+          "description": "Enable MCP Server",
+          "element_index": 20,
+          "element_token": "s00000158:20",
+          "enabled": true,
+          "frame": {
+            "h": 20.0,
+            "w": 44.0,
+            "x": 610.0,
+            "y": 1512.0
+          },
+          "label": "Enable MCP Server",
+          "parent_index": 0,
+          "role": "AXCheckBox",
+          "selected": false,
+          "subrole": "AXSwitch",
+          "value": "0"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 1,
+          "description": "Copy",
+          "element_index": 21,
+          "element_token": "s00000158:21",
+          "enabled": true,
+          "frame": {
+            "h": 24.0,
+            "w": 55.5,
+            "x": 146.0,
+            "y": 1651.0
+          },
+          "label": "Copy",
+          "parent_index": 0,
+          "role": "AXButton"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 1,
+          "description": "Copy",
+          "element_index": 22,
+          "element_token": "s00000158:22",
+          "enabled": true,
+          "frame": {
+            "h": 24.0,
+            "w": 55.5,
+            "x": 146.0,
+            "y": 1751.0
+          },
+          "label": "Copy",
+          "parent_index": 0,
+          "role": "AXButton"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 1,
+          "description": "Copy Header",
+          "element_index": 23,
+          "element_token": "s00000158:23",
+          "enabled": true,
+          "frame": {
+            "h": 24.0,
+            "w": 103.5,
+            "x": 146.0,
+            "y": 1796.5
+          },
+          "label": "Copy Header",
+          "parent_index": 0,
+          "role": "AXButton"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 1,
+          "description": "Regenerate Token",
+          "element_index": 24,
+          "element_token": "s00000158:24",
+          "enabled": true,
+          "frame": {
+            "h": 24.0,
+            "w": 133.5,
+            "x": 257.5,
+            "y": 1796.5
+          },
+          "label": "Regenerate Token",
+          "parent_index": 0,
+          "role": "AXButton"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 1,
+          "description": "Force Restart",
+          "element_index": 25,
+          "element_token": "s00000158:25",
+          "enabled": false,
+          "frame": {
+            "h": 24.5,
+            "w": 127.0,
+            "x": 399.0,
+            "y": 1796.0
+          },
+          "label": "Force Restart",
+          "parent_index": 0,
+          "role": "AXButton"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 2,
+          "element_index": 26,
+          "element_token": "s00000158:26",
+          "parent_index": 0,
+          "role": "AXButton",
+          "subrole": "AXIncrementArrow"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 2,
+          "element_index": 27,
+          "element_token": "s00000158:27",
+          "parent_index": 0,
+          "role": "AXButton",
+          "subrole": "AXDecrementArrow"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 2,
+          "element_index": 28,
+          "element_token": "s00000158:28",
+          "frame": {
+            "h": 306.5,
+            "w": 6.0,
+            "x": 691.0,
+            "y": 1023.0
+          },
+          "parent_index": 0,
+          "role": "AXButton",
+          "subrole": "AXIncrementPage"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 2,
+          "element_index": 29,
+          "element_token": "s00000158:29",
+          "parent_index": 0,
+          "role": "AXButton",
+          "subrole": "AXDecrementPage"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 1,
+          "element_index": 30,
+          "element_token": "s00000158:30",
+          "enabled": true,
+          "frame": {
+            "h": 16.0,
+            "w": 16.0,
+            "x": 108.0,
+            "y": 516.0
+          },
+          "parent_index": 0,
+          "role": "AXButton",
+          "subrole": "AXCloseButton"
+        },
+        {
+          "actions": [
+            "AXPress",
+            "AXZoomWindow",
+            "AXShowMenu"
+          ],
+          "depth": 1,
+          "element_index": 31,
+          "element_token": "s00000158:31",
+          "enabled": true,
+          "frame": {
+            "h": 16.0,
+            "w": 16.0,
+            "x": 154.0,
+            "y": 516.0
+          },
+          "parent_index": 0,
+          "role": "AXButton",
+          "subrole": "AXFullScreenButton"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 1,
+          "element_index": 32,
+          "element_token": "s00000158:32",
+          "enabled": false,
+          "frame": {
+            "h": 16.0,
+            "w": 16.0,
+            "x": 131.0,
+            "y": 516.0
+          },
+          "parent_index": 0,
+          "role": "AXButton",
+          "subrole": "AXMinimizeButton"
+        },
+        {
+          "actions": [
+            "AXCancel"
+          ],
+          "depth": 0,
+          "element_index": 33,
+          "element_token": "s00000158:33",
+          "enabled": true,
+          "frame": {
+            "h": 30.0,
+            "w": 2560.0,
+            "x": 0.0,
+            "y": 0.0
+          },
+          "role": "AXMenuBar",
+          "selected": false
+        },
+        {
+          "actions": [
+            "AXCancel",
+            "AXPress",
+            "AXPick"
+          ],
+          "depth": 1,
+          "element_index": 34,
+          "element_token": "s00000158:34",
+          "enabled": true,
+          "frame": {
+            "h": 30.0,
+            "w": 34.0,
+            "x": 10.0,
+            "y": 0.0
+          },
+          "label": "Apple",
+          "parent_index": 33,
+          "role": "AXMenuBarItem",
+          "selected": false,
+          "title": "Apple"
+        },
+        {
+          "actions": [
+            "AXCancel",
+            "AXPress",
+            "AXPick"
+          ],
+          "depth": 1,
+          "element_index": 35,
+          "element_token": "s00000158:35",
+          "enabled": true,
+          "frame": {
+            "h": 30.0,
+            "w": 161.0,
+            "x": 44.0,
+            "y": 0.0
+          },
+          "label": "Native Settings Probe",
+          "parent_index": 33,
+          "role": "AXMenuBarItem",
+          "selected": false,
+          "title": "Native Settings Probe"
+        }
+      ],
+      "elements_complete": false,
+      "invalidated_snapshot_ids": [
+        "s00000156"
+      ],
+      "observations": [
+        {
+          "depth": 1,
+          "frame": {
+            "h": 16.0,
+            "w": 76.5,
+            "x": 146.0,
+            "y": 666.0
+          },
+          "label": "AI Providers",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "AI Providers"
+        },
+        {
+          "depth": 1,
+          "frame": {
+            "h": 15.0,
+            "w": 167.0,
+            "x": 146.0,
+            "y": 710.0
+          },
+          "label": "Add a provider to get started.",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "Add a provider to get started."
+        },
+        {
+          "depth": 1,
+          "frame": {
+            "h": 13.0,
+            "w": 319.0,
+            "x": 146.0,
+            "y": 749.0
+          },
+          "label": "The selected provider powers the bookmark Agent and AI parsing.",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "The selected provider powers the bookmark Agent and AI parsing."
+        },
+        {
+          "depth": 1,
+          "frame": {
+            "h": 16.0,
+            "w": 112.0,
+            "x": 146.0,
+            "y": 822.0
+          },
+          "label": "Image Generation",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "Image Generation"
+        },
+        {
+          "depth": 1,
+          "frame": {
+            "h": 15.0,
+            "w": 167.0,
+            "x": 146.0,
+            "y": 866.0
+          },
+          "label": "Add a provider to get started.",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "Add a provider to get started."
+        },
+        {
+          "depth": 1,
+          "frame": {
+            "h": 13.0,
+            "w": 277.5,
+            "x": 146.0,
+            "y": 905.0
+          },
+          "label": "The selected provider generates bookmark cover images.",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "The selected provider generates bookmark cover images."
+        },
+        {
+          "depth": 1,
+          "frame": {
+            "h": 16.0,
+            "w": 47.5,
+            "x": 134.0,
+            "y": 958.0
+          },
+          "label": "Parsing",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "Parsing"
+        },
+        {
+          "depth": 1,
+          "frame": {
+            "h": 16.0,
+            "w": 97.0,
+            "x": 146.0,
+            "y": 1000.0
+          },
+          "label": "Auto AI Parsing",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "Auto AI Parsing"
+        },
+        {
+          "depth": 1,
+          "frame": {
+            "h": 28.0,
+            "w": 430.5,
+            "x": 146.0,
+            "y": 1020.0
+          },
+          "label": "Automatically parse new bookmarks with AI to refine title, generate summary, and suggest tags",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "Automatically parse new bookmarks with AI to refine title, generate summary, and suggest tags"
+        },
+        {
+          "depth": 1,
+          "frame": {
+            "h": 15.0,
+            "w": 96.0,
+            "x": 146.0,
+            "y": 1058.0
+          },
+          "label": "Create New Tags",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "Create New Tags"
+        },
+        {
+          "depth": 1,
+          "frame": {
+            "h": 14.0,
+            "w": 381.0,
+            "x": 146.0,
+            "y": 1077.0
+          },
+          "label": "Allow AI to create at most two new tags when an existing tag does not fit",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "Allow AI to create at most two new tags when an existing tag does not fit"
+        },
+        {
+          "depth": 1,
+          "frame": {
+            "h": 16.0,
+            "w": 129.5,
+            "x": 146.0,
+            "y": 1124.0
+          },
+          "label": "AI Parsing Language",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "AI Parsing Language"
+        },
+        {
+          "depth": 1,
+          "frame": {
+            "h": 14.0,
+            "w": 316.0,
+            "x": 146.0,
+            "y": 1184.0
+          },
+          "label": "AI will generate summaries and suggestions in this language",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "AI will generate summaries and suggestions in this language"
+        },
+        {
+          "depth": 1,
+          "frame": {
+            "h": 16.0,
+            "w": 194.0,
+            "x": 146.0,
+            "y": 1231.0
+          },
+          "label": "Additional Parsing Instructions",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "Additional Parsing Instructions"
+        },
+        {
+          "depth": 1,
+          "frame": {
+            "h": 28.0,
+            "w": 474.0,
+            "x": 146.0,
+            "y": 1395.0
+          },
+          "label": "Optional preferences for language, tone, or emphasis. Core JSON, category, and tag rules always take priority.",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "Optional preferences for language, tone, or emphasis. Core JSON, category, and tag rules always take priority."
+        },
+        {
+          "depth": 1,
+          "frame": {
+            "h": 16.0,
+            "w": 74.5,
+            "x": 146.0,
+            "y": 1479.0
+          },
+          "label": "MCP Server",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "MCP Server"
+        },
+        {
+          "depth": 1,
+          "frame": {
+            "h": 16.0,
+            "w": 118.5,
+            "x": 146.0,
+            "y": 1505.0
+          },
+          "label": "Enable MCP Server",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "Enable MCP Server"
+        },
+        {
+          "depth": 1,
+          "frame": {
+            "h": 14.0,
+            "w": 368.5,
+            "x": 146.0,
+            "y": 1525.0
+          },
+          "label": "Allow local agents to search, create, and update Seahorse bookmarks.",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "Allow local agents to search, create, and update Seahorse bookmarks."
+        },
+        {
+          "depth": 1,
+          "frame": {
+            "h": 15.0,
+            "w": 37.5,
+            "x": 146.0,
+            "y": 1560.0
+          },
+          "label": "Status",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "Status"
+        },
+        {
+          "depth": 1,
+          "frame": {
+            "h": 15.0,
+            "w": 48.0,
+            "x": 191.5,
+            "y": 1560.0
+          },
+          "label": "Stopped",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "Stopped"
+        },
+        {
+          "depth": 1,
+          "frame": {
+            "h": 15.0,
+            "w": 24.0,
+            "x": 146.0,
+            "y": 1596.0
+          },
+          "label": "URL",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "URL"
+        },
+        {
+          "depth": 1,
+          "frame": {
+            "h": 14.0,
+            "w": 177.0,
+            "x": 154.0,
+            "y": 1624.0
+          },
+          "label": "http://127.0.0.1:17373/mcp",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "http://127.0.0.1:17373/mcp"
+        },
+        {
+          "depth": 1,
+          "frame": {
+            "h": 15.0,
+            "w": 34.5,
+            "x": 146.0,
+            "y": 1696.0
+          },
+          "label": "Token",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "Token"
+        },
+        {
+          "depth": 1,
+          "frame": {
+            "h": 14.0,
+            "w": 150.0,
+            "x": 154.0,
+            "y": 1724.0
+          },
+          "label": "fixture-external-token",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "fixture-external-token"
+        },
+        {
+          "depth": 1,
+          "frame": {
+            "h": 14.0,
+            "w": 398.5,
+            "x": 146.0,
+            "y": 1830.579833984375
+          },
+          "label": "First version is local-only, bookmark-only, and does not expose delete tools.",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "First version is local-only, bookmark-only, and does not expose delete tools."
+        },
+        {
+          "depth": 1,
+          "frame": {
+            "h": 16.0,
+            "w": 145.0,
+            "x": 182.0,
+            "y": 516.0
+          },
+          "label": "Native Settings Probe",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "Native Settings Probe"
+        }
+      ],
+      "pid": 40801,
+      "returned_element_count": 36,
+      "snapshot_id": "s00000158",
+      "timeout_ms": 1000,
+      "total_element_count": 36,
+      "tree_format": "elements",
+      "truncated": false,
+      "ui_tree_revision": 1796743272107742,
+      "window_id": 6312,
+      "window_title": "Native Settings Probe"
+    },
+    "tool": "get_window_state"
+  },
+  "ok": true,
+  "steps": [
+    {
+      "index": 0,
+      "message": "Sent, effect not verified: Performed AXPress on [7] AXButton \"\".",
+      "ok": true,
+      "refound": "element s00000155:7 went stale (the window changed); found the same AXButton \"AI\" again as [7] AXButton \"AI\"",
+      "tool": "click"
+    }
+  ],
+  "total": 1
+}

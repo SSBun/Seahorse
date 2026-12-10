@@ -1,0 +1,32 @@
+[
+  {
+    "path": "Seahorse/Services/AIManager.swift",
+    "sha256": "b8a7607c5ae82e246aa2227518f42b80b0f6537e542ef57a124a12821b16d262",
+    "baseline": "tasks/artifacts/handle-cloudflare-protected-pages/evidence/baseline/AIManager.swift"
+  },
+  {
+    "path": "Seahorse/Services/OpenGraphService.swift",
+    "sha256": "7d32a62eb2501fa1bcc4eb567e31591bcd317dab4a1afb9be429c57ddf892381",
+    "baseline": "tasks/artifacts/handle-cloudflare-protected-pages/evidence/baseline/OpenGraphService.swift"
+  },
+  {
+    "path": "Seahorse/Services/BookmarkParsingSession.swift",
+    "sha256": "5c32d5b7122c25d604411c108c9d8ec4eef033b8b61a4be8585430326028cd9a",
+    "baseline": "tasks/artifacts/handle-cloudflare-protected-pages/evidence/baseline/BookmarkParsingSession.swift"
+  },
+  {
+    "path": "Seahorse/Views/Previews/ItemDetailView.swift",
+    "sha256": "50ce5d7a5cb227f0d34f57a65c23c94891504ad39cd02f03875ec570ae1530f1",
+    "baseline": "tasks/artifacts/handle-cloudflare-protected-pages/evidence/baseline/ItemDetailView.swift"
+  },
+  {
+    "path": "Seahorse/Views/AddItems/AddBookmarkView.swift",
+    "sha256": "11c67c76152476c6f95ee504372557fd3f8b07bbae898ae9d2c4b62176bafc80",
+    "baseline": "tasks/artifacts/handle-cloudflare-protected-pages/evidence/baseline/AddBookmarkView.swift"
+  },
+  {
+    "path": "Seahorse/Localizable.xcstrings",
+    "sha256": "bcf9c404e021bc8218359de2c8736542155c99ef742125ef95a194844d570256",
+    "baseline": "tasks/artifacts/handle-cloudflare-protected-pages/evidence/baseline/Localizable.xcstrings"
+  }
+]

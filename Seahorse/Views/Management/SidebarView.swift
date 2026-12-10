@@ -206,7 +206,7 @@ struct SidebarView: View {
                 selection = dataStorage.categories.first.map { .category($0.id) }
             }
         } catch {
-            GlobalToastManager.shared.show(message: error.localizedDescription, icon: "xmark.circle.fill")
+            GlobalToastManager.shared.show(localizedMessage: LocalizedMessage(error), icon: "xmark.circle.fill")
         }
         self.smartCollectionPendingDeletion = nil
     }

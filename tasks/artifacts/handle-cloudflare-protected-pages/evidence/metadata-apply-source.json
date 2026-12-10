@@ -1,0 +1,6 @@
+{
+  "path": "Seahorse/Views/Previews/ItemDetailView.swift",
+  "sourceSHA256": "dfdf4192df6ea501e55ed99021cbc0d264e386634fd5b2f3fbb910df8fbd9511",
+  "extractedMethodSHA256": "7f712646f901e138840cb9601372f350add874139301d21b00f2cbee30353821",
+  "boundary": "抽取生产方法，使用实际DataStorage/MockDatabase；didSet模拟SwiftUI onChange的300ms保存，非完整GUI。"
+}

@@ -1,0 +1,38 @@
+{
+  "executed": 1,
+  "failed_step": null,
+  "observation": {
+    "ok": true,
+    "state": {
+      "app_name": "Translation Preview",
+      "element_count": 25,
+      "elements_complete": false,
+      "invalidated_snapshot_ids": [
+        "s0000066e"
+      ],
+      "pid": 45336,
+      "returned_element_count": 25,
+      "snapshot_id": "s0000066f",
+      "timeout_ms": 1000,
+      "total_element_count": 25,
+      "tree_format": "markdown",
+      "tree_markdown": "- [0] AXWindow \"Translation Preview\" [actions=[raise]]\n  - [1] AXButton (English) [actions=[press]]\n  - [2] AXButton (简体中文) [actions=[press]]\n  - [3] AXButton (繁體中文) [actions=[press]]\n  - [4] AXButton (日本語) [actions=[press]]\n  - [5] AXButton (한국어) [actions=[press]]\n  - [6] AXButton (Issues) [actions=[press]]\n  - [7] AXButton (Diagnostics) [actions=[press]]\n  - [8] AXButton (Basic) [actions=[press]]\n  - [9] AXButton (Organization) [actions=[press]]\n  - [10] AXButton (AI) [actions=[press]]\n  - [11] AXButton (Advanced) [actions=[press]]\n  - [12] AXButton (About) [actions=[press]]\n  - AXRadioGroup (Organization)\n    - [13] AXRadioButton (Category) [actions=[press]]\n    - [14] AXRadioButton (Tag) [actions=[press]]\n  - [15] AXButton (Add) [actions=[press]]\n  - AXImage (Search)\n  - [16] AXTextField = \"Search\" [actions=[confirm]]\n    - [17] AXRow [actions=[showdefaultui,showalternateui]]\n        - AXImage (Move)\n        - AXStaticText = \"All Bookmarks\" [help=\"All Bookmarks\"]\n        - AXStaticText = \"(Default)\"\n    - [18] AXRow [actions=[showdefaultui,showalternateui]]\n        - AXImage (Move)\n        - AXStaticText = \"Unclassified\" [help=\"None\"]\n        - AXStaticText = \"(Default)\"\n  - AXStaticText = \"2\"\n  - AXStaticText = \"Drag to reorder\"\n  - [19] AXButton [actions=[press]]\n  - [20] AXButton [help=\"이 버튼을 누르면 윈도우를 확대/축소합니다.\" actions=[press,zoomwindow]]\n  - [21] AXButton [enabled=false actions=[press]]\n- [22] AXMenuBar [actions=[cancel]] (menus collapsed: run an item with invoke_menu path, or pass query to search menu items)\n  - [23] AXMenuBarItem \"Apple\" [actions=[cancel,press,pick]]\n  - [24] AXMenuBarItem \"Translation Preview\" [actions=[cancel,press,pick]]\n",
+      "truncated": false,
+      "ui_tree_revision": 1796708176947874,
+      "window_id": 84848,
+      "window_title": "Translation Preview"
+    },
+    "tool": "get_window_state"
+  },
+  "ok": true,
+  "steps": [
+    {
+      "index": 0,
+      "message": "Sent, effect not verified: Performed AXPress on [9] AXButton \"\".",
+      "ok": true,
+      "refound": "element s0000066d:9 went stale (the window changed); found the same AXButton \"Organization\" again as [9] AXButton \"Organization\"",
+      "tool": "click"
+    }
+  ],
+  "total": 1
+}

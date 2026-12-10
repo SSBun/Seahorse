@@ -1,0 +1,10 @@
+{
+  "canonicalLanguages": 5,
+  "queueScenarios": 6,
+  "httpCases": [
+    "403",
+    "429"
+  ],
+  "errors": [],
+  "scope": "真实Debug模块、内存队列及JSON往返、实际视图隔离预览；不是项目测试套件"
+}

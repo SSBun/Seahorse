@@ -1,0 +1,38 @@
+{
+  "executed": 1,
+  "failed_step": null,
+  "observation": {
+    "ok": true,
+    "state": {
+      "app_name": "Translation Preview",
+      "element_count": 40,
+      "elements_complete": false,
+      "invalidated_snapshot_ids": [
+        "s00000668"
+      ],
+      "pid": 45336,
+      "returned_element_count": 40,
+      "snapshot_id": "s00000669",
+      "timeout_ms": 1000,
+      "total_element_count": 40,
+      "tree_format": "markdown",
+      "tree_markdown": "- [0] AXWindow \"Translation Preview\" [actions=[raise]]\n  - [1] AXButton (English) [actions=[press]]\n  - [2] AXButton (简体中文) [actions=[press]]\n  - [3] AXButton (繁體中文) [actions=[press]]\n  - [4] AXButton (日本語) [actions=[press]]\n  - [5] AXButton (한국어) [actions=[press]]\n  - [6] AXButton (Issues) [actions=[press]]\n  - [7] AXButton (Diagnostics) [actions=[press]]\n  - [8] AXButton (Basic) [actions=[press]]\n  - [9] AXButton (Organization) [actions=[press]]\n  - [10] AXButton (AI) [actions=[press]]\n  - [11] AXButton (Advanced) [actions=[press]]\n  - [12] AXButton (About) [actions=[press]]\n  - AXStaticText = \"일반\"\n  - AXStaticText = \"표시 언어\"\n  - [13] AXPopUpButton = \"한국어\" (표시 언어) [help=\"표시 언어는 앱을 다시 시작하지 않아도 열려 있는 모든 창에 즉시 적용됩니다.\" actions=[press]]\n  - AXStaticText = \"표시 언어는 앱을 다시 시작하지 않아도 열려 있는 모든 창에 즉시 적용됩니다.\"\n  - AXStaticText = \"로그인 시 실행\"\n  - AXStaticText = \"macOS에 로그인하면 자동으로 Seahorse를 시작합니다.\"\n  - [14] AXCheckBox (로그인 시 실행) [help=\"macOS에 로그인하면 자동으로 Seahorse를 시작합니다.\" actions=[press]]\n  - AXStaticText = \"외관\"\n  - AXRadioGroup (외관)\n    - [15] AXRadioButton (라이트) [actions=[press]]\n    - [16] AXRadioButton (다크) [actions=[press]]\n    - [17] AXRadioButton (시스템) [actions=[press]]\n  - AXStaticText = \"카드 스타일\"\n  - AXStaticText = \"그리드 열 개수\"\n  - [18] AXCheckBox (자동) [actions=[press]]\n  - AXStaticText = \"최소 카드 너비\"\n  - [19] AXTextField = \"280\" [actions=[confirm]]\n  - AXStaticText = \"pt\"\n  - AXStaticText = \"카드 간격\"\n  - [20] AXTextField = \"20\" [actions=[confirm]]\n  - AXStaticText = \"pt\"\n  - AXStaticText = \"카드 종횡비\"\n    - [21] AXRadioButton (1:1) [actions=[press]]\n    - [22] AXRadioButton (4:3) [actions=[press]]\n    - [23] AXRadioButton (16:9) [actions=[press]]\n    - [24] AXRadioButton (3:2) [actions=[press]]\n  - AXStaticText = \"데이터\"\n  - AXStaticText = \"데이터 폴더\"\n  - AXStaticText = \"/tmp/seahorse-translation-preview-data\"\n  - [25] AXButton (변경…) [actions=[press]]\n  - [26] AXButton (초기화) [help=\"기본 위치로 재설정\" actions=[press]]\n  - [27] AXButton (백업) [help=\"데이터 폴더에 백업 생성\" actions=[press]]\n  - AXStaticText = \"모든 데이터(북마크, 이미지, 설정)를 이 위치에 저장\"\n  - AXStaticText = \"데이터 관리\"\n  - [28] AXButton (내보내기) [actions=[press]]\n  - [29] AXButton (가져오기) [actions=[press]]\n  - AXStaticText = \"내보내면 데이터 폴더와 같은 구조의 폴더가 생성됩니다. 데이터 이전이나 백업에 사용할 수 있습니다.\"\n  - AXStaticText = \"Firebase 북마크 동기화\"\n  - AXStaticText = \"이 빌드에서는 Firebase를 사용할 수 없습니다.\"\n    - [30] AXButton [actions=[press]]\n    - [31] AXButton [actions=[press]]\n    - [32] AXButton [actions=[press]]\n    - [33] AXButton [actions=[press]]\n  - [34] AXButton [actions=[press]]\n  - [35] AXButton [help=\"이 버튼을 누르면 윈도우를 확대/축소합니다.\" actions=[press,zoomwindow]]\n  - [36] AXButton [enabled=false actions=[press]]\n- [37] AXMenuBar [actions=[cancel]] (menus collapsed: run an item with invoke_menu path, or pass query to search menu items)\n  - [38] AXMenuBarItem \"Apple\" [actions=[cancel,press,pick]]\n  - [39] AXMenuBarItem \"Translation Preview\" [actions=[cancel,press,pick]]\n",
+      "truncated": false,
+      "ui_tree_revision": 1796708172734247,
+      "window_id": 84848,
+      "window_title": "Translation Preview"
+    },
+    "tool": "get_window_state"
+  },
+  "ok": true,
+  "steps": [
+    {
+      "index": 0,
+      "message": "Sent, effect not verified: Performed AXPress on [6] AXButton \"\".",
+      "ok": true,
+      "refound": "element s00000667:6 went stale (the window changed); found the same AXButton \"설정\" again as [6] AXButton \"설정\"",
+      "tool": "click"
+    }
+  ],
+  "total": 1
+}

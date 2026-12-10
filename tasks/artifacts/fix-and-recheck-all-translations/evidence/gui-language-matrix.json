@@ -1,0 +1,62 @@
+[
+  {
+    "language": "en",
+    "sameWindow": true,
+    "titlePresent": true,
+    "originalTitlesPreserved": true,
+    "newHTTP403Localized": true,
+    "newHTTP429Localized": true,
+    "hasHTTP403": true,
+    "hasHTTP429": true,
+    "legacyEnglishErrorAbsent": true,
+    "legacyFoundationErrorAbsent": true
+  },
+  {
+    "language": "zh-Hans",
+    "sameWindow": true,
+    "titlePresent": true,
+    "originalTitlesPreserved": true,
+    "newHTTP403Localized": true,
+    "newHTTP429Localized": true,
+    "hasHTTP403": true,
+    "hasHTTP429": true,
+    "legacyEnglishErrorAbsent": true,
+    "legacyFoundationErrorAbsent": true
+  },
+  {
+    "language": "zh-Hant",
+    "sameWindow": true,
+    "titlePresent": true,
+    "originalTitlesPreserved": true,
+    "newHTTP403Localized": true,
+    "newHTTP429Localized": true,
+    "hasHTTP403": true,
+    "hasHTTP429": true,
+    "legacyEnglishErrorAbsent": true,
+    "legacyFoundationErrorAbsent": true
+  },
+  {
+    "language": "ja",
+    "sameWindow": true,
+    "titlePresent": true,
+    "originalTitlesPreserved": true,
+    "newHTTP403Localized": true,
+    "newHTTP429Localized": true,
+    "hasHTTP403": true,
+    "hasHTTP429": true,
+    "legacyEnglishErrorAbsent": true,
+    "legacyFoundationErrorAbsent": true
+  },
+  {
+    "language": "ko",
+    "sameWindow": true,
+    "titlePresent": true,
+    "originalTitlesPreserved": true,
+    "newHTTP403Localized": true,
+    "newHTTP429Localized": true,
+    "hasHTTP403": true,
+    "hasHTTP429": true,
+    "legacyEnglishErrorAbsent": true,
+    "legacyFoundationErrorAbsent": true
+  }
+]

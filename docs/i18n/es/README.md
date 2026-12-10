@@ -17,7 +17,7 @@
 
 ![Una biblioteca de macOS para enlaces, imágenes y texto.](../../assets/library.png)
 
-<sub>La biblioteca de Seahorse con vistas previas de marcadores, categorías y etiquetas.</sub>
+<sub>La biblioteca de Seahorse con vistas previas de marcadores, categorías y etiquetas. Esta captura anterior puede diferir de la interfaz y la barra de herramientas actuales.</sub>
 
 <a id="quick-start"></a>
 
@@ -39,15 +39,30 @@ Si macOS bloquea el inicio, revisa el origen y la información de la versión an
 - **Usar AI cuando haga falta**：Usa un Agent, analiza marcadores de uno en uno o por lotes y genera portadas. En Ajustes → AI, conecta Codex o configura un Provider compatible con OpenAI o Claude. El análisis automático es opcional. El acceso a modelos, los servicios de red y los costes dependen de tu cuenta.
 - **Conservar una copia**：Elige la ubicación, importa marcadores HTML del navegador o exporta toda la biblioteca con datos JSON e imágenes locales. Conserva la carpeta de exportación completa para restaurarla.
 
+## Novedades del código fuente actual
+
+Estas funciones describen el estado actual del código. No deben suponerse incluidas en la descarga v1.15.1.
+
+- **Interfaz e idiomas**: nuevo icono, ajustes nativos compactos e insignia GitHub Star. Cambia entre inglés, chino simplificado, chino tradicional, japonés y coreano sin reiniciar.
+- **Menú de herramientas**: **Tools**, en la barra principal, reúne el análisis por lotes, la comprobación de enlaces y la generación de portadas.
+- **Verificación manual de sitios**: completa por tu cuenta las verificaciones o el inicio de sesión en la vista web de la app. **Use this page** permite utilizar el contenido cargado para los metadatos o el análisis AI. Algunos sitios pueden seguir denegando el acceso.
+- **Exportación con búsqueda**: una exportación completa también genera un `index.html` adaptado a pantallas móviles. Busca marcadores en el navegador y filtra por categoría o favoritos. Conserva `Data` e `Images` para restaurar toda la biblioteca.
+- **Agent y MCP**: las herramientas del Agent de marcadores integrado son de solo lectura. Los clientes MCP externos pueden crear, modificar y eliminar datos; proporciona el token MCP solo a clientes de confianza.
+- **Notas Markdown**: lee y edita notas en la ventana de detalle de un elemento.
+
 ## Configuración y datos
 
-Ajustes → Básico contiene idioma, apariencia, almacenamiento, copias de seguridad, importación y exportación. Ajustes → Avanzado contiene detección de copia y actualizaciones. Ajustes → AI contiene Provider, análisis y MCP.
+En los ajustes, **Basic** contiene idioma, apariencia, almacenamiento, copias e importación/exportación. **Organization** gestiona categorías y etiquetas. **AI** contiene Provider, análisis y MCP. **Advanced** contiene detección de copia, avisos de guardado y notificaciones. **About** ofrece la comprobación de actualizaciones y el registro de cambios.
+
+El `index.html` exportado contiene URL y notas de los marcadores. Carga los iconos desde el servicio favicon de Google, por lo que al abrirlo se pueden enviar los dominios de los sitios a Google. Revisa su contenido antes de compartirlo.
 
 La biblioteca local usa `Data` e `Images`. Los metadatos web, las imágenes remotas y las solicitudes AI usan servicios de red. AI envía contenido relevante al Provider seleccionado; revisa su política de datos antes de activarlo.
 
+El código fuente actual ya no incluye compatibilidad con Firebase. La biblioteca sigue usando la ubicación de almacenamiento elegida y permite exportarla y restaurarla por completo.
+
 ## Versiones y límites
 
-La última versión de GitHub comprobada el 2026-12-01 es **v1.15.1**. Consulta el [registro de cambios](../../../CHANGELOG.md). Este README trata la app de macOS; la existencia de código iOS no implica una descarga iOS publicada.
+La última versión de GitHub comprobada el 2026-12-09 es **v1.15.1**. Consulta el [registro de cambios](../../../CHANGELOG.md). Este README trata la app de macOS; la existencia de código iOS no implica una descarga iOS publicada.
 
 La [extensión Raycast](../../../raycast-extension/README.md) requiere una configuración local independiente desde el espacio de trabajo actual. No se promete su inclusión en el DMG v1.15.1. Los cambios locales no deben considerarse publicados.
 

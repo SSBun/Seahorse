@@ -1,0 +1,515 @@
+{
+  "purpose": "当前修正的内容散列；不是任务系统正式snapshot，Blocked解除后须重新生成正式快照",
+  "files": [
+    {
+      "path": "Seahorse/Views/AddItems/AddBookmarkView.swift",
+      "exists": true,
+      "sha256": "8f3432369ee5c0624c96f8789e070f2c57de2f65929a64fa49e8c453b92274fd"
+    },
+    {
+      "path": "Seahorse/Views/AddItems/AddImageView.swift",
+      "exists": true,
+      "sha256": "b8997cfe17b802401b05414581150d0dbf4c48ccc92a990b4918fde5ebd068ad"
+    },
+    {
+      "path": "Seahorse/Views/AddItems/AddTextView.swift",
+      "exists": true,
+      "sha256": "696f3be1d8d42bcfabd1f1e6c6556cd5d83499261d339805e4a46d28dd550ed7"
+    },
+    {
+      "path": "Seahorse/Views/Previews/ItemDetailView.swift",
+      "exists": true,
+      "sha256": "1d31931bd9bdf0f995bc307f8344f73260aa6aef9fb4b4f1f839396f1ca6e400"
+    },
+    {
+      "path": "Seahorse/Views/Settings/AISettingsView.swift",
+      "exists": true,
+      "sha256": "71588d69ecde9e741db2dcb112e7e412d7ae770e259720ff474ca5ee706249cb"
+    },
+    {
+      "path": "Seahorse/Views/Settings/AboutSettingsView.swift",
+      "exists": true,
+      "sha256": "0dfe340fdbe6452a2a8c51bc538ca22cb15b48c5684328be857ec4a49ac3c9e2"
+    },
+    {
+      "path": "Seahorse/Views/Settings/AdvancedSettingsView.swift",
+      "exists": true,
+      "sha256": "00af47f2c5aed540b38212170887a6ca1e74b0930f8067aa584d47277c4458a7"
+    },
+    {
+      "path": "Seahorse/Views/Settings/AgentProvidersSettingsView.swift",
+      "exists": true,
+      "sha256": "ad709576118d9c5ff543d10a21e9257f99e4f191cd1fb6179889ea35f666f8ab"
+    },
+    {
+      "path": "Seahorse/Views/Settings/BasicSettingsView.swift",
+      "exists": true,
+      "sha256": "6ba1a798712cbd990e498d93fd8a413ba7236f598c4a16ca1837ea19d1398f68"
+    },
+    {
+      "path": "Seahorse/Views/Settings/FirebaseSyncSettingsView.swift",
+      "exists": true,
+      "sha256": "cfa72c707f751236f260d3b96ca26d51b07dd1c50638b17d2bd66d61c29a9826"
+    },
+    {
+      "path": "Seahorse/Views/Settings/LeadingSettingsToggleStyle.swift",
+      "exists": false,
+      "sha256": null
+    },
+    {
+      "path": "Seahorse/Views/Settings/MCPSettingsSectionView.swift",
+      "exists": true,
+      "sha256": "29c48fce204758b97fb248c7658121ddf19c0faa8b8212df744944c2db9e4721"
+    },
+    {
+      "path": "Seahorse/Views/Settings/OrganizationSettingsView.swift",
+      "exists": true,
+      "sha256": "534f564064c0fddfc1e086cae36b2ba41f5e2ba2013de5d1e36435d7a6824c9c"
+    },
+    {
+      "path": "Seahorse/Views/Settings/SettingsView.swift",
+      "exists": true,
+      "sha256": "9b03b949e981334a31a10fb8bdca9cbb284f3bfd39cb05262941c5496940db70"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/NativeSettingsProbe.swift",
+      "exists": true,
+      "sha256": "36bfccffdc8eb0d92c155ec07f432f9be979f1898a8a52fdd1cdc366f09d431f"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/ProbeAdvancedSettingsView.swift",
+      "exists": true,
+      "sha256": "8b4591b344965c341246c909d9362ce164461b4e749a3191884455b06773a08d"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/advanced-dark.json",
+      "exists": true,
+      "sha256": "ab114435ac5f511e0478d81a1ce0333b96efe3a955cb667d686d7b8a436e65ea"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/advanced-dark.png",
+      "exists": true,
+      "sha256": "ae13e8963646e3e13bbc272dbb7e7f8da383be3b4c9a935378ccba35c784a1d5"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/advanced-en.json",
+      "exists": true,
+      "sha256": "bd8395a3805611dae8a35cacc86ddd2220beaa3a5c8f061a0c22750d6ddec271"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/advanced-ja.json",
+      "exists": true,
+      "sha256": "734624616fcad2715583e19fb588189cca08d2b19f8c0d324e90b40397d5b890"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/advanced-ja.png",
+      "exists": true,
+      "sha256": "f8d768f745f1527675b3f384fade5b0b38db8e619cb98ad6011cdc3359609d8b"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/advanced-ko.json",
+      "exists": true,
+      "sha256": "e9d68e387362619ca34f7d95f0656600f9d8470391ab16ee65d23d488d8f5f09"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/advanced-ko.png",
+      "exists": true,
+      "sha256": "af7cc5d9cfb5de4f1a4025cd1da2dbed0dd7609ee7f7ba0c4281062f21b82f4b"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/advanced-light.json",
+      "exists": true,
+      "sha256": "f264f4a06dac2fca1d1f089c5c89f468cc90b7f20d9098827255617cf97a7631"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/advanced-light.png",
+      "exists": true,
+      "sha256": "4d03b4c539ecd5a32f0b41208fdf6396d0650d458bf7bbe06962347eda9b3bea"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/advanced-zh-Hans.json",
+      "exists": true,
+      "sha256": "eb0d1c302f9dcf2a7791149e9e2ba9eeace271361ffb0191482a04464d6d92f2"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/advanced-zh-Hans.png",
+      "exists": true,
+      "sha256": "efb1bcdc4cd87a1f3b3888d87cb1d5b77efafedc8f917d5f41ee7c06ec90b524"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/advanced-zh-Hant.json",
+      "exists": true,
+      "sha256": "6c7ba636931d966c0719816ae93b0e70eb368a68d3f76055c84835c3f34fbcbd"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/ai-en.json",
+      "exists": true,
+      "sha256": "6dd4fa4c373d2a8f1ab75c422b9419575e052ad4a0741679a9a372ba8ad6976d"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/ai-ja.json",
+      "exists": true,
+      "sha256": "abb1dd13515d204e113d8284adc9f9236bd97da2748464bb6419cbae36a5e0c3"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/ai-ko.json",
+      "exists": true,
+      "sha256": "6bf4f75ae9c4f7ae16e7e88f87ac1d8260af62d7f54bed51442a2771c78e17ae"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/ai-off.json",
+      "exists": true,
+      "sha256": "62af3a431511243475a00a4ee015bd6490babef88550dee257808cf2ff63490e"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/ai-small-aligned.json",
+      "exists": true,
+      "sha256": "d6d61fa3b5f6bdd6f2b397e02d326af03e6f6fa3a595bba2ce0e13a71d72ee08"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/ai-small-aligned.png",
+      "exists": true,
+      "sha256": "11f2ea1e4951d5c3f44df1d44ff4f3ae0646f73a095619f082f538d85cd88536"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/ai-zh-Hans.json",
+      "exists": true,
+      "sha256": "3cf6cc844e1df5e6d119d945276083ea0321a938779f8e3e7978edce96deab14"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/ai-zh-Hant.json",
+      "exists": true,
+      "sha256": "d8e6c1c60cf70116d4f33fcaf08622e54afbe35f73d509dce13f9f018dbc172e"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/baseline/AISettingsView.swift",
+      "exists": true,
+      "sha256": "c249075c6177429d0c4ff42ba3acc74a08175bf34404c24d633541cebeb77d07"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/baseline/AddBookmarkView.swift",
+      "exists": true,
+      "sha256": "04515f9dc65f74e9aa139128052d044b338d924eb94eefe21063341903c3c94d"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/baseline/AddImageView.swift",
+      "exists": true,
+      "sha256": "18220b3611ac0f3be353ec6d7d9eee984938792a2a818549fe06f43f5b5cb12b"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/baseline/AddTextView.swift",
+      "exists": true,
+      "sha256": "4b646ea254bd2121f2761e16d2fa8e4c9c4c028ad41bc3b3b611bd3bd836b5a6"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/baseline/AdvancedSettingsView.swift",
+      "exists": true,
+      "sha256": "fff8233effa71af58de2e04fa211ac8ed37e9c85556e8c053a985bf90197aab3"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/baseline/BasicSettingsView.swift",
+      "exists": true,
+      "sha256": "c7e20ac0d61e5dcacaa55186d72dd94beed13a267c457afe4d766dc5d8192ab1"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/baseline/ItemDetailView.swift",
+      "exists": true,
+      "sha256": "dfdf4192df6ea501e55ed99021cbc0d264e386634fd5b2f3fbb910df8fbd9511"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/baseline/LeadingSettingsToggleStyle.swift",
+      "exists": true,
+      "sha256": "2ac313310164d96048dd02cd1f1379536039d49e1a7a030edcc1437a1abb6610"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/baseline/MCPSettingsSectionView.swift",
+      "exists": true,
+      "sha256": "6dc874e52042df1fe798f1602d7c8b2adc566fc2ef1c669a8e6bd1ce13d27ecd"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/baseline/SettingsView.swift",
+      "exists": true,
+      "sha256": "8ae85b1c136c781b32a3984684fc41b35f3133ab95a974ce4ee2e5475258e7eb"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/basic-en.json",
+      "exists": true,
+      "sha256": "619d278d21d775e638c091f6eab0891ce9961e47ca9e094edc4347101b620769"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/basic-ja.json",
+      "exists": true,
+      "sha256": "3e0d937588786728e68e64c109dc4da588473785ae2b605e4cf658e8d7e97d50"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/basic-ko.json",
+      "exists": true,
+      "sha256": "f45371f103eb4cd2ca8f48238798f9d1654122de0c8fcf6fc12e695aee2bbde1"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/basic-zh-Hans.json",
+      "exists": true,
+      "sha256": "e8024bdbe809bc6ceb95291f782838f4fe56e856d42be59c1a402ab7d917697f"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/basic-zh-Hans.png",
+      "exists": true,
+      "sha256": "1d28be92112f082785595b7bbbd83bcec6962d7843ea03885c0ccaef3f8b9e2e"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/basic-zh-Hant.json",
+      "exists": true,
+      "sha256": "5ce130bf51dd850db2e9839204a2eca3b3903e4a26c31f5064c303192032a8ff"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/before-source/AISettingsView.swift",
+      "exists": true,
+      "sha256": "383d7cada1bd63c943e8a0bf296d56675c68972624c82aaee4537af988969a63"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/before-source/AddBookmarkView.swift",
+      "exists": true,
+      "sha256": "47b17940132d609bc06cc66cee96fc148e96d1fdcbdaefefd985db5b4b62ef88"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/before-source/AddImageView.swift",
+      "exists": true,
+      "sha256": "ddb543e9e7e93b8560a8faee7d6a005acd1b201627b264119eba1c13fd98373f"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/before-source/AddTextView.swift",
+      "exists": true,
+      "sha256": "cabbb8dc80984a48ac0eee52a29c3772707742d2f9f673d614cd38d3e5016429"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/before-source/AdvancedSettingsView.swift",
+      "exists": true,
+      "sha256": "b73da25398fa96ea801c318b74d5d0b390d881262d74e6943f16ed1ee155604f"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/before-source/BasicSettingsView.swift",
+      "exists": true,
+      "sha256": "135edf8c691bf0dc1ef9b3e5d3074916c111ca479acb5f5a463e497e773313d9"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/before-source/ItemDetailView.swift",
+      "exists": true,
+      "sha256": "f64762cec423679f8dc01af18d14d84c9b465e0b1d72c071728fa60dd0beb653"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/before-source/MCPSettingsSectionView.swift",
+      "exists": true,
+      "sha256": "fdc89fdf5a9000a670c93829108773d7036a0fe9bfc94864a2394b8553d980c3"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/build-macos-small.log",
+      "exists": true,
+      "sha256": "d84a7b445fed3112f37c8c894164863a9bce0668ec3c40a635101820ed024953"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/build-probe.py",
+      "exists": true,
+      "sha256": "54003ff8e6c24eb8fa4405e6eba9a52e9471a9539bae794b88ca350b6d8f6515"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/compact-layout-summary.json",
+      "exists": true,
+      "sha256": "f39c5a4b459539f803bed39959b5445f58c53578c956320d17d131974df5aaac"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/compact-only.diff",
+      "exists": true,
+      "sha256": "58e41561407106c2255a07de8e4187123d47001b8bfc6f7f8c74b920ad1b79d4"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/confirm-mcp.py",
+      "exists": true,
+      "sha256": "84a092cbfb6e90de2663dd3deef657f0c186f548f9b9b03059d1c5886a586dbd"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/copy-off.json",
+      "exists": true,
+      "sha256": "bb19a42b42c202f6e105d742f497fc68e54052a41112202c0c38991a598e7a30"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/final-probe-state.json",
+      "exists": true,
+      "sha256": "86b52b90370f74979ba8cd86f0ff0eb14cd69a4d9b15bc8d7e98f1e9879b9d73"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/final-state-ax.json",
+      "exists": true,
+      "sha256": "566719e249363e1a9f3b8cf5d610f77f87db8e6ef53b2f74e95150e24edcdf2b"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/grid-toggled.json",
+      "exists": true,
+      "sha256": "c24a1c11ca1addf6fe8d2d61562ecb80c636bee66f5b381878cce51d7c505f85"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/initial-interaction-results.json",
+      "exists": true,
+      "sha256": "954217bc7c693d03229604e9b31cc60de19d289a8e50400c7a9e71b4d93dc492"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/initial-mcp-model-observation.json",
+      "exists": true,
+      "sha256": "939b4461faf1eb830d3d66461575421e3fe601e735f7850470f2725cad18256a"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/initial-mcp-observation.json",
+      "exists": true,
+      "sha256": "fc41712f9cde03b460ab448f6ae16ef4754b2f0450060e6c368242028b9b9289"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/interaction-results.json",
+      "exists": true,
+      "sha256": "2fcbc211b19e073ab2e05d7122abcffad66ec8a611bf0fc6060d8347402258a9"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/layout-language-matrix.json",
+      "exists": true,
+      "sha256": "9e8644364feaf15d28e702a6204df971bd0c707ba345a67889923b23d8a25e21"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/mcp-restarting.json",
+      "exists": true,
+      "sha256": "7838260dd0f6cab1e7a9cf22868e77007ca5bcef3619f987bb762037c39857a5"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/mcp-small-confirmed.json",
+      "exists": true,
+      "sha256": "939b4461faf1eb830d3d66461575421e3fe601e735f7850470f2725cad18256a"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/mcp-state.json",
+      "exists": true,
+      "sha256": "91947277010a574dfe5139e05fa484f92a20acdcaf28f6e5a541eec600e3f9c6"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/operate-other-panels.py",
+      "exists": true,
+      "sha256": "68e19f89683232776a5625a61bb31f351369def7e64bf0ba74883665e8a0b01e"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/operate-probe.py",
+      "exists": true,
+      "sha256": "0f0078ed807bed2dc605b5945f8d4534e798f823277a9ef8b227867e87234e49"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/other-bookmark-bottom.json",
+      "exists": true,
+      "sha256": "ebd70c635860a28f266f852aa036244f282e3117ec3a8aac2e905cdd713810ba"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/other-bookmark-toggled.json",
+      "exists": true,
+      "sha256": "6aa8c018997428c65d5ed1f9eb83164ed7b31062c64c58f2b8f975a2f3d9862d"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/other-bookmark.json",
+      "exists": true,
+      "sha256": "09f76e3f4d97c91228c405a35ba8589a4fa5d5376b3665999031f79f3666ae4d"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/other-detail-toggled.json",
+      "exists": true,
+      "sha256": "2fff7972abf0d82607a1d5b2b5fb4cca24c755f28e47eab1a5fb931d066dbbd0"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/other-detail.json",
+      "exists": true,
+      "sha256": "423b1212a665f3d67c06e387b4a16998a66f677efe156adc1f7352b51ab723fb"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/other-image-bottom.json",
+      "exists": true,
+      "sha256": "0c16b4724e0dc1d06a5a2a6746286bcde7767ad93e125d681e6ec1f4d3f130c9"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/other-image-toggled.json",
+      "exists": true,
+      "sha256": "4d49128052e077b44be1f8168ead0cbcec8fcab61929afc1b04fca961743c52d"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/other-image.json",
+      "exists": true,
+      "sha256": "8b0e19800f9baa65434a7a46b995328b50db5cbe049e3c6bf357f48811e9e8b6"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/other-panels-results.json",
+      "exists": true,
+      "sha256": "43a24e45a7971e37336fb7ff34a0578a4c09cc552daec0809cd0428d61984094"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/other-text-bottom.json",
+      "exists": true,
+      "sha256": "7a258d10caa796672705c3b962667afe6509d405879311ecfde030759fb03171"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/other-text-toggled.json",
+      "exists": true,
+      "sha256": "9cc16c12600ddf3b38f6bafac7e29c4b50b60eb9056b4b5ddbd3a3b4a7be5c46"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/other-text.json",
+      "exists": true,
+      "sha256": "053c9fa5d4232e0d26fc7a8358bfc8af25a0774007767432c0248893d1f07d21"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/permission-denied.json",
+      "exists": true,
+      "sha256": "3ea1e1183e3586ce1c2319108c21441b9805a2aca1b56b44461f22da494c1408"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/permission-denied.png",
+      "exists": true,
+      "sha256": "76c79a3836ecfa56033cd30ae49cfe174e35a28ed2c24a954f8119b38d5e139b"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/probe-build.log",
+      "exists": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/probe-isolation.json",
+      "exists": true,
+      "sha256": "b9f7806cda0a8b3577000b0da53cc4cb126a3a31117e219b9038538f11269c67"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/probe-state.json",
+      "exists": true,
+      "sha256": "86b52b90370f74979ba8cd86f0ff0eb14cd69a4d9b15bc8d7e98f1e9879b9d73"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/request-image.png",
+      "exists": true,
+      "sha256": "b4d74b34dd2e1a7536d808c5a675f127fe472b9ee88b6a37b5ebf5a747c5e04b"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/task-source.diff",
+      "exists": true,
+      "sha256": "e23cd0c1b543f4820bbf697d6f150fb05d30ae3593a3de6598045646a4d258a7"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/verification-summary.json",
+      "exists": true,
+      "sha256": "fb2b63c89330376cce2f9b5c4da39e88fc452547c1436717e597f6e2a9ecd333"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/verification.md",
+      "exists": true,
+      "sha256": "dbb40864de5432f53ebe598c7fd2775883213a55fad9662b5f71a4804f0eacfb"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/verify-evidence.py",
+      "exists": true,
+      "sha256": "8858cb86ba63ff491505396e77469e99700a5d2eeed03f0518147f556a7c2d5b"
+    },
+    {
+      "path": "tasks/artifacts/align-settings-switches-trailing/evidence/compact-revision/version-identities.json",
+      "exists": true,
+      "sha256": "6dbeeb5328105324bcfdd2dcc2a0cbe423b1c7b9fa92e9137b0df852f7b24775"
+    }
+  ]
+}

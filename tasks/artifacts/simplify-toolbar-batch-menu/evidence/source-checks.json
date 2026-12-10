@@ -1,0 +1,10 @@
+{
+  "checks": "通过：同步专属源码及翻译无残留、两种状态五语完整、共享导出实现逐字一致、批量开始暂停保留、差异空白检查。",
+  "sha256": {
+    "Seahorse/ContentView.swift": "9807499e45f6141c3001400590e7871ad7b24d294b7ac02349b94ee3cd77f06b",
+    "Seahorse/Services/ExportImportManager.swift": "800a955e115f548835637b110c3b0b4fa8a10a3bcb13c633d90b310587cc2078",
+    "Seahorse/Views/Components/BatchOperationView.swift": "5289c616861f87847ac9b56265a3190f76a59581536c596d51c5d5667881b8a7",
+    "Seahorse/Localizable.xcstrings": "7a9b022c2aca9fb1dc3dd7b32594d67f7f27857f1ed090fdb585192a47b6c0f4"
+  },
+  "build": "macOS Debug BUILD SUCCEEDED；未运行测试或 GUI。"
+}

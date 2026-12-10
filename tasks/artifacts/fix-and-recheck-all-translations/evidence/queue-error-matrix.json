@@ -1,0 +1,86 @@
+[
+  {
+    "case" : "timeout",
+    "codableRoundTrip" : true,
+    "failed" : true,
+    "originalContentPreserved" : true,
+    "restoredMessages" : {
+      "en" : "The request timed out.",
+      "ja" : "リクエストがタイムアウトしました。",
+      "ko" : "요청 시간이 초과되었습니다.",
+      "zh-Hans" : "请求超时。",
+      "zh-Hant" : "請求逾時。"
+    },
+    "savedError" : "The request timed out."
+  },
+  {
+    "case" : "tls",
+    "codableRoundTrip" : true,
+    "failed" : true,
+    "originalContentPreserved" : true,
+    "restoredMessages" : {
+      "en" : "A secure connection could not be established (TLS).",
+      "ja" : "安全な接続を確立できませんでした（TLS）。",
+      "ko" : "보안 연결을 설정할 수 없습니다(TLS).",
+      "zh-Hans" : "无法建立安全连接（TLS）。",
+      "zh-Hant" : "無法建立安全連線（TLS）。"
+    },
+    "savedError" : "A secure connection could not be established (TLS)."
+  },
+  {
+    "case" : "invalid-response",
+    "codableRoundTrip" : true,
+    "failed" : true,
+    "originalContentPreserved" : true,
+    "restoredMessages" : {
+      "en" : "The server returned an invalid response.",
+      "ja" : "サーバから無効な応答が返されました。",
+      "ko" : "서버에서 잘못된 응답을 받았습니다.",
+      "zh-Hans" : "服务器返回了无效响应。",
+      "zh-Hant" : "伺服器傳回無效回應。"
+    },
+    "savedError" : "The server returned an invalid response."
+  },
+  {
+    "case" : "offline",
+    "codableRoundTrip" : true,
+    "failed" : true,
+    "originalContentPreserved" : true,
+    "restoredMessages" : {
+      "en" : "You are not connected to the internet.",
+      "ja" : "インターネットに接続されていません。",
+      "ko" : "인터넷에 연결되어 있지 않습니다.",
+      "zh-Hans" : "未连接互联网。",
+      "zh-Hant" : "未連接網際網路。"
+    },
+    "savedError" : "You are not connected to the internet."
+  },
+  {
+    "case" : "http-403",
+    "codableRoundTrip" : true,
+    "failed" : true,
+    "originalContentPreserved" : true,
+    "restoredMessages" : {
+      "en" : "Failed to fetch web content: Access was denied (HTTP 403).",
+      "ja" : "ウェブページの内容を取得できません：アクセスが拒否されました（HTTP 403）。",
+      "ko" : "웹 콘텐츠를 가져올 수 없습니다: 접근이 거부되었습니다(HTTP 403).",
+      "zh-Hans" : "无法获取网页内容：访问被拒绝（HTTP 403）。",
+      "zh-Hant" : "無法獲取網頁內容：存取遭拒（HTTP 403）。"
+    },
+    "savedError" : "Failed to fetch web content: HTTP 403: forbidden"
+  },
+  {
+    "case" : "http-429",
+    "codableRoundTrip" : true,
+    "failed" : true,
+    "originalContentPreserved" : true,
+    "restoredMessages" : {
+      "en" : "Failed to fetch web content: Too many requests. Please try again later (HTTP 429).",
+      "ja" : "ウェブページの内容を取得できません：リクエストが多すぎます。しばらくしてから再試行してください（HTTP 429）。",
+      "ko" : "웹 콘텐츠를 가져올 수 없습니다: 요청이 너무 많습니다. 나중에 다시 시도하세요(HTTP 429).",
+      "zh-Hans" : "无法获取网页内容：请求过于频繁，请稍后重试（HTTP 429）。",
+      "zh-Hant" : "無法獲取網頁內容：請求過於頻繁，請稍後重試（HTTP 429）。"
+    },
+    "savedError" : "Failed to fetch web content: HTTP 429: client error"
+  }
+]

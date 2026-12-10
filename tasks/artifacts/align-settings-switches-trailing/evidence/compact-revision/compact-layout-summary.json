@@ -1,0 +1,13 @@
+{
+  "nativeControlSize": "small",
+  "uniqueAXSizes": [
+    [
+      44.0,
+      20.0
+    ]
+  ],
+  "observations": 49,
+  "switches": 13,
+  "onlyRequestedChanges": true,
+  "aiLeadingIndentRemoved": true
+}

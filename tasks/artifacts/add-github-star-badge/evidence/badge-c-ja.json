@@ -1,0 +1,384 @@
+{
+  "app_name": "GitHub Star Badge Preview",
+  "element_count": 17,
+  "elements": [
+    {
+      "actions": [
+        "AXRaise"
+      ],
+      "depth": 0,
+      "element_index": 0,
+      "element_token": "s000001d2:0",
+      "frame": {
+        "h": 652.0,
+        "w": 600.0,
+        "x": 100.0,
+        "y": 688.0
+      },
+      "label": "GitHub Star Badge Preview",
+      "role": "AXWindow",
+      "subrole": "AXStandardWindow",
+      "title": "GitHub Star Badge Preview"
+    },
+    {
+      "actions": [
+        "AXPress"
+      ],
+      "depth": 1,
+      "description": "en",
+      "element_index": 1,
+      "element_token": "s000001d2:1",
+      "enabled": true,
+      "frame": {
+        "h": 24.0,
+        "w": 39.0,
+        "x": 192.0,
+        "y": 730.0
+      },
+      "label": "en",
+      "parent_index": 0,
+      "role": "AXButton"
+    },
+    {
+      "actions": [
+        "AXPress"
+      ],
+      "depth": 1,
+      "description": "zh-Hans",
+      "element_index": 2,
+      "element_token": "s000001d2:2",
+      "enabled": true,
+      "frame": {
+        "h": 24.0,
+        "w": 75.5,
+        "x": 239.0,
+        "y": 730.0
+      },
+      "label": "zh-Hans",
+      "parent_index": 0,
+      "role": "AXButton"
+    },
+    {
+      "actions": [
+        "AXPress"
+      ],
+      "depth": 1,
+      "description": "zh-Hant",
+      "element_index": 3,
+      "element_token": "s000001d2:3",
+      "enabled": true,
+      "frame": {
+        "h": 24.0,
+        "w": 73.5,
+        "x": 322.5,
+        "y": 730.0
+      },
+      "label": "zh-Hant",
+      "parent_index": 0,
+      "role": "AXButton"
+    },
+    {
+      "actions": [
+        "AXPress"
+      ],
+      "depth": 1,
+      "description": "ja",
+      "element_index": 4,
+      "element_token": "s000001d2:4",
+      "enabled": true,
+      "frame": {
+        "h": 24.0,
+        "w": 34.5,
+        "x": 404.0,
+        "y": 730.0
+      },
+      "label": "ja",
+      "parent_index": 0,
+      "role": "AXButton"
+    },
+    {
+      "actions": [
+        "AXPress"
+      ],
+      "depth": 1,
+      "description": "ko",
+      "element_index": 5,
+      "element_token": "s000001d2:5",
+      "enabled": true,
+      "frame": {
+        "h": 24.0,
+        "w": 38.5,
+        "x": 446.5,
+        "y": 730.0
+      },
+      "label": "ko",
+      "parent_index": 0,
+      "role": "AXButton"
+    },
+    {
+      "actions": [
+        "AXPress"
+      ],
+      "depth": 1,
+      "description": "Light",
+      "element_index": 6,
+      "element_token": "s000001d2:6",
+      "enabled": true,
+      "frame": {
+        "h": 24.0,
+        "w": 55.0,
+        "x": 493.0,
+        "y": 730.0
+      },
+      "label": "Light",
+      "parent_index": 0,
+      "role": "AXButton"
+    },
+    {
+      "actions": [
+        "AXPress"
+      ],
+      "depth": 1,
+      "description": "Dark",
+      "element_index": 7,
+      "element_token": "s000001d2:7",
+      "enabled": true,
+      "frame": {
+        "h": 24.0,
+        "w": 52.5,
+        "x": 556.0,
+        "y": 730.0
+      },
+      "label": "Dark",
+      "parent_index": 0,
+      "role": "AXButton"
+    },
+    {
+      "actions": [
+        "AXPress"
+      ],
+      "depth": 1,
+      "description": "アップデート",
+      "element_index": 8,
+      "element_token": "s000001d2:8",
+      "enabled": true,
+      "frame": {
+        "h": 15.0,
+        "w": 22.0,
+        "x": 334.0,
+        "y": 1097.5
+      },
+      "label": "アップデート",
+      "parent_index": 0,
+      "role": "AXMenuButton",
+      "title": "アップデート"
+    },
+    {
+      "actions": [
+        "AXShowMenu"
+      ],
+      "depth": 1,
+      "element_index": 9,
+      "element_token": "s000001d2:9",
+      "enabled": true,
+      "frame": {
+        "h": 16.0,
+        "w": 102.0,
+        "x": 364.0,
+        "y": 1097.0
+      },
+      "label": "バージョン 1.0（1）",
+      "parent_index": 0,
+      "role": "AXStaticText",
+      "value": "バージョン 1.0（1）"
+    },
+    {
+      "actions": [
+        "AXPress"
+      ],
+      "depth": 1,
+      "description": "GitHub で Seahorse にスターを付ける",
+      "element_index": 10,
+      "element_token": "s000001d2:10",
+      "enabled": true,
+      "frame": {
+        "h": 27.0,
+        "w": 144.5,
+        "x": 328.0,
+        "y": 1133.0
+      },
+      "label": "GitHub で Seahorse にスターを付ける",
+      "parent_index": 0,
+      "role": "AXLink",
+      "url": "https://github.com/SSBun/Seahorse"
+    },
+    {
+      "actions": [
+        "AXPress"
+      ],
+      "depth": 1,
+      "element_index": 11,
+      "element_token": "s000001d2:11",
+      "enabled": true,
+      "frame": {
+        "h": 16.0,
+        "w": 16.0,
+        "x": 108.0,
+        "y": 696.0
+      },
+      "parent_index": 0,
+      "role": "AXButton",
+      "subrole": "AXCloseButton"
+    },
+    {
+      "actions": [
+        "AXPress",
+        "AXZoomWindow",
+        "AXShowMenu"
+      ],
+      "depth": 1,
+      "element_index": 12,
+      "element_token": "s000001d2:12",
+      "enabled": true,
+      "frame": {
+        "h": 16.0,
+        "w": 16.0,
+        "x": 154.0,
+        "y": 696.0
+      },
+      "parent_index": 0,
+      "role": "AXButton",
+      "subrole": "AXFullScreenButton"
+    },
+    {
+      "actions": [
+        "AXPress"
+      ],
+      "depth": 1,
+      "element_index": 13,
+      "element_token": "s000001d2:13",
+      "enabled": false,
+      "frame": {
+        "h": 16.0,
+        "w": 16.0,
+        "x": 131.0,
+        "y": 696.0
+      },
+      "parent_index": 0,
+      "role": "AXButton",
+      "subrole": "AXMinimizeButton"
+    },
+    {
+      "actions": [
+        "AXCancel"
+      ],
+      "depth": 0,
+      "element_index": 14,
+      "element_token": "s000001d2:14",
+      "enabled": true,
+      "frame": {
+        "h": 30.0,
+        "w": 2560.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "role": "AXMenuBar",
+      "selected": false
+    },
+    {
+      "actions": [
+        "AXCancel",
+        "AXPress",
+        "AXPick"
+      ],
+      "depth": 1,
+      "element_index": 15,
+      "element_token": "s000001d2:15",
+      "enabled": true,
+      "frame": {
+        "h": 30.0,
+        "w": 34.0,
+        "x": 10.0,
+        "y": 0.0
+      },
+      "label": "Apple",
+      "parent_index": 14,
+      "role": "AXMenuBarItem",
+      "selected": false,
+      "title": "Apple"
+    },
+    {
+      "actions": [
+        "AXCancel",
+        "AXPress",
+        "AXPick"
+      ],
+      "depth": 1,
+      "element_index": 16,
+      "element_token": "s000001d2:16",
+      "enabled": true,
+      "frame": {
+        "h": 30.0,
+        "w": 195.0,
+        "x": 44.0,
+        "y": 0.0
+      },
+      "label": "GitHub Star Badge Preview",
+      "parent_index": 14,
+      "role": "AXMenuBarItem",
+      "selected": false,
+      "title": "GitHub Star Badge Preview"
+    }
+  ],
+  "elements_complete": false,
+  "observations": [
+    {
+      "depth": 1,
+      "frame": {
+        "h": 96.0,
+        "w": 96.0,
+        "x": 352.0,
+        "y": 944.0
+      },
+      "label": "Seahorse のアプリアイコン",
+      "parent_index": 0,
+      "role": "AXImage"
+    },
+    {
+      "depth": 1,
+      "frame": {
+        "h": 31.0,
+        "w": 115.5,
+        "x": 342.25,
+        "y": 1060.0
+      },
+      "label": "Seahorse",
+      "parent_index": 0,
+      "role": "AXStaticText",
+      "value": "Seahorse"
+    },
+    {
+      "depth": 1,
+      "frame": {
+        "h": 16.0,
+        "w": 179.0,
+        "x": 182.0,
+        "y": 696.0
+      },
+      "label": "GitHub Star Badge Preview",
+      "parent_index": 0,
+      "role": "AXStaticText",
+      "value": "GitHub Star Badge Preview"
+    }
+  ],
+  "pid": 15907,
+  "returned_element_count": 17,
+  "snapshot_id": "s000001d2",
+  "timeout_ms": 1000,
+  "total_element_count": 17,
+  "tree_format": "elements",
+  "truncated": false,
+  "ui_tree_revision": 1796745934613254,
+  "window_id": 7086,
+  "window_title": "GitHub Star Badge Preview"
+}

@@ -1,0 +1,43 @@
+[
+  {
+    "case" : "debounced-edit-save",
+    "passed" : true
+  },
+  {
+    "case" : "switch-short",
+    "passed" : true,
+    "windowWidth" : 900
+  },
+  {
+    "case" : "long-bookmark-title",
+    "passed" : true,
+    "windowWidth" : 900
+  },
+  {
+    "case" : "switch-image",
+    "passed" : true,
+    "windowWidth" : 900
+  },
+  {
+    "case" : "switch-back-keeps-edit",
+    "passed" : true,
+    "windowWidth" : 900
+  },
+  {
+    "case" : "light-appearance-keeps-text",
+    "passed" : true
+  },
+  {
+    "case" : "dark-appearance-keeps-text",
+    "passed" : true
+  },
+  {
+    "case" : "close-flushes-pending-edit",
+    "passed" : true
+  },
+  {
+    "case" : "reopen-keeps-text",
+    "passed" : true,
+    "windowWidth" : 900
+  }
+]

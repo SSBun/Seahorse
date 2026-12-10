@@ -1,0 +1,38 @@
+[
+  {
+    "page": "Bookmark",
+    "nativeSize": true,
+    "rightEdge": 676.0,
+    "expectedRight": 676.0,
+    "rightAligned": true,
+    "bindingChanged": true,
+    "windowWidth": 600.0
+  },
+  {
+    "page": "Image",
+    "nativeSize": true,
+    "rightEdge": 676.0,
+    "expectedRight": 676.0,
+    "rightAligned": true,
+    "bindingChanged": true,
+    "windowWidth": 600.0
+  },
+  {
+    "page": "Text",
+    "nativeSize": true,
+    "rightEdge": 676.0,
+    "expectedRight": 676.0,
+    "rightAligned": true,
+    "bindingChanged": true,
+    "windowWidth": 600.0
+  },
+  {
+    "page": "Detail",
+    "nativeSize": true,
+    "rightEdge": 984.0,
+    "expectedRight": 984.0,
+    "rightAligned": true,
+    "bindingChanged": true,
+    "windowWidth": 900.0
+  }
+]

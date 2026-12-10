@@ -1,0 +1,4 @@
+TextDetailProbe/ActualDetailProbe.swift:74: Fatal error: 'try!' expression unexpectedly raised an error: Error Domain=NSCocoaErrorDomain Code=4 "The file “fixture.png” doesn’t exist." UserInfo={NSFilePath=/tmp/seahorse-actual-text-detail-probe-data/fixture.png, NSURL=file:///tmp/seahorse-actual-text-detail-probe-data/fixture.png, NSUnderlyingError=0xb0de99920 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}
+TextDetailProbe/ActualDetailProbe.swift:29: Fatal error: Storage isolation failed: /private/tmp/seahorse-actual-text-detail-probe-data/Seahorse
+TextDetailProbe/ActualDetailProbe.swift:29: Fatal error: Storage isolation failed: /private/tmp/seahorse-actual-text-detail-probe-data/Seahorse
+TextDetailProbe/ActualDetailProbe.swift:29: Fatal error: Storage isolation failed: /private/tmp/seahorse-actual-text-detail-probe-data/Seahorse

@@ -27,7 +27,6 @@ class ExportImportManager: ObservableObject {
     @Published var isExporting = false
     @Published var isImporting = false
     @Published var isBackingUp = false
-    @Published var isSyncingBookmarkIndex = false
     @Published var lastError: LocalizedMessage?
 
     private init() {}
@@ -150,49 +149,6 @@ class ExportImportManager: ObservableObject {
                 await MainActor.run {
                     self.isBackingUp = false
                     self.lastError = LocalizedMessage(error, prefix: "Backup failed: %@")
-                    completion(false, nil)
-                }
-            }
-        }
-    }
-
-    func syncBookmarkIndexToBackupFolder(dataStorage: DataStorage, completion: @escaping (Bool, URL?) -> Void) {
-        guard !isSyncingBookmarkIndex else { return }
-
-        isSyncingBookmarkIndex = true
-        lastError = nil
-        let outputDirectory = getBackupDirectory().appendingPathComponent("Seahorse_Bookmarks", isDirectory: true)
-        let snapshot = exportSnapshot(from: dataStorage)
-
-        Task {
-            do {
-                try await Task.detached(priority: .utility) {
-                    try FileManager.default.createDirectory(at: outputDirectory, withIntermediateDirectories: true)
-                    try Self.writeBookmarkIndexHTML(snapshot: snapshot, to: outputDirectory)
-                }.value
-
-                await MainActor.run {
-                    self.isSyncingBookmarkIndex = false
-                    NotificationCenter.default.post(
-                        name: NSNotification.Name("ShowToast"),
-                        object: nil,
-                        userInfo: ["message": "Mobile bookmark page synced: \(outputDirectory.lastPathComponent)"]
-                    )
-                    NSWorkspace.shared.open(outputDirectory)
-                    completion(true, outputDirectory)
-                }
-            } catch {
-                await MainActor.run {
-                    self.isSyncingBookmarkIndex = false
-                    self.lastError = LocalizedMessage(error, prefix: "Bookmark page sync failed: %@")
-                    NotificationCenter.default.post(
-                        name: NSNotification.Name("ShowToast"),
-                        object: nil,
-                        userInfo: [
-                            "localizedMessage": self.lastError ?? "Bookmark page sync failed",
-                            "icon": "xmark.circle.fill"
-                        ]
-                    )
                     completion(false, nil)
                 }
             }

@@ -1,0 +1,107 @@
+[
+  {
+    "old": "/Users/caishilin/.csl-agent-kit/sops/apple-app-icon-workflow.md",
+    "new": "/Users/caishilin/.csl-agent-kit/sops/design/apple-app-icon-workflow.md",
+    "sha256": "98d0e52d84e46664b710fa53eac8814160e63f314604514b050c75f77aa14478"
+  },
+  {
+    "old": "/Users/caishilin/.csl-agent-kit/sops/references/apple-app-icon-workflow/macos-recipes.md",
+    "new": "/Users/caishilin/.csl-agent-kit/sops/design/references/apple-app-icon-workflow/macos-recipes.md",
+    "sha256": "a7efed553de0664cf4cc65dd428f469e43d3434f914c7a60f7396a0c45969cbc"
+  },
+  {
+    "old": "/Users/caishilin/.csl-agent-kit/sops/marine-app-icon-family.md",
+    "new": "/Users/caishilin/.csl-agent-kit/sops/design/marine-app-icon-family.md",
+    "sha256": "90770bc2f5a48d05f62c8ad0dba9add3a10b5f6a3e715ad7b89770ceb4474c02"
+  },
+  {
+    "old": "/Users/caishilin/.csl-agent-kit/sops/references/marine-app-icon-family/reference-09.png",
+    "new": "/Users/caishilin/.csl-agent-kit/sops/design/references/marine-app-icon-family/reference-09.png",
+    "sha256": "7e4fb62cf2e1b05ecd8cacf3e67881beeae43c8060146a7cb44bdc0a96d4874e"
+  },
+  {
+    "old": "/Users/caishilin/.csl-agent-kit/sops/references/marine-app-icon-family/reference-08.png",
+    "new": "/Users/caishilin/.csl-agent-kit/sops/design/references/marine-app-icon-family/reference-08.png",
+    "sha256": "aa08e75814e7100fab9e5c9eb496c058af337522878fadc198de10f12b78b2b4"
+  },
+  {
+    "old": "/Users/caishilin/.csl-agent-kit/sops/references/marine-app-icon-family/reference-12.png",
+    "new": "/Users/caishilin/.csl-agent-kit/sops/design/references/marine-app-icon-family/reference-12.png",
+    "sha256": "b46d9c1077e1ca17aab3d1e2b5cd1eb36c302da2b2e0fd6d2977aaf131e93df0"
+  },
+  {
+    "old": "/Users/caishilin/.csl-agent-kit/sops/references/marine-app-icon-family/reference-06.png",
+    "new": "/Users/caishilin/.csl-agent-kit/sops/design/references/marine-app-icon-family/reference-06.png",
+    "sha256": "83663c822da7a8111b8639ba0729355fe11f8fe821263ff7922fe80ec5673e2e"
+  },
+  {
+    "old": "/Users/caishilin/.csl-agent-kit/sops/references/marine-app-icon-family/README.md",
+    "new": "/Users/caishilin/.csl-agent-kit/sops/design/references/marine-app-icon-family/README.md",
+    "sha256": "8692c08a8f6b32cb2cc0933c88faffe29627211e0459840b44719ed28e2f88cf"
+  },
+  {
+    "old": "/Users/caishilin/.csl-agent-kit/sops/references/marine-app-icon-family/reference-07.png",
+    "new": "/Users/caishilin/.csl-agent-kit/sops/design/references/marine-app-icon-family/reference-07.png",
+    "sha256": "2d6e50e2df5ea766c2b8bf3c740dd105bfed01a4b158d1d77492a34b97fa7c2e"
+  },
+  {
+    "old": "/Users/caishilin/.csl-agent-kit/sops/references/marine-app-icon-family/reference-13.png",
+    "new": "/Users/caishilin/.csl-agent-kit/sops/design/references/marine-app-icon-family/reference-13.png",
+    "sha256": "ff0f93c3e8a33751b800db197c639671d9200c070cad0c66784938987f19b0b4"
+  },
+  {
+    "old": "/Users/caishilin/.csl-agent-kit/sops/references/marine-app-icon-family/reference-05.png",
+    "new": "/Users/caishilin/.csl-agent-kit/sops/design/references/marine-app-icon-family/reference-05.png",
+    "sha256": "7fb18c348922799138fdd97e4093259b19982abf0e8222f4d0a213b1df55fcc2"
+  },
+  {
+    "old": "/Users/caishilin/.csl-agent-kit/sops/references/marine-app-icon-family/reference-11.png",
+    "new": "/Users/caishilin/.csl-agent-kit/sops/design/references/marine-app-icon-family/reference-11.png",
+    "sha256": "61149f8e6e134b29349de356a7887443bbac4ebc695127b71611c32827a485b6"
+  },
+  {
+    "old": "/Users/caishilin/.csl-agent-kit/sops/references/marine-app-icon-family/reference-10.png",
+    "new": "/Users/caishilin/.csl-agent-kit/sops/design/references/marine-app-icon-family/reference-10.png",
+    "sha256": "2b5ab2ff7a3dd5df06e1756e8e40b6ca51391cf2fb59a40c8709e552a3934a82"
+  },
+  {
+    "old": "/Users/caishilin/.csl-agent-kit/sops/references/marine-app-icon-family/reference-04.png",
+    "new": "/Users/caishilin/.csl-agent-kit/sops/design/references/marine-app-icon-family/reference-04.png",
+    "sha256": "2b6854b12880016ec8f5918682ef636509feeb7066476f8dde58e7879b1d7abc"
+  },
+  {
+    "old": "/Users/caishilin/.csl-agent-kit/sops/references/marine-app-icon-family/reference-14.png",
+    "new": "/Users/caishilin/.csl-agent-kit/sops/design/references/marine-app-icon-family/reference-14.png",
+    "sha256": "9f96b1ec1356d17acf57161c2ace1521ff08f84d35a499a9b7478f3d814efe3c"
+  },
+  {
+    "old": "/Users/caishilin/.csl-agent-kit/sops/references/marine-app-icon-family/reference-01.png",
+    "new": "/Users/caishilin/.csl-agent-kit/sops/design/references/marine-app-icon-family/reference-01.png",
+    "sha256": "6cfa3d8714f198ceb758f9f57b60e0628e2e17b4f974539f0c72a26cdd141684"
+  },
+  {
+    "old": "/Users/caishilin/.csl-agent-kit/sops/references/marine-app-icon-family/reference-03.png",
+    "new": "/Users/caishilin/.csl-agent-kit/sops/design/references/marine-app-icon-family/reference-03.png",
+    "sha256": "2676cb6df5b2552c4cfed240920b531b07d57f6a22863cbd1a34a29e1e88688a"
+  },
+  {
+    "old": "/Users/caishilin/.csl-agent-kit/sops/references/marine-app-icon-family/manifest.json",
+    "new": "/Users/caishilin/.csl-agent-kit/sops/design/references/marine-app-icon-family/manifest.json",
+    "sha256": "cf68e9261535e4d8c2025156a7b1057966d513c2320dc581625b566a45a48363"
+  },
+  {
+    "old": "/Users/caishilin/.csl-agent-kit/sops/references/marine-app-icon-family/reference-02.png",
+    "new": "/Users/caishilin/.csl-agent-kit/sops/design/references/marine-app-icon-family/reference-02.png",
+    "sha256": "a497ca1de9ac3eb215234b60f6d25eb01306fd76dbc65ce4fe3e86c9eddcd5c7"
+  },
+  {
+    "old": "/Users/caishilin/.csl-agent-kit/sops/global-image-style.md",
+    "new": "/Users/caishilin/.csl-agent-kit/sops/design/global-image-style.md",
+    "sha256": "bb68b0c2c3121b327129fe633eff1959770cf640b5a2e6cde0ebc059181d0c89"
+  },
+  {
+    "old": "/Users/caishilin/.csl-agent-kit/sops/references/global-image-style/warm-paper-editorial.png",
+    "new": "/Users/caishilin/.csl-agent-kit/sops/design/references/global-image-style/warm-paper-editorial.png",
+    "sha256": "a7530859cb23eb53018637ab00c8ffdf5cb09c323701a3f1c31280027adec9ff"
+  }
+]

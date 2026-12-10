@@ -1,0 +1,39 @@
+{
+  "executed": 1,
+  "failed_step": 0,
+  "observation": {
+    "ok": true,
+    "state": {
+      "app_name": "Translation Preview",
+      "element_count": 34,
+      "elements_complete": false,
+      "invalidated_snapshot_ids": [
+        "s00000688"
+      ],
+      "pid": 45336,
+      "returned_element_count": 34,
+      "snapshot_id": "s00000689",
+      "timeout_ms": 1000,
+      "total_element_count": 34,
+      "tree_format": "markdown",
+      "tree_markdown": "- [0] AXWindow \"Translation Preview\" [actions=[raise]]\n  - [1] AXButton (English) [actions=[press]]\n  - [2] AXButton (简体中文) [actions=[press]]\n  - [3] AXButton (繁體中文) [actions=[press]]\n  - [4] AXButton (日本語) [actions=[press]]\n  - [5] AXButton (한국어) [actions=[press]]\n  - [6] AXButton (Issues) [actions=[press]]\n  - [7] AXButton (Diagnostics) [actions=[press]]\n  - [8] AXButton (Basic) [actions=[press]]\n  - [9] AXButton (Organization) [actions=[press]]\n  - [10] AXButton (AI) [actions=[press]]\n  - [11] AXButton (Advanced) [actions=[press]]\n  - [12] AXButton (About) [actions=[press]]\n  - AXStaticText = \"AI 供應商\"\n  - [13] AXMenuButton (添加供應商) [actions=[press]]\n  - AXStaticText = \"請先新增供應商。\"\n  - AXStaticText = \"選中的供應商用於書籤助手和 AI 解析。\"\n  - AXStaticText = \"圖片生成\"\n  - [14] AXMenuButton (添加供應商) [actions=[press]]\n  - AXStaticText = \"請先新增供應商。\"\n  - AXStaticText = \"選中的供應商用於生成書籤封面。\"\n  - AXStaticText = \"解析中\"\n  - [15] AXCheckBox (自動AI解析) [actions=[press]]\n  - AXStaticText = \"使用 AI 自動解析新書籤，優化標題、生成摘要並推薦標籤\"\n  - AXStaticText = \"AI解析語言\"\n  - [16] AXPopUpButton = \"English\" (AI解析語言) [help=\"AI將以該語言產生摘要和建議\" actions=[press]]\n  - AXStaticText = \"AI將以該語言產生摘要和建議\"\n  - AXStaticText = \"附加解析指令\"\n  - [17] AXTextArea\n  - AXStaticText = \"可選的語言、語氣或重點偏好。核心 JSON、分類和標籤規則始終優先。\"\n  - AXStaticText = \"MCP伺服器\"\n  - AXStaticText = \"啟用MCP伺服器\"\n  - AXStaticText = \"允許本地代理搜尋、建立和更新Seahorse書籤。\"\n  - [18] AXCheckBox (啟用MCP伺服器) [actions=[press]]\n  - AXStaticText = \"狀態\"\n  - AXStaticText = \"已停止\"\n  - AXStaticText = \"URL\"\n  - AXStaticText = \"http://127.0.0.1:17373/mcp\"\n  - [19] AXButton (複製) [actions=[press]]\n  - AXStaticText = \"權杖\"\n  - AXStaticText = \"[预览令牌已移除]\"\n  - [20] AXButton (複製) [actions=[press]]\n  - [21] AXButton (複製標頭) [actions=[press]]\n  - [22] AXButton (重新生成權杖) [actions=[press]]\n  - [23] AXButton (強制重啟) [enabled=false actions=[press]]\n  - AXStaticText = \"第一版本是僅本地的、僅書籤的，並且不公開刪除工具。\"\n    - [24] AXButton [actions=[press]]\n    - [25] AXButton [actions=[press]]\n    - [26] AXButton [actions=[press]]\n    - [27] AXButton [actions=[press]]\n  - [28] AXButton [actions=[press]]\n  - [29] AXButton [help=\"이 버튼을 누르면 윈도우를 확대/축소합니다.\" actions=[press,zoomwindow]]\n  - [30] AXButton [enabled=false actions=[press]]\n- [31] AXMenuBar [actions=[cancel]] (menus collapsed: run an item with invoke_menu path, or pass query to search menu items)\n  - [32] AXMenuBarItem \"Apple\" [actions=[cancel,press,pick]]\n  - [33] AXMenuBarItem \"Translation Preview\" [actions=[cancel,press,pick]]\n",
+      "truncated": false,
+      "ui_tree_revision": 1796708190686627,
+      "window_id": 84848,
+      "window_title": "Translation Preview"
+    },
+    "tool": "get_window_state"
+  },
+  "ok": false,
+  "steps": [
+    {
+      "index": 0,
+      "message": "element s00000687:10 went stale (the window changed); found the same AXButton \"AI\" again as [10] AXButton \"AI\", but: AX action failed: AXUIElementPerformAction(AXPress) returned -25200",
+      "ok": false,
+      "phase": "action",
+      "refound": "element s00000687:10 went stale (the window changed); found the same AXButton \"AI\" again as [10] AXButton \"AI\"",
+      "tool": "click"
+    }
+  ],
+  "total": 1
+}

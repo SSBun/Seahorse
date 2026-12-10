@@ -17,7 +17,7 @@
 
 ![A macOS library for links, images, and text.](docs/assets/library.png)
 
-<sub>Seahorse library with bookmark previews, categories, and tags.</sub>
+<sub>Seahorse library with bookmark previews, categories, and tags. This earlier capture can differ from the current toolbar and interface.</sub>
 
 <a id="quick-start"></a>
 
@@ -39,15 +39,30 @@ If macOS blocks launch, check the download source and the release information be
 - **Use AI when needed**：Use an Agent, parse bookmarks individually or in batches, and generate covers. In Settings → AI, connect Codex or configure an OpenAI-compatible or Claude-compatible provider. Enable automatic parsing only if wanted. Model access, network service, and provider charges depend on your account.
 - **Keep a copy**：Choose a storage location, import browser bookmark HTML, or export a full library with JSON data and local images. Keep the complete export folder for restoration.
 
+## Recent changes in the current source
+
+These changes describe the current checkout. Do not assume they are included in the v1.15.1 download.
+
+- **Interface and languages**: A new app icon, compact native settings, and a GitHub Star badge. Switch between English, Simplified Chinese, Traditional Chinese, Japanese, and Korean without restarting.
+- **Tools menu**: Open batch parsing, bookmark link checks, and cover generation from **Tools** in the main toolbar.
+- **Website verification**: If a page needs verification or sign-in, complete it yourself in the app's web view. Select **Use this page** to use the loaded content for metadata or AI parsing. Some sites can still refuse access.
+- **Searchable export**: A full export also creates a mobile-friendly `index.html`. Search bookmarks and filter by category or favorites in a browser. Keep `Data` and `Images` for full library restoration.
+- **Agent and MCP**: The built-in bookmark Agent has read-only tools. External MCP clients can create, update, and delete library data; give the MCP token only to clients you trust.
+- **Markdown notes**: Read and edit notes in the item detail window.
+
 ## Configuration and data
 
-Settings → Basic contains language, appearance, storage, backup, and import/export controls. Settings → Advanced contains copy detection and update controls. Settings → AI contains provider, parsing, and MCP controls.
+Settings → Basic contains language, appearance, storage, backup, and import/export controls. Organization manages categories and tags. AI contains provider, parsing, and MCP controls. Advanced contains copy detection, save feedback, and notifications. About contains update checks and the changelog.
+
+The exported `index.html` contains bookmark URLs and notes. It loads site icons from Google's favicon service, so opening it can send site domains to Google. Review the contents before sharing the file.
 
 The local library uses `Data` and `Images` directories. Web metadata, remote images, and AI requests use network services. AI features send relevant content to the selected provider; review its data policy before enabling them.
 
+Firebase support has been removed from the current source. The library still uses the configured storage location and supports full export and restore.
+
 ## Versions and limits
 
-The latest GitHub release checked on 2026-12-01 is **v1.15.1**. See the [changelog](CHANGELOG.md) for released changes. This README focuses on the macOS app; iOS source does not imply a published iOS download.
+The latest GitHub release checked on 2026-12-09 is **v1.15.1**. See the [changelog](CHANGELOG.md) for released changes. This README focuses on the macOS app; iOS source does not imply a published iOS download.
 
 The [Raycast extension](raycast-extension/README.md) is a separate local setup in the current workspace, not a promised feature of the v1.15.1 DMG. Current workspace changes must not be assumed to be in a release.
 

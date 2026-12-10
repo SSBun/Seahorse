@@ -1,0 +1,39 @@
+{
+  "executed": 1,
+  "failed_step": 0,
+  "observation": {
+    "ok": true,
+    "state": {
+      "app_name": "Translation Preview",
+      "element_count": 34,
+      "elements_complete": false,
+      "invalidated_snapshot_ids": [
+        "s00000670"
+      ],
+      "pid": 45336,
+      "returned_element_count": 34,
+      "snapshot_id": "s00000671",
+      "timeout_ms": 1000,
+      "total_element_count": 34,
+      "tree_format": "markdown",
+      "tree_markdown": "- [0] AXWindow \"Translation Preview\" [actions=[raise]]\n  - [1] AXButton (English) [actions=[press]]\n  - [2] AXButton (简体中文) [actions=[press]]\n  - [3] AXButton (繁體中文) [actions=[press]]\n  - [4] AXButton (日本語) [actions=[press]]\n  - [5] AXButton (한국어) [actions=[press]]\n  - [6] AXButton (Issues) [actions=[press]]\n  - [7] AXButton (Diagnostics) [actions=[press]]\n  - [8] AXButton (Basic) [actions=[press]]\n  - [9] AXButton (Organization) [actions=[press]]\n  - [10] AXButton (AI) [actions=[press]]\n  - [11] AXButton (Advanced) [actions=[press]]\n  - [12] AXButton (About) [actions=[press]]\n  - AXStaticText = \"AI Providers\"\n  - [13] AXMenuButton (Add Provider) [actions=[press]]\n  - AXStaticText = \"Add a provider to get started.\"\n  - AXStaticText = \"The selected provider powers the bookmark Agent and AI parsing.\"\n  - AXStaticText = \"Image Generation\"\n  - [14] AXMenuButton (Add Provider) [actions=[press]]\n  - AXStaticText = \"Add a provider to get started.\"\n  - AXStaticText = \"The selected provider generates bookmark cover images.\"\n  - AXStaticText = \"Parsing\"\n  - [15] AXCheckBox (Auto AI Parsing) [actions=[press]]\n  - AXStaticText = \"Automatically parse new bookmarks with AI to refine title, generate summary, and suggest tags\"\n  - AXStaticText = \"AI Parsing Language\"\n  - [16] AXPopUpButton = \"English\" (AI Parsing Language) [help=\"AI will generate summaries and suggestions in this language\" actions=[press]]\n  - AXStaticText = \"AI will generate summaries and suggestions in this language\"\n  - AXStaticText = \"Additional Parsing Instructions\"\n  - [17] AXTextArea\n  - AXStaticText = \"Optional preferences for language, tone, or emphasis. Core JSON, category, and tag rules always take priority.\"\n  - AXStaticText = \"MCP Server\"\n  - AXStaticText = \"Enable MCP Server\"\n  - AXStaticText = \"Allow local agents to search, create, and update Seahorse bookmarks.\"\n  - [18] AXCheckBox (Enable MCP Server) [actions=[press]]\n  - AXStaticText = \"Status\"\n  - AXStaticText = \"Stopped\"\n  - AXStaticText = \"URL\"\n  - AXStaticText = \"http://127.0.0.1:17373/mcp\"\n  - [19] AXButton (Copy) [actions=[press]]\n  - AXStaticText = \"Token\"\n  - AXStaticText = \"[预览令牌已移除]\"\n  - [20] AXButton (Copy) [actions=[press]]\n  - [21] AXButton (Copy Header) [actions=[press]]\n  - [22] AXButton (Regenerate Token) [actions=[press]]\n  - [23] AXButton (Force Restart) [enabled=false actions=[press]]\n  - AXStaticText = \"First version is local-only, bookmark-only, and does not expose delete tools.\"\n    - [24] AXButton [actions=[press]]\n    - [25] AXButton [actions=[press]]\n    - [26] AXButton [actions=[press]]\n    - [27] AXButton [actions=[press]]\n  - [28] AXButton [actions=[press]]\n  - [29] AXButton [help=\"이 버튼을 누르면 윈도우를 확대/축소합니다.\" actions=[press,zoomwindow]]\n  - [30] AXButton [enabled=false actions=[press]]\n- [31] AXMenuBar [actions=[cancel]] (menus collapsed: run an item with invoke_menu path, or pass query to search menu items)\n  - [32] AXMenuBarItem \"Apple\" [actions=[cancel,press,pick]]\n  - [33] AXMenuBarItem \"Translation Preview\" [actions=[cancel,press,pick]]\n",
+      "truncated": false,
+      "ui_tree_revision": 1796708178061875,
+      "window_id": 84848,
+      "window_title": "Translation Preview"
+    },
+    "tool": "get_window_state"
+  },
+  "ok": false,
+  "steps": [
+    {
+      "index": 0,
+      "message": "element s0000066f:10 went stale (the window changed); found the same AXButton \"AI\" again as [10] AXButton \"AI\", but: AX action failed: AXUIElementPerformAction(AXPress) returned -25200",
+      "ok": false,
+      "phase": "action",
+      "refound": "element s0000066f:10 went stale (the window changed); found the same AXButton \"AI\" again as [10] AXButton \"AI\"",
+      "tool": "click"
+    }
+  ],
+  "total": 1
+}

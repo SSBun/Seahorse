@@ -1,0 +1,38 @@
+{
+  "executed": 1,
+  "failed_step": null,
+  "observation": {
+    "ok": true,
+    "state": {
+      "app_name": "Translation Preview",
+      "element_count": 27,
+      "elements_complete": false,
+      "invalidated_snapshot_ids": [
+        "s0000068a"
+      ],
+      "pid": 45336,
+      "returned_element_count": 27,
+      "snapshot_id": "s0000068b",
+      "timeout_ms": 1000,
+      "total_element_count": 27,
+      "tree_format": "markdown",
+      "tree_markdown": "- [0] AXWindow \"Translation Preview\" [actions=[raise]]\n  - [1] AXButton (English) [actions=[press]]\n  - [2] AXButton (简体中文) [actions=[press]]\n  - [3] AXButton (繁體中文) [actions=[press]]\n  - [4] AXButton (日本語) [actions=[press]]\n  - [5] AXButton (한국어) [actions=[press]]\n  - [6] AXButton (Issues) [actions=[press]]\n  - [7] AXButton (Diagnostics) [actions=[press]]\n  - [8] AXButton (Basic) [actions=[press]]\n  - [9] AXButton (Organization) [actions=[press]]\n  - [10] AXButton (AI) [actions=[press]]\n  - [11] AXButton (Advanced) [actions=[press]]\n  - [12] AXButton (About) [actions=[press]]\n  - AXStaticText = \"複製偵測\"\n  - AXStaticText = \"啟用複製偵測\"\n  - AXStaticText = \"在時間視窗內複製相同內容兩次時自動儲存項目\"\n  - [13] AXCheckBox (啟用複製偵測) [enabled=false actions=[press]]\n  - AXImage (警告)\n  - AXStaticText = \"需要輔助功能許可\"\n  - AXStaticText = \"複製偵測需要輔助使用權限，以便在全域偵測鍵盤事件。\"\n  - [14] AXButton (開啟系統設定) [actions=[press]]\n  - AXStaticText = \"為何需要輔助功能權限？\"\n  - AXImage (鍵盤)\n  - AXStaticText = \"全域鍵盤監控\"\n  - AXStaticText = \"即使 Seahorse 在後台運行，也能檢測 Cmd+C 快捷鍵\"\n  - AXImage (lock.shield)\n  - AXStaticText = \"隱私與安全性\"\n  - AXStaticText = \"我們僅檢測鍵盤事件，不讀取輸入內容，以保護你的隱私。\"\n  - AXImage (已選取)\n  - AXStaticText = \"系統保護\"\n  - AXStaticText = \"為確保安全，macOS 要求明確授予鍵盤檢測權限\"\n  - AXStaticText = \"儲存條目\"\n  - AXStaticText = \"重複的書籤\"\n  - AXStaticText = \"再次收藏時更新添加時間\"\n  - AXStaticText = \"透過更新其新增時間將現有書籤移至頂部而不取代其內容\"\n  - [15] AXCheckBox (再次收藏時更新添加時間) [actions=[press]]\n  - AXStaticText = \"系統通知\"\n  - AXStaticText = \"儲存條目時顯示通知\"\n  - AXStaticText = \"儲存新項目時在右上角顯示系統通知\"\n  - [16] AXCheckBox (儲存條目時顯示通知) [actions=[press]]\n    - [17] AXButton [actions=[press]]\n    - [18] AXButton [actions=[press]]\n    - [19] AXButton [actions=[press]]\n    - [20] AXButton [actions=[press]]\n  - [21] AXButton [actions=[press]]\n  - [22] AXButton [help=\"이 버튼을 누르면 윈도우를 확대/축소합니다.\" actions=[press,zoomwindow]]\n  - [23] AXButton [enabled=false actions=[press]]\n- [24] AXMenuBar [actions=[cancel]] (menus collapsed: run an item with invoke_menu path, or pass query to search menu items)\n  - [25] AXMenuBarItem \"Apple\" [actions=[cancel,press,pick]]\n  - [26] AXMenuBarItem \"Translation Preview\" [actions=[cancel,press,pick]]\n",
+      "truncated": false,
+      "ui_tree_revision": 1796708191763374,
+      "window_id": 84848,
+      "window_title": "Translation Preview"
+    },
+    "tool": "get_window_state"
+  },
+  "ok": true,
+  "steps": [
+    {
+      "index": 0,
+      "message": "Sent, effect not verified: Performed AXPress on [11] AXButton \"\".",
+      "ok": true,
+      "refound": "element s00000689:11 went stale (the window changed); found the same AXButton \"Advanced\" again as [11] AXButton \"Advanced\"",
+      "tool": "click"
+    }
+  ],
+  "total": 1
+}

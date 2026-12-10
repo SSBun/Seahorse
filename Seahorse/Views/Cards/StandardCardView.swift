@@ -14,6 +14,7 @@ import UniformTypeIdentifiers
 import Kingfisher
 
 struct StandardCardView: View {
+    @Environment(\.locale) private var locale
     @EnvironmentObject var dataStorage: DataStorage
     @Environment(ItemDetailState.self) private var itemDetailState
     @EnvironmentObject var autoParsingService: AutoParsingService
@@ -106,11 +107,12 @@ struct StandardCardView: View {
         Group {
             switch item.itemType {
             case .bookmark:
-                // Gradient + Icon for bookmarks (or OGP Image)
+                // Use the saved poster first, with a branded fallback.
                 VStack(spacing: 0) {
                     if let bookmark = bookmark,
                        let metadata = bookmark.metadata,
                        let previewURL = metadata.imageURL,
+                       !previewURL.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
                        allowsImageLoading || loadedImagePath == previewURL {
                         GeometryReader { geo in
                             previewImage(
@@ -124,21 +126,7 @@ struct StandardCardView: View {
                             KingfisherManager.shared.downloader.downloadTimeout = 10.0
                         }
                     } else {
-                        // No OGP image - show link icon with blur
-                        ZStack {
-                            Rectangle()
-                                .fill(Color.gray.opacity(0.1))
-                                .overlay(
-                                    Rectangle()
-                                        .fill(Color.gray.opacity(0.05))
-                                )
-                            
-                            if bookmark != nil {
-                                Image(systemName: "link.circle.fill")
-                                    .font(.system(size: 60))
-                                    .foregroundStyle(.secondary.opacity(0.5))
-                            }
-                        }
+                        bookmarkPlaceholder
                     }
                     
                     // Bottom margin for non-image cards
@@ -391,7 +379,8 @@ struct StandardCardView: View {
                         }
                         .buttonStyle(.plain)
                         .accessibilityLabel("Retry bookmark enrichment")
-                        .help(LocalizedStringKey(autoParsingService.failureMessage(for: item.id) ?? "Enrichment failed. Click to retry."))
+                        .help(Text(verbatim: autoParsingService.failureMessage(for: item.id, locale: locale)
+                            ?? Localization.string("Enrichment failed. Click to retry.", locale: locale)))
                     }
                     Spacer()
                 }
@@ -581,6 +570,14 @@ struct StandardCardView: View {
         .shadow(color: .black.opacity(0.08), radius: 8, x: 0, y: 4)
     }
     
+    private var bookmarkPlaceholder: some View {
+        BookmarkPosterPlaceholder(
+            title: displayTitle,
+            url: bookmark?.url ?? "",
+            siteName: bookmark?.metadata?.siteName
+        )
+    }
+
     private func bookmarkPreviewCacheKey(for bookmark: Bookmark) -> String {
         "bookmark-preview-\(bookmark.id.uuidString)"
     }
@@ -594,8 +591,7 @@ struct StandardCardView: View {
             // Remote URL - use Kingfisher with disk cache
             KFImage(source: .network(resource))
                 .placeholder {
-                    Rectangle()
-                        .fill(Color.gray.opacity(0.1))
+                    bookmarkPlaceholder
                 }
                 .onSuccess { result in
                     completePerformanceImageLoad(
@@ -631,8 +627,7 @@ struct StandardCardView: View {
             let fileURL = URL(fileURLWithPath: resolvedPath)
             KFImage.url(fileURL)
                 .placeholder {
-                    Rectangle()
-                        .fill(Color.gray.opacity(0.1))
+                    bookmarkPlaceholder
                 }
                 .onSuccess { result in
                     completePerformanceImageLoad(

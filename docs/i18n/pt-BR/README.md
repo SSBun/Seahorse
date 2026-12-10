@@ -17,7 +17,7 @@
 
 ![Uma biblioteca do macOS para links, imagens e textos.](../../assets/library.png)
 
-<sub>A biblioteca do Seahorse com prévias de favoritos, categorias e etiquetas.</sub>
+<sub>A biblioteca do Seahorse com prévias de favoritos, categorias e etiquetas. Esta captura anterior pode diferir da interface e da barra de ferramentas atuais.</sub>
 
 <a id="quick-start"></a>
 
@@ -39,15 +39,30 @@ Se o macOS bloquear a abertura, confira a origem do download e as informações 
 - **Usar AI quando necessário**：Use um Agent, analise favoritos individualmente ou em lote e gere capas. Em Ajustes → AI, conecte o Codex ou configure um Provider compatível com OpenAI ou Claude. A análise automática é opcional. O acesso aos modelos, os serviços de rede e os custos dependem da conta.
 - **Manter uma cópia**：Escolha o local de armazenamento, importe favoritos HTML do navegador ou exporte toda a biblioteca com dados JSON e imagens locais. Guarde a pasta completa de exportação para restauração.
 
+## Novidades do código-fonte atual
+
+Os recursos abaixo descrevem o estado atual do código. Não presuma que estejam incluídos no download v1.15.1.
+
+- **Interface e idiomas**: novo ícone, ajustes nativos compactos e selo GitHub Star. Alterne entre inglês, chinês simplificado, chinês tradicional, japonês e coreano sem reiniciar.
+- **Menu de ferramentas**: **Tools**, na barra principal, reúne análise em lote, verificação de links e geração de capas.
+- **Verificação manual de sites**: conclua por conta própria as verificações ou o login na visualização web do app. **Use this page** permite usar o conteúdo carregado nos metadados ou na análise AI. Alguns sites ainda podem negar acesso.
+- **Exportação com busca**: uma exportação completa também cria um `index.html` adaptado a telas móveis. Busque favoritos no navegador e filtre por categoria ou itens favoritos. Mantenha `Data` e `Images` para restaurar toda a biblioteca.
+- **Agent e MCP**: as ferramentas do Agent de favoritos integrado são somente leitura. Clientes MCP externos podem criar, alterar e excluir dados; forneça o token MCP apenas a clientes de confiança.
+- **Notas Markdown**: leia e edite notas na janela de detalhes de um item.
+
 ## Configuração e dados
 
-Ajustes → Básico contém idioma, aparência, armazenamento, backup, importação e exportação. Ajustes → Avançado contém detecção de cópia e atualizações. Ajustes → AI contém Provider, análise e MCP.
+Nos ajustes, **Basic** contém idioma, aparência, armazenamento, backup e importação/exportação. **Organization** gerencia categorias e etiquetas. **AI** contém Provider, análise e MCP. **Advanced** contém detecção de cópia, retorno ao salvar e notificações. **About** oferece verificação de atualizações e histórico de alterações.
+
+O `index.html` exportado contém URLs e notas dos favoritos. Ele carrega ícones pelo serviço favicon do Google, portanto sua abertura pode enviar os domínios dos sites ao Google. Revise o conteúdo antes de compartilhar.
 
 A biblioteca local usa `Data` e `Images`. Metadados da web, imagens remotas e solicitações AI usam serviços de rede. A AI envia conteúdo relevante ao Provider escolhido; leia sua política de dados antes de ativá-la.
 
+O suporte ao Firebase foi removido do código-fonte atual. A biblioteca continua usando o local de armazenamento escolhido e pode ser exportada e restaurada por completo.
+
 ## Versões e limites
 
-A versão mais recente do GitHub conferida em 2026-12-01 é **v1.15.1**. Consulte o [histórico de alterações](../../../CHANGELOG.md). Este README trata do app macOS; a existência de código iOS não significa que há um download público para iOS.
+A versão mais recente do GitHub conferida em 2026-12-09 é **v1.15.1**. Consulte o [histórico de alterações](../../../CHANGELOG.md). Este README trata do app macOS; a existência de código iOS não significa que há um download público para iOS.
 
 A [extensão Raycast](../../../raycast-extension/README.md) exige configuração local separada a partir do espaço de trabalho atual. Sua inclusão no DMG v1.15.1 não é prometida. Mudanças locais não devem ser tratadas como publicadas.
 

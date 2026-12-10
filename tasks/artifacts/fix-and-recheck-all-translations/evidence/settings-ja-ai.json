@@ -1,0 +1,39 @@
+{
+  "executed": 1,
+  "failed_step": 0,
+  "observation": {
+    "ok": true,
+    "state": {
+      "app_name": "Translation Preview",
+      "element_count": 34,
+      "elements_complete": false,
+      "invalidated_snapshot_ids": [
+        "s00000694"
+      ],
+      "pid": 45336,
+      "returned_element_count": 34,
+      "snapshot_id": "s00000695",
+      "timeout_ms": 1000,
+      "total_element_count": 34,
+      "tree_format": "markdown",
+      "tree_markdown": "- [0] AXWindow \"Translation Preview\" [actions=[raise]]\n  - [1] AXButton (English) [actions=[press]]\n  - [2] AXButton (简体中文) [actions=[press]]\n  - [3] AXButton (繁體中文) [actions=[press]]\n  - [4] AXButton (日本語) [actions=[press]]\n  - [5] AXButton (한국어) [actions=[press]]\n  - [6] AXButton (Issues) [actions=[press]]\n  - [7] AXButton (Diagnostics) [actions=[press]]\n  - [8] AXButton (Basic) [actions=[press]]\n  - [9] AXButton (Organization) [actions=[press]]\n  - [10] AXButton (AI) [actions=[press]]\n  - [11] AXButton (Advanced) [actions=[press]]\n  - [12] AXButton (About) [actions=[press]]\n  - AXStaticText = \"AIプロバイダ\"\n  - [13] AXMenuButton (プロバイダの追加) [actions=[press]]\n  - AXStaticText = \"プロバイダを追加して始めましょう。\"\n  - AXStaticText = \"選択したプロバイダをブックマークのエージェントと AI 解析に使用します。\"\n  - AXStaticText = \"画像生成\"\n  - [14] AXMenuButton (プロバイダの追加) [actions=[press]]\n  - AXStaticText = \"プロバイダを追加して始めましょう。\"\n  - AXStaticText = \"選択したプロバイダでブックマークのカバー画像を生成します。\"\n  - AXStaticText = \"解析中\"\n  - [15] AXCheckBox (自動AI解析) [actions=[press]]\n  - AXStaticText = \"AI で新しいブックマークを自動解析し、タイトルを整え、要約を作成してタグを提案します\"\n  - AXStaticText = \"AI解析言語\"\n  - [16] AXPopUpButton = \"English\" (AI解析言語) [help=\"AIはこの言語で要約と提案を生成します\" actions=[press]]\n  - AXStaticText = \"AIはこの言語で要約と提案を生成します\"\n  - AXStaticText = \"追加の解析指示\"\n  - [17] AXTextArea\n  - AXStaticText = \"言語、文体、強調点の任意設定です。基本の JSON、カテゴリ、タグのルールが常に優先されます。\"\n  - AXStaticText = \"MCPサーバー\"\n  - AXStaticText = \"MCPサーバーを有効にする\"\n  - AXStaticText = \"ローカルエージェントがSeahorseブックマークを検索、作成、および更新できるようにする。\"\n  - [18] AXCheckBox (MCPサーバーを有効にする) [actions=[press]]\n  - AXStaticText = \"状態\"\n  - AXStaticText = \"停止中\"\n  - AXStaticText = \"URL\"\n  - AXStaticText = \"http://127.0.0.1:17373/mcp\"\n  - [19] AXButton (コピー) [actions=[press]]\n  - AXStaticText = \"トークン\"\n  - AXStaticText = \"[预览令牌已移除]\"\n  - [20] AXButton (コピー) [actions=[press]]\n  - [21] AXButton (ヘッダーのコピー) [actions=[press]]\n  - [22] AXButton (トークンを再生成) [actions=[press]]\n  - [23] AXButton (強制再起動) [enabled=false actions=[press]]\n  - AXStaticText = \"最初のバージョンはローカルのみ、ブックマークのみであり、削除ツールを公開しない。\"\n    - [24] AXButton [actions=[press]]\n    - [25] AXButton [actions=[press]]\n    - [26] AXButton [actions=[press]]\n    - [27] AXButton [actions=[press]]\n  - [28] AXButton [actions=[press]]\n  - [29] AXButton [help=\"이 버튼을 누르면 윈도우를 확대/축소합니다.\" actions=[press,zoomwindow]]\n  - [30] AXButton [enabled=false actions=[press]]\n- [31] AXMenuBar [actions=[cancel]] (menus collapsed: run an item with invoke_menu path, or pass query to search menu items)\n  - [32] AXMenuBarItem \"Apple\" [actions=[cancel,press,pick]]\n  - [33] AXMenuBarItem \"Translation Preview\" [actions=[cancel,press,pick]]\n",
+      "truncated": false,
+      "ui_tree_revision": 1796708197583124,
+      "window_id": 84848,
+      "window_title": "Translation Preview"
+    },
+    "tool": "get_window_state"
+  },
+  "ok": false,
+  "steps": [
+    {
+      "index": 0,
+      "message": "element s00000693:10 went stale (the window changed); found the same AXButton \"AI\" again as [10] AXButton \"AI\", but: AX action failed: AXUIElementPerformAction(AXPress) returned -25200",
+      "ok": false,
+      "phase": "action",
+      "refound": "element s00000693:10 went stale (the window changed); found the same AXButton \"AI\" again as [10] AXButton \"AI\"",
+      "tool": "click"
+    }
+  ],
+  "total": 1
+}

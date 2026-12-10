@@ -1,0 +1,38 @@
+{
+  "executed": 1,
+  "failed_step": null,
+  "observation": {
+    "ok": true,
+    "state": {
+      "app_name": "Translation Preview",
+      "element_count": 40,
+      "elements_complete": false,
+      "invalidated_snapshot_ids": [
+        "s0000066a"
+      ],
+      "pid": 45336,
+      "returned_element_count": 40,
+      "snapshot_id": "s0000066b",
+      "timeout_ms": 1000,
+      "total_element_count": 40,
+      "tree_format": "markdown",
+      "tree_markdown": "- [0] AXWindow \"Translation Preview\" [actions=[raise]]\n  - [1] AXButton (English) [actions=[press]]\n  - [2] AXButton (简体中文) [actions=[press]]\n  - [3] AXButton (繁體中文) [actions=[press]]\n  - [4] AXButton (日本語) [actions=[press]]\n  - [5] AXButton (한국어) [actions=[press]]\n  - [6] AXButton (Issues) [actions=[press]]\n  - [7] AXButton (Diagnostics) [actions=[press]]\n  - [8] AXButton (Basic) [actions=[press]]\n  - [9] AXButton (Organization) [actions=[press]]\n  - [10] AXButton (AI) [actions=[press]]\n  - [11] AXButton (Advanced) [actions=[press]]\n  - [12] AXButton (About) [actions=[press]]\n  - AXStaticText = \"General\"\n  - AXStaticText = \"App Language\"\n  - [13] AXPopUpButton = \"English\" (App Language) [help=\"Language changes apply immediately to all windows.\" actions=[press]]\n  - AXStaticText = \"Language changes apply immediately to all windows.\"\n  - AXStaticText = \"Launch at Login\"\n  - AXStaticText = \"Automatically start Seahorse when you log in to macOS\"\n  - [14] AXCheckBox (Launch at Login) [help=\"Automatically start Seahorse when you log in to macOS\" actions=[press]]\n  - AXStaticText = \"Appearance\"\n  - AXRadioGroup (Appearance)\n    - [15] AXRadioButton (Light) [actions=[press]]\n    - [16] AXRadioButton (Dark) [actions=[press]]\n    - [17] AXRadioButton (System) [actions=[press]]\n  - AXStaticText = \"Card Style\"\n  - AXStaticText = \"Grid Column Count\"\n  - [18] AXCheckBox (Auto) [actions=[press]]\n  - AXStaticText = \"Min Card Width\"\n  - [19] AXTextField = \"280\" [actions=[confirm]]\n  - AXStaticText = \"pt\"\n  - AXStaticText = \"Card Spacing\"\n  - [20] AXTextField = \"20\" [actions=[confirm]]\n  - AXStaticText = \"pt\"\n  - AXStaticText = \"Card Aspect Ratio\"\n    - [21] AXRadioButton (1:1) [actions=[press]]\n    - [22] AXRadioButton (4:3) [actions=[press]]\n    - [23] AXRadioButton (16:9) [actions=[press]]\n    - [24] AXRadioButton (3:2) [actions=[press]]\n  - AXStaticText = \"Data\"\n  - AXStaticText = \"Data Folder\"\n  - AXStaticText = \"/tmp/seahorse-translation-preview-data\"\n  - [25] AXButton (Change...) [actions=[press]]\n  - [26] AXButton (Reset) [help=\"Reset to default location\" actions=[press]]\n  - [27] AXButton (Backup) [help=\"Create backup in data folder\" actions=[press]]\n  - AXStaticText = \"Store all data (bookmarks, images, settings) in this location\"\n  - AXStaticText = \"Data Management\"\n  - [28] AXButton (Export) [actions=[press]]\n  - [29] AXButton (Import) [actions=[press]]\n  - AXStaticText = \"Export creates a folder with the same structure as Preference Folder. You can use this for migration or backup.\"\n  - AXStaticText = \"Firebase Bookmark Sync\"\n  - AXStaticText = \"Firebase is unavailable in this build.\"\n    - [30] AXButton [actions=[press]]\n    - [31] AXButton [actions=[press]]\n    - [32] AXButton [actions=[press]]\n    - [33] AXButton [actions=[press]]\n  - [34] AXButton [actions=[press]]\n  - [35] AXButton [help=\"이 버튼을 누르면 윈도우를 확대/축소합니다.\" actions=[press,zoomwindow]]\n  - [36] AXButton [enabled=false actions=[press]]\n- [37] AXMenuBar [actions=[cancel]] (menus collapsed: run an item with invoke_menu path, or pass query to search menu items)\n  - [38] AXMenuBarItem \"Apple\" [actions=[cancel,press,pick]]\n  - [39] AXMenuBarItem \"Translation Preview\" [actions=[cancel,press,pick]]\n",
+      "truncated": false,
+      "ui_tree_revision": 1796708174803067,
+      "window_id": 84848,
+      "window_title": "Translation Preview"
+    },
+    "tool": "get_window_state"
+  },
+  "ok": true,
+  "steps": [
+    {
+      "index": 0,
+      "message": "Sent, effect not verified: Performed AXPress on [1] AXButton \"\".",
+      "ok": true,
+      "refound": "element s00000669:1 went stale (the window changed); found the same AXButton \"English\" again as [1] AXButton \"English\"",
+      "tool": "click"
+    }
+  ],
+  "total": 1
+}

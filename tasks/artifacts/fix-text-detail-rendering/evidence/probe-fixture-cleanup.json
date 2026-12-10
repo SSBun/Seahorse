@@ -1,0 +1,30 @@
+{
+  "removedFixtureIDs": [
+    "0AE330C4-ACEB-41AF-A021-03775EF43EC7",
+    "2D792200-B2D6-4A43-B792-39ABAB5E6FC2",
+    "537CF40E-1F63-4A24-8816-25398B10C774",
+    "A9117462-81AF-4FCF-BBCF-D27262811710",
+    "B2A959BB-168B-4D91-BEB0-BAFC1FDCE41C",
+    "EC626463-F390-4B8C-A7C7-42B0A3EE4EDD",
+    "F3C366E2-961C-46E4-BBF3-0D73832F3357"
+  ],
+  "backupDirectory": "/var/folders/lr/zrjft2s57_38p9t1ctj4_57m0000gn/T/seahorse-probe-recovery-oc4200h8",
+  "files": [
+    {
+      "file": "items.json",
+      "beforeCount": 30,
+      "removedCount": 7,
+      "afterCount": 23,
+      "remainingItemsUnchanged": true,
+      "otherSnapshotFieldsUnchanged": true
+    },
+    {
+      "file": "last-good.json",
+      "beforeCount": 30,
+      "removedCount": 7,
+      "afterCount": 23,
+      "remainingItemsUnchanged": true,
+      "otherSnapshotFieldsUnchanged": true
+    }
+  ]
+}

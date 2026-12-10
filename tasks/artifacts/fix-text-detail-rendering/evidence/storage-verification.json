@@ -1,0 +1,8 @@
+{
+  "legacyDirectoryUnchangedAfterIsolatedRun": {
+    "items.json": true,
+    "last-good.json": true
+  },
+  "isolatedDiskContainsClosedEdit": true,
+  "isolatedItemCount": 4
+}

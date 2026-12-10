@@ -1,21 +1,32 @@
+import { execFile } from "node:child_process";
 import { readFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { join } from "node:path";
+import { promisify } from "node:util";
+
+const execFileAsync = promisify(execFile);
 
 interface Bookmark {
   id: string;
   title: string;
   url: string;
   notes?: string;
-  favicon?: string;
+  poster?: string;
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-export async function readBookmarks(libraryFolder?: string): Promise<Bookmark[]> {
-  const library = libraryFolder || join(homedir(), "Library", "Application Support", "Seahorse");
+export async function readBookmarks(): Promise<Bookmark[]> {
+  const { stdout } = await execFileAsync("/usr/bin/osascript", [
+    "-l", "JavaScript", "-e",
+    `ObjC.import("Foundation");
+const preferences = $.NSUserDefaults.alloc.initWithSuiteName("com.csl.cool.Seahorse");
+const path = preferences.stringForKey("seahorse.storage.customPath");
+path.isNil() ? "" : ObjC.unwrap(path);`,
+  ], { timeout: 10_000 });
+  const library = stdout.trim() || join(homedir(), "Library", "Application Support", "Seahorse");
   const contents = await readFile(join(library, "Data", "items.json"), "utf8");
   const items: unknown = JSON.parse(contents);
   if (!Array.isArray(items)) {
@@ -26,17 +37,14 @@ export async function readBookmarks(libraryFolder?: string): Promise<Bookmark[]>
   for (const item of items) {
     if (!isRecord(item) || item.itemType !== "bookmark" || !isRecord(item.bookmark)) continue;
 
-    const { id, title, url, notes, deletedAt, icon, metadata } = item.bookmark;
+    const { id, title, url, notes, deletedAt, metadata } = item.bookmark;
     if (deletedAt != null || typeof id !== "string" || typeof title !== "string" || typeof url !== "string") {
       continue;
     }
 
-    const metadataIcon = isRecord(metadata) ? metadata.faviconURL : undefined;
-    const favicon = [icon, metadataIcon].find(
-      (value): value is string => typeof value === "string" && canOpenBookmark(value),
-    );
-    const defaultFavicon = canOpenBookmark(url) ? new URL("/favicon.ico", url).href : undefined;
-    bookmarks.push({ id, title, url, notes: typeof notes === "string" ? notes : undefined, favicon: favicon ?? defaultFavicon });
+    const posterURL = isRecord(metadata) ? metadata.imageURL : undefined;
+    const poster = typeof posterURL === "string" && canOpenBookmark(posterURL) ? posterURL : undefined;
+    bookmarks.push({ id, title, url, notes: typeof notes === "string" ? notes : undefined, poster });
   }
   return bookmarks;
 }

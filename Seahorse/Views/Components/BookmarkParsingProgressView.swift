@@ -2,6 +2,7 @@
 import SwiftUI
 
 struct BookmarkParsingProgressView: View {
+    @Environment(\.locale) private var locale
     @ObservedObject var session: BookmarkParsingSession
 
     var body: some View {
@@ -84,7 +85,7 @@ struct BookmarkParsingProgressView: View {
 
     private func detailText(_ detail: String, for step: BookmarkParsingStep) -> Text {
         guard case .completed = session.status(for: step) else {
-            return Text(LocalizedStringKey(detail))
+            return Text(verbatim: ErrorLocalization.message(detail, locale: locale))
         }
         switch step {
         case .analyzingWithAI: return Text("Suggestions received")

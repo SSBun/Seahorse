@@ -17,7 +17,7 @@
 
 ![Une bibliothèque macOS pour vos liens, images et textes.](../../assets/library.png)
 
-<sub>La bibliothèque Seahorse avec aperçus des favoris, catégories et tags.</sub>
+<sub>La bibliothèque Seahorse avec aperçus des favoris, catégories et tags. Cette capture plus ancienne peut différer de l’interface et de la barre d’outils actuelles.</sub>
 
 <a id="quick-start"></a>
 
@@ -39,15 +39,30 @@ Si macOS bloque le lancement, vérifiez la provenance et les informations de ver
 - **Utiliser l’AI au besoin**：Utilisez un Agent, analysez des favoris seuls ou par lot et générez des couvertures. Dans Réglages → AI, connectez Codex ou configurez un Provider compatible OpenAI ou Claude. L’analyse automatique est facultative. L’accès aux modèles, les services réseau et les coûts dépendent de votre compte.
 - **Conserver une copie**：Choisissez le stockage, importez des favoris de navigateur en HTML ou exportez toute la bibliothèque avec les données JSON et les images locales. Gardez le dossier exporté complet pour la restauration.
 
+## Nouveautés du code source actuel
+
+Ces fonctions décrivent l’état actuel du code. Elles ne sont pas nécessairement incluses dans le téléchargement v1.15.1.
+
+- **Interface et langues** : nouvelle icône, réglages natifs compacts et badge GitHub Star. Passez sans redémarrage entre l’anglais, le chinois simplifié, le chinois traditionnel, le japonais et le coréen.
+- **Menu d’outils** : **Tools**, dans la barre d’outils principale, regroupe l’analyse par lot, la vérification des liens et la génération de couvertures.
+- **Vérification manuelle des sites** : effectuez vous-même les vérifications ou connexions nécessaires dans la vue web de l’app. **Use this page** permet d’utiliser le contenu chargé pour les métadonnées ou l’analyse AI. Certains sites peuvent encore refuser l’accès.
+- **Export consultable** : un export complet crée aussi un `index.html` adapté aux écrans mobiles. Recherchez des favoris dans le navigateur et filtrez par catégorie ou favoris marqués. Gardez `Data` et `Images` pour une restauration complète.
+- **Agent et MCP** : les outils de l’Agent de favoris intégré sont en lecture seule. Les clients MCP externes peuvent créer, modifier et supprimer des données ; ne donnez le jeton MCP qu’à des clients de confiance.
+- **Notes Markdown** : lisez et modifiez les notes dans la fenêtre de détail d’un élément.
+
 ## Configuration et données
 
-Réglages → Général contient langue, apparence, stockage, sauvegarde, import et export. Réglages → Avancé contient détection de copie et mises à jour. Réglages → AI contient Provider, analyse et MCP.
+Dans les réglages, **Basic** contient langue, apparence, stockage, sauvegarde et import/export. **Organization** gère catégories et tags. **AI** contient Provider, analyse et MCP. **Advanced** contient détection de copie, retour à l’enregistrement et notifications. **About** propose la vérification des mises à jour et le journal des modifications.
+
+Le fichier `index.html` exporté contient les URL et les notes des favoris. Il charge les icônes des sites depuis le service favicon de Google ; son ouverture peut donc transmettre les domaines des sites à Google. Vérifiez son contenu avant de le partager.
 
 La bibliothèque locale utilise `Data` et `Images`. Les métadonnées web, images distantes et requêtes AI utilisent des services réseau. L’AI envoie le contenu pertinent au Provider choisi ; consultez sa politique de données avant activation.
 
+La prise en charge de Firebase a été retirée du code source actuel. La bibliothèque utilise toujours l’emplacement de stockage choisi et peut être exportée et restaurée intégralement.
+
 ## Versions et limites
 
-La dernière version GitHub vérifiée le 2026-12-01 est **v1.15.1**. Consultez le [journal des modifications](../../../CHANGELOG.md). Ce README concerne macOS ; la présence de sources iOS ne signifie pas qu’un téléchargement iOS est publié.
+La dernière version GitHub vérifiée le 2026-12-09 est **v1.15.1**. Consultez le [journal des modifications](../../../CHANGELOG.md). Ce README concerne macOS ; la présence de sources iOS ne signifie pas qu’un téléchargement iOS est publié.
 
 L’[extension Raycast](../../../raycast-extension/README.md) exige une configuration locale séparée depuis l’espace de travail actuel. Sa présence dans le DMG v1.15.1 n’est pas promise. Les changements locaux ne sont pas nécessairement publiés.
 

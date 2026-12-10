@@ -1,0 +1,39 @@
+{
+  "executed": 1,
+  "failed_step": 0,
+  "observation": {
+    "ok": true,
+    "state": {
+      "app_name": "Translation Preview",
+      "element_count": 34,
+      "elements_complete": false,
+      "invalidated_snapshot_ids": [
+        "s000006a0"
+      ],
+      "pid": 45336,
+      "returned_element_count": 34,
+      "snapshot_id": "s000006a1",
+      "timeout_ms": 1000,
+      "total_element_count": 34,
+      "tree_format": "markdown",
+      "tree_markdown": "- [0] AXWindow \"Translation Preview\" [actions=[raise]]\n  - [1] AXButton (English) [actions=[press]]\n  - [2] AXButton (简体中文) [actions=[press]]\n  - [3] AXButton (繁體中文) [actions=[press]]\n  - [4] AXButton (日本語) [actions=[press]]\n  - [5] AXButton (한국어) [actions=[press]]\n  - [6] AXButton (Issues) [actions=[press]]\n  - [7] AXButton (Diagnostics) [actions=[press]]\n  - [8] AXButton (Basic) [actions=[press]]\n  - [9] AXButton (Organization) [actions=[press]]\n  - [10] AXButton (AI) [actions=[press]]\n  - [11] AXButton (Advanced) [actions=[press]]\n  - [12] AXButton (About) [actions=[press]]\n  - AXStaticText = \"AI 제공업체\"\n  - [13] AXMenuButton (제공업체 추가) [actions=[press]]\n  - AXStaticText = \"시작하려면 제공업체를 추가하세요.\"\n  - AXStaticText = \"선택한 제공업체를 북마크 에이전트 및 AI 분석에 사용합니다.\"\n  - AXStaticText = \"이미지 생성\"\n  - [14] AXMenuButton (제공업체 추가) [actions=[press]]\n  - AXStaticText = \"시작하려면 제공업체를 추가하세요.\"\n  - AXStaticText = \"선택한 제공업체로 북마크 표지 이미지를 생성합니다.\"\n  - AXStaticText = \"분석 중\"\n  - [15] AXCheckBox (자동 AI 분석) [actions=[press]]\n  - AXStaticText = \"AI로 새 북마크를 자동 분석하여 제목을 다듬고 요약과 태그를 제안합니다.\"\n  - AXStaticText = \"AI 분석 언어\"\n  - [16] AXPopUpButton = \"English\" (AI 분석 언어) [help=\"AI는 이 언어로 요약 및 제안을 생성합니다.\" actions=[press]]\n  - AXStaticText = \"AI는 이 언어로 요약 및 제안을 생성합니다.\"\n  - AXStaticText = \"추가 분석 지침\"\n  - [17] AXTextArea\n  - AXStaticText = \"언어, 어조 또는 강조점에 대한 선택 설정입니다. 핵심 JSON, 카테고리 및 태그 규칙이 항상 우선합니다.\"\n  - AXStaticText = \"MCP 서버\"\n  - AXStaticText = \"MCP 서버 활성화\"\n  - AXStaticText = \"로컬 에이전트가 Seahorse 북마크를 검색, 생성 및 업데이트하도록 허용합니다.\"\n  - [18] AXCheckBox (MCP 서버 활성화) [actions=[press]]\n  - AXStaticText = \"상태\"\n  - AXStaticText = \"중지됨\"\n  - AXStaticText = \"URL\"\n  - AXStaticText = \"http://127.0.0.1:17373/mcp\"\n  - [19] AXButton (복사) [actions=[press]]\n  - AXStaticText = \"토큰\"\n  - AXStaticText = \"[预览令牌已移除]\"\n  - [20] AXButton (복사) [actions=[press]]\n  - [21] AXButton (헤더 복사) [actions=[press]]\n  - [22] AXButton (토큰 다시 생성) [actions=[press]]\n  - [23] AXButton (강제 재시작) [enabled=false actions=[press]]\n  - AXStaticText = \"첫 번째 버전은 로컬 전용, 북마크 전용이며 삭제 도구를 노출하지 않습니다.\"\n    - [24] AXButton [actions=[press]]\n    - [25] AXButton [actions=[press]]\n    - [26] AXButton [actions=[press]]\n    - [27] AXButton [actions=[press]]\n  - [28] AXButton [actions=[press]]\n  - [29] AXButton [help=\"이 버튼을 누르면 윈도우를 확대/축소합니다.\" actions=[press,zoomwindow]]\n  - [30] AXButton [enabled=false actions=[press]]\n- [31] AXMenuBar [actions=[cancel]] (menus collapsed: run an item with invoke_menu path, or pass query to search menu items)\n  - [32] AXMenuBarItem \"Apple\" [actions=[cancel,press,pick]]\n  - [33] AXMenuBarItem \"Translation Preview\" [actions=[cancel,press,pick]]\n",
+      "truncated": false,
+      "ui_tree_revision": 1796708205632444,
+      "window_id": 84848,
+      "window_title": "Translation Preview"
+    },
+    "tool": "get_window_state"
+  },
+  "ok": false,
+  "steps": [
+    {
+      "index": 0,
+      "message": "element s0000069f:10 went stale (the window changed); found the same AXButton \"AI\" again as [10] AXButton \"AI\", but: AX action failed: AXUIElementPerformAction(AXPress) returned -25200",
+      "ok": false,
+      "phase": "action",
+      "refound": "element s0000069f:10 went stale (the window changed); found the same AXButton \"AI\" again as [10] AXButton \"AI\"",
+      "tool": "click"
+    }
+  ],
+  "total": 1
+}

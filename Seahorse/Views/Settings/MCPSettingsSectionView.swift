@@ -11,7 +11,7 @@ struct MCPSettingsSectionView: View {
             Text("MCP Server")
                 .font(.system(size: 13, weight: .semibold))
 
-            VStack(alignment: .leading, spacing: 8) {
+            Toggle(isOn: $settings.isEnabled) {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Enable MCP Server")
                         .font(.system(size: 13, weight: .medium))
@@ -19,14 +19,15 @@ struct MCPSettingsSectionView: View {
                         .font(.system(size: 11))
                         .foregroundStyle(.secondary)
                 }
-
-                Toggle("", isOn: $settings.isEnabled)
-                    .accessibilityLabel("Enable MCP Server")
-                    .toggleStyle(LeadingSettingsToggleStyle())
-                    .disabled(settings.status == .restarting)
-                    .onChange(of: settings.isEnabled) { _, _ in
-                        manager.restart()
-                    }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .toggleStyle(.switch)
+            .controlSize(.small)
+            .accessibilityLabel("Enable MCP Server")
+            .accessibilityHint("Allow local agents to search, create, and update Seahorse bookmarks.")
+            .disabled(settings.status == .restarting)
+            .onChange(of: settings.isEnabled) { _, _ in
+                manager.restart()
             }
 
             Divider()

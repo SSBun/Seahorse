@@ -1,0 +1,499 @@
+{
+  "app_name": "GitHub Star Badge Preview",
+  "capture_id": "capture_88dafcd472064a619d6e96835fdf8fa6_0000000000000046",
+  "element_count": 17,
+  "elements": [
+    {
+      "actions": [
+        "AXRaise"
+      ],
+      "depth": 0,
+      "element_index": 0,
+      "element_token": "s000001ca:0",
+      "frame": {
+        "h": 652.0,
+        "w": 600.0,
+        "x": 100.0,
+        "y": 688.0
+      },
+      "label": "GitHub Star Badge Preview",
+      "role": "AXWindow",
+      "screenshot_frame": {
+        "h": 1304,
+        "w": 1200,
+        "x": 0,
+        "y": 0
+      },
+      "subrole": "AXStandardWindow",
+      "title": "GitHub Star Badge Preview"
+    },
+    {
+      "actions": [
+        "AXPress"
+      ],
+      "depth": 1,
+      "description": "en",
+      "element_index": 1,
+      "element_token": "s000001ca:1",
+      "enabled": true,
+      "frame": {
+        "h": 24.0,
+        "w": 39.0,
+        "x": 192.0,
+        "y": 730.0
+      },
+      "label": "en",
+      "parent_index": 0,
+      "role": "AXButton",
+      "screenshot_frame": {
+        "h": 48,
+        "w": 78,
+        "x": 184,
+        "y": 84
+      }
+    },
+    {
+      "actions": [
+        "AXPress"
+      ],
+      "depth": 1,
+      "description": "zh-Hans",
+      "element_index": 2,
+      "element_token": "s000001ca:2",
+      "enabled": true,
+      "frame": {
+        "h": 24.0,
+        "w": 75.5,
+        "x": 239.0,
+        "y": 730.0
+      },
+      "label": "zh-Hans",
+      "parent_index": 0,
+      "role": "AXButton",
+      "screenshot_frame": {
+        "h": 48,
+        "w": 151,
+        "x": 278,
+        "y": 84
+      }
+    },
+    {
+      "actions": [
+        "AXPress"
+      ],
+      "depth": 1,
+      "description": "zh-Hant",
+      "element_index": 3,
+      "element_token": "s000001ca:3",
+      "enabled": true,
+      "frame": {
+        "h": 24.0,
+        "w": 73.5,
+        "x": 322.5,
+        "y": 730.0
+      },
+      "label": "zh-Hant",
+      "parent_index": 0,
+      "role": "AXButton",
+      "screenshot_frame": {
+        "h": 48,
+        "w": 147,
+        "x": 445,
+        "y": 84
+      }
+    },
+    {
+      "actions": [
+        "AXPress"
+      ],
+      "depth": 1,
+      "description": "ja",
+      "element_index": 4,
+      "element_token": "s000001ca:4",
+      "enabled": true,
+      "frame": {
+        "h": 24.0,
+        "w": 34.5,
+        "x": 404.0,
+        "y": 730.0
+      },
+      "label": "ja",
+      "parent_index": 0,
+      "role": "AXButton",
+      "screenshot_frame": {
+        "h": 48,
+        "w": 69,
+        "x": 608,
+        "y": 84
+      }
+    },
+    {
+      "actions": [
+        "AXPress"
+      ],
+      "depth": 1,
+      "description": "ko",
+      "element_index": 5,
+      "element_token": "s000001ca:5",
+      "enabled": true,
+      "frame": {
+        "h": 24.0,
+        "w": 38.5,
+        "x": 446.5,
+        "y": 730.0
+      },
+      "label": "ko",
+      "parent_index": 0,
+      "role": "AXButton",
+      "screenshot_frame": {
+        "h": 48,
+        "w": 77,
+        "x": 693,
+        "y": 84
+      }
+    },
+    {
+      "actions": [
+        "AXPress"
+      ],
+      "depth": 1,
+      "description": "Light",
+      "element_index": 6,
+      "element_token": "s000001ca:6",
+      "enabled": true,
+      "frame": {
+        "h": 24.0,
+        "w": 55.0,
+        "x": 493.0,
+        "y": 730.0
+      },
+      "label": "Light",
+      "parent_index": 0,
+      "role": "AXButton",
+      "screenshot_frame": {
+        "h": 48,
+        "w": 110,
+        "x": 786,
+        "y": 84
+      }
+    },
+    {
+      "actions": [
+        "AXPress"
+      ],
+      "depth": 1,
+      "description": "Dark",
+      "element_index": 7,
+      "element_token": "s000001ca:7",
+      "enabled": true,
+      "frame": {
+        "h": 24.0,
+        "w": 52.5,
+        "x": 556.0,
+        "y": 730.0
+      },
+      "label": "Dark",
+      "parent_index": 0,
+      "role": "AXButton",
+      "screenshot_frame": {
+        "h": 48,
+        "w": 105,
+        "x": 912,
+        "y": 84
+      }
+    },
+    {
+      "actions": [
+        "AXPress"
+      ],
+      "depth": 1,
+      "description": "更新",
+      "element_index": 8,
+      "element_token": "s000001ca:8",
+      "enabled": true,
+      "frame": {
+        "h": 15.0,
+        "w": 22.0,
+        "x": 351.0,
+        "y": 1097.5
+      },
+      "label": "更新",
+      "parent_index": 0,
+      "role": "AXMenuButton",
+      "screenshot_frame": {
+        "h": 30,
+        "w": 44,
+        "x": 502,
+        "y": 819
+      },
+      "title": "更新"
+    },
+    {
+      "actions": [
+        "AXShowMenu"
+      ],
+      "depth": 1,
+      "element_index": 9,
+      "element_token": "s000001ca:9",
+      "enabled": true,
+      "frame": {
+        "h": 16.0,
+        "w": 68.5,
+        "x": 381.0,
+        "y": 1097.0
+      },
+      "label": "版本 1.0（1）",
+      "parent_index": 0,
+      "role": "AXStaticText",
+      "screenshot_frame": {
+        "h": 32,
+        "w": 137,
+        "x": 562,
+        "y": 818
+      },
+      "value": "版本 1.0（1）"
+    },
+    {
+      "actions": [
+        "AXPress"
+      ],
+      "depth": 1,
+      "description": "在 GitHub 上为 Seahorse 点 Star",
+      "element_index": 10,
+      "element_token": "s000001ca:10",
+      "enabled": true,
+      "frame": {
+        "h": 27.0,
+        "w": 144.5,
+        "x": 328.0,
+        "y": 1133.0
+      },
+      "label": "在 GitHub 上为 Seahorse 点 Star",
+      "parent_index": 0,
+      "role": "AXLink",
+      "screenshot_frame": {
+        "h": 54,
+        "w": 289,
+        "x": 456,
+        "y": 890
+      },
+      "url": "https://github.com/SSBun/Seahorse"
+    },
+    {
+      "actions": [
+        "AXPress"
+      ],
+      "depth": 1,
+      "element_index": 11,
+      "element_token": "s000001ca:11",
+      "enabled": true,
+      "frame": {
+        "h": 16.0,
+        "w": 16.0,
+        "x": 108.0,
+        "y": 696.0
+      },
+      "parent_index": 0,
+      "role": "AXButton",
+      "screenshot_frame": {
+        "h": 32,
+        "w": 32,
+        "x": 16,
+        "y": 16
+      },
+      "subrole": "AXCloseButton"
+    },
+    {
+      "actions": [
+        "AXPress",
+        "AXZoomWindow",
+        "AXShowMenu"
+      ],
+      "depth": 1,
+      "element_index": 12,
+      "element_token": "s000001ca:12",
+      "enabled": true,
+      "frame": {
+        "h": 16.0,
+        "w": 16.0,
+        "x": 154.0,
+        "y": 696.0
+      },
+      "parent_index": 0,
+      "role": "AXButton",
+      "screenshot_frame": {
+        "h": 32,
+        "w": 32,
+        "x": 108,
+        "y": 16
+      },
+      "subrole": "AXFullScreenButton"
+    },
+    {
+      "actions": [
+        "AXPress"
+      ],
+      "depth": 1,
+      "element_index": 13,
+      "element_token": "s000001ca:13",
+      "enabled": false,
+      "frame": {
+        "h": 16.0,
+        "w": 16.0,
+        "x": 131.0,
+        "y": 696.0
+      },
+      "parent_index": 0,
+      "role": "AXButton",
+      "screenshot_frame": {
+        "h": 32,
+        "w": 32,
+        "x": 62,
+        "y": 16
+      },
+      "subrole": "AXMinimizeButton"
+    },
+    {
+      "actions": [
+        "AXCancel"
+      ],
+      "depth": 0,
+      "element_index": 14,
+      "element_token": "s000001ca:14",
+      "enabled": true,
+      "frame": {
+        "h": 30.0,
+        "w": 2560.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "role": "AXMenuBar",
+      "screenshot_frame": {
+        "h": 60,
+        "w": 5120,
+        "x": -200,
+        "y": -1376
+      },
+      "selected": false
+    },
+    {
+      "actions": [
+        "AXCancel",
+        "AXPress",
+        "AXPick"
+      ],
+      "depth": 1,
+      "element_index": 15,
+      "element_token": "s000001ca:15",
+      "enabled": true,
+      "frame": {
+        "h": 30.0,
+        "w": 34.0,
+        "x": 10.0,
+        "y": 0.0
+      },
+      "label": "Apple",
+      "parent_index": 14,
+      "role": "AXMenuBarItem",
+      "screenshot_frame": {
+        "h": 60,
+        "w": 68,
+        "x": -180,
+        "y": -1376
+      },
+      "selected": false,
+      "title": "Apple"
+    },
+    {
+      "actions": [
+        "AXCancel",
+        "AXPress",
+        "AXPick"
+      ],
+      "depth": 1,
+      "element_index": 16,
+      "element_token": "s000001ca:16",
+      "enabled": true,
+      "frame": {
+        "h": 30.0,
+        "w": 195.0,
+        "x": 44.0,
+        "y": 0.0
+      },
+      "label": "GitHub Star Badge Preview",
+      "parent_index": 14,
+      "role": "AXMenuBarItem",
+      "screenshot_frame": {
+        "h": 60,
+        "w": 390,
+        "x": -112,
+        "y": -1376
+      },
+      "selected": false,
+      "title": "GitHub Star Badge Preview"
+    }
+  ],
+  "elements_complete": false,
+  "observations": [
+    {
+      "depth": 1,
+      "frame": {
+        "h": 96.0,
+        "w": 96.0,
+        "x": 352.0,
+        "y": 944.0
+      },
+      "label": "Seahorse 应用图标",
+      "parent_index": 0,
+      "role": "AXImage"
+    },
+    {
+      "depth": 1,
+      "frame": {
+        "h": 31.0,
+        "w": 115.5,
+        "x": 342.25,
+        "y": 1060.0
+      },
+      "label": "Seahorse",
+      "parent_index": 0,
+      "role": "AXStaticText",
+      "value": "Seahorse"
+    },
+    {
+      "depth": 1,
+      "frame": {
+        "h": 16.0,
+        "w": 179.0,
+        "x": 182.0,
+        "y": 696.0
+      },
+      "label": "GitHub Star Badge Preview",
+      "parent_index": 0,
+      "role": "AXStaticText",
+      "value": "GitHub Star Badge Preview"
+    }
+  ],
+  "pid": 15907,
+  "returned_element_count": 17,
+  "screenshot_file_path": "/Users/caishilin/Desktop/personal/Seahorse/tasks/artifacts/add-github-star-badge/evidence/badge-c-zh-Hans.png",
+  "screenshot_frame_valid": true,
+  "screenshot_height": 1304,
+  "screenshot_mime_type": "image/png",
+  "screenshot_scale": 2.0,
+  "screenshot_width": 1200,
+  "snapshot_id": "s000001ca",
+  "timeout_ms": 1000,
+  "total_element_count": 17,
+  "tree_format": "elements",
+  "truncated": false,
+  "ui_tree_revision": 1796745932081243,
+  "window_bounds": {
+    "height": 652.0,
+    "width": 600.0,
+    "x": 100.0,
+    "y": 688.0
+  },
+  "window_id": 7086,
+  "window_title": "GitHub Star Badge Preview"
+}

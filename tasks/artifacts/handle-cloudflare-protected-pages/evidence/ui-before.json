@@ -1,0 +1,39 @@
+{
+  "app_name": "WebAccessPreview",
+  "capture_id": "capture_126bb0923aae470085653ac4f86c8efe_000000000000019c",
+  "diff_counts": {
+    "added": 0,
+    "changed": 0,
+    "removed": 0
+  },
+  "element_count": 33,
+  "elements_complete": false,
+  "invalidated_snapshot_ids": [
+    "s000006f6"
+  ],
+  "pid": 65766,
+  "returned_element_count": 33,
+  "screenshot_file_path": "/Users/caishilin/Desktop/personal/Seahorse/tasks/artifacts/handle-cloudflare-protected-pages/evidence/ui-verification-before.png",
+  "screenshot_frame_valid": true,
+  "screenshot_height": 1366,
+  "screenshot_mime_type": "image/png",
+  "screenshot_scale": 2.0,
+  "screenshot_width": 1120,
+  "since": "s000006f6",
+  "since_status": "no_change",
+  "snapshot_id": "s000006f7",
+  "timeout_ms": 1000,
+  "total_element_count": 33,
+  "tree_diff": "no change since s000006f6. Rows and indices are as before; use snapshot_id s000006f7 in element_tokens (s000006f7:N).",
+  "tree_format": "markdown",
+  "truncated": false,
+  "ui_tree_revision": 1796713019525774,
+  "window_bounds": {
+    "height": 732.0,
+    "width": 600.0,
+    "x": 100.0,
+    "y": 860.0
+  },
+  "window_id": 86972,
+  "window_title": "Seahorse Web Access Preview"
+}

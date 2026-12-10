@@ -1,9 +1,8 @@
-import { Action, ActionPanel, Grid, Icon, getPreferenceValues, openExtensionPreferences } from "@raycast/api";
+import { Action, ActionPanel, Grid, Icon } from "@raycast/api";
 import { useEffect, useMemo, useState } from "react";
 import { canOpenBookmark, readBookmarks, searchBookmarks } from "./bookmarks";
 
 export default function SearchBookmarks() {
-  const { libraryFolder } = getPreferenceValues<{ libraryFolder?: string }>();
   const [bookmarks, setBookmarks] = useState<Awaited<ReturnType<typeof readBookmarks>>>([]);
   const [query, setQuery] = useState("");
   const [error, setError] = useState<string>();
@@ -14,7 +13,7 @@ export default function SearchBookmarks() {
     let active = true;
     setLoading(true);
     setError(undefined);
-    readBookmarks(libraryFolder).then(
+    readBookmarks().then(
       (items) => {
         if (!active) return;
         setBookmarks(items);
@@ -30,7 +29,7 @@ export default function SearchBookmarks() {
     return () => {
       active = false;
     };
-  }, [libraryFolder, revision]);
+  }, [revision]);
 
   const results = useMemo(() => searchBookmarks(bookmarks, query), [bookmarks, query]);
   const refresh = () => setRevision((current) => current + 1);
@@ -39,7 +38,7 @@ export default function SearchBookmarks() {
     <Grid
       columns={3}
       aspectRatio="3/2"
-      inset={Grid.Inset.Large}
+      inset={Grid.Inset.Zero}
       filtering={false}
       isLoading={loading}
       onSearchTextChange={setQuery}
@@ -53,7 +52,6 @@ export default function SearchBookmarks() {
           actions={
             <ActionPanel>
               <Action title="Refresh Bookmarks" icon={Icon.ArrowClockwise} onAction={refresh} />
-              <Action title="Open Extension Preferences" icon={Icon.Gear} onAction={openExtensionPreferences} />
             </ActionPanel>
           }
         />
@@ -62,7 +60,7 @@ export default function SearchBookmarks() {
         <Grid.Item
           key={bookmark.id}
           id={bookmark.id}
-          content={bookmark.favicon ? { source: bookmark.favicon, fallback: Icon.Bookmark } : Icon.Bookmark}
+          content={bookmark.poster ? { source: bookmark.poster, fallback: Icon.Bookmark } : Icon.Bookmark}
           title={bookmark.title.trim() || bookmark.url}
           subtitle={bookmark.url}
           actions={
@@ -80,7 +78,7 @@ export default function SearchBookmarks() {
 
 function loadErrorMessage(reason: unknown): string {
   const code = (reason as NodeJS.ErrnoException | undefined)?.code;
-  if (code === "ENOENT") return "Save a bookmark in Seahorse or choose the correct Seahorse folder in Extension Preferences.";
-  if (code === "EACCES" || code === "EPERM") return "Raycast cannot access this library. Check macOS permissions for the selected folder.";
-  return "Seahorse’s Data/items.json could not be read. Check the selected library folder and refresh.";
+  if (code === "ENOENT") return "Seahorse’s current library has no Data/items.json. Save a bookmark in Seahorse and refresh.";
+  if (code === "EACCES" || code === "EPERM") return "Raycast cannot access Seahorse’s current library. Check macOS file access permissions.";
+  return "Could not read Seahorse’s library settings or Data/items.json. Check Seahorse’s storage location and refresh.";
 }

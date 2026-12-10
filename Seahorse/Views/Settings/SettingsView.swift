@@ -80,7 +80,7 @@ struct SettingsView: View {
                 }
                 .tag(SettingsTab.about)
         }
-        .toggleStyle(LeadingSettingsToggleStyle())
+        .toggleStyle(.switch)
         .frame(width: 600)
         .frame(minHeight: 1, idealHeight: 500, maxHeight: .infinity)
         .onPreferenceChange(SettingsContentHeightsKey.self) { contentHeights = $0 }

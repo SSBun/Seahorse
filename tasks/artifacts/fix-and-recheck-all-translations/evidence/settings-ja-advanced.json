@@ -1,0 +1,38 @@
+{
+  "executed": 1,
+  "failed_step": null,
+  "observation": {
+    "ok": true,
+    "state": {
+      "app_name": "Translation Preview",
+      "element_count": 27,
+      "elements_complete": false,
+      "invalidated_snapshot_ids": [
+        "s00000696"
+      ],
+      "pid": 45336,
+      "returned_element_count": 27,
+      "snapshot_id": "s00000697",
+      "timeout_ms": 1000,
+      "total_element_count": 27,
+      "tree_format": "markdown",
+      "tree_markdown": "- [0] AXWindow \"Translation Preview\" [actions=[raise]]\n  - [1] AXButton (English) [actions=[press]]\n  - [2] AXButton (简体中文) [actions=[press]]\n  - [3] AXButton (繁體中文) [actions=[press]]\n  - [4] AXButton (日本語) [actions=[press]]\n  - [5] AXButton (한국어) [actions=[press]]\n  - [6] AXButton (Issues) [actions=[press]]\n  - [7] AXButton (Diagnostics) [actions=[press]]\n  - [8] AXButton (Basic) [actions=[press]]\n  - [9] AXButton (Organization) [actions=[press]]\n  - [10] AXButton (AI) [actions=[press]]\n  - [11] AXButton (Advanced) [actions=[press]]\n  - [12] AXButton (About) [actions=[press]]\n  - AXStaticText = \"コピーの検出\"\n  - AXStaticText = \"コピー検出を有効にする\"\n  - AXStaticText = \"時間枠内で同じコンテンツを 2 回コピーするとアイテムを自動的に保存します\"\n  - [13] AXCheckBox (コピー検出を有効にする) [enabled=false actions=[press]]\n  - AXImage (警告)\n  - AXStaticText = \"アクセシビリティ許可が必要です\"\n  - AXStaticText = \"アプリ外のキーボードイベントを検出するには、アクセシビリティ権限が必要です。\"\n  - [14] AXButton (システム設定を開く) [actions=[press]]\n  - AXStaticText = \"アクセシビリティ権限が必要な理由\"\n  - AXImage (キーボード)\n  - AXStaticText = \"グローバルキーボードモニタリング\"\n  - AXStaticText = \"Seahorse がバックグラウンドにあるときも Cmd+C を検出するため\"\n  - AXImage (lock.shield)\n  - AXStaticText = \"プライバシーとセキュリティ\"\n  - AXStaticText = \"キーボードイベントのみを検出し、入力内容は監視しません。プライバシーは保護されます。\"\n  - AXImage (選択済み)\n  - AXStaticText = \"システム保護\"\n  - AXStaticText = \"安全のため、macOS ではキーボード監視に明示的な権限が必要です\"\n  - AXStaticText = \"項目の保存\"\n  - AXStaticText = \"ブックマークの重複\"\n  - AXStaticText = \"再保存時に追加日時を更新\"\n  - AXStaticText = \"既存のブックマークの内容を置き換えずに、追加時間を更新して先頭に移動します\"\n  - [15] AXCheckBox (再保存時に追加日時を更新) [actions=[press]]\n  - AXStaticText = \"システム通知\"\n  - AXStaticText = \"項目の保存時に通知を表示\"\n  - AXStaticText = \"新しいアイテムが保存されたときに右上にシステム通知を表示します\"\n  - [16] AXCheckBox (項目の保存時に通知を表示) [actions=[press]]\n    - [17] AXButton [actions=[press]]\n    - [18] AXButton [actions=[press]]\n    - [19] AXButton [actions=[press]]\n    - [20] AXButton [actions=[press]]\n  - [21] AXButton [actions=[press]]\n  - [22] AXButton [help=\"이 버튼을 누르면 윈도우를 확대/축소합니다.\" actions=[press,zoomwindow]]\n  - [23] AXButton [enabled=false actions=[press]]\n- [24] AXMenuBar [actions=[cancel]] (menus collapsed: run an item with invoke_menu path, or pass query to search menu items)\n  - [25] AXMenuBarItem \"Apple\" [actions=[cancel,press,pick]]\n  - [26] AXMenuBarItem \"Translation Preview\" [actions=[cancel,press,pick]]\n",
+      "truncated": false,
+      "ui_tree_revision": 1796708198867110,
+      "window_id": 84848,
+      "window_title": "Translation Preview"
+    },
+    "tool": "get_window_state"
+  },
+  "ok": true,
+  "steps": [
+    {
+      "index": 0,
+      "message": "Sent, effect not verified: Performed AXPress on [11] AXButton \"\".",
+      "ok": true,
+      "refound": "element s00000695:11 went stale (the window changed); found the same AXButton \"Advanced\" again as [11] AXButton \"Advanced\"",
+      "tool": "click"
+    }
+  ],
+  "total": 1
+}

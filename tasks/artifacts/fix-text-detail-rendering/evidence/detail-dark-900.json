@@ -1,0 +1,29 @@
+{
+  "app_name": "Text Detail Probe",
+  "capture_id": "capture_126bb0923aae470085653ac4f86c8efe_00000000000001a4",
+  "element_count": 12,
+  "elements_complete": false,
+  "pid": 60471,
+  "returned_element_count": 12,
+  "screenshot_file_path": "/Users/caishilin/Desktop/personal/Seahorse/tasks/artifacts/fix-text-detail-rendering/evidence/detail-dark-900.png",
+  "screenshot_frame_valid": true,
+  "screenshot_height": 1035,
+  "screenshot_mime_type": "image/png",
+  "screenshot_scale": 2.0,
+  "screenshot_width": 1366,
+  "snapshot_id": "s00000731",
+  "timeout_ms": 1000,
+  "total_element_count": 12,
+  "tree_format": "markdown",
+  "tree_markdown": "- [0] AXWindow \"Item Detail\" [id=item-detail actions=[raise]]\n    - AXStaticText = \"Markdown\"\n    - [1] AXTextArea = \"# Heading\n\nA long paragraph must stay inside the editor and keep the sidebar visible. 中文混排与超长网址 https://example.com/path/ A long paragraph must stay inside the editor and keep the sidebar visible. 中文混排与超长网址 https://example.com/path/ A long paragraph must stay inside the editor and keep the sidebar visible. 中文混排与超长网址 https://example.com/path/ A long paragraph must stay inside the editor and keep the sidebar visible. 中文混排与超长网址 https://example.com/path/ A long paragraph must stay inside the editor and keep the sidebar visible. 中文混排与超长网址 https://example.com/path/ A long paragraph must stay inside the editor and keep the sidebar visible. 中文混排与超长网址 https://example.com/path/ A long paragraph must stay inside the editor and keep the sidebar visible. 中文混排与超长网址 https://example.com/path/ A long paragraph must stay inside the editor and keep the sidebar visible. 中文混排与超长网址 https://example.com/path/ A long paragraph must stay inside the editor and keep the sidebar visible. 中文混排与超长网址 https://example.com/path/ A long paragraph must stay inside the editor and keep the sidebar visible. 中文混排与超长网址 https://example.com/path/ A long paragraph must stay inside the editor and keep the sidebar visible. 中文混排与超长网址 https://example.com/path/ A long paragraph must stay inside the editor and keep the sidebar visible. 中文混排与超长网址 https://example.com/path/ A long paragraph must stay inside the editor and keep the sidebar visible. 中文混排与超长网址 https://example.com/path/ A long paragraph must stay inside the editor and keep the sidebar visible. 中文混排与超长网址 https://example.com/path/ A long paragraph must stay inside the editor and keep the sidebar visible. 中文混排与超长网址 https://example.com/path/ A long paragraph must stay inside the editor and keep the sidebar visible. 中文混排与超长网址 https://example.com/path/ A long paragraph must stay inside the editor and keep the sidebar visible. 中文混排与超长网址 https://example.com/path/ A long paragraph must stay inside the editor and keep the sidebar visible. 中文混排与超长网址 https://example.com/path/ A long paragraph must stay inside the editor and keep the sidebar visible. 中文混排与超长网址 https://example.com/path/ A long paragraph must stay inside the editor and keep the sidebar visible. 中文混排与超长网址 https://example.com/path/ A long paragraph must stay inside the editor and keep the sidebar visible. 中文混排与超长网址 https://example.com/path/ A long paragraph must stay inside the editor and keep the sidebar visible. 中文混排与超长网址 https://example.com/path/ A long paragraph must stay inside the editor and keep the sidebar visible. 中文混排与超长网址 https://example.com/path/ A long paragraph must stay inside the editor and keep the sidebar visible. 中文混排与超长网址 https://example.com/path/ A long paragraph must stay inside the editor and keep the sidebar visible. 中文混排与超长网址 https://example.com/path/ \n\n```swift\nlet address = \"https://example.com/unbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpathunbrokenpath\"\n```\n编辑保存验证 ✅\n关闭前保存\"\n      - [2] AXButton [actions=[press]]\n      - [3] AXButton [actions=[press]]\n      - [4] AXButton [actions=[press]]\n      - [5] AXButton [actions=[press]]\n  - [6] AXButton [actions=[press]]\n  - [7] AXButton [help=\"this button also has an action to zoom the window\" actions=[press,zoomwindow]]\n  - [8] AXButton [actions=[press]]\n- [9] AXMenuBar [actions=[cancel]] (menus collapsed: run an item with invoke_menu path, or pass query to search menu items)\n  - [10] AXMenuBarItem \"Apple\" [actions=[cancel,press,pick]]\n  - [11] AXMenuBarItem \"Text Detail Probe\" [actions=[cancel,press,pick]]\n",
+  "truncated": false,
+  "ui_tree_revision": 1796713990021272,
+  "window_bounds": {
+    "height": 682.0,
+    "width": 900.0,
+    "x": 704.0,
+    "y": 188.0
+  },
+  "window_id": 87274,
+  "window_title": "Item Detail"
+}

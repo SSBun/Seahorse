@@ -1,0 +1,94 @@
+{
+  "readmes": 12,
+  "mainLanguages": 10,
+  "files": [
+    {
+      "file": "README.md",
+      "localPathsVerified": true,
+      "images": 8,
+      "main": true,
+      "boldNodes": 17
+    },
+    {
+      "file": "README_ZH.md",
+      "localPathsVerified": true,
+      "images": 8,
+      "main": true,
+      "boldNodes": 15
+    },
+    {
+      "file": "docs/i18n/de/README.md",
+      "localPathsVerified": true,
+      "images": 8,
+      "main": true,
+      "boldNodes": 22
+    },
+    {
+      "file": "docs/i18n/es/README.md",
+      "localPathsVerified": true,
+      "images": 8,
+      "main": true,
+      "boldNodes": 22
+    },
+    {
+      "file": "docs/i18n/fr/README.md",
+      "localPathsVerified": true,
+      "images": 8,
+      "main": true,
+      "boldNodes": 22
+    },
+    {
+      "file": "docs/i18n/ja/README.md",
+      "localPathsVerified": true,
+      "images": 8,
+      "main": true,
+      "boldNodes": 15
+    },
+    {
+      "file": "docs/i18n/ko/README.md",
+      "localPathsVerified": true,
+      "images": 8,
+      "main": true,
+      "boldNodes": 15
+    },
+    {
+      "file": "docs/i18n/pt-BR/README.md",
+      "localPathsVerified": true,
+      "images": 8,
+      "main": true,
+      "boldNodes": 22
+    },
+    {
+      "file": "docs/i18n/ru/README.md",
+      "localPathsVerified": true,
+      "images": 8,
+      "main": true,
+      "boldNodes": 22
+    },
+    {
+      "file": "docs/i18n/zh-TW/README.md",
+      "localPathsVerified": true,
+      "images": 8,
+      "main": true,
+      "boldNodes": 15
+    },
+    {
+      "file": "raycast-extension/README.md",
+      "localPathsVerified": true,
+      "images": 1,
+      "main": false,
+      "boldNodes": 6
+    },
+    {
+      "file": "docs/assets/README.md",
+      "localPathsVerified": true,
+      "images": 0,
+      "main": false,
+      "boldNodes": 2
+    }
+  ],
+  "logoAndCoverMatchApp": true,
+  "showcaseUnchanged": true,
+  "protectedSourceFiles": 148,
+  "errors": []
+}

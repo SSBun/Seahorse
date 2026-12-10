@@ -1,0 +1,6 @@
+{
+  "actualRoot" : "\/tmp\/seahorse-actual-text-detail-probe-data\/Seahorse",
+  "expectedRoot" : "\/tmp\/seahorse-actual-text-detail-probe-data\/Seahorse",
+  "guardPassedBeforeDataStorage" : true,
+  "sameFilesystemDirectory" : true
+}

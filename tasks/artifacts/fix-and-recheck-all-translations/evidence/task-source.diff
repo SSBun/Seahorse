@@ -1,0 +1,4706 @@
+diff --git a/Seahorse/Localizable.xcstrings b/Seahorse/Localizable.xcstrings
+index 0c87359..e3192c4 100644
+--- a/Seahorse/Localizable.xcstrings
++++ b/Seahorse/Localizable.xcstrings
+@@ -458,25 +458,25 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "%lld坏了"
++            "value": "%lld 条失效"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "%lld壞了"
++            "value": "%lld 條失效"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "%lldが壊れています"
++            "value": "リンク切れ %lld 件"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "%lld 파손됨"
++            "value": "깨진 링크 %lld개"
+           }
+         }
+       }
+@@ -493,25 +493,25 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "%lld 发现损坏的书签"
++            "value": "发现 %lld 条失效书签"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "%lld 發現損壞的書籤"
++            "value": "發現 %lld 條失效書籤"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "%lld 壊れたブックマークが見つかりました"
++            "value": "リンク切れのブックマークが %lld 件見つかりました"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "%lld 깨진 북마크가 발견되었습니다."
++            "value": "깨진 북마크 %lld개를 찾았습니다"
+           }
+         }
+       }
+@@ -527,25 +527,25 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "%lld 问题"
++            "value": "%lld 个问题"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "%lld 問題"
++            "value": "%lld 個問題"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "%lld 問題"
++            "value": "%lld 件の問題"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "%lld 문제(들)"
++            "value": "문제 %lld개"
+           }
+         }
+       }
+@@ -629,25 +629,25 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "%lld项目将被删除。此操作无法撤消。"
++            "value": "将删除 %lld 个条目，此操作无法撤销。"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "%lld項目將會被刪除。此操作無法撤銷。"
++            "value": "將刪除 %lld 個項目，此操作無法復原。"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "%lld 項目が削除されます。これを元に戻すことはできません。"
++            "value": "%lld 件の項目を削除します。この操作は取り消せません。"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "%lld 항목이 삭제됩니다. 이 작업은 취소할 수 없습니다."
++            "value": "항목 %lld개가 삭제됩니다. 이 작업은 되돌릴 수 없습니다."
+           }
+         }
+       }
+@@ -663,25 +663,25 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "%lld运行中"
++            "value": "%lld 项运行中"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "%lld運行中"
++            "value": "%lld 項執行中"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "%lld 実行中"
++            "value": "%lld 件実行中"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "%lld 실행 중"
++            "value": "%lld개 실행 중"
+           }
+         }
+       }
+@@ -697,25 +697,25 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "选择%lld"
++            "value": "已选择 %lld 项"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "選擇%lld"
++            "value": "已選取 %lld 項"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "%lld が選択されました"
++            "value": "%lld 件を選択中"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "%lld가 선택됨"
++            "value": "%lld개 선택됨"
+           }
+         }
+       }
+@@ -731,25 +731,25 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "%lld 未验证"
++            "value": "%lld 条未验证"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "%lld 未驗證"
++            "value": "%lld 條未驗證"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "%lld 未検証"
++            "value": "未確認 %lld 件"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "%lld 미검증"
++            "value": "확인되지 않은 항목 %lld개"
+           }
+         }
+       }
+@@ -879,7 +879,7 @@
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "５秒"
++            "value": "5秒"
+           }
+         },
+         "ko": {
+@@ -902,13 +902,13 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "具有该名称的类别已存在"
++            "value": "具有该名称的分类已存在"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "具有該名稱的類別已經存在"
++            "value": "具有該名稱的分類已經存在"
+           }
+         },
+         "ja": {
+@@ -978,7 +978,7 @@
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "已存在名為“%@”的智能收藏，請先重命名再匯入。"
++            "value": "已存在名為“%@”的智慧收藏，請先重命名再匯入。"
+           }
+         },
+         "ja": {
+@@ -1007,25 +1007,25 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "具有该名称的智能集合已经存在。"
++            "value": "已存在同名智能收藏。"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "具有該名稱的智慧集合已經存在。"
++            "value": "已存在同名智慧收藏。"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "この名前のスマートコレクションはすでに存在する。"
++            "value": "同じ名前のスマートコレクションがすでに存在します。"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "이 이름을 가진 스마트 컬렉션이 이미 존재합니다."
++            "value": "같은 이름의 스마트 컬렉션이 이미 있습니다."
+           }
+         }
+       }
+@@ -1128,7 +1128,7 @@
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "AI 구문 분석"
++            "value": "AI 분석"
+           }
+         }
+       }
+@@ -1144,25 +1144,25 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "已解析AI"
++            "value": "已由 AI 解析"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "已解析AI"
++            "value": "已由 AI 解析"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "AI解析"
++            "value": "AI 解析済み"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "AI 분석됨"
++            "value": "AI 분석 완료"
+           }
+         }
+       }
+@@ -1196,7 +1196,7 @@
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "AI 구문 분석…"
++            "value": "AI 분석…"
+           }
+         }
+       }
+@@ -1349,25 +1349,25 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "AI建议了尚不存在的新类别和标签。选择您要创建的："
++            "value": "AI 建议了尚不存在的分类和标签，请选择要创建的条目："
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "AI建議了尚不存在的新類別和標籤。選擇您要建立的："
++            "value": "AI 建議了尚不存在的分類和標籤，請選擇要建立的項目："
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "ＡＩは、まだ存在しない新しいカテゴリおよびタグを提案した。作成したいものを選択してください:"
++            "value": "AI が新しいカテゴリとタグを提案しました。作成するものを選択してください："
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "AI는 아직 존재하지 않는 새로운 카테고리와 태그를 제안했습니다. 생성하려는 항목을 선택하세요."
++            "value": "AI가 아직 없는 카테고리와 태그를 제안했습니다. 생성할 항목을 선택하세요:"
+           }
+         }
+       }
+@@ -1417,25 +1417,25 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "API 底座 URL"
++            "value": "API 基础网址"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "API 底座 URL"
++            "value": "API 基礎網址"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "ＡＰＩベースＵＲＬ"
++            "value": "API ベース URL"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "API 베이스 URL"
++            "value": "API 기본 URL"
+           }
+         }
+       }
+@@ -1451,19 +1451,19 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "API 钥匙"
++            "value": "API 密钥"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "API 鑰匙"
++            "value": "API 金鑰"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "APIキー"
++            "value": "API キー"
+           }
+         },
+         "ko": {
+@@ -1498,7 +1498,7 @@
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "ＡＰＩトークン"
++            "value": "APIトークン"
+           }
+         },
+         "ko": {
+@@ -1562,7 +1562,7 @@
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "尚未配置 API 密鑰，請在“設定 > AI”中配置"
++            "value": "尚未配置 API 金鑰，請在“設定 > AI”中配置"
+           }
+         },
+         "ja": {
+@@ -1660,13 +1660,13 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "访问被拒绝（401/403)"
++            "value": "拒绝访问（401/403）"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "訪問被拒絕（401/403)"
++            "value": "拒絕存取（401/403）"
+           }
+         },
+         "ja": {
+@@ -1678,7 +1678,7 @@
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "액세스 거부됨(401/403)"
++            "value": "접근 거부 (401/403)"
+           }
+         }
+       }
+@@ -1796,7 +1796,7 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "添加%@提供商"
++            "value": "添加%@服务商"
+           }
+         },
+         "zh-Hant": {
+@@ -1814,7 +1814,7 @@
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "%@ 제공자 추가"
++            "value": "%@ 제공업체 추가"
+           }
+         }
+       }
+@@ -1865,13 +1865,13 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "添加图像"
++            "value": "添加图片"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "新增影像"
++            "value": "新增圖片"
+           }
+         },
+         "ja": {
+@@ -1933,13 +1933,13 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "添加新类别"
++            "value": "添加新分类"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "新增類別"
++            "value": "新增分類"
+           }
+         },
+         "ja": {
+@@ -2002,19 +2002,19 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "添加注释"
++            "value": "添加笔记"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "新增註釋"
++            "value": "新增筆記"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "メモの追加"
++            "value": "メモを追加"
+           }
+         },
+         "ko": {
+@@ -2071,19 +2071,19 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "添加文本注释"
++            "value": "添加文本笔记"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "新增文字註釋"
++            "value": "新增文字筆記"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "テキストメモの追加"
++            "value": "テキストメモを追加"
+           }
+         },
+         "ko": {
+@@ -2105,25 +2105,25 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "添加提供商以开始。"
++            "value": "请先添加服务商。"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "新增提供者以開始。"
++            "value": "請先新增供應商。"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "プロバイダを追加して開始する。"
++            "value": "プロバイダを追加して始めましょう。"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "시작하려면 공급자를 추가하세요."
++            "value": "시작하려면 제공업체를 추가하세요."
+           }
+         }
+       }
+@@ -2139,25 +2139,25 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "添加附加注释或元数据..."
++            "value": "添加补充笔记或元数据…"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "新增附加註解或元資料..."
++            "value": "新增補充筆記或中繼資料…"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "追加のメモまたはメタデータを追加します..."
++            "value": "補足メモやメタデータを追加…"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "추가 메모 또는 메타데이터를 추가합니다..."
++            "value": "추가 메모 또는 메타데이터 입력…"
+           }
+         }
+       }
+@@ -2173,25 +2173,25 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "添加注释或描述..."
++            "value": "添加笔记或描述…"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "新增註解或描述..."
++            "value": "新增筆記或描述…"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "メモまたは説明を追加します..."
++            "value": "メモや説明を追加…"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "메모 또는 설명을 추가합니다..."
++            "value": "메모 또는 설명 입력…"
+           }
+         }
+       }
+@@ -2312,25 +2312,25 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "添加您的第一个注释以开始"
++            "value": "添加第一条笔记，开始使用"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "加入您的第一個註釋以開始"
++            "value": "新增第一則筆記，開始使用"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "開始するには、最初のメモを追加してください"
++            "value": "最初のメモを追加して始めましょう"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "시작하려면 첫 번째 메모를 추가하세요."
++            "value": "첫 번째 메모를 추가하여 시작하세요"
+           }
+         }
+       }
+@@ -2380,25 +2380,25 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "附加注释"
++            "value": "补充笔记"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "附加註釋"
++            "value": "補充筆記"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "追記"
++            "value": "補足メモ"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "추가 참고사항"
++            "value": "추가 메모"
+           }
+         }
+       }
+@@ -2584,13 +2584,13 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "所有类别"
++            "value": "所有分类"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "所有類別"
++            "value": "所有分類"
+           }
+         },
+         "ja": {
+@@ -2618,25 +2618,25 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "一切都好！"
++            "value": "一切正常！"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "一切都好！"
++            "value": "一切正常！"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "大丈夫！"
++            "value": "問題ありません！"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "모두 좋다!"
++            "value": "모두 정상입니다!"
+           }
+         }
+       }
+@@ -2687,25 +2687,25 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "所有书签丰富任务均已完成。"
++            "value": "所有书签的信息补全任务均已完成。"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "所有書籤豐富任務均已完成。"
++            "value": "所有書籤的資訊補全任務均已完成。"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "すべてのブックマーク強化タスクが完了した。"
++            "value": "すべてのブックマークの情報補完が完了しました。"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "모든 북마크 강화 작업이 완료되었습니다."
++            "value": "모든 북마크의 정보 보완이 완료되었습니다."
+           }
+         }
+       }
+@@ -2755,13 +2755,13 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "垃圾箱中的所有项目将被永久删除。此操作无法撤消。"
++            "value": "回收站中的所有项目将被永久删除。此操作无法撤消。"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "垃圾箱中的所有項目將永久刪除。此操作無法撤銷。"
++            "value": "垃圾桶中的所有項目將永久刪除。此操作無法撤銷。"
+           }
+         },
+         "ja": {
+@@ -2858,13 +2858,13 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "允许AI在解析时创建新类别"
++            "value": "允许AI在解析时创建新分类"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "允許AI在解析時建立新類別"
++            "value": "允許AI在解析時建立新分類"
+           }
+         },
+         "ja": {
+@@ -2911,7 +2911,7 @@
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "구문 분석 시 AI가 새 태그를 생성하도록 허용"
++            "value": "분석 시 AI가 새 태그를 생성하도록 허용"
+           }
+         }
+       }
+@@ -3038,7 +3038,7 @@
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "兼容 Anthropic"
++            "value": "相容 Anthropic"
+           }
+         },
+         "ja": {
+@@ -3066,13 +3066,13 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "任何类别"
++            "value": "任何分类"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "任何類別"
++            "value": "任何分類"
+           }
+         },
+         "ja": {
+@@ -3204,25 +3204,25 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "苹果"
++            "value": "Apple"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "蘋果"
++            "value": "Apple"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "アップル"
++            "value": "Apple"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "사과"
++            "value": "Apple"
+           }
+         }
+       }
+@@ -3239,25 +3239,25 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "苹果开发者"
++            "value": "Apple 开发者"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "蘋果開發者"
++            "value": "Apple 開發者"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "アップル開発者"
++            "value": "Apple Developer"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "애플 개발자"
++            "value": "Apple 개발자"
+           }
+         }
+       }
+@@ -3307,25 +3307,25 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "应用选定的改变"
++            "value": "应用所选修改"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "應用選定的改變"
++            "value": "套用所選變更"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "選択した変更を適用する"
++            "value": "選択した変更を適用"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "선택된 변경사항 적용"
++            "value": "선택한 변경 사항 적용"
+           }
+         }
+       }
+@@ -3341,13 +3341,13 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "您确定要删除“%@”吗？此类别中的书签将移至“无”类别。"
++            "value": "您确定要删除“%@”吗？此分类中的书签将移至“无”分类。"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "您確定要刪除「%@」嗎？此類別中的書籤將移至「無」類別。"
++            "value": "您確定要刪除「%@」嗎？此分類中的書籤將移至「無」分類。"
+           }
+         },
+         "ja": {
+@@ -4372,19 +4372,19 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "将所有内容带到前面"
++            "value": "前置全部窗口"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "將所有內容帶到前面"
++            "value": "將所有視窗移至最前"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "すべてを前面に出す"
++            "value": "すべてを手前に移動"
+           }
+         },
+         "ko": {
+@@ -4516,7 +4516,7 @@
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "無法連接"
++            "value": "無法連線"
+           }
+         },
+         "ja": {
+@@ -4528,7 +4528,7 @@
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "접속할 수 없다"
++            "value": "연결할 수 없음"
+           }
+         }
+       }
+@@ -4545,25 +4545,25 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "大写"
++            "value": "首字母大写"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "大寫"
++            "value": "字首大寫"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "大文字にする"
++            "value": "語頭を大文字にする"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "대문자로 표기"
++            "value": "첫 글자를 대문자로"
+           }
+         }
+       }
+@@ -4614,19 +4614,19 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "卡长宽比"
++            "value": "卡片宽高比"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "卡長寬比"
++            "value": "卡片長寬比"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "カードのアスペクト比"
++            "value": "カードの縦横比"
+           }
+         },
+         "ko": {
+@@ -4648,13 +4648,13 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "卡间距"
++            "value": "卡片间距"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "卡間距"
++            "value": "卡片間距"
+           }
+         },
+         "ja": {
+@@ -4751,13 +4751,13 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "分类提示"
++            "value": "分类提示词"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "分類提示"
++            "value": "分類提示詞"
+           }
+         },
+         "ja": {
+@@ -4769,7 +4769,7 @@
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "프롬프트 분류"
++            "value": "카테고리 분류 프롬프트"
+           }
+         }
+       }
+@@ -4819,13 +4819,13 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "类别名称"
++            "value": "分类名称"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "類別名稱"
++            "value": "分類名稱"
+           }
+         },
+         "ja": {
+@@ -5066,7 +5066,7 @@
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "檢查書籤鏈接"
++            "value": "檢查書籤連結"
+           }
+         },
+         "ja": {
+@@ -5130,25 +5130,25 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "用拼写检查语法"
++            "value": "同时检查拼写和语法"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "用拼字檢查文法"
++            "value": "同時檢查拼字與文法"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "スペルを使用して文法をチェックする"
++            "value": "スペルと文法をチェック"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "철자로 문법을 확인하세요."
++            "value": "맞춤법 및 문법 검사"
+           }
+         }
+       }
+@@ -5164,25 +5164,25 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "检查所选择的(%lld)"
++            "value": "检查所选条目（%lld）"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "檢查所選的(%lld)"
++            "value": "檢查所選項目（%lld）"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "選択済みのチェック(%lld)"
++            "value": "選択した項目を確認 (%lld)"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "선택됨 확인(%lld)"
++            "value": "선택 항목 확인 (%lld)"
+           }
+         }
+       }
+@@ -5233,19 +5233,19 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "检查损坏的书签"
++            "value": "检查失效书签"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "檢查損壞的書籤"
++            "value": "檢查失效書籤"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "壊れたブックマークのチェック"
++            "value": "リンク切れのブックマークを確認"
+           }
+         },
+         "ko": {
+@@ -5301,25 +5301,25 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "检查 %2$lld 的 %1$lld..."
++            "value": "正在检查第 %1$lld 条，共 %2$lld 条…"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "檢查 %2$lld 的 %1$lld..."
++            "value": "正在檢查第 %1$lld 條，共 %2$lld 條…"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "%2$lld の %1$lld をチェックしています..."
++            "value": "%2$lld 件中 %1$lld 件目を確認中…"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "%2$lld의 %1$lld를 확인하는 중..."
++            "value": "총 %2$lld개 중 %1$lld번째 확인 중…"
+           }
+         }
+       }
+@@ -5405,25 +5405,25 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "选择AI型号"
++            "value": "选择 AI 模型"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "選擇AI型號"
++            "value": "選擇 AI 模型"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "AIモデルの選択"
++            "value": "AI モデルを選択"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "AI 모델을 선택하세요"
++            "value": "AI 모델 선택"
+           }
+         }
+       }
+@@ -5479,7 +5479,7 @@
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "選擇圖標"
++            "value": "選擇圖示"
+           }
+         },
+         "ja": {
+@@ -5508,13 +5508,13 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "选择图像模型"
++            "value": "选择图片模型"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "選擇影像模型"
++            "value": "選擇圖片模型"
+           }
+         },
+         "ja": {
+@@ -5542,19 +5542,19 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "选择型号"
++            "value": "选择模型"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "選擇型號"
++            "value": "選擇模型"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "モデルの選択"
++            "value": "モデルを選択"
+           }
+         },
+         "ko": {
+@@ -5647,13 +5647,13 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "选择一个文件夹来导出完整的数据（包括图像）"
++            "value": "选择一个文件夹来导出完整的数据（包括图片）"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "選擇一個資料夾來匯出完整的資料（包括影像）"
++            "value": "選擇一個資料夾來匯出完整的資料（包括圖片）"
+           }
+         },
+         "ja": {
+@@ -5802,7 +5802,7 @@
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "AI 요약을 생성하려면 구문 분석을 클릭하거나 직접 작성하세요."
++            "value": "AI 요약을 생성하려면 분석을 클릭하거나 직접 작성하세요."
+           }
+         }
+       }
+@@ -6649,7 +6649,7 @@
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "複製鏈接"
++            "value": "複製連結"
+           }
+         },
+         "ja": {
+@@ -6711,25 +6711,25 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "复制检测需要可访问性许可来全局监视键盘事件。"
++            "value": "复制检测需要辅助功能权限，以便在全局检测键盘事件。"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "複製偵測需要輔助權限來全域監視鍵盤事件。"
++            "value": "複製偵測需要輔助使用權限，以便在全域偵測鍵盤事件。"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "コピー検出には、キーボードイベントをグローバルに監視するためのアクセシビリティ許可が必要である。"
++            "value": "アプリ外のキーボードイベントを検出するには、アクセシビリティ権限が必要です。"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "복사 감지에는 키보드 이벤트를 전역적으로 모니터링하려면 접근성 권한이 필요합니다."
++            "value": "앱 외부의 키보드 이벤트를 감지하려면 손쉬운 사용 권한이 필요합니다."
+           }
+         }
+       }
+@@ -6780,25 +6780,25 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "自动正确拼写"
++            "value": "自动纠正拼写"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "自動正確拼寫"
++            "value": "自動修正拼字"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "スペルを自動的に修正する"
++            "value": "スペルを自動修正"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "자동으로 철자 수정"
++            "value": "자동 맞춤법 수정"
+           }
+         }
+       }
+@@ -6850,13 +6850,13 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "无法保存快照图像。"
++            "value": "无法保存快照图片。"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "無法儲存快照影像。"
++            "value": "無法儲存快照圖片。"
+           }
+         },
+         "ja": {
+@@ -6937,7 +6937,7 @@
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "커버 생성"
++            "value": "표지 생성"
+           }
+         }
+       }
+@@ -6971,7 +6971,7 @@
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "커버 생성(%lld)"
++            "value": "표지 생성(%lld)"
+           }
+         }
+       }
+@@ -6988,13 +6988,13 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "创建新类别"
++            "value": "创建新分类"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "建立新類別"
++            "value": "建立新分類"
+           }
+         },
+         "ja": {
+@@ -7204,13 +7204,13 @@
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "クロップページのスナップショット"
++            "value": "ページのスナップショットを切り抜く"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "자르기 페이지 스냅샷"
++            "value": "페이지 스냅샷 자르기"
+           }
+         }
+       }
+@@ -7295,13 +7295,13 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "定制过滤器"
++            "value": "自定义筛选"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "客製化過濾器"
++            "value": "自訂篩選"
+           }
+         },
+         "ja": {
+@@ -7313,7 +7313,7 @@
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "맞춤형 필터"
++            "value": "사용자 지정 필터"
+           }
+         }
+       }
+@@ -7330,13 +7330,13 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "定制范围"
++            "value": "自定义范围"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "客製範圍"
++            "value": "自訂範圍"
+           }
+         },
+         "ja": {
+@@ -7348,7 +7348,7 @@
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "맞춤형 범위"
++            "value": "사용자 지정 범위"
+           }
+         }
+       }
+@@ -7365,13 +7365,13 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "切"
++            "value": "剪切"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "切"
++            "value": "剪下"
+           }
+         },
+         "ja": {
+@@ -7383,7 +7383,7 @@
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "컷"
++            "value": "잘라내기"
+           }
+         }
+       }
+@@ -7709,13 +7709,13 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "删除类别"
++            "value": "删除分类"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "刪除類別"
++            "value": "刪除分類"
+           }
+         },
+         "ja": {
+@@ -7913,25 +7913,25 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "删除%@"
++            "value": "已删除 %@"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "刪除%@"
++            "value": "已刪除 %@"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "%@を削除しました"
++            "value": "%@ を削除しました"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "삭제된 %@"
++            "value": "%@ 삭제됨"
+           }
+         }
+       }
+@@ -8049,13 +8049,13 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "取消选择全部"
++            "value": "取消全选"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "取消選擇全部"
++            "value": "取消全選"
+           }
+         },
+         "ja": {
+@@ -8083,25 +8083,25 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "详细视图"
++            "value": "详情视图"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "詳細視圖"
++            "value": "詳細資訊檢視"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "詳細図"
++            "value": "詳細表示"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "상세도"
++            "value": "상세 보기"
+           }
+         }
+       }
+@@ -8187,13 +8187,13 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "发展"
++            "value": "开发"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "發展"
++            "value": "開發"
+           }
+         },
+         "ja": {
+@@ -8393,13 +8393,13 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "域"
++            "value": "域名"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "域"
++            "value": "網域"
+           }
+         },
+         "ja": {
+@@ -8461,25 +8461,25 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "双重复制时间窗口"
++            "value": "连续两次复制的时间间隔"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "雙重複製時間窗口"
++            "value": "連續兩次複製的時間間隔"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "ダブルコピータイムウィンドウ"
++            "value": "連続コピーの判定時間"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "이중 복사 시간 창"
++            "value": "연속 복사 감지 시간"
+           }
+         }
+       }
+@@ -8703,13 +8703,13 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "将图像拖放至此处或捕捉快照以设置预览。"
++            "value": "将图片拖放至此处或捕捉快照以设置预览。"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "將影像拖放至此處或捕捉快照以設定預覽。"
++            "value": "將圖片拖放至此處或捕捉快照以設定預覽。"
+           }
+         },
+         "ja": {
+@@ -8737,25 +8737,25 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "放下图像或捕获快照以填充该区域。"
++            "value": "拖入图片或捕获快照以设置预览。"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "放下影像或捕捉快照以填滿該區域。"
++            "value": "拖入圖片或擷取快照以設定預覽。"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "画像をドロップするか、スナップショットをキャプチャして、この領域を埋める。"
++            "value": "画像をドロップするか、スナップショットを撮影してプレビューを設定してください。"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "이 영역을 채우기 위해 이미지를 드롭하거나 스냅샷을 캡처하세요."
++            "value": "이미지를 끌어 놓거나 스냅샷을 캡처하여 미리보기를 설정하세요."
+           }
+         }
+       }
+@@ -8909,13 +8909,13 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "编辑图像"
++            "value": "编辑图片"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "編輯影像"
++            "value": "編輯圖片"
+           }
+         },
+         "ja": {
+@@ -8950,7 +8950,7 @@
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "編輯智能收藏"
++            "value": "編輯智慧收藏"
+           }
+         },
+         "ja": {
+@@ -8979,25 +8979,25 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "编辑文本注释"
++            "value": "编辑文本笔记"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "編輯文字註釋"
++            "value": "編輯文字筆記"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "テキストノートの編集"
++            "value": "テキストメモを編集"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "텍스트 참고 편집"
++            "value": "텍스트 메모 편집"
+           }
+         }
+       }
+@@ -9152,13 +9152,13 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "清空垃圾箱"
++            "value": "清空回收站"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "清空垃圾箱"
++            "value": "清空垃圾桶"
+           }
+         },
+         "ja": {
+@@ -9186,13 +9186,13 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "清空垃圾箱？"
++            "value": "清空回收站？"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "清空垃圾箱？"
++            "value": "清空垃圾桶？"
+           }
+         },
+         "ja": {
+@@ -9220,13 +9220,13 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "启用复印检测"
++            "value": "启用复制检测"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "啟用影印偵測"
++            "value": "啟用複製偵測"
+           }
+         },
+         "ja": {
+@@ -9323,25 +9323,25 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "浓缩问题"
++            "value": "信息补全问题"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "濃縮問題"
++            "value": "資訊補全問題"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "濃縮の問題"
++            "value": "情報補完の問題"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "강화 문제"
++            "value": "정보 보완 문제"
+           }
+         }
+       }
+@@ -9357,25 +9357,25 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "富集问题（%lld)"
++            "value": "信息补全问题（%lld）"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "富集問題（%lld)"
++            "value": "資訊補全問題（%lld）"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "エンリッチメントの問題 (%lld)"
++            "value": "情報補完の問題 (%lld)"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "농축 문제(%lld)"
++            "value": "정보 보완 문제 (%lld)"
+           }
+         }
+       }
+@@ -9392,25 +9392,25 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "富集失败。单击重试。"
++            "value": "信息补全失败，点击重试。"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "富集失敗。單擊重試。"
++            "value": "資訊補全失敗，點一下重試。"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "濃縮は失敗した。クリックして再試行してください。"
++            "value": "情報補完に失敗しました。クリックして再試行してください。"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "강화에 실패했습니다. 다시 시도하려면 클릭하세요."
++            "value": "정보 보완에 실패했습니다. 클릭하여 다시 시도하세요."
+           }
+         }
+       }
+@@ -9426,25 +9426,25 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "富集失败并不证明“%@”无效。仅在检查链接后将其移至垃圾箱。您可以稍后恢复它。"
++            "value": "信息补全失败不代表“%@”的链接已失效。请先检查链接，再决定是否移至回收站。移入后仍可恢复。"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "富集失敗並未證明「%@」無效。僅在檢查連結後將其移至垃圾箱。您可以稍後恢復它。"
++            "value": "資訊補全失敗不代表「%@」的連結已失效。請先檢查連結，再決定是否移至垃圾桶。移入後仍可還原。"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "エンリッチメントの失敗は、「%@」が無効であることを証明するものではない。リンクを確認してからゴミ箱に移動してください。後で復元できます。"
++            "value": "情報補完の失敗だけでは「%@」のリンク切れとは判断できません。リンクを確認してからゴミ箱への移動を判断してください。後で復元できます。"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "농축 실패는 \"%@\"가 유효하지 않음을 입증하지 않습니다. 링크 확인 후 휴지통으로 이동하세요. 나중에 복원할 수 있습니다."
++            "value": "정보 보완에 실패해도 “%@”의 링크가 유효하지 않다는 뜻은 아닙니다. 링크를 확인한 후 휴지통으로 이동할지 결정하세요. 나중에 복원할 수 있습니다."
+           }
+         }
+       }
+@@ -9496,25 +9496,25 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "输入型号名称。"
++            "value": "请输入模型名称。"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "輸入型號名稱。"
++            "value": "請輸入模型名稱。"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "機種名を入力する。"
++            "value": "モデル名を入力してください。"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "모델명을 입력하세요."
++            "value": "모델 이름을 입력하세요."
+           }
+         }
+       }
+@@ -9531,25 +9531,25 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "输入提供商名称。"
++            "value": "请输入服务商名称。"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "輸入提供者名稱。"
++            "value": "請輸入供應商名稱。"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "プロバイダ名を入力する。"
++            "value": "プロバイダ名を入力してください。"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "제공자 이름을 입력하세요."
++            "value": "제공업체 이름을 입력하세요."
+           }
+         }
+       }
+@@ -9566,19 +9566,19 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "输入有效的HTTP或HTTPS API基础URL。"
++            "value": "请输入有效的 HTTP 或 HTTPS API 基础网址。"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "輸入有效的HTTP或HTTPS API基礎URL。"
++            "value": "請輸入有效的 HTTP 或 HTTPS API 基礎網址。"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "有効なＨＴＴＰまたはＨＴＴＰＳ ＡＰＩベースＵＲＬを入力する。"
++            "value": "有効な HTTP または HTTPS の API ベース URL を入力してください。"
+           }
+         },
+         "ko": {
+@@ -9601,19 +9601,19 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "输入API密钥。"
++            "value": "请输入 API 密钥。"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "輸入API密鑰。"
++            "value": "請輸入 API 金鑰。"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "APIキーを入力する。"
++            "value": "API キーを入力してください。"
+           }
+         },
+         "ko": {
+@@ -9653,7 +9653,7 @@
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "북마크 URL을 입력하고 구문 분석을 클릭하여 콘텐츠와 제안을 자동으로 가져옵니다."
++            "value": "북마크 URL을 입력하고 분석을 클릭하여 콘텐츠와 제안을 자동으로 가져옵니다."
+           }
+         }
+       }
+@@ -9877,13 +9877,13 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "示例图像"
++            "value": "示例图片"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "範例影像"
++            "value": "範例圖片"
+           }
+         },
+         "ja": {
+@@ -9911,13 +9911,13 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "示例图像"
++            "value": "示例图片"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "範例影像"
++            "value": "範例圖片"
+           }
+         },
+         "ja": {
+@@ -9946,13 +9946,13 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "现有类别"
++            "value": "现有分类"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "現有類別"
++            "value": "現有分類"
+           }
+         },
+         "ja": {
+@@ -10363,13 +10363,13 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "未能将预览图像附加到书签。"
++            "value": "未能将预览图片附加到书签。"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "未能將預覽影像附加到書籤。"
++            "value": "未能將預覽圖片附加到書籤。"
+           }
+         },
+         "ja": {
+@@ -10398,25 +10398,25 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "无法将图像复制到存储器"
++            "value": "无法将图片复制到存储目录"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "無法將影像複製到記憶體"
++            "value": "無法將圖片複製到儲存目錄"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "画像をストレージにコピーできませんでした"
++            "value": "画像を保存先にコピーできませんでした"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "이미지를 스토리지에 복사하지 못했습니다."
++            "value": "이미지를 저장 위치에 복사하지 못했습니다"
+           }
+         }
+       }
+@@ -10544,7 +10544,7 @@
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "刪除資​​料失敗"
++            "value": "刪除資料失敗"
+           }
+         },
+         "ja": {
+@@ -10556,7 +10556,7 @@
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "데이터 삭제에 실패했습니다."
++            "value": "데이터 삭제에 실패했습니다"
+           }
+         }
+       }
+@@ -10608,25 +10608,25 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "无法提取 ZIP 文件"
++            "value": "无法解压 ZIP 文件"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "無法提​​取 ZIP 文件"
++            "value": "無法解壓縮 ZIP 檔案"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "ZIPファイルの解凍に失敗しました"
++            "value": "ZIP ファイルを展開できませんでした"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "ZIP 파일 추출에 실패했습니다."
++            "value": "ZIP 파일 압축을 풀지 못했습니다"
+           }
+         }
+       }
+@@ -10712,7 +10712,7 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "无法加载图像"
++            "value": "无法加载图片"
+           }
+         },
+         "zh-Hant": {
+@@ -10817,13 +10817,13 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "无法保存粘贴的图像"
++            "value": "无法保存粘贴的图片"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "無法儲存貼上的影像"
++            "value": "無法儲存貼上的圖片"
+           }
+         },
+         "ja": {
+@@ -10852,13 +10852,13 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "无法将预览图像保存到书签。"
++            "value": "无法将预览图片保存到书签。"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "無法將預覽影像儲存到書籤。"
++            "value": "無法將預覽圖片儲存到書籤。"
+           }
+         },
+         "ja": {
+@@ -10887,13 +10887,13 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "无法保存预览图像。"
++            "value": "无法保存预览图片。"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "無法儲存預覽影像。"
++            "value": "無法儲存預覽圖片。"
+           }
+         },
+         "ja": {
+@@ -11064,13 +11064,13 @@
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "獲取訊息"
++            "value": "取得資訊"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "情報のフェッチ"
++            "value": "情報を取得"
+           }
+         },
+         "ko": {
+@@ -11541,25 +11541,25 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "禁止"
++            "value": "拒绝访问"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "禁止"
++            "value": "拒絕存取"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "禁止"
++            "value": "アクセス拒否"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "금지됨"
++            "value": "접근 거부"
+           }
+         }
+       }
+@@ -12105,7 +12105,7 @@
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "ＧｉｔＨｕｂは、１億人を超える開発者が一緒にソフトウェアの未来を形作る場所である。"
++            "value": "GitHubは、1億人を超える開発者が一緒にソフトウェアの未来を形作る場所である。"
+           }
+         },
+         "ko": {
+@@ -12197,25 +12197,25 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "[0328服]第0328服[双线] 新服"
++            "value": "已移除"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "[0328服]第0328服[雙線] 新服"
++            "value": "已移除"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "消えた"
++            "value": "削除済み"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "사라졌다"
++            "value": "삭제됨"
+           }
+         }
+       }
+@@ -12300,19 +12300,19 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "网格列计数"
++            "value": "网格列数"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "網格列計數"
++            "value": "網格欄數"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "グリッド列数"
++            "value": "グリッドの列数"
+           }
+         },
+         "ko": {
+@@ -12544,25 +12544,25 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "隐藏其他人"
++            "value": "隐藏其他应用"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "隱藏他人"
++            "value": "隱藏其他應用程式"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "その他を非表示にする"
++            "value": "ほかを隠す"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "기타 숨기기"
++            "value": "다른 앱 가리기"
+           }
+         }
+       }
+@@ -12654,7 +12654,7 @@
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "圖標"
++            "value": "圖示"
+           }
+         },
+         "ja": {
+@@ -12820,13 +12820,13 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "图像元数据"
++            "value": "图片元数据"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "影像元資料"
++            "value": "圖片中繼資料"
+           }
+         },
+         "ja": {
+@@ -12855,13 +12855,13 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "图像模型"
++            "value": "图片模型"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "影像模型"
++            "value": "圖片模型"
+           }
+         },
+         "ja": {
+@@ -12889,13 +12889,13 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "图像不可用"
++            "value": "图片不可用"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "影像不可用"
++            "value": "圖片不可用"
+           }
+         },
+         "ja": {
+@@ -12923,13 +12923,13 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "未找到图像"
++            "value": "未找到图片"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "找不到影像"
++            "value": "找不到圖片"
+           }
+         },
+         "ja": {
+@@ -13308,7 +13308,7 @@
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "已匯入 %1$lld 個條目、%2$lld 個分類、%3$lld 個標籤和 %4$lld 個智能收藏"
++            "value": "已匯入 %1$lld 個條目、%2$lld 個分類、%3$lld 個標籤和 %4$lld 個智慧收藏"
+           }
+         },
+         "ja": {
+@@ -13343,7 +13343,7 @@
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "已匯入 %1$lld 個條目、%2$lld 個分類、%3$lld 個標籤、%4$lld 個智能收藏和 %5$lld 張圖片"
++            "value": "已匯入 %1$lld 個條目、%2$lld 個分類、%3$lld 個標籤、%4$lld 個智慧收藏和 %5$lld 張圖片"
+           }
+         },
+         "ja": {
+@@ -13412,7 +13412,7 @@
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "套用關閉時生成中斷"
++            "value": "應用程式關閉時生成中斷"
+           }
+         },
+         "ja": {
+@@ -13424,7 +13424,7 @@
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "앱 종료로 생성이 중단되었습니다."
++            "value": "앱 종료로 생성이 중단되었습니다"
+           }
+         }
+       }
+@@ -13648,13 +13648,13 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "无效图像"
++            "value": "无效图片"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "無效影像"
++            "value": "無效圖片"
+           }
+         },
+         "ja": {
+@@ -13961,25 +13961,25 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "物品恢复"
++            "value": "条目已恢复"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "物品恢復"
++            "value": "項目已還原"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "アイテムが復元されました"
++            "value": "項目を復元しました"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "아이템이 복원되었습니다"
++            "value": "항목을 복원했습니다"
+           }
+         }
+       }
+@@ -14177,13 +14177,13 @@
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "キープ"
++            "value": "保持"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "유지하다"
++            "value": "유지"
+           }
+         }
+       }
+@@ -14199,13 +14199,13 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "[0375服]第0375服[双线] 新服"
++            "value": "种类"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "[0375服]第0375服[雙線] 新服"
++            "value": "種類"
+           }
+         },
+         "ja": {
+@@ -14372,19 +14372,19 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "后来"
++            "value": "稍后"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "後來"
++            "value": "稍後"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "その後"
++            "value": "後で"
+           }
+         },
+         "ko": {
+@@ -15130,13 +15130,13 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "缺少类别或标签"
++            "value": "缺少分类或标签"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "缺少類別或標籤"
++            "value": "缺少分類或標籤"
+           }
+         },
+         "ja": {
+@@ -15200,7 +15200,7 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "用于生成封面图像的模型(例如，gpt-image-2、dall-e-3)"
++            "value": "用于生成封面图片的模型(例如，gpt-image-2、dall-e-3)"
+           }
+         },
+         "zh-Hant": {
+@@ -15218,7 +15218,7 @@
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "커버 이미지 생성을 위한 모델(예: gpt-image-2, dall-e-3)"
++            "value": "표지 이미지 생성을 위한 모델(예: gpt-image-2, dall-e-3)"
+           }
+         }
+       }
+@@ -15268,13 +15268,13 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "将 %@ 移至垃圾箱"
++            "value": "将 %@ 移至回收站"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "將 %@ 移至垃圾箱"
++            "value": "將 %@ 移至垃圾桶"
+           }
+         },
+         "ja": {
+@@ -15302,25 +15302,25 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "将 %lld 损坏的书签移动到废纸篓吗？您可以稍后恢复它们。"
++            "value": "将 %lld 条失效书签移至回收站？移入后仍可恢复。"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "將 %lld 損壞的書籤移到廢紙簍嗎？您可以稍後恢復它們。"
++            "value": "將 %lld 條失效書籤移至垃圾桶？移入後仍可還原。"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "%lld の壊れたブックマークをゴミ箱に移動しますか?後で復元できます。"
++            "value": "リンク切れのブックマーク %lld 件をゴミ箱に移動しますか？後で復元できます。"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "%lld 깨진 북마크를 휴지통으로 이동하시겠습니까? 나중에 복원할 수 있습니다."
++            "value": "깨진 북마크 %lld개를 휴지통으로 이동할까요? 나중에 복원할 수 있습니다."
+           }
+         }
+       }
+@@ -15336,13 +15336,13 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "将书签移动到垃圾箱？"
++            "value": "将书签移动到回收站？"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "將書籤移到垃圾箱？"
++            "value": "將書籤移到垃圾桶？"
+           }
+         },
+         "ja": {
+@@ -15370,13 +15370,13 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "将书签移至废纸篓"
++            "value": "将书签移至回收站"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "將書籤移至廢紙簍"
++            "value": "將書籤移至垃圾桶"
+           }
+         },
+         "ja": {
+@@ -15438,13 +15438,13 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "将所选内容移至废纸篓（%lld)"
++            "value": "将所选条目移至回收站（%lld）"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "將所選內容移至廢紙簍（%lld)"
++            "value": "將所選項目移至垃圾桶（%lld）"
+           }
+         },
+         "ja": {
+@@ -15456,7 +15456,7 @@
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "선택한 항목을 휴지통으로 이동(%lld)"
++            "value": "선택한 항목을 휴지통으로 이동 (%lld)"
+           }
+         }
+       }
+@@ -15575,13 +15575,13 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "移至垃圾箱"
++            "value": "移至回收站"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "移至垃圾箱"
++            "value": "移至垃圾桶"
+           }
+         },
+         "ja": {
+@@ -15783,13 +15783,13 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "新类别"
++            "value": "新分类"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "新類別"
++            "value": "新分類"
+           }
+         },
+         "ja": {
+@@ -15989,13 +15989,13 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "[0442服]第0442服[双线] 新服"
++            "value": "最新优先"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "[0442服]第0442服[雙線] 新服"
++            "value": "最新優先"
+           }
+         },
+         "ja": {
+@@ -16058,25 +16058,25 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "无浓缩问题"
++            "value": "没有信息补全问题"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "無濃縮問題"
++            "value": "沒有資訊補全問題"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "濃縮の問題はない"
++            "value": "情報補完の問題はありません"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "농축 문제 없음"
++            "value": "정보 보완 문제 없음"
+           }
+         }
+       }
+@@ -16098,7 +16098,7 @@
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "找不到圖標"
++            "value": "找不到圖示"
+           }
+         },
+         "ja": {
+@@ -16126,19 +16126,19 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "没有物品"
++            "value": "没有条目"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "沒有物品"
++            "value": "沒有項目"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "アイテムがありません"
++            "value": "項目はありません"
+           }
+         },
+         "ko": {
+@@ -16161,19 +16161,19 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "[0447服]第0447服[双线] 新服"
++            "value": "没有笔记"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "[0447服]第0447服[雙線] 新服"
++            "value": "沒有筆記"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "メモなし"
++            "value": "メモはありません"
+           }
+         },
+         "ko": {
+@@ -16298,25 +16298,25 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "无类别中没有书签"
++            "value": "未分类中没有书签"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "無類別中沒有書籤"
++            "value": "未分類中沒有書籤"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "なしカテゴリにはブックマークがありません"
++            "value": "未分類のブックマークはありません"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "없음 카테고리에는 북마크가 없습니다."
++            "value": "미분류 북마크가 없습니다"
+           }
+         }
+       }
+@@ -16368,25 +16368,25 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "尚未找到损坏的书签"
++            "value": "尚未发现失效书签"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "尚未找到損壞的書籤"
++            "value": "尚未發現失效書籤"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "壊れたブックマークはまだ見つかりません"
++            "value": "リンク切れのブックマークはまだ見つかっていません"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "깨진 북마크는 아직 발견되지 않았습니다."
++            "value": "아직 깨진 북마크가 발견되지 않았습니다"
+           }
+         }
+       }
+@@ -16402,25 +16402,25 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "没有建议改变。"
++            "value": "没有修改建议。"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "沒有建議改變。"
++            "value": "沒有修改建議。"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "変更は示唆されなかった。"
++            "value": "変更の提案はありません。"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "제안된 변경 사항은 없습니다."
++            "value": "제안된 변경 사항이 없습니다."
+           }
+         }
+       }
+@@ -16505,13 +16505,13 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "无可用图像"
++            "value": "无可用图片"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "無可用影像"
++            "value": "無可用圖片"
+           }
+         },
+         "ja": {
+@@ -16540,25 +16540,25 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "没有互联网"
++            "value": "未连接互联网"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "沒有互聯網"
++            "value": "未連接網際網路"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "インターネットなし"
++            "value": "インターネット未接続"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "인터넷 없음"
++            "value": "인터넷 연결 없음"
+           }
+         }
+       }
+@@ -16643,25 +16643,25 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "还没有元数据。添加快照或放置图像以设置预览。"
++            "value": "暂无元数据。可添加快照或拖入图片来设置预览。"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "還沒有元資料。新增快照或放置影像以設定預覽。"
++            "value": "尚無中繼資料。可新增快照或拖入圖片來設定預覽。"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "メタデータはまだない。スナップショットを追加するか、画像をドロップしてプレビューを設定します。"
++            "value": "メタデータはまだありません。スナップショットを追加するか画像をドロップして、プレビューを設定してください。"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "아직 메타데이터가 없습니다. 스냅샷을 추가하거나 이미지를 드롭하여 미리보기를 설정하세요."
++            "value": "아직 메타데이터가 없습니다. 스냅샷을 추가하거나 이미지를 끌어 놓아 미리보기를 설정하세요."
+           }
+         }
+       }
+@@ -16678,13 +16678,13 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "没有符合您的搜索的注释"
++            "value": "没有符合搜索条件的笔记"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "沒有符合您的搜尋的註釋"
++            "value": "沒有符合搜尋條件的筆記"
+           }
+         },
+         "ja": {
+@@ -16696,7 +16696,7 @@
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "검색어와 일치하는 메모가 없습니다."
++            "value": "검색어와 일치하는 메모가 없습니다"
+           }
+         }
+       }
+@@ -16712,13 +16712,13 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "无预览图像"
++            "value": "无预览图片"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "無預覽影像"
++            "value": "無預覽圖片"
+           }
+         },
+         "ja": {
+@@ -17305,7 +17305,7 @@
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "打開"
++            "value": "開啟"
+           }
+         },
+         "ja": {
+@@ -17339,7 +17339,7 @@
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "在 Seahorse 中打開 %@"
++            "value": "在 Seahorse 中開啟 %@"
+           }
+         },
+         "ja": {
+@@ -17373,7 +17373,7 @@
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "打開助手"
++            "value": "開啟助手"
+           }
+         },
+         "ja": {
+@@ -17407,7 +17407,7 @@
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "打開詳情"
++            "value": "開啟詳情"
+           }
+         },
+         "ja": {
+@@ -17441,7 +17441,7 @@
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "打開圖片"
++            "value": "開啟圖片"
+           }
+         },
+         "ja": {
+@@ -17476,7 +17476,7 @@
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "打開 Seahorse"
++            "value": "開啟 Seahorse"
+           }
+         },
+         "ja": {
+@@ -17510,7 +17510,7 @@
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "打開系統設定"
++            "value": "開啟系統設定"
+           }
+         },
+         "ja": {
+@@ -17544,7 +17544,7 @@
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "打開網址"
++            "value": "開啟網址"
+           }
+         },
+         "ja": {
+@@ -17578,7 +17578,7 @@
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "在瀏覽器中打開"
++            "value": "在瀏覽器中開啟"
+           }
+         },
+         "ja": {
+@@ -17613,7 +17613,7 @@
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "兼容 OpenAI"
++            "value": "相容 OpenAI"
+           }
+         },
+         "ja": {
+@@ -19165,7 +19165,7 @@
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "正在讀取元資料"
++            "value": "正在讀取中繼資料"
+           }
+         },
+         "ja": {
+@@ -20143,36 +20143,36 @@
+         }
+       }
+     },
+-    "Retry (recoverableIDs.count) Bookmarks": {
++    "Retry %lld Bookmarks": {
+       "localizations": {
+         "en": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Retry (recoverableIDs.count) Bookmarks"
++            "value": "Retry %lld Bookmarks"
+           }
+         },
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "重试可恢复的书签"
++            "value": "重试 %lld 条书签"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "重試可恢復的書籤"
++            "value": "重試 %lld 條書籤"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "復旧可能なブックマークを再試行"
++            "value": "%lld 件のブックマークを再試行"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "복구 가능한 북마크 다시 시도"
++            "value": "북마크 %lld개 다시 시도"
+           }
+         }
+       }
+@@ -20807,7 +20807,7 @@
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "搜索 Codex 模型"
++            "value": "搜尋 Codex 模型"
+           }
+         },
+         "ja": {
+@@ -20841,7 +20841,7 @@
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "搜索書籤…"
++            "value": "搜尋書籤…"
+           }
+         },
+         "ja": {
+@@ -20875,7 +20875,7 @@
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "搜索圖示…"
++            "value": "搜尋圖示…"
+           }
+         },
+         "ja": {
+@@ -20909,7 +20909,7 @@
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "搜索關鍵詞"
++            "value": "搜尋關鍵詞"
+           }
+         },
+         "ja": {
+@@ -20943,7 +20943,7 @@
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "搜索收藏 · ⌘Return 發送"
++            "value": "搜尋收藏 · ⌘Return 發送"
+           }
+         },
+         "ja": {
+@@ -20977,7 +20977,7 @@
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "正在搜索書籤…"
++            "value": "正在搜尋書籤…"
+           }
+         },
+         "ja": {
+@@ -22219,7 +22219,7 @@
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "智能收藏"
++            "value": "智慧收藏"
+           }
+         },
+         "ja": {
+@@ -22254,7 +22254,7 @@
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "智能複製／貼上"
++            "value": "智慧複製／貼上"
+           }
+         },
+         "ja": {
+@@ -22289,7 +22289,7 @@
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "智能破折號"
++            "value": "智慧破折號"
+           }
+         },
+         "ja": {
+@@ -22324,7 +22324,7 @@
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "智能鏈接"
++            "value": "智慧連結"
+           }
+         },
+         "ja": {
+@@ -22359,7 +22359,7 @@
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "智能引號"
++            "value": "智慧引號"
+           }
+         },
+         "ja": {
+@@ -22393,7 +22393,7 @@
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "智能收藏名稱"
++            "value": "智慧收藏名稱"
+           }
+         },
+         "ja": {
+@@ -23018,7 +23018,7 @@
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "存儲位置錯誤"
++            "value": "儲存位置錯誤"
+           }
+         },
+         "ja": {
+@@ -23466,7 +23466,7 @@
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "SwiftUI 文檔：構建現代套用"
++            "value": "SwiftUI 文件：開發現代應用程式"
+           }
+         },
+         "ja": {
+@@ -24434,7 +24434,7 @@
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "存儲位置已更改。"
++            "value": "儲存位置已更改。"
+           }
+         },
+         "ja": {
+@@ -24640,7 +24640,7 @@
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "此智能收藏引用了不存在的分類或標籤。"
++            "value": "此智慧收藏引用了不存在的分類或標籤。"
+           }
+         },
+         "ja": {
+@@ -25121,7 +25121,7 @@
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "請嘗試其他搜索詞"
++            "value": "請嘗試其他搜尋詞"
+           }
+         },
+         "ja": {
+@@ -26882,7 +26882,7 @@
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "API 權杖將存儲在 UserDefaults 中"
++            "value": "API 權杖將儲存在 UserDefaults 中"
+           }
+         },
+         "ja": {
+@@ -27013,25 +27013,25 @@
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "file:///path/to/image.jpg or https://..."
++            "value": "file:///path/to/image.jpg 或 https://..."
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "file:///path/to/image.jpg or https://..."
++            "value": "file:///path/to/image.jpg 或 https://..."
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "file:///path/to/image.jpg or https://..."
++            "value": "file:///path/to/image.jpg または https://..."
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "file:///path/to/image.jpg or https://..."
++            "value": "file:///path/to/image.jpg 또는 https://..."
+           }
+         }
+       }
+@@ -27517,6 +27517,846 @@
+           }
+         }
+       }
++    },
++    "The request timed out.": {
++      "extractionState": "manual",
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "The request timed out."
++          }
++        },
++        "zh-Hans": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "请求超时。"
++          }
++        },
++        "zh-Hant": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "請求逾時。"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "リクエストがタイムアウトしました。"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "요청 시간이 초과되었습니다."
++          }
++        }
++      }
++    },
++    "The server could not be found.": {
++      "extractionState": "manual",
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "The server could not be found."
++          }
++        },
++        "zh-Hans": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "找不到服务器。"
++          }
++        },
++        "zh-Hant": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "找不到伺服器。"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "サーバが見つかりません。"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "서버를 찾을 수 없습니다."
++          }
++        }
++      }
++    },
++    "Could not connect to the server.": {
++      "extractionState": "manual",
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Could not connect to the server."
++          }
++        },
++        "zh-Hans": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "无法连接服务器。"
++          }
++        },
++        "zh-Hant": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "無法連線至伺服器。"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "サーバに接続できませんでした。"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "서버에 연결할 수 없습니다."
++          }
++        }
++      }
++    },
++    "The network connection was lost.": {
++      "extractionState": "manual",
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "The network connection was lost."
++          }
++        },
++        "zh-Hans": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "网络连接已中断。"
++          }
++        },
++        "zh-Hant": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "網路連線已中斷。"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "ネットワーク接続が切れました。"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "네트워크 연결이 끊어졌습니다."
++          }
++        }
++      }
++    },
++    "You are not connected to the internet.": {
++      "extractionState": "manual",
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "You are not connected to the internet."
++          }
++        },
++        "zh-Hans": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "未连接互联网。"
++          }
++        },
++        "zh-Hant": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "未連接網際網路。"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "インターネットに接続されていません。"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "인터넷에 연결되어 있지 않습니다."
++          }
++        }
++      }
++    },
++    "The server returned an invalid response.": {
++      "extractionState": "manual",
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "The server returned an invalid response."
++          }
++        },
++        "zh-Hans": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "服务器返回了无效响应。"
++          }
++        },
++        "zh-Hant": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "伺服器傳回無效回應。"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "サーバから無効な応答が返されました。"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "서버에서 잘못된 응답을 받았습니다."
++          }
++        }
++      }
++    },
++    "A secure connection could not be established (TLS).": {
++      "extractionState": "manual",
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "A secure connection could not be established (TLS)."
++          }
++        },
++        "zh-Hans": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "无法建立安全连接（TLS）。"
++          }
++        },
++        "zh-Hant": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "無法建立安全連線（TLS）。"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "安全な接続を確立できませんでした（TLS）。"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "보안 연결을 설정할 수 없습니다(TLS)."
++          }
++        }
++      }
++    },
++    "The server certificate is invalid or expired.": {
++      "extractionState": "manual",
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "The server certificate is invalid or expired."
++          }
++        },
++        "zh-Hans": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "服务器证书无效或已过期。"
++          }
++        },
++        "zh-Hant": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "伺服器憑證無效或已過期。"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "サーバの証明書が無効か、有効期限が切れています。"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "서버 인증서가 유효하지 않거나 만료되었습니다."
++          }
++        }
++      }
++    },
++    "The server certificate is not trusted.": {
++      "extractionState": "manual",
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "The server certificate is not trusted."
++          }
++        },
++        "zh-Hans": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "服务器证书不受信任。"
++          }
++        },
++        "zh-Hant": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "伺服器憑證不受信任。"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "サーバの証明書を信頼できません。"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "서버 인증서를 신뢰할 수 없습니다."
++          }
++        }
++      }
++    },
++    "The server certificate is not yet valid.": {
++      "extractionState": "manual",
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "The server certificate is not yet valid."
++          }
++        },
++        "zh-Hans": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "服务器证书尚未生效。"
++          }
++        },
++        "zh-Hant": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "伺服器憑證尚未生效。"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "サーバの証明書はまだ有効ではありません。"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "서버 인증서가 아직 유효하지 않습니다."
++          }
++        }
++      }
++    },
++    "The request was cancelled.": {
++      "extractionState": "manual",
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "The request was cancelled."
++          }
++        },
++        "zh-Hans": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "请求已取消。"
++          }
++        },
++        "zh-Hant": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "請求已取消。"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "リクエストはキャンセルされました。"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "요청이 취소되었습니다."
++          }
++        }
++      }
++    },
++    "Authentication is required (HTTP %lld).": {
++      "extractionState": "manual",
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Authentication is required (HTTP %lld)."
++          }
++        },
++        "zh-Hans": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "需要身份验证（HTTP %lld）。"
++          }
++        },
++        "zh-Hant": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "需要身分驗證（HTTP %lld）。"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "認証が必要です（HTTP %lld）。"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "인증이 필요합니다(HTTP %lld)."
++          }
++        }
++      }
++    },
++    "Access was denied (HTTP %lld).": {
++      "extractionState": "manual",
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Access was denied (HTTP %lld)."
++          }
++        },
++        "zh-Hans": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "访问被拒绝（HTTP %lld）。"
++          }
++        },
++        "zh-Hant": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "存取遭拒（HTTP %lld）。"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "アクセスが拒否されました（HTTP %lld）。"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "접근이 거부되었습니다(HTTP %lld)."
++          }
++        }
++      }
++    },
++    "The page was not found (HTTP %lld).": {
++      "extractionState": "manual",
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "The page was not found (HTTP %lld)."
++          }
++        },
++        "zh-Hans": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "找不到网页（HTTP %lld）。"
++          }
++        },
++        "zh-Hant": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "找不到網頁（HTTP %lld）。"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "ページが見つかりません（HTTP %lld）。"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "페이지를 찾을 수 없습니다(HTTP %lld)."
++          }
++        }
++      }
++    },
++    "The page is no longer available (HTTP %lld).": {
++      "extractionState": "manual",
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "The page is no longer available (HTTP %lld)."
++          }
++        },
++        "zh-Hans": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "网页已移除（HTTP %lld）。"
++          }
++        },
++        "zh-Hant": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "網頁已移除（HTTP %lld）。"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "ページは削除されています（HTTP %lld）。"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "페이지가 삭제되었습니다(HTTP %lld)."
++          }
++        }
++      }
++    },
++    "Too many requests. Please try again later (HTTP %lld).": {
++      "extractionState": "manual",
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Too many requests. Please try again later (HTTP %lld)."
++          }
++        },
++        "zh-Hans": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "请求过于频繁，请稍后重试（HTTP %lld）。"
++          }
++        },
++        "zh-Hant": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "請求過於頻繁，請稍後重試（HTTP %lld）。"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "リクエストが多すぎます。しばらくしてから再試行してください（HTTP %lld）。"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "요청이 너무 많습니다. 나중에 다시 시도하세요(HTTP %lld)."
++          }
++        }
++      }
++    },
++    "The server encountered an error (HTTP %lld).": {
++      "extractionState": "manual",
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "The server encountered an error (HTTP %lld)."
++          }
++        },
++        "zh-Hans": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "服务器发生错误（HTTP %lld）。"
++          }
++        },
++        "zh-Hant": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "伺服器發生錯誤（HTTP %lld）。"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "サーバでエラーが発生しました（HTTP %lld）。"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "서버 오류가 발생했습니다(HTTP %lld)."
++          }
++        }
++      }
++    },
++    "The request failed (HTTP %lld).": {
++      "extractionState": "manual",
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "The request failed (HTTP %lld)."
++          }
++        },
++        "zh-Hans": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "请求失败（HTTP %lld）。"
++          }
++        },
++        "zh-Hant": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "請求失敗（HTTP %lld）。"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "リクエストに失敗しました（HTTP %lld）。"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "요청에 실패했습니다(HTTP %lld)."
++          }
++        }
++      }
++    },
++    "Invalid response from server": {
++      "extractionState": "manual",
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Invalid response from server"
++          }
++        },
++        "zh-Hans": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "服务器响应无效"
++          }
++        },
++        "zh-Hant": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "伺服器回應無效"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "サーバからの応答が無効です"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "잘못된 서버 응답"
++          }
++        }
++      }
++    },
++    "Unable to decode HTML content": {
++      "extractionState": "manual",
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Unable to decode HTML content"
++          }
++        },
++        "zh-Hans": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "无法解码网页内容"
++          }
++        },
++        "zh-Hant": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "無法解碼網頁內容"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "ウェブページの内容をデコードできません"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "웹페이지 내용을 디코딩할 수 없습니다"
++          }
++        }
++      }
++    },
++    "Codex image generation is only available on macOS.": {
++      "extractionState": "manual",
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Codex image generation is only available on macOS."
++          }
++        },
++        "zh-Hans": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Codex 图片生成仅支持 macOS。"
++          }
++        },
++        "zh-Hant": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Codex 圖片生成僅支援 macOS。"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Codex の画像生成は macOS でのみ利用できます。"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Codex 이미지 생성은 macOS에서만 사용할 수 있습니다."
++          }
++        }
++      }
++    },
++    "Only HTTP and HTTPS URLs are supported.": {
++      "extractionState": "manual",
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Only HTTP and HTTPS URLs are supported."
++          }
++        },
++        "zh-Hans": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "仅支持 HTTP 和 HTTPS 网址。"
++          }
++        },
++        "zh-Hant": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "僅支援 HTTP 和 HTTPS 網址。"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "HTTP と HTTPS の URL のみ対応しています。"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "HTTP 및 HTTPS URL만 지원합니다."
++          }
++        }
++      }
++    },
++    "The server did not return an HTTP response.": {
++      "extractionState": "manual",
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "The server did not return an HTTP response."
++          }
++        },
++        "zh-Hans": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "服务器未返回 HTTP 响应。"
++          }
++        },
++        "zh-Hant": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "伺服器未傳回 HTTP 回應。"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "サーバから HTTP 応答が返されませんでした。"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "서버에서 HTTP 응답을 반환하지 않았습니다."
++          }
++        }
++      }
++    },
++    "Unexpected HTTP status (%lld).": {
++      "extractionState": "manual",
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Unexpected HTTP status (%lld)."
++          }
++        },
++        "zh-Hans": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "收到意外的 HTTP 状态码（%lld）。"
++          }
++        },
++        "zh-Hant": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "收到非預期的 HTTP 狀態碼（%lld）。"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "予期しない HTTP ステータスです（%lld）。"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "예상하지 못한 HTTP 상태입니다(%lld)."
++          }
++        }
++      }
+     }
+   },
+   "version": "1.0"
+diff --git a/Seahorse/Services/AIManager.swift b/Seahorse/Services/AIManager.swift
+index de12cde..43917f4 100644
+--- a/Seahorse/Services/AIManager.swift
++++ b/Seahorse/Services/AIManager.swift
+@@ -224,7 +224,7 @@ actor AIManager {
+         } catch let error as AIError {
+             throw error
+         } catch {
+-            throw AIError.webFetchError("Network error: \(error.localizedDescription)")
++            throw AIError.webFetchError(ErrorLocalization.canonical(error))
+         }
+     }
+     
+diff --git a/Seahorse/Services/AutoParsingService.swift b/Seahorse/Services/AutoParsingService.swift
+index 2c98d27..caa5dd2 100644
+--- a/Seahorse/Services/AutoParsingService.swift
++++ b/Seahorse/Services/AutoParsingService.swift
+@@ -61,8 +61,8 @@ final class AutoParsingService: ObservableObject {
+         statuses[id]
+     }
+ 
+-    func failureMessage(for id: UUID) -> String? {
+-        failureMessages[id]
++    func failureMessage(for id: UUID, locale: Locale? = nil) -> String? {
++        failureMessages[id].map { ErrorLocalization.message($0, locale: locale) }
+     }
+ 
+     @objc private func handleItemAdded(_ notification: Notification) {
+@@ -179,7 +179,7 @@ final class AutoParsingService: ObservableObject {
+                 } else {
+                     failedAIIDs.remove(id)
+                 }
+-                setStatus(.failed, error: error.localizedDescription, for: id)
++                setStatus(.failed, error: ErrorLocalization.canonical(error), for: id)
+                 Log.error("Bookmark enrichment failed: \(error.localizedDescription)", category: .parsing)
+             }
+             parsingItemId = nil
+diff --git a/Seahorse/Services/BookmarkParsingSession.swift b/Seahorse/Services/BookmarkParsingSession.swift
+index 88538fa..db28cc1 100644
+--- a/Seahorse/Services/BookmarkParsingSession.swift
++++ b/Seahorse/Services/BookmarkParsingSession.swift
+@@ -103,7 +103,7 @@ final class BookmarkParsingSession: ObservableObject {
+                 do {
+                     return MetadataAttempt.success(try await operations.fetchMetadata(pageURL))
+                 } catch {
+-                    return MetadataAttempt.failure(error.localizedDescription)
++                    return MetadataAttempt.failure(ErrorLocalization.canonical(error))
+                 }
+             }
+             let faviconTask = Task {
+@@ -129,7 +129,7 @@ final class BookmarkParsingSession: ObservableObject {
+                 if error is CancellationError {
+                     throw error
+                 }
+-                statuses[.analyzingWithAI] = .failed(error.localizedDescription)
++                statuses[.analyzingWithAI] = .failed(ErrorLocalization.canonical(error))
+                 throw error
+             }
+ 
+@@ -168,7 +168,7 @@ final class BookmarkParsingSession: ObservableObject {
+             throw CancellationError()
+         } catch {
+             if status(for: .fetchingWebpage) == .running {
+-                statuses[.fetchingWebpage] = .failed(error.localizedDescription)
++                statuses[.fetchingWebpage] = .failed(ErrorLocalization.canonical(error))
+             }
+             resolution = nil
+             output = nil
+diff --git a/Seahorse/Utilities/LocalizedMessage.swift b/Seahorse/Utilities/LocalizedMessage.swift
+index 1b5d12f..b16e815 100644
+--- a/Seahorse/Utilities/LocalizedMessage.swift
++++ b/Seahorse/Utilities/LocalizedMessage.swift
+@@ -34,7 +34,7 @@ struct LocalizedMessage: LocalizedError, ExpressibleByStringLiteral, Expressible
+             return Localization.value(value, locale: locale)
+         case .error(let error, let prefix):
+             let detail = (error as? LocalizedMessage)?.string(locale: locale)
+-                ?? Localization.string(error.localizedDescription, locale: locale)
++                ?? ErrorLocalization.message(ErrorLocalization.canonical(error), locale: locale)
+             guard let prefix else { return detail }
+             return String(format: Localization.string(prefix, locale: locale), detail)
+         }
+diff --git a/Seahorse/Utilities/StoredAIError.swift b/Seahorse/Utilities/StoredAIError.swift
+index 8aae572..a004748 100644
+--- a/Seahorse/Utilities/StoredAIError.swift
++++ b/Seahorse/Utilities/StoredAIError.swift
+@@ -18,7 +18,7 @@ struct StoredAIError: Codable, Sendable {
+         case .missingAPIKey: value = (.missingAPIKey, nil)
+         case .missingProvider: value = (.missingProvider, nil)
+         case .missingBaseURL: value = (.missingBaseURL, nil)
+-        case .networkError(let error): value = (.networkError, error.localizedDescription)
++        case .networkError(let error): value = (.networkError, ErrorLocalization.canonical(error))
+         case .apiError(let message): value = (.apiError, message)
+         case .webFetchError(let message): value = (.webFetchError, message)
+         }
+@@ -31,6 +31,13 @@ struct StoredAIError: Codable, Sendable {
+     }
+ 
+     func message(locale: Locale? = nil) -> String {
++        let template = template(locale: locale)
++        guard let detail else { return template }
++        let translated = code == .invalidURL ? detail : ErrorLocalization.message(detail, locale: locale)
++        return String(format: template, locale: locale ?? Locale(identifier: Localization.language.code), translated)
++    }
++
++    func template(locale: Locale? = nil) -> String {
+         let key: String
+         switch code {
+         case .invalidURL: key = "Invalid API URL: '%@'. Must be a valid URL (e.g., https://api.openai.com/v1)"
+@@ -42,9 +49,7 @@ struct StoredAIError: Codable, Sendable {
+         case .apiError: key = "API error: %@"
+         case .webFetchError: key = "Failed to fetch web content: %@"
+         }
+-        let template = Localization.string(key, locale: locale)
+-        guard let detail else { return template }
+-        return String(format: template, locale: locale ?? Locale(identifier: Localization.language.code), detail)
++        return Localization.string(key, locale: locale)
+     }
+ 
+     /// 旧记录仍保留原始字符串；仅恢复与已知应用模板完整匹配的错误。
+diff --git a/Seahorse/Views/Cards/StandardCardView.swift b/Seahorse/Views/Cards/StandardCardView.swift
+index 6b1b0aa..7d7fcbe 100644
+--- a/Seahorse/Views/Cards/StandardCardView.swift
++++ b/Seahorse/Views/Cards/StandardCardView.swift
+@@ -14,6 +14,7 @@ import UniformTypeIdentifiers
+ import Kingfisher
+ 
+ struct StandardCardView: View {
++    @Environment(\.locale) private var locale
+     @EnvironmentObject var dataStorage: DataStorage
+     @Environment(ItemDetailState.self) private var itemDetailState
+     @EnvironmentObject var autoParsingService: AutoParsingService
+@@ -391,7 +392,8 @@ struct StandardCardView: View {
+                         }
+                         .buttonStyle(.plain)
+                         .accessibilityLabel("Retry bookmark enrichment")
+-                        .help(LocalizedStringKey(autoParsingService.failureMessage(for: item.id) ?? "Enrichment failed. Click to retry."))
++                        .help(Text(verbatim: autoParsingService.failureMessage(for: item.id, locale: locale)
++                            ?? Localization.string("Enrichment failed. Click to retry.", locale: locale)))
+                     }
+                     Spacer()
+                 }
+diff --git a/Seahorse/Views/Components/BookmarkParsingProgressView.swift b/Seahorse/Views/Components/BookmarkParsingProgressView.swift
+index 181ae12..cee018f 100644
+--- a/Seahorse/Views/Components/BookmarkParsingProgressView.swift
++++ b/Seahorse/Views/Components/BookmarkParsingProgressView.swift
+@@ -2,6 +2,7 @@
+ import SwiftUI
+ 
+ struct BookmarkParsingProgressView: View {
++    @Environment(\.locale) private var locale
+     @ObservedObject var session: BookmarkParsingSession
+ 
+     var body: some View {
+@@ -84,7 +85,7 @@ struct BookmarkParsingProgressView: View {
+ 
+     private func detailText(_ detail: String, for step: BookmarkParsingStep) -> Text {
+         guard case .completed = session.status(for: step) else {
+-            return Text(LocalizedStringKey(detail))
++            return Text(verbatim: ErrorLocalization.message(detail, locale: locale))
+         }
+         switch step {
+         case .analyzingWithAI: return Text("Suggestions received")
+diff --git a/Seahorse/Views/Components/DiagnosticResultsView.swift b/Seahorse/Views/Components/DiagnosticResultsView.swift
+index 284c2f8..06ea9e7 100644
+--- a/Seahorse/Views/Components/DiagnosticResultsView.swift
++++ b/Seahorse/Views/Components/DiagnosticResultsView.swift
+@@ -610,7 +610,7 @@ struct DiagnosticResultsView: View {
+             diagnosticService.brokenBookmarks.removeAll { selectedResults.contains($0.id) }
+             selectedResults.removeAll()
+         } catch {
+-            GlobalToastManager.shared.show(message: error.localizedDescription, icon: "xmark.circle.fill")
++            GlobalToastManager.shared.show(localizedMessage: LocalizedMessage(error), icon: "xmark.circle.fill")
+         }
+     }
+ }
+@@ -664,6 +664,7 @@ private struct DiagnosticBookmarkRow: View {
+ // MARK: - Result Row
+ 
+ struct DiagnosticResultRow: View {
++    @Environment(\.locale) private var locale
+     let result: BookmarkDiagnosticResult
+     let isSelected: Bool
+     let onToggle: () -> Void
+@@ -723,12 +724,12 @@ struct DiagnosticResultRow: View {
+                             .font(.system(size: 10))
+                             .foregroundStyle(isBroken ? .red : .orange)
+ 
+-                        Text(LocalizedStringKey(reason))
++                        Text(verbatim: ErrorLocalization.message(reason, locale: locale))
+                             .font(.system(size: 11))
+                             .foregroundStyle(isBroken ? .red : .orange)
+ 
+                         if let errorMessage = result.errorMessage {
+-                            Text("• \(errorMessage)")
++                            Text("• \(ErrorLocalization.message(errorMessage, locale: locale))")
+                                 .font(.system(size: 10))
+                                 .foregroundStyle(.secondary)
+                                 .lineLimit(1)
+diff --git a/Seahorse/Views/Components/EnrichmentIssuesView.swift b/Seahorse/Views/Components/EnrichmentIssuesView.swift
+index c44cc55..1905b0a 100644
+--- a/Seahorse/Views/Components/EnrichmentIssuesView.swift
++++ b/Seahorse/Views/Components/EnrichmentIssuesView.swift
+@@ -3,6 +3,7 @@ import AppKit
+ import SwiftUI
+ 
+ struct EnrichmentIssuesView: View {
++    @Environment(\.locale) private var locale
+     @Environment(\.dismiss) private var dismiss
+     @EnvironmentObject private var dataStorage: DataStorage
+     @Environment(ItemDetailState.self) private var itemDetailState
+@@ -58,7 +59,7 @@ struct EnrichmentIssuesView: View {
+             "Retry recoverable enrichment issues?",
+             isPresented: $showingBulkRetryConfirmation
+         ) {
+-            Button("Retry (recoverableIDs.count) Bookmarks") {
++            Button("Retry \(recoverableIDs.count) Bookmarks") {
+                 for id in recoverableIDs {
+                     autoParsingService.retryBookmark(id: id)
+                 }
+@@ -141,7 +142,8 @@ struct EnrichmentIssuesView: View {
+                     .font(.caption)
+                     .foregroundStyle(.secondary)
+                     .lineLimit(1)
+-                Text(LocalizedStringKey(autoParsingService.failureMessage(for: bookmark.id) ?? "Unknown enrichment error"))
++                Text(verbatim: autoParsingService.failureMessage(for: bookmark.id, locale: locale)
++                    ?? Localization.string("Unknown enrichment error", locale: locale))
+                     .font(.caption)
+                     .foregroundStyle(.red)
+                     .lineLimit(2)
+diff --git a/Seahorse/Views/Management/ImageGenerationPanelView.swift b/Seahorse/Views/Management/ImageGenerationPanelView.swift
+index 01e2449..b6c3e1c 100644
+--- a/Seahorse/Views/Management/ImageGenerationPanelView.swift
++++ b/Seahorse/Views/Management/ImageGenerationPanelView.swift
+@@ -280,7 +280,7 @@ struct ImageGenerationPanelView: View {
+         case .queued: Localization.string("Queued", locale: locale)
+         case .generating: Localization.string("Generating...", locale: locale)
+         case .completed: Localization.string("Completed", locale: locale)
+-        case .failed(let message): Localization.string(message, locale: locale)
++        case .failed(let message): ErrorLocalization.message(message, locale: locale)
+         }
+     }
+ 
+diff --git a/Seahorse/Views/Management/SidebarView.swift b/Seahorse/Views/Management/SidebarView.swift
+index 4caa283..3d5ae5b 100644
+--- a/Seahorse/Views/Management/SidebarView.swift
++++ b/Seahorse/Views/Management/SidebarView.swift
+@@ -206,7 +206,7 @@ struct SidebarView: View {
+                 selection = dataStorage.categories.first.map { .category($0.id) }
+             }
+         } catch {
+-            GlobalToastManager.shared.show(message: error.localizedDescription, icon: "xmark.circle.fill")
++            GlobalToastManager.shared.show(localizedMessage: LocalizedMessage(error), icon: "xmark.circle.fill")
+         }
+         self.smartCollectionPendingDeletion = nil
+     }
+diff --git a/Seahorse/Views/Management/TrashView.swift b/Seahorse/Views/Management/TrashView.swift
+index 1716759..af26b40 100644
+--- a/Seahorse/Views/Management/TrashView.swift
++++ b/Seahorse/Views/Management/TrashView.swift
+@@ -126,7 +126,7 @@ struct TrashView: View {
+             }
+             GlobalToastManager.shared.show(localizedMessage: message, icon: "arrow.uturn.backward.circle.fill")
+         } catch {
+-            GlobalToastManager.shared.show(message: error.localizedDescription, icon: "xmark.circle.fill")
++            GlobalToastManager.shared.show(localizedMessage: LocalizedMessage(error), icon: "xmark.circle.fill")
+         }
+     }
+ 
+@@ -142,7 +142,7 @@ struct TrashView: View {
+             selectedIDs.removeAll()
+             GlobalToastManager.shared.show(localizedMessage: message, icon: "arrow.uturn.backward.circle.fill")
+         } catch {
+-            GlobalToastManager.shared.show(message: error.localizedDescription, icon: "xmark.circle.fill")
++            GlobalToastManager.shared.show(localizedMessage: LocalizedMessage(error), icon: "xmark.circle.fill")
+         }
+     }
+ 
+@@ -152,7 +152,7 @@ struct TrashView: View {
+             try dataStorage.permanentlyDeleteItems(ids: Array(pendingPermanentDeletionIDs))
+             selectedIDs.subtract(pendingPermanentDeletionIDs)
+         } catch {
+-            GlobalToastManager.shared.show(message: error.localizedDescription, icon: "xmark.circle.fill")
++            GlobalToastManager.shared.show(localizedMessage: LocalizedMessage(error), icon: "xmark.circle.fill")
+         }
+         pendingPermanentDeletionIDs.removeAll()
+     }
+@@ -161,7 +161,7 @@ struct TrashView: View {
+         do {
+             try dataStorage.emptyTrash()
+         } catch {
+-            GlobalToastManager.shared.show(message: error.localizedDescription, icon: "xmark.circle.fill")
++            GlobalToastManager.shared.show(localizedMessage: LocalizedMessage(error), icon: "xmark.circle.fill")
+         }
+     }
+ 
+diff --git a/Seahorse/Views/Settings/AgentProvidersSettingsView.swift b/Seahorse/Views/Settings/AgentProvidersSettingsView.swift
+index 71a8a94..e3e3411 100644
+--- a/Seahorse/Views/Settings/AgentProvidersSettingsView.swift
++++ b/Seahorse/Views/Settings/AgentProvidersSettingsView.swift
+@@ -37,7 +37,7 @@ struct AgentProvidersSettingsView: View {
+                     }
+                 }
+                 .fixedSize()
+-                .accessibilityLabel("Add \(purpose.title) Provider")
++                .accessibilityLabel("Add Provider")
+             }
+ 
+             if providers.isEmpty {
+@@ -134,7 +134,7 @@ struct AgentProvidersSettingsView: View {
+             .disabled(provider.kind == .openAICodex && codexStatus.state != .connected)
+             .accessibilityLabel("Use \(provider.name) for \(Localization.string(purpose.title, locale: locale))")
+             .accessibilityValue(isSelected ? Text("Selected") : Text("Not selected"))
+-            .accessibilityHint("\(provider.kind.displayName), \(model)")
++            .accessibilityHint("\(Localization.string(provider.kind.displayName, locale: locale)), \(model)")
+ 
+             Menu("Provider Actions", systemImage: "ellipsis") {
+                 Button("Configure", systemImage: "slider.horizontal.3") {
+diff --git a/Seahorse/Utilities/ErrorLocalization.swift b/Seahorse/Utilities/ErrorLocalization.swift
+new file mode 100644
+index 0000000..d481575
+--- /dev/null
++++ b/Seahorse/Utilities/ErrorLocalization.swift
+@@ -0,0 +1,108 @@
++import Foundation
++
++/// 在显示时翻译已知的应用错误；未知的服务端原文保持不变。
++enum ErrorLocalization {
++    private static let networkReasons: [Int: String] = [
++        NSURLErrorBadURL: "Invalid URL",
++        NSURLErrorUnsupportedURL: "Unsupported protocol",
++        NSURLErrorTimedOut: "The request timed out.",
++        NSURLErrorCannotFindHost: "The server could not be found.",
++        NSURLErrorCannotConnectToHost: "Could not connect to the server.",
++        NSURLErrorNetworkConnectionLost: "The network connection was lost.",
++        NSURLErrorDNSLookupFailed: "The server could not be found.",
++        NSURLErrorNotConnectedToInternet: "You are not connected to the internet.",
++        NSURLErrorBadServerResponse: "The server returned an invalid response.",
++        NSURLErrorSecureConnectionFailed: "A secure connection could not be established (TLS).",
++        NSURLErrorServerCertificateHasBadDate: "The server certificate is invalid or expired.",
++        NSURLErrorServerCertificateUntrusted: "The server certificate is not trusted.",
++        NSURLErrorServerCertificateHasUnknownRoot: "The server certificate is not trusted.",
++        NSURLErrorServerCertificateNotYetValid: "The server certificate is not yet valid.",
++        NSURLErrorCancelled: "The request was cancelled."
++    ]
++
++    private static let legacyReasons: [String: String] = [
++        "The URL format is invalid": "Invalid URL",
++        "Only HTTP/HTTPS URLs are supported": "Only HTTP and HTTPS URLs are supported.",
++        "The server did not return an HTTP response": "The server did not return an HTTP response.",
++        "Non-HTTP Response": "The server did not return an HTTP response.",
++        "The request timed out": "The request timed out.",
++        "The server could not be found": "The server could not be found.",
++        "Unable to connect to the server": "Could not connect to the server.",
++        "Network connection was lost": "The network connection was lost.",
++        "Not connected to the internet": "You are not connected to the internet.",
++        "The Internet connection appears to be offline.": "You are not connected to the internet.",
++        "Secure connection failed": "A secure connection could not be established (TLS).",
++        "SSL Error": "A secure connection could not be established (TLS).",
++        "Certificate Error": "The server certificate is not trusted.",
++        "Server certificate is not trusted": "The server certificate is not trusted."
++    ]
++
++    static func canonical(_ error: any Error) -> String {
++        if let error = error as? AIError {
++            let stored = StoredAIError(error)
++            let locale = Locale(identifier: "en")
++            let template = stored.template(locale: locale)
++            // 保存原始参数；显示阶段才能将HTTP状态等动态原因本地化。
++            guard let detail = stored.detail else { return template }
++            return String(format: template, locale: locale, detail)
++        }
++        let nsError = error as NSError
++        if nsError.domain == NSURLErrorDomain, let key = networkReasons[nsError.code] {
++            return key
++        }
++        return error.localizedDescription
++    }
++
++    static func message(_ text: String, locale: Locale? = nil) -> String {
++        resolve(text, locale: locale, depth: 0)
++    }
++
++    private static func resolve(_ text: String, locale: Locale?, depth: Int) -> String {
++        // 限制旧字符串中嵌套模板的解析深度。
++        guard depth < 8 else { return text }
++        if let key = legacyReasons[text] { return Localization.string(key, locale: locale) }
++        if text.range(of: #"^(Authentication Required|Access Restricted|Not Found|Gone|Rate Limited|Client Response|Server Error|Unexpected HTTP Status) \([0-9]{3}\)$"#, options: .regularExpression) != nil,
++           let number = text.range(of: #"[0-9]{3}"#, options: .regularExpression) {
++            let status = String(text[number])
++            if text.hasPrefix("Unexpected HTTP Status") {
++                return String(format: Localization.string("Unexpected HTTP status (%lld).", locale: locale), Int64(status) ?? 0)
++            }
++            return resolve("HTTP \(status): ", locale: locale, depth: depth + 1)
++        }
++        if let stored = StoredAIError.recoverLegacy(text) {
++            let template = stored.template(locale: locale)
++            guard let detail = stored.detail else { return template }
++            let translated = stored.code == .invalidURL
++                ? detail
++                : resolve(detail, locale: locale, depth: depth + 1)
++            return String(format: template, locale: locale ?? Locale(identifier: Localization.language.code), translated)
++        }
++        if text.hasPrefix("HTTP "), let separator = text.firstIndex(of: ":"),
++           let status = Int(text[text.index(text.startIndex, offsetBy: 5)..<separator]),
++           (100...599).contains(status) {
++            let key: String
++            switch status {
++            case 401: key = "Authentication is required (HTTP %lld)."
++            case 403: key = "Access was denied (HTTP %lld)."
++            case 404: key = "The page was not found (HTTP %lld)."
++            case 410: key = "The page is no longer available (HTTP %lld)."
++            case 429: key = "Too many requests. Please try again later (HTTP %lld)."
++            case 500...599: key = "The server encountered an error (HTTP %lld)."
++            default: key = "The request failed (HTTP %lld)."
++            }
++            return String(format: Localization.string(key, locale: locale), Int64(status))
++        }
++        // 兼容旧版本存储的 Foundation 通用错误，以及截图中的 TLS 原因。
++        if text == "A TLS error caused the secure connection to fail." {
++            return Localization.string("A secure connection could not be established (TLS).", locale: locale)
++        }
++        if let range = text.range(of: #"^(?:The operation couldn[’']t be completed\.|未能完成操作。)\s*\(NSURLErrorDomain (?:error |错误[ -]?)(-?\d+)[.。]?\)$"#, options: .regularExpression) {
++            let fragment = String(text[range])
++            if let codeRange = fragment.range(of: #"-\d+"#, options: .regularExpression),
++               let code = Int(fragment[codeRange]), let key = networkReasons[code] {
++                return Localization.string(key, locale: locale)
++            }
++        }
++        return Localization.string(text, locale: locale)
++    }
++}

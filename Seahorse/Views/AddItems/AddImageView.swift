@@ -221,8 +221,11 @@ struct AddImageView: View {
                                 Text("Add to Favorites")
                                     .font(.system(size: 13))
                             }
+                            .frame(maxWidth: .infinity, alignment: .leading)
                         }
                         .toggleStyle(.switch)
+                        .controlSize(.small)
+                        .accessibilityLabel("Add to Favorites")
                     }
                 }
                 .padding(24)

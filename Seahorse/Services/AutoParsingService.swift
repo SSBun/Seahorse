@@ -61,8 +61,8 @@ final class AutoParsingService: ObservableObject {
         statuses[id]
     }
 
-    func failureMessage(for id: UUID) -> String? {
-        failureMessages[id]
+    func failureMessage(for id: UUID, locale: Locale? = nil) -> String? {
+        failureMessages[id].map { ErrorLocalization.message($0, locale: locale) }
     }
 
     @objc private func handleItemAdded(_ notification: Notification) {
@@ -179,7 +179,7 @@ final class AutoParsingService: ObservableObject {
                 } else {
                     failedAIIDs.remove(id)
                 }
-                setStatus(.failed, error: error.localizedDescription, for: id)
+                setStatus(.failed, error: ErrorLocalization.canonical(error), for: id)
                 Log.error("Bookmark enrichment failed: \(error.localizedDescription)", category: .parsing)
             }
             parsingItemId = nil

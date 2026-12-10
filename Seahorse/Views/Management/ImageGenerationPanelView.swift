@@ -280,7 +280,7 @@ struct ImageGenerationPanelView: View {
         case .queued: Localization.string("Queued", locale: locale)
         case .generating: Localization.string("Generating...", locale: locale)
         case .completed: Localization.string("Completed", locale: locale)
-        case .failed(let message): Localization.string(message, locale: locale)
+        case .failed(let message): ErrorLocalization.message(message, locale: locale)
         }
     }
 

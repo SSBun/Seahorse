@@ -1,0 +1,903 @@
+--- baseline/Seahorse/Services/AIManager.swift
++++ Seahorse/Services/AIManager.swift
+@@ -199,6 +199,7 @@
+                 throw AIError.webFetchError("Invalid response from server")
+             }
+             
++            try WebPageAccess.check(response: httpResponse, data: data)
+             guard (200...299).contains(httpResponse.statusCode) else {
+                 throw AIError.webFetchError("HTTP \(httpResponse.statusCode): \(HTTPURLResponse.localizedString(forStatusCode: httpResponse.statusCode))")
+             }
+@@ -221,6 +222,8 @@
+             let content = cleanHTML(html)
+             
+             return (title, content)
++        } catch let error as WebPageAccessError {
++            throw error
+         } catch let error as AIError {
+             throw error
+         } catch {
+--- baseline/Seahorse/Services/OpenGraphService.swift
++++ Seahorse/Services/OpenGraphService.swift
+@@ -21,8 +21,12 @@
+ 
+         let (data, response) = try await NetworkManager.shared.data(for: request)
+ 
+-        guard let httpResponse = response as? HTTPURLResponse,
+-              (200...299).contains(httpResponse.statusCode) else {
++        guard let httpResponse = response as? HTTPURLResponse else {
++            DLog("OGP: bad response", category: .network)
++            throw URLError(.badServerResponse)
++        }
++        try WebPageAccess.check(response: httpResponse, data: data)
++        guard (200...299).contains(httpResponse.statusCode) else {
+             DLog("OGP: bad response", category: .network)
+             throw URLError(.badServerResponse)
+         }
+--- baseline/Seahorse/Services/BookmarkParsingSession.swift
++++ Seahorse/Services/BookmarkParsingSession.swift
+@@ -66,6 +66,7 @@
+     @Published private(set) var hasStarted = false
+     @Published private(set) var resolution: BookmarkParsingResolution?
+     @Published private(set) var output: BookmarkParsingSessionOutput?
++    @Published private(set) var requiresBrowserVerification = false
+     @Published private var statuses: [BookmarkParsingStep: BookmarkParsingStepStatus] = [:]
+ 
+     private let operations: BookmarkParsingOperations
+@@ -82,7 +83,8 @@
+     func parse(
+         url: String,
+         categories: [Category],
+-        tags: [Tag]
++        tags: [Tag],
++        verifiedPage: VerifiedWebPage? = nil
+     ) async throws -> BookmarkParsingSessionOutput {
+         reset()
+         hasStarted = true
+@@ -90,7 +92,17 @@
+ 
+         do {
+             statuses[.fetchingWebpage] = .running
+-            let page = try await operations.fetchWebContent(url)
++            let page: (title: String, content: String)
++            let verifiedMetadata: WebMetadata?
++            if let verifiedPage {
++                guard let sourceURL = URL(string: url) else { throw URLError(.badURL) }
++                try verifiedPage.validate(for: sourceURL)
++                verifiedMetadata = try verifiedPage.metadata()
++                page = (verifiedPage.title, String(verifiedPage.content.prefix(4_000)))
++            } else {
++                verifiedMetadata = nil
++                page = try await operations.fetchWebContent(url)
++            }
+             try Task.checkCancellation()
+             statuses[.fetchingWebpage] = .completed(page.title)
+ 
+@@ -101,13 +113,18 @@
+             statuses[.readingMetadata] = .running
+             let metadataTask = Task {
+                 do {
++                    if let verifiedMetadata { return MetadataAttempt.success(verifiedMetadata) }
+                     return MetadataAttempt.success(try await operations.fetchMetadata(pageURL))
+                 } catch {
+-                    return MetadataAttempt.failure(ErrorLocalization.canonical(error))
++                    return MetadataAttempt.failure(
++                        ErrorLocalization.canonical(error),
++                        requiresVerification: (error as? WebPageAccessError)?.offersBrowserVerification == true
++                    )
+                 }
+             }
+             let faviconTask = Task {
+-                await operations.fetchFavicon(url)
++                if let verifiedMetadata { return verifiedMetadata.faviconURL }
++                return await operations.fetchFavicon(url)
+             }
+ 
+             statuses[.analyzingWithAI] = .running
+@@ -145,7 +162,8 @@
+             case .success(let value):
+                 metadata = value
+                 statuses[.readingMetadata] = .completed(value.siteName ?? value.title)
+-            case .failure(let message):
++            case .failure(let message, let requiresVerification):
++                requiresBrowserVerification = requiresVerification
+                 metadata = nil
+                 statuses[.readingMetadata] = .failed(message)
+             }
+@@ -167,6 +185,7 @@
+             isRunning = false
+             throw CancellationError()
+         } catch {
++            requiresBrowserVerification = (error as? WebPageAccessError)?.offersBrowserVerification == true
+             if status(for: .fetchingWebpage) == .running {
+                 statuses[.fetchingWebpage] = .failed(ErrorLocalization.canonical(error))
+             }
+@@ -185,10 +204,11 @@
+         isRunning = false
+         resolution = nil
+         output = nil
++        requiresBrowserVerification = false
+     }
+ 
+     private enum MetadataAttempt {
+         case success(WebMetadata)
+-        case failure(String)
+-    }
+-}
++        case failure(String, requiresVerification: Bool)
++    }
++}
+--- baseline/Seahorse/Views/Previews/ItemDetailView.swift
++++ Seahorse/Views/Previews/ItemDetailView.swift
+@@ -58,6 +58,9 @@
+     @State private var showingParsingDiff = false
+     @State private var parsingMessage: LocalizedMessage?
+     @State private var parsingFailed = false
++    @State private var verificationRequest: WebPageVerificationRequest?
++    @State private var verifiedPageToUse: VerifiedWebPage?
++    @State private var verifiedMetadata: (sourceURL: URL, value: WebMetadata)?
+     @Environment(\.locale) private var locale
+     @EnvironmentObject var imageGenerationService: ImageGenerationService
+     
+@@ -94,6 +97,9 @@
+         }
+         .onDisappear {
+             parsingTask?.cancel()
++            verifiedPageToUse = nil
++            verifiedMetadata = nil
++            verificationRequest = nil
+             flushPendingTextEdits()
+         }
+         .onChange(of: itemDetailState.parsingRequestItemId) { _, requestedItemId in
+@@ -132,6 +138,12 @@
+                         onCancel: clearParsingDiff
+                     )
+                 }
++            }
++            .liveAppLanguage()
++        }
++        .sheet(item: $verificationRequest, onDismiss: useVerifiedPage) { request in
++            WebPageVerificationView(url: request.url) { page in
++                verifiedPageToUse = page
+             }
+             .liveAppLanguage()
+         }
+@@ -247,6 +259,8 @@
+                 .disabled(parsingSession.isRunning)
+                 .onChange(of: bookmarkURL) { _, newValue in
+                     scheduleBookmarkURLUpdate(newValue)
++                    verifiedMetadata = nil
++                    if !parsingSession.isRunning { parsingSession.reset() }
+                 }
+ 
+             Button(action: startAIParsing) {
+@@ -262,6 +276,21 @@
+             .disabled(bookmarkURL.isEmpty || parsingSession.isRunning)
+ 
+             BookmarkParsingProgressView(session: parsingSession)
++
++            if parsingSession.requiresBrowserVerification {
++                Button("Open webpage to verify access") {
++                    guard let url = URL(string: bookmarkURL) else { return }
++                    verifiedPageToUse = nil
++                    verifiedMetadata = nil
++                    verificationRequest = WebPageVerificationRequest(url: url, purpose: .aiParsing)
++                }
++                .disabled(parsingSession.isRunning)
++            }
++
++            if verifiedMetadata != nil {
++                Button("Apply webpage metadata", action: applyVerifiedMetadata)
++                    .disabled(parsingSession.isRunning)
++            }
+ 
+             if let parsingMessage {
+                 LocalizedMessageText(parsingMessage)
+@@ -833,7 +862,63 @@
+         startAIParsing()
+     }
+ 
++    private func useVerifiedPage() {
++        guard let page = verifiedPageToUse else { return }
++        verifiedPageToUse = nil
++        do {
++            guard let url = URL(string: bookmarkURL) else { throw WebPageAccessError.sourceChanged }
++            try page.validate(for: url)
++            verifiedMetadata = (page.requestedURL, try page.metadata())
++            startAIParsing(using: page)
++        } catch {
++            parsingMessage = LocalizedMessage(error)
++            parsingFailed = true
++        }
++    }
++
++    private func applyVerifiedMetadata() {
++        guard let loaded = verifiedMetadata, var updated = bookmark else { return }
++        guard let storedURL = URL(string: updated.url),
++              let editedURL = URL(string: bookmarkURL),
++              WebPageAccess.sameSource(loaded.sourceURL, storedURL),
++              WebPageAccess.sameSource(loaded.sourceURL, editedURL) else {
++            verifiedMetadata = nil
++            parsingMessage = LocalizedMessage(WebPageAccessError.sourceChanged)
++            parsingFailed = true
++            return
++        }
++        updated.title = bookmarkTitle
++        updated.notes = notes
++        updated.url = bookmarkURL
++        updated.metadata = loaded.value
++        updated.icon = loaded.value.faviconURL ?? updated.icon
++        if BookmarkParsingPolicy.isPlaceholderTitle(updated.title), let title = loaded.value.title {
++            updated.title = title
++        }
++        if updated.notes?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ?? true {
++            updated.notes = loaded.value.description
++        }
++        updated.modifiedDate = Date()
++        do {
++            try dataStorage.updateBookmark(updated)
++            titleSaveTask?.cancel()
++            urlSaveTask?.cancel()
++            notesSaveTask?.cancel()
++            verifiedMetadata = nil
++            loadItemData()
++            parsingMessage = "Webpage metadata updated."
++            parsingFailed = false
++        } catch {
++            parsingMessage = LocalizedMessage(error)
++            parsingFailed = true
++        }
++    }
++
+     private func startAIParsing() {
++        startAIParsing(using: nil)
++    }
++
++    private func startAIParsing(using verifiedPage: VerifiedWebPage?) {
+         guard bookmark != nil,
+               !bookmarkURL.isEmpty,
+               !parsingSession.isRunning else { return }
+@@ -845,15 +930,18 @@
+         parsingMessage = nil
+         parsingFailed = false
+ 
++        let requestedURL = bookmarkURL
+         parsingTask = Task {
+             do {
+                 let categories = dataStorage.categories
+                     .filter { $0.name != "All Bookmarks" && $0.name != "Favorites" }
+                 let output = try await parsingSession.parse(
+-                    url: bookmarkURL,
++                    url: requestedURL,
+                     categories: categories,
+-                    tags: dataStorage.tags
++                    tags: dataStorage.tags,
++                    verifiedPage: verifiedPage
+                 )
++                guard bookmarkURL == requestedURL else { throw WebPageAccessError.sourceChanged }
+                 guard let currentBookmark = bookmark else { return }
+ 
+                 let currentCategory = dataStorage.category(for: currentBookmark.categoryId)
+@@ -929,6 +1017,7 @@
+ 
+         do {
+             try dataStorage.updateBookmark(updated)
++            verifiedMetadata = nil
+             loadItemData()
+             parsingMessage = "Selected changes applied."
+             clearParsingDiff()
+--- baseline/Seahorse/Views/AddItems/AddBookmarkView.swift
++++ Seahorse/Views/AddItems/AddBookmarkView.swift
+@@ -25,6 +25,9 @@
+     @StateObject private var parsingSession = BookmarkParsingSession()
+     @State private var parsingTask: Task<Void, Never>?
+     @State private var isFetchingMetadata = false
++    @State private var verificationPurpose: WebPageVerificationRequest.Purpose?
++    @State private var verificationRequest: WebPageVerificationRequest?
++    @State private var verifiedPageToUse: (page: VerifiedWebPage, purpose: WebPageVerificationRequest.Purpose)?
+     @State private var showingError = false
+     @State private var errorMessage: LocalizedMessage = ""
+     @State private var wasParsed = false // Track if bookmark was AI-parsed
+@@ -102,6 +105,15 @@
+                             .foregroundStyle(.secondary)
+ 
+                         BookmarkParsingProgressView(session: parsingSession)
++
++                        if let verificationPurpose {
++                            Button("Open webpage to verify access") {
++                                guard let url = URL(string: urlString) else { return }
++                                verifiedPageToUse = nil
++                                verificationRequest = WebPageVerificationRequest(url: url, purpose: verificationPurpose)
++                            }
++                            .disabled(isBusy)
++                        }
+                     }
+                     
+                     Divider()
+@@ -282,6 +294,7 @@
+             setDefaultCategory()
+         }
+         .onChange(of: urlString) { _, _ in
++            verificationPurpose = nil
+             // Keep the default category until the user or parsing flow selects one.
+             if !hasManuallySelectedCategory {
+                 setDefaultCategory()
+@@ -289,6 +302,8 @@
+         }
+         .onDisappear {
+             parsingTask?.cancel()
++            verifiedPageToUse = nil
++            verificationRequest = nil
+         }
+         .alert("Error", isPresented: $showingError) {
+             Button("OK", role: .cancel) { }
+@@ -312,6 +327,12 @@
+                     showingToast = true
+                 }
+             )
++            .liveAppLanguage()
++        }
++        .sheet(item: $verificationRequest, onDismiss: useVerifiedPage) { request in
++            WebPageVerificationView(url: request.url) { page in
++                verifiedPageToUse = (page, request.purpose)
++            }
+             .liveAppLanguage()
+         }
+         .toast(isPresented: $showingToast, message: toastMessage, icon: "checkmark.circle.fill")
+@@ -461,7 +482,24 @@
+         .frame(width: 200)
+     }
+ 
++    private func useVerifiedPage() {
++        guard let selection = verifiedPageToUse else { return }
++        verifiedPageToUse = nil
++        switch selection.purpose {
++        case .aiParsing:
++            parseURL(using: selection.page)
++        case .metadata:
++            parsingTask = Task { await fetchMetadataOnly(verifiedPage: selection.page) }
++        }
++    }
++
+     private func parseURL() {
++        parseURL(using: nil)
++    }
++
++    private func parseURL(using verifiedPage: VerifiedWebPage?) {
++        verificationPurpose = nil
++        let requestedURL = urlString
+         let fillsTitle = BookmarkParsingPolicy.isPlaceholderTitle(title)
+         let fillsSummary = summary.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+         let fillsTags = selectedTagIds.isEmpty
+@@ -472,10 +510,13 @@
+                 let categories = dataStorage.categories
+                     .filter { $0.name != "All Bookmarks" && $0.name != "Favorites" }
+                 let output = try await parsingSession.parse(
+-                    url: urlString,
++                    url: requestedURL,
+                     categories: categories,
+-                    tags: dataStorage.tags
++                    tags: dataStorage.tags,
++                    verifiedPage: verifiedPage
+                 )
++                guard urlString == requestedURL else { throw WebPageAccessError.sourceChanged }
++                verificationPurpose = parsingSession.requiresBrowserVerification ? .aiParsing : nil
+ 
+                 let resolution = output.resolution
+                 if fillsTitle {
+@@ -526,21 +567,30 @@
+             } catch is CancellationError {
+                 return
+             } catch {
++                verificationPurpose = (error as? WebPageAccessError)?.offersBrowserVerification == true ? .aiParsing : nil
+                 errorMessage = LocalizedMessage(error)
+                 showingError = true
+             }
+         }
+     }
+     
+-    private func fetchMetadataOnly() async {
+-        guard let url = URL(string: urlString) else { return }
+-        
++    private func fetchMetadataOnly(verifiedPage: VerifiedWebPage? = nil) async {
++        let requestedURL = urlString
++        guard let url = URL(string: requestedURL) else { return }
++        verificationPurpose = nil
+         isFetchingMetadata = true
+         defer { isFetchingMetadata = false }
+         
+         do {
+-            let metadata = try await OpenGraphService.shared.fetchMetadata(url: url)
+-            print("Fetched Metadata: \(metadata)")
++            let metadata: WebMetadata
++            if let verifiedPage {
++                try verifiedPage.validate(for: url)
++                metadata = try verifiedPage.metadata()
++            } else {
++                metadata = try await OpenGraphService.shared.fetchMetadata(url: url)
++            }
++            try Task.checkCancellation()
++            guard urlString == requestedURL else { throw WebPageAccessError.sourceChanged }
+             
+             await MainActor.run {
+                 self.webMetadata = metadata
+@@ -561,8 +611,12 @@
+                 // If we found a site name, maybe use it as a default category or tag?
+                 // For now, just leaving it in metadata
+             }
++        } catch is CancellationError {
++            return
+         } catch {
+-            print("Failed to fetch metadata: \(error)")
++            verificationPurpose = (error as? WebPageAccessError)?.offersBrowserVerification == true ? .metadata : nil
++            errorMessage = LocalizedMessage(error)
++            showingError = true
+         }
+     }
+     
+--- /dev/null
++++ Seahorse/Services/WebPageAccess.swift
+@@ -0,0 +1,142 @@
++import Foundation
++
++/// 固定错误键在显示时翻译，避免把当前语言固化进书签失败记录。
++enum WebPageAccessError: String, LocalizedError, Sendable {
++    case verificationRequired = "This website requires browser verification."
++    case accessRestricted = "This website denied direct access. Open the page to verify access or sign in."
++    case verificationIncomplete = "Verification is still required. Complete it before using this page."
++    case differentWebsite = "Return to the original website before using this page."
++    case pageChanged = "The webpage changed while it was being read. Try again."
++    case pageUnavailable = "The webpage is still returning an error."
++    case unsupportedURL = "Only HTTP and HTTPS URLs are supported."
++    case emptyPage = "The webpage has no readable content yet."
++    case sourceChanged = "The loaded page does not match the bookmark URL."
++
++    var errorDescription: String? { rawValue }
++
++    var offersBrowserVerification: Bool {
++        self == .verificationRequired || self == .accessRestricted
++    }
++}
++
++/// HTTP抓取和用户选择的网页快照共用的访问检查，不负责自动完成验证。
++enum WebPageAccess {
++    static func check(response: HTTPURLResponse, data: Data) throws {
++        let mitigation = response.value(forHTTPHeaderField: "cf-mitigated")?
++            .trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
++        let prefix = String(decoding: data.prefix(16_384), as: UTF8.self)
++        if mitigation == "challenge" || isVerificationPage(html: prefix) {
++            throw WebPageAccessError.verificationRequired
++        }
++        if response.statusCode == 403 {
++            throw WebPageAccessError.accessRestricted
++        }
++    }
++
++    static func isVerificationPage(html: String, title: String? = nil) -> Bool {
++        let prefix = String(decoding: html.utf8.prefix(16_384), as: UTF8.self).lowercased()
++        guard prefix.contains("window._cf_chl_opt")
++                || prefix.contains("/cdn-cgi/challenge-platform/") else { return false }
++        let pageTitle: String
++        if let title {
++            pageTitle = title.lowercased().trimmingCharacters(in: .whitespacesAndNewlines)
++        } else if let start = prefix.range(of: "<title"),
++                  let open = prefix[start.upperBound...].firstIndex(of: ">"),
++                  let close = prefix.range(of: "</title>", range: prefix.index(after: open)..<prefix.endIndex) {
++            pageTitle = String(prefix[prefix.index(after: open)..<close.lowerBound])
++                .trimmingCharacters(in: .whitespacesAndNewlines)
++        } else {
++            return false
++        }
++        return isVerificationTitle(pageTitle)
++    }
++
++    static func isVerificationTitle(_ title: String) -> Bool {
++        let value = title.lowercased().trimmingCharacters(in: .whitespacesAndNewlines)
++        return ["just a moment...", "just a moment…", "just a moment", "attention required! | cloudflare",
++                "verify you are human", "checking your browser", "security verification"].contains(value)
++    }
++
++    static func isWebURL(_ url: URL) -> Bool {
++        ["http", "https"].contains(url.scheme?.lowercased() ?? "") && url.host != nil
++    }
++
++    static func sameWebsite(_ lhs: URL, _ rhs: URL) -> Bool {
++        func host(_ url: URL) -> String? {
++            guard var value = url.host?.lowercased() else { return nil }
++            if value.hasPrefix("www.") { value.removeFirst(4) }
++            return value
++        }
++        return isWebURL(lhs) && isWebURL(rhs) && host(lhs) == host(rhs)
++    }
++
++    /// 允许常见的https升级和www规范化，但不把同站点其他文章当作原书签。
++    static func samePage(_ lhs: URL, _ rhs: URL) -> Bool {
++        guard sameWebsite(lhs, rhs),
++              let left = URLComponents(url: lhs, resolvingAgainstBaseURL: true),
++              let right = URLComponents(url: rhs, resolvingAgainstBaseURL: true) else { return false }
++        func port(_ components: URLComponents) -> Int? {
++            if components.scheme?.lowercased() == "http", components.port == 80 { return nil }
++            if components.scheme?.lowercased() == "https", components.port == 443 { return nil }
++            return components.port
++        }
++        let leftPath = left.percentEncodedPath.isEmpty ? "/" : left.percentEncodedPath
++        let rightPath = right.percentEncodedPath.isEmpty ? "/" : right.percentEncodedPath
++        return leftPath == rightPath && left.percentEncodedQuery == right.percentEncodedQuery
++            && port(left) == port(right)
++    }
++
++    static func sameSource(_ lhs: URL, _ rhs: URL) -> Bool {
++        guard var left = URLComponents(url: lhs, resolvingAgainstBaseURL: true),
++              var right = URLComponents(url: rhs, resolvingAgainstBaseURL: true) else { return false }
++        left.fragment = nil
++        right.fragment = nil
++        return left.url == right.url
++    }
++}
++
++/// 仅在用户显式选择使用网页后传给解析会话；不含cookie、表单或完整DOM。
++struct VerifiedWebPage: Sendable {
++    let requestedURL: URL
++    let url: URL
++    let title: String
++    let content: String
++    let metadataHTML: String
++    let showsVerification: Bool
++    /// 由原生主框架导航确认的最终源地址，不从网页JSON接收。
++    let resolvedSourceURL: URL
++
++    init(requestedURL: URL, url: URL, title: String, content: String, metadataHTML: String,
++         showsVerification: Bool, resolvedSourceURL: URL? = nil) {
++        self.requestedURL = requestedURL
++        self.url = url
++        self.title = title
++        self.content = content
++        self.metadataHTML = metadataHTML
++        self.showsVerification = showsVerification
++        self.resolvedSourceURL = resolvedSourceURL ?? requestedURL
++    }
++
++    func validate(for sourceURL: URL) throws {
++        guard WebPageAccess.sameSource(requestedURL, sourceURL) else {
++            throw WebPageAccessError.sourceChanged
++        }
++        guard WebPageAccess.isWebURL(url) else { throw WebPageAccessError.unsupportedURL }
++        guard WebPageAccess.sameWebsite(requestedURL, url) else { throw WebPageAccessError.differentWebsite }
++        guard WebPageAccess.sameWebsite(requestedURL, resolvedSourceURL),
++              WebPageAccess.samePage(resolvedSourceURL, url) else { throw WebPageAccessError.sourceChanged }
++        guard !showsVerification,
++              !WebPageAccess.isVerificationPage(html: metadataHTML, title: title) else {
++            throw WebPageAccessError.verificationIncomplete
++        }
++        guard !title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
++                || !content.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
++            throw WebPageAccessError.emptyPage
++        }
++    }
++
++    func metadata() throws -> WebMetadata {
++        try validate(for: requestedURL)
++        return WebMetadataParser.parse(metadataHTML, baseURL: url)
++    }
++}
+--- /dev/null
++++ Seahorse/Views/Components/WebPageVerificationView.swift
+@@ -0,0 +1,318 @@
++#if os(macOS)
++import SwiftUI
++import WebKit
++
++struct WebPageVerificationRequest: Identifiable {
++    enum Purpose { case metadata, aiParsing }
++    let id = UUID()
++    let url: URL
++    let purpose: Purpose
++}
++
++/// 用户自己完成网站验证，明确选择后才读取页面，不自动点击或提交验证控件。
++struct WebPageVerificationView: View {
++    @Environment(\.dismiss) private var dismiss
++    @StateObject private var browser: WebPageVerificationBrowser
++    @State private var readTask: Task<Void, Never>?
++    @State private var isReading = false
++    let onUsePage: (VerifiedWebPage) -> Void
++
++    init(url: URL, onUsePage: @escaping (VerifiedWebPage) -> Void) {
++        _browser = StateObject(wrappedValue: WebPageVerificationBrowser(url: url))
++        self.onUsePage = onUsePage
++    }
++
++    var body: some View {
++        VStack(spacing: 0) {
++            VStack(alignment: .leading, spacing: 8) {
++                HStack {
++                    Text("Webpage access").font(.headline)
++                    Spacer()
++                    if browser.isLoading || isReading { ProgressView().controlSize(.small) }
++                    Button("Original page") { browser.openOriginalPage() }.disabled(isReading)
++                    Button("Refresh") { browser.reload() }.disabled(isReading)
++                    Button("Cancel") { dismiss() }
++                }
++                Text("Complete any verification or sign-in below, then use the loaded page.")
++                    .font(.callout).foregroundStyle(.secondary)
++                Text(browser.currentURL?.absoluteString ?? browser.requestedURL.absoluteString)
++                    .font(.caption).foregroundStyle(.secondary).textSelection(.enabled).lineLimit(2)
++            }
++            .padding()
++
++            Divider()
++            VerificationWebView(browser: browser)
++            Divider()
++
++            HStack(spacing: 12) {
++                if let message = browser.message {
++                    LocalizedMessageText(message)
++                        .font(.callout).foregroundStyle(.red)
++                }
++                Spacer()
++                Button("Use this page", action: readPage)
++                    .buttonStyle(.borderedProminent)
++                    .disabled(browser.isLoading || isReading)
++            }
++            .padding()
++        }
++        .frame(minWidth: 700, idealWidth: 820, minHeight: 520, idealHeight: 640)
++        .onDisappear {
++            readTask?.cancel()
++            browser.stop()
++        }
++    }
++
++    private func readPage() {
++        isReading = true
++        readTask = Task {
++            defer { isReading = false }
++            do {
++                let page = try await browser.capturePage()
++                try Task.checkCancellation()
++                onUsePage(page)
++                dismiss()
++            } catch is CancellationError {
++                return
++            } catch {
++                browser.message = LocalizedMessage(error)
++            }
++        }
++    }
++}
++
++/// WebKit对象仅由这个桥接对象及representable持有，不进入解析或存储层。
++@MainActor
++final class WebPageVerificationBrowser: NSObject, ObservableObject, WKNavigationDelegate {
++    let requestedURL: URL
++    @Published private(set) var currentURL: URL?
++    @Published private(set) var isLoading = true
++    @Published var message: LocalizedMessage?
++    private weak var webView: WKWebView?
++    private var navigationGeneration = 0
++    private var responseStatus: Int?
++    private var responseIsChallenge = false
++    private var isSourceNavigation = true
++    private var resolvedSourceURL: URL
++
++    init(url: URL) {
++        requestedURL = url
++        resolvedSourceURL = url
++        currentURL = url
++    }
++
++    func attach(_ webView: WKWebView) {
++        self.webView = webView
++        webView.navigationDelegate = self
++        guard WebPageAccess.isWebURL(requestedURL) else {
++            DispatchQueue.main.async {
++                self.isLoading = false
++                self.message = LocalizedMessage(WebPageAccessError.unsupportedURL)
++            }
++            return
++        }
++        webView.load(URLRequest(url: requestedURL))
++    }
++
++    func reload() { webView?.reload() }
++    func openOriginalPage() { webView?.load(URLRequest(url: requestedURL)) }
++    func stop() { webView?.stopLoading() }
++
++    func capturePage() async throws -> VerifiedWebPage {
++        guard let webView, !webView.isLoading, !isLoading, let capturedURL = webView.url else {
++            throw WebPageAccessError.emptyPage
++        }
++        guard !responseIsChallenge else { throw WebPageAccessError.verificationIncomplete }
++        guard responseStatus.map({ (200...299).contains($0) }) == true else {
++            throw WebPageAccessError.pageUnavailable
++        }
++        let generation = navigationGeneration
++        // 隔离世界保留DOM可见性，避免网页覆写JSON等全局函数影响本地读取。
++        let json: String = try await withCheckedThrowingContinuation { continuation in
++            webView.evaluateJavaScript(Self.captureScript, in: nil, in: .defaultClient) { result in
++                switch result {
++                case .success(let value):
++                    guard let json = value as? String else {
++                        continuation.resume(throwing: WebPageAccessError.emptyPage)
++                        return
++                    }
++                    continuation.resume(returning: json)
++                case .failure(let error): continuation.resume(throwing: error)
++                }
++            }
++        }
++        try Task.checkCancellation()
++        guard generation == navigationGeneration, !webView.isLoading, webView.url == capturedURL else {
++            throw WebPageAccessError.pageChanged
++        }
++        let payload = try JSONDecoder().decode(PagePayload.self, from: Data(json.utf8))
++        guard let url = URL(string: payload.url), url == capturedURL else {
++            throw WebPageAccessError.pageChanged
++        }
++        let page = VerifiedWebPage(
++            requestedURL: requestedURL,
++            url: url,
++            title: payload.title,
++            content: payload.content,
++            metadataHTML: payload.metadataHTML,
++            showsVerification: payload.challengeMarker && WebPageAccess.isVerificationTitle(payload.title),
++            resolvedSourceURL: resolvedSourceURL
++        )
++        try page.validate(for: requestedURL)
++        return page
++    }
++
++    func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {
++        navigationGeneration += 1
++        responseStatus = nil
++        responseIsChallenge = false
++        isLoading = true
++        message = nil
++    }
++
++    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
++        currentURL = webView.url
++        isLoading = false
++        if responseIsChallenge {
++            message = LocalizedMessage(WebPageAccessError.verificationIncomplete)
++        } else if responseStatus.map({ !(200...299).contains($0) }) ?? true {
++            message = LocalizedMessage(WebPageAccessError.pageUnavailable)
++        }
++    }
++
++    func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: any Error) {
++        report(error)
++    }
++
++    func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: any Error) {
++        report(error)
++    }
++
++    private func report(_ error: any Error) {
++        guard (error as NSError).code != NSURLErrorCancelled else { return }
++        isLoading = false
++        message = LocalizedMessage(error)
++    }
++
++    func webView(_ webView: WKWebView,
++                 decidePolicyFor navigationResponse: WKNavigationResponse) async -> WKNavigationResponsePolicy {
++        if navigationResponse.isForMainFrame {
++            let response = navigationResponse.response as? HTTPURLResponse
++            responseStatus = response?.statusCode
++            responseIsChallenge = response?.value(forHTTPHeaderField: "cf-mitigated")?
++                .trimmingCharacters(in: .whitespacesAndNewlines).lowercased() == "challenge"
++            currentURL = navigationResponse.response.url
++            if let url = currentURL, WebPageAccess.sameWebsite(requestedURL, url),
++               isSourceNavigation || WebPageAccess.samePage(requestedURL, url)
++                    || WebPageAccess.samePage(resolvedSourceURL, url) {
++                // 接受源页面的正常服务端重定向，但不把用户点开的其他文章纳入源页面。
++                resolvedSourceURL = url
++                isSourceNavigation = true
++            }
++        }
++        return .allow
++    }
++
++    func webView(_ webView: WKWebView,
++                 decidePolicyFor navigationAction: WKNavigationAction) async -> WKNavigationActionPolicy {
++        if navigationAction.targetFrame?.isMainFrame != false {
++            guard let url = navigationAction.request.url, WebPageAccess.isWebURL(url) else {
++                return .cancel
++            }
++            let matchesSource = WebPageAccess.samePage(requestedURL, url)
++                || WebPageAccess.samePage(resolvedSourceURL, url)
++            if matchesSource {
++                isSourceNavigation = true
++            } else if navigationAction.navigationType != .other || !isLoading {
++                isSourceNavigation = false
++            }
++            if navigationAction.targetFrame == nil {
++                let request = navigationAction.request
++                DispatchQueue.main.async { [weak webView] in webView?.load(request) }
++                return .cancel
++            }
++        }
++        return .allow
++    }
++
++    private struct PagePayload: Decodable {
++        let url: String
++        let title: String
++        let content: String
++        let metadataHTML: String
++        let challengeMarker: Bool
++    }
++
++    private static let captureScript = #"""
++    (() => {
++        const fields = new Set(['og:title', 'og:description', 'og:image', 'og:site_name', 'og:url',
++            'twitter:title', 'twitter:description', 'twitter:image', 'description']);
++        let head = '';
++        let inspected = 0;
++        for (const node of document.head?.querySelectorAll('title, meta[name], meta[property], link[rel]') || []) {
++            if (++inspected > 1024) break;
++            const tag = node.tagName.toLowerCase();
++            const clean = document.createElement(tag);
++            if (tag === 'title') {
++                clean.textContent = node.textContent.slice(0, 512);
++            } else if (tag === 'meta') {
++                const key = (node.getAttribute('property') || node.getAttribute('name') || '').toLowerCase();
++                if (!fields.has(key)) continue;
++                for (const name of ['property', 'name', 'content']) {
++                    if (node.hasAttribute(name)) clean.setAttribute(name, node.getAttribute(name));
++                }
++            } else {
++                const rel = (node.getAttribute('rel') || '').toLowerCase();
++                if (!rel.split(/\s+/).includes('icon') && rel !== 'apple-touch-icon') continue;
++                clean.setAttribute('rel', rel);
++                clean.setAttribute('href', node.getAttribute('href') || '');
++            }
++            const serialized = clean.outerHTML;
++            if (head.length + serialized.length + 1 > 65536) break;
++            head += serialized + '\n';
++        }
++        let content = '';
++        if (document.body) {
++            const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
++            let count = 0;
++            while (content.length < 4000 && ++count <= 10000 && walker.nextNode()) {
++                const parent = walker.currentNode.parentElement;
++                if (!parent || parent.closest('script, style, noscript, form, input, textarea, select, button, [contenteditable], [hidden]')) continue;
++                const style = getComputedStyle(parent);
++                if (style.display === 'none' || style.visibility === 'hidden' || !parent.getClientRects().length) continue;
++                content += walker.currentNode.textContent.trim() + ' ';
++            }
++        }
++        const challengeMarker = Array.from(document.scripts).slice(0, 256).some(script =>
++            script.src.includes('/cdn-cgi/challenge-platform/') ||
++            script.textContent.slice(0, 16384).includes('window._cf_chl_opt'));
++        return JSON.stringify({
++            url: location.href,
++            title: (document.title || '').slice(0, 512),
++            content: content.trim().slice(0, 4000),
++            metadataHTML: '<head>' + head + '</head>',
++            challengeMarker
++        });
++    })()
++    """#
++}
++
++private struct VerificationWebView: NSViewRepresentable {
++    let browser: WebPageVerificationBrowser
++
++    func makeNSView(context: Context) -> WKWebView {
++        let configuration = WKWebViewConfiguration()
++        configuration.websiteDataStore = .default()
++        let webView = WKWebView(frame: .zero, configuration: configuration)
++        browser.attach(webView)
++        return webView
++    }
++
++    func updateNSView(_ nsView: WKWebView, context: Context) {}
++
++    static func dismantleNSView(_ nsView: WKWebView, coordinator: ()) {
++        nsView.stopLoading()
++        nsView.navigationDelegate = nil
++    }
++}
++#endif

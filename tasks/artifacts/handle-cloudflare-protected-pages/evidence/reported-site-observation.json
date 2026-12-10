@@ -1,0 +1,9 @@
+{
+  "url": "https://oceanofpdf.com/",
+  "status": 403,
+  "server": "cloudflare",
+  "cf-mitigated": "challenge",
+  "challengePlatformMarker": true,
+  "cfChlOptMarker": true,
+  "note": "仅记录公开响应的状态与验证特征，不保存cookie或验证token。"
+}

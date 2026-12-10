@@ -1,0 +1,67 @@
+[
+  {
+    "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/customizing-your-repositorys-social-media-preview",
+    "status": "200",
+    "exitCode": 0
+  },
+  {
+    "url": "https://github.com/SSBun/Seahorse/actions/workflows/build.yml",
+    "status": "200",
+    "exitCode": 0
+  },
+  {
+    "url": "https://github.com/SSBun/Seahorse/issues",
+    "status": "200",
+    "exitCode": 0
+  },
+  {
+    "url": "https://github.com/SSBun/Seahorse/releases/latest",
+    "status": "200",
+    "exitCode": 0
+  },
+  {
+    "url": "https://img.shields.io/badge/Apple_Silicon-arm64-123b49?style=flat-square",
+    "status": "200",
+    "exitCode": 0
+  },
+  {
+    "url": "https://img.shields.io/badge/Swift-6-F05138?style=flat-square&logo=swift&logoColor=white",
+    "status": "200",
+    "exitCode": 0
+  },
+  {
+    "url": "https://img.shields.io/badge/license-MIT-178b91?style=flat-square",
+    "status": "200",
+    "exitCode": 0
+  },
+  {
+    "url": "https://img.shields.io/badge/macOS-15.2%2B-123b49?style=flat-square&logo=apple",
+    "status": "200",
+    "exitCode": 0
+  },
+  {
+    "url": "https://img.shields.io/github/actions/workflow/status/SSBun/Seahorse/build.yml?style=flat-square&label=CI%20%28release%29",
+    "status": "200",
+    "exitCode": 0
+  },
+  {
+    "url": "https://img.shields.io/github/v/release/SSBun/Seahorse?style=flat-square&color=178b91",
+    "status": "200",
+    "exitCode": 0
+  },
+  {
+    "url": "https://repository-images.githubusercontent.com/1110304379/5ef399b3-66f4-426a-b3cb-45bb63ef646b",
+    "status": "200",
+    "exitCode": 0
+  },
+  {
+    "url": "https://ssbun.github.io/Seahorse",
+    "status": "200",
+    "exitCode": 0
+  },
+  {
+    "url": "https://www.swift.org/",
+    "status": "200",
+    "exitCode": 0
+  }
+]

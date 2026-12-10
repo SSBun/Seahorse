@@ -1,0 +1,62 @@
+[
+  {
+    "clipWidth" : 550,
+    "containerWidth" : 534,
+    "editorWidth" : 567,
+    "horizontallyResizable" : false,
+    "hostWidth" : 900,
+    "lineFragments" : 98,
+    "remainingWidthForSidebar" : 317,
+    "requestedWidth" : 900,
+    "textUnchanged" : true,
+    "textViewWidth" : 550,
+    "usedWidth" : 534,
+    "widthTracksTextView" : true,
+    "windowWidth" : 900
+  },
+  {
+    "clipWidth" : 300,
+    "containerWidth" : 284,
+    "editorWidth" : 317,
+    "horizontallyResizable" : false,
+    "hostWidth" : 650,
+    "lineFragments" : 147,
+    "remainingWidthForSidebar" : 317,
+    "requestedWidth" : 650,
+    "textUnchanged" : true,
+    "textViewWidth" : 300,
+    "usedWidth" : 284,
+    "widthTracksTextView" : true,
+    "windowWidth" : 650
+  },
+  {
+    "clipWidth" : 850,
+    "containerWidth" : 834,
+    "editorWidth" : 867,
+    "horizontallyResizable" : false,
+    "hostWidth" : 1200,
+    "lineFragments" : 81,
+    "remainingWidthForSidebar" : 317,
+    "requestedWidth" : 1200,
+    "textUnchanged" : true,
+    "textViewWidth" : 850,
+    "usedWidth" : 834,
+    "widthTracksTextView" : true,
+    "windowWidth" : 1200
+  },
+  {
+    "clipWidth" : 550,
+    "containerWidth" : 534,
+    "editorWidth" : 567,
+    "horizontallyResizable" : false,
+    "hostWidth" : 900,
+    "lineFragments" : 98,
+    "remainingWidthForSidebar" : 317,
+    "requestedWidth" : 900,
+    "textUnchanged" : true,
+    "textViewWidth" : 550,
+    "usedWidth" : 534,
+    "widthTracksTextView" : true,
+    "windowWidth" : 900
+  }
+]

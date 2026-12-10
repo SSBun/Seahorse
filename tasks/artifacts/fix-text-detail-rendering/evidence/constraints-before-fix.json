@@ -1,0 +1,1900 @@
+[
+  {
+    "constraints" : [
+      "<NSLayoutConstraint:0xbd3c74d70 NSTextField:0x101072600.centerX == NSView:0xbd2b6c780.centerX   (active)>",
+      "<NSLayoutConstraint:0xbd3c74dc0 NSTextField:0x101072600.centerY == NSView:0xbd2b6c780.centerY   (active)>",
+      "<NSLayoutConstraint:0xbd3c74e10 NSTextField:0x101072600.width <= 0.85*NSView:0xbd2b6c780.width   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd3dace10 h=-&- v=-&- _TtGC7SwiftUI13NSHostingViewV8SeahorseP10$107ce50a423ItemDetailWindowContent_:0xbd28e5400.minX == 0   (active, names: '|':NSView:0xbd2b6c780 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd3dace60 h=-&- v=-&- H:[_TtGC7SwiftUI13NSHostingViewV8SeahorseP10$107ce50a423ItemDetailWindowContent_:0xbd28e5400]-(0)-|   (active, names: '|':NSView:0xbd2b6c780 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd3daceb0 h=-&- v=-&- _TtGC7SwiftUI13NSHostingViewV8SeahorseP10$107ce50a423ItemDetailWindowContent_:0xbd28e5400.minY == 0   (active, names: '|':NSView:0xbd2b6c780 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd3dacf00 h=-&- v=-&- V:|-(0)-[_TtGC7SwiftUI13NSHostingViewV8SeahorseP10$107ce50a423ItemDetailWindowContent_:0xbd28e5400]   (active, names: '|':NSView:0xbd2b6c780 )>"
+    ],
+    "fittingWidth" : 24439,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "NSView",
+    "width" : 24439
+  },
+  {
+    "constraints" : [
+      "<NSContentSizeLayoutConstraint:0xbd3c68480 NSTextField:0x101072600.width == 20773 Hug:251 CompressionResistance:750   (active)>",
+      "<NSContentSizeLayoutConstraint:0xbd3c684e0 NSTextField:0x101072600.height == 64.5 Hug:750 CompressionResistance:750   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd3c705a0 h=--& v=--& _TtC6AppKitP33_72EBFCF981BE77E1C6F26FD717D0893922NSTextFieldSimpleLabel:0xbd2b98c00.minX == - 2   (active, names: '|':NSTextField:0x101072600 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd3c705f0 h=--& v=--& _TtC6AppKitP33_72EBFCF981BE77E1C6F26FD717D0893922NSTextFieldSimpleLabel:0xbd2b98c00.width == 20777   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd3c70640 h=--& v=--& _TtC6AppKitP33_72EBFCF981BE77E1C6F26FD717D0893922NSTextFieldSimpleLabel:0xbd2b98c00.minY == 0   (active, names: '|':NSTextField:0x101072600 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd3c70690 h=--& v=--& _TtC6AppKitP33_72EBFCF981BE77E1C6F26FD717D0893922NSTextFieldSimpleLabel:0xbd2b98c00.height == 64.5   (active)>"
+    ],
+    "fittingWidth" : 20777,
+    "fontSize" : 17,
+    "intrinsicWidth" : 20773,
+    "prefix" : "# Heading\n\nA long paragraph must stay inside the editor and keep the sidebar vis",
+    "stringCount" : 203,
+    "translatesAutoresizing" : false,
+    "type" : "NSTextField",
+    "width" : 20777
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "NSTextFieldSimpleLabel",
+    "width" : 20777
+  },
+  {
+    "constraints" : [
+      "<NSAutoresizingMaskLayoutConstraint:0xbd54fd130 h=--& v=--& _TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7ea064432PlatformViewRepresentableAdaptorV8Seahorse20LocalizedWindowTitle__:0xbd25da300.minX == 12219.5   (active, names: '|':_TtGC7SwiftUI13NSHostingViewV8SeahorseP10$107ce50a423ItemDetailWindowContent_:0xbd28e5400 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd54fd180 h=--& v=--& _TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7ea064432PlatformViewRepresentableAdaptorV8Seahorse20LocalizedWindowTitle__:0xbd25da300.width == 0   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd54fd1d0 h=--& v=--& _TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7ea064432PlatformViewRepresentableAdaptorV8Seahorse20LocalizedWindowTitle__:0xbd25da300.minY == 325   (active, names: '|':_TtGC7SwiftUI13NSHostingViewV8SeahorseP10$107ce50a423ItemDetailWindowContent_:0xbd28e5400 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd54fd220 h=--& v=--& _TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7ea064432PlatformViewRepresentableAdaptorV8Seahorse20LocalizedWindowTitle__:0xbd25da300.height == 0   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd54fd9f0 h=--& v=--& _TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7eb5d7032PlatformViewRepresentableAdaptorVS_P10$1b7ec28c815SystemSplitView__:0xbd25d8380.minX == 0   (active, names: '|':_TtGC7SwiftUI13NSHostingViewV8SeahorseP10$107ce50a423ItemDetailWindowContent_:0xbd28e5400 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd54fda40 h=--& v=--& _TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7eb5d7032PlatformViewRepresentableAdaptorVS_P10$1b7ec28c815SystemSplitView__:0xbd25d8380.width == 24439   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd54fda90 h=--& v=--& _TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7eb5d7032PlatformViewRepresentableAdaptorVS_P10$1b7ec28c815SystemSplitView__:0xbd25d8380.minY == 0   (active, names: '|':_TtGC7SwiftUI13NSHostingViewV8SeahorseP10$107ce50a423ItemDetailWindowContent_:0xbd28e5400 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd54fdae0 h=--& v=--& _TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7eb5d7032PlatformViewRepresentableAdaptorVS_P10$1b7ec28c815SystemSplitView__:0xbd25d8380.height == 650   (active)>"
+    ],
+    "fittingWidth" : 700,
+    "fontSize" : -1,
+    "intrinsicWidth" : 700,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "NSHostingView<ItemDetailWindowContent>",
+    "width" : 24439
+  },
+  {
+    "constraints" : [
+      "<NSLayoutConstraint:0xbd54fceb0 _TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7ea064432PlatformViewRepresentableAdaptorV8Seahorse20LocalizedWindowTitle__:0xbd25da300.top == _TtCV8Seahorse20LocalizedWindowTitle9TitleView:0xbd2476f80.top   (active)>",
+      "<NSLayoutConstraint:0xbd54fcf00 V:[_TtCV8Seahorse20LocalizedWindowTitle9TitleView:0xbd2476f80]-(0)-|   (active, names: '|':_TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7ea064432PlatformViewRepresentableAdaptorV8Seahorse20LocalizedWindowTitle__:0xbd25da300 )>",
+      "<NSLayoutConstraint:0xbd54fcf50 _TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7ea064432PlatformViewRepresentableAdaptorV8Seahorse20LocalizedWindowTitle__:0xbd25da300.leading == _TtCV8Seahorse20LocalizedWindowTitle9TitleView:0xbd2476f80.leading   (active)>",
+      "<NSLayoutConstraint:0xbd54fcfa0 H:[_TtCV8Seahorse20LocalizedWindowTitle9TitleView:0xbd2476f80]-(0)-|   (active, names: '|':_TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7ea064432PlatformViewRepresentableAdaptorV8Seahorse20LocalizedWindowTitle__:0xbd25da300 )>",
+      "<NSLayoutConstraint:0xbd54fcff0 'NSView-Encapsulated-Layout-Width' _TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7ea064432PlatformViewRepresentableAdaptorV8Seahorse20LocalizedWindowTitle__:0xbd25da300.width == 0 priority:500   (active)>",
+      "<NSLayoutConstraint:0xbd54fd040 'NSView-Encapsulated-Layout-Height' _TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7ea064432PlatformViewRepresentableAdaptorV8Seahorse20LocalizedWindowTitle__:0xbd25da300.height == 0 priority:500   (active)>"
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "AppKitPlatformViewHost<PlatformViewRepresentableAdaptor<LocalizedWindowTitle>>",
+    "width" : 0
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : false,
+    "type" : "TitleView",
+    "width" : 0
+  },
+  {
+    "constraints" : [
+      "<NSLayoutConstraint:0xbd54fd770 _TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7eb5d7032PlatformViewRepresentableAdaptorVS_P10$1b7ec28c815SystemSplitView__:0xbd25d8380.top == NSView:0xbd2474c80.top   (active)>",
+      "<NSLayoutConstraint:0xbd54fd7c0 V:[NSView:0xbd2474c80]-(0)-|   (active, names: '|':_TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7eb5d7032PlatformViewRepresentableAdaptorVS_P10$1b7ec28c815SystemSplitView__:0xbd25d8380 )>",
+      "<NSLayoutConstraint:0xbd54fd810 _TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7eb5d7032PlatformViewRepresentableAdaptorVS_P10$1b7ec28c815SystemSplitView__:0xbd25d8380.leading == NSView:0xbd2474c80.leading   (active)>",
+      "<NSLayoutConstraint:0xbd54fd860 H:[NSView:0xbd2474c80]-(0)-|   (active, names: '|':_TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7eb5d7032PlatformViewRepresentableAdaptorVS_P10$1b7ec28c815SystemSplitView__:0xbd25d8380 )>",
+      "<NSLayoutConstraint:0xbd54fd8b0 'NSView-Encapsulated-Layout-Width' _TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7eb5d7032PlatformViewRepresentableAdaptorVS_P10$1b7ec28c815SystemSplitView__:0xbd25d8380.width == 24439 priority:500   (active)>",
+      "<NSLayoutConstraint:0xbd54fd900 'NSView-Encapsulated-Layout-Height' _TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7eb5d7032PlatformViewRepresentableAdaptorVS_P10$1b7ec28c815SystemSplitView__:0xbd25d8380.height == 650 priority:500   (active)>"
+    ],
+    "fittingWidth" : 601,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "AppKitPlatformViewHost<PlatformViewRepresentableAdaptor<SystemSplitView>>",
+    "width" : 24439
+  },
+  {
+    "constraints" : [
+      "<NSLayoutConstraint:0xbd3dad5e0 'NSSplitViewController.SplitView.Leading' H:|-(0@749)-[NSSplitView:0xbd25d8000] priority:749   (active, names: '|':NSView:0xbd2474c80 )>",
+      "<NSLayoutConstraint:0xbd3dad630 'NSSplitViewController.SplitView.Trailing' H:[NSSplitView:0xbd25d8000]-(0@749)-| priority:749   (active, names: '|':NSView:0xbd2474c80 )>",
+      "<NSLayoutConstraint:0xbd3dad680 'NSSplitViewController.SplitView.Top' V:|-(0@749)-[NSSplitView:0xbd25d8000] priority:749   (active, names: '|':NSView:0xbd2474c80 )>",
+      "<NSLayoutConstraint:0xbd3dad6d0 'NSSplitViewController.SplitView.Bottom' V:[NSSplitView:0xbd25d8000]-(0@749)-| priority:749   (active, names: '|':NSView:0xbd2474c80 )>"
+    ],
+    "fittingWidth" : 601,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : false,
+    "type" : "NSView",
+    "width" : 24439
+  },
+  {
+    "constraints" : [
+      "<NSLayoutConstraint:0xbd3f959f0 'NSViewSafeAreaLayoutGuide-top' V:|-(0)-[NSViewSafeAreaLayoutGuide]   (active, names: NSViewSafeAreaLayoutGuide:0xbd3e21b20, '|':NSSplitView:0xbd25d8000 )>",
+      "<NSLayoutConstraint:0xbd3f95a40 'NSViewSafeAreaLayoutGuide-left' H:|-(0)-[NSViewSafeAreaLayoutGuide](LTR)   (active, names: NSViewSafeAreaLayoutGuide:0xbd3e21b20, '|':NSSplitView:0xbd25d8000 )>",
+      "<NSLayoutConstraint:0xbd3f95a90 'NSViewSafeAreaLayoutGuide-bottom' V:[NSViewSafeAreaLayoutGuide]-(0)-|   (active, names: NSViewSafeAreaLayoutGuide:0xbd3e21b20, '|':NSSplitView:0xbd25d8000 )>",
+      "<NSLayoutConstraint:0xbd3f95ae0 'NSViewSafeAreaLayoutGuide-right' H:[NSViewSafeAreaLayoutGuide]-(0)-|(LTR)   (active, names: NSViewSafeAreaLayoutGuide:0xbd3e21b20, '|':NSSplitView:0xbd25d8000 )>",
+      "<NSLayoutConstraint:0xbd3f959a0 'NSSplitView.Edge.Leading' H:|-(0)-[_NSSplitViewItemViewWrapper:0xbd25d8700](LTR)   (active, names: '|':NSSplitView:0xbd25d8000 )>",
+      "<NSLayoutConstraint:0xbd3f95db0 'NSSplitView.Edge.Leading' NSLayoutGuide:0xbd3e21c00.left == NSViewSafeAreaLayoutGuide.left   (active, names: NSViewSafeAreaLayoutGuide:0xbd3e21b20 )>",
+      "<NSLayoutConstraint:0xbd3f95e00 'NSSplitView.Edge.Top.0' V:|-(0)-[_NSSplitViewItemViewWrapper:0xbd25d8700]   (active, names: '|':NSSplitView:0xbd25d8000 )>",
+      "<NSLayoutConstraint:0xbd3f95e50 'NSSplitView.Edge.Bottom.0' _NSSplitViewItemViewWrapper:0xbd25d8700.bottom == NSSplitView:0xbd25d8000.bottom   (active)>",
+      "<NSLayoutConstraint:0xbd3f95f90 'NSSplitView.Divider.Stack.0-1' H:[_NSSplitViewItemViewWrapper:0xbd25d8700]-(0)-[NSViewSafeAreaLayoutGuide](LTR)   (active, names: NSViewSafeAreaLayoutGuide:0xbd3e21ce0 )>",
+      "<NSLayoutConstraint:0xbd3f95fe0 'NSSplitView.Divider.Edge.Top.1' V:|-(0)-[NSSplitDividerView:0xbd2474f00]   (active, names: '|':NSSplitView:0xbd25d8000 )>",
+      "<NSLayoutConstraint:0xbd3f96030 'NSSplitView.Divider.Edge.Bottom.1' NSSplitDividerView:0xbd2474f00.bottom == NSSplitView:0xbd25d8000.bottom   (active)>",
+      "<NSLayoutConstraint:0xbd3f96300 'NSSplitView.Stack.0-1' H:[NSSplitDividerView:0xbd2474f00]-(0)-[NSLayoutGuide:0xbd3e21dc0](LTR)   (active)>",
+      "<NSLayoutConstraint:0xbd3f96350 'NSSplitView.Edge.Top.1' V:|-(0)-[_NSSplitViewItemViewWrapper:0xbd25d8a80]   (active, names: '|':NSSplitView:0xbd25d8000 )>",
+      "<NSLayoutConstraint:0xbd3f963a0 'NSSplitView.Edge.Bottom.1' _NSSplitViewItemViewWrapper:0xbd25d8a80.bottom == NSSplitView:0xbd25d8000.bottom   (active)>",
+      "<NSLayoutConstraint:0xbd3f96210 'NSSplitView.Edge.Trailing' H:[_NSSplitViewItemViewWrapper:0xbd25d8a80]-(0)-|(LTR)   (active, names: '|':NSSplitView:0xbd25d8000 )>",
+      "<NSLayoutConstraint:0xbd3f963f0 'NSSplitView.Edge.Trailing' NSLayoutGuide:0xbd3e21dc0.right == NSViewSafeAreaLayoutGuide.right   (active, names: NSViewSafeAreaLayoutGuide:0xbd3e21b20 )>",
+      "<NSLayoutConstraint:0xbd3f96440 'NSSplitView.PreferredSize.0' NSLayoutGuide:0xbd3e21c00.width == 100 priority:250   (active)>",
+      "<NSLayoutConstraint:0xbd3f964e0 'NSSplitView.PreferredSize.1' NSLayoutGuide:0xbd3e21dc0.width == 100 priority:250   (active)>",
+      "<NSLayoutConstraint:0xbd3f96490 'NSSplitView.FallbackSize.0' NSLayoutGuide:0xbd3e21c00.width == 24138 priority:250   (active)>",
+      "<NSLayoutConstraint:0xbd3f96530 'NSSplitView.FallbackSize.1' NSLayoutGuide:0xbd3e21dc0.width == 300 priority:250   (active)>"
+    ],
+    "fittingWidth" : 601,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : false,
+    "type" : "NSSplitView",
+    "width" : 24439
+  },
+  {
+    "constraints" : [
+      "<NSLayoutConstraint:0xbd3dae080 'NSSplitViewItem.Leading' H:|-(0)-[_TtGC7SwiftUI13NSHostingViewGVS_15ModifiedContentVS_14_ViewList_ViewGVS_22NavigationPaneModifierVS_21ContainerStyleContext___:0xbd28e5e00]   (active, names: '|':_NSSplitViewItemViewWrapper:0xbd25d8700 )>",
+      "<NSLayoutConstraint:0xbd3dae0d0 'NSSplitViewItem.Trailing' _TtGC7SwiftUI13NSHostingViewGVS_15ModifiedContentVS_14_ViewList_ViewGVS_22NavigationPaneModifierVS_21ContainerStyleContext___:0xbd28e5e00.trailing == _NSSplitViewItemViewWrapper:0xbd25d8700.trailing   (active)>",
+      "<NSLayoutConstraint:0xbd3dae120 _NSSplitViewItemViewWrapper:0xbd25d8700.top == _TtGC7SwiftUI13NSHostingViewGVS_15ModifiedContentVS_14_ViewList_ViewGVS_22NavigationPaneModifierVS_21ContainerStyleContext___:0xbd28e5e00.top   (active)>",
+      "<NSLayoutConstraint:0xbd3dae170 V:[_TtGC7SwiftUI13NSHostingViewGVS_15ModifiedContentVS_14_ViewList_ViewGVS_22NavigationPaneModifierVS_21ContainerStyleContext___:0xbd28e5e00]-(0)-|   (active, names: '|':_NSSplitViewItemViewWrapper:0xbd25d8700 )>",
+      "<NSLayoutConstraint:0xbd3dae1c0 'NSSplitViewWrapperView-EqualBreadth' _NSSplitViewItemViewWrapper:0xbd25d8700.width == _TtGC7SwiftUI13NSHostingViewGVS_15ModifiedContentVS_14_ViewList_ViewGVS_22NavigationPaneModifierVS_21ContainerStyleContext___:0xbd28e5e00.width priority:999.99   (active)>",
+      "<NSLayoutConstraint:0xbd3f95b30 V:|-(0@999)-[NSLayoutGuide:0xbd3e21c00] priority:999   (active, names: '|':_NSSplitViewItemViewWrapper:0xbd25d8700 )>",
+      "<NSLayoutConstraint:0xbd3f95b80 NSLayoutGuide:0xbd3e21c00.bottom == _NSSplitViewItemViewWrapper:0xbd25d8700.bottom   (active)>",
+      "<NSLayoutConstraint:0xbd3f95bd0 H:|-(0)-[NSLayoutGuide:0xbd3e21c00]   (active, names: '|':_NSSplitViewItemViewWrapper:0xbd25d8700 )>",
+      "<NSLayoutConstraint:0xbd3f95c20 NSLayoutGuide:0xbd3e21c00.trailing == _NSSplitViewItemViewWrapper:0xbd25d8700.trailing   (active)>",
+      "<NSLayoutConstraint:0xbd3f95c70 NSLayoutGuide:0xbd3e21c00.width >= - 1   (active)>",
+      "<NSLayoutConstraint:0xbd3f95d10 H:|-(>=0)-[NSLayoutGuide:0xbd3e21c00]   (active, names: '|':_NSSplitViewItemViewWrapper:0xbd25d8700 )>",
+      "<NSLayoutConstraint:0xbd3f95d60 NSLayoutGuide:0xbd3e21c00.trailing <= _NSSplitViewItemViewWrapper:0xbd25d8700.trailing   (active)>"
+    ],
+    "fittingWidth" : 300,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : false,
+    "type" : "_NSSplitViewItemViewWrapper",
+    "width" : 24138
+  },
+  {
+    "constraints" : [
+      "<NSLayoutConstraint:0xbd3daf250 'NSHostingView.minWidth' _TtGC7SwiftUI13NSHostingViewGVS_15ModifiedContentVS_14_ViewList_ViewGVS_22NavigationPaneModifierVS_21ContainerStyleContext___:0xbd28e5e00.width >= 300 priority:999.9   (active)>",
+      "<NSLayoutConstraint:0xbd3daf2f0 'NSHostingView.minHeight' _TtGC7SwiftUI13NSHostingViewGVS_15ModifiedContentVS_14_ViewList_ViewGVS_22NavigationPaneModifierVS_21ContainerStyleContext___:0xbd28e5e00.height >= 456 priority:999.9   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd55988c0 h=--& v=--& SwiftUI._NSGraphicsView:0xbd20b4280.minX == 16   (active, names: '|':_TtGC7SwiftUI13NSHostingViewGVS_15ModifiedContentVS_14_ViewList_ViewGVS_22NavigationPaneModifierVS_21ContainerStyleContext___:0xbd28e5e00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5598910 h=--& v=--& SwiftUI._NSGraphicsView:0xbd20b4280.width == 24106   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5598960 h=--& v=--& SwiftUI._NSGraphicsView:0xbd20b4280.minY == 40   (active, names: '|':_TtGC7SwiftUI13NSHostingViewGVS_15ModifiedContentVS_14_ViewList_ViewGVS_22NavigationPaneModifierVS_21ContainerStyleContext___:0xbd28e5e00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd55989b0 h=--& v=--& SwiftUI._NSGraphicsView:0xbd20b4280.height == 594   (active)>"
+    ],
+    "fittingWidth" : 300,
+    "fontSize" : -1,
+    "intrinsicWidth" : 332,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : false,
+    "type" : "NSHostingView<ModifiedContent<_ViewList_View, NavigationPaneModifier<ContainerStyleContext>>>",
+    "width" : 24138
+  },
+  {
+    "constraints" : [
+      "<NSAutoresizingMaskLayoutConstraint:0xbd54fe490 h=--& v=--& _TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7ea064432PlatformViewRepresentableAdaptorV8Seahorse18MarkdownTextEditor__:0xbd25d8e00.minX == 0   (active, names: '|':SwiftUI._NSGraphicsView:0xbd20b4280 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd54fe4e0 h=--& v=--& _TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7ea064432PlatformViewRepresentableAdaptorV8Seahorse18MarkdownTextEditor__:0xbd25d8e00.width == 24106   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd54fe530 h=--& v=--& _TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7ea064432PlatformViewRepresentableAdaptorV8Seahorse18MarkdownTextEditor__:0xbd25d8e00.minY == 0   (active, names: '|':SwiftUI._NSGraphicsView:0xbd20b4280 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd54fe580 h=--& v=--& _TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7ea064432PlatformViewRepresentableAdaptorV8Seahorse18MarkdownTextEditor__:0xbd25d8e00.height == 594   (active)>"
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "_NSGraphicsView",
+    "width" : 24106
+  },
+  {
+    "constraints" : [
+      "<NSLayoutConstraint:0xbd54fe210 _TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7ea064432PlatformViewRepresentableAdaptorV8Seahorse18MarkdownTextEditor__:0xbd25d8e00.top == NSScrollView:0xbd35bb700.top   (active)>",
+      "<NSLayoutConstraint:0xbd54fe260 V:[NSScrollView:0xbd35bb700]-(0)-|   (active, names: '|':_TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7ea064432PlatformViewRepresentableAdaptorV8Seahorse18MarkdownTextEditor__:0xbd25d8e00 )>",
+      "<NSLayoutConstraint:0xbd54fe2b0 _TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7ea064432PlatformViewRepresentableAdaptorV8Seahorse18MarkdownTextEditor__:0xbd25d8e00.leading == NSScrollView:0xbd35bb700.leading   (active)>",
+      "<NSLayoutConstraint:0xbd54fe300 H:[NSScrollView:0xbd35bb700]-(0)-|   (active, names: '|':_TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7ea064432PlatformViewRepresentableAdaptorV8Seahorse18MarkdownTextEditor__:0xbd25d8e00 )>",
+      "<NSLayoutConstraint:0xbd54fe350 'NSView-Encapsulated-Layout-Width' _TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7ea064432PlatformViewRepresentableAdaptorV8Seahorse18MarkdownTextEditor__:0xbd25d8e00.width == 24106 priority:500   (active)>",
+      "<NSLayoutConstraint:0xbd54fe3a0 'NSView-Encapsulated-Layout-Height' _TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7ea064432PlatformViewRepresentableAdaptorV8Seahorse18MarkdownTextEditor__:0xbd25d8e00.height == 594 priority:500   (active)>"
+    ],
+    "fittingWidth" : 17,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "AppKitPlatformViewHost<PlatformViewRepresentableAdaptor<MarkdownTextEditor>>",
+    "width" : 24106
+  },
+  {
+    "constraints" : [
+      "<NSAutoresizingMaskLayoutConstraint:0xbd54fde50 h=-&- v=-&- NSClipView:0xbd2b99200.minX == 0   (active, names: '|':NSScrollView:0xbd35bb700 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd54fdea0 h=-&- v=-&- H:[NSClipView:0xbd2b99200]-(17)-|   (active, names: '|':NSScrollView:0xbd35bb700 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd54fdef0 h=-&- v=-&- NSClipView:0xbd2b99200.minY == 0   (active, names: '|':NSScrollView:0xbd35bb700 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd54fdf40 h=-&- v=-&- V:[NSClipView:0xbd2b99200]-(0)-|   (active, names: '|':NSScrollView:0xbd35bb700 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd54fdf90 h=--& v=--& NSScroller:0xbd2b99500.minX == 24089   (active, names: '|':NSScrollView:0xbd35bb700 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd54fdfe0 h=--& v=--& NSScroller:0xbd2b99500.width == 17   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd54fe030 h=--& v=--& NSScroller:0xbd2b99500.minY == 0   (active, names: '|':NSScrollView:0xbd35bb700 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd54fe080 h=--& v=--& NSScroller:0xbd2b99500.height == 594   (active)>"
+    ],
+    "fittingWidth" : 17,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : false,
+    "type" : "NSScrollView",
+    "width" : 24106
+  },
+  {
+    "constraints" : [
+      "<NSAutoresizingMaskLayoutConstraint:0xbd54fdd10 h=-&- v=-&- NSTextView:0xbd24a8800.minX == 0   (active, names: '|':NSClipView:0xbd2b99200 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd54fdd60 h=-&- v=-&- H:[NSTextView:0xbd24a8800]-(0)-|   (active, names: '|':NSClipView:0xbd2b99200 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd54fddb0 h=-&- v=-&- NSTextView:0xbd24a8800.minY == 0   (active, names: '|':NSClipView:0xbd2b99200 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd54fde00 h=-&- v=-&- V:[NSTextView:0xbd24a8800]-(0)-|   (active, names: '|':NSClipView:0xbd2b99200 )>"
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "NSClipView",
+    "width" : 24089
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "NSTextView",
+    "width" : 24089
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : false,
+    "type" : "_NSTextSelectionView",
+    "width" : 24089
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : false,
+    "type" : "_NSTextRenderingSurfacesGroupView",
+    "width" : 24089
+  },
+  {
+    "constraints" : [
+      "<NSAutoresizingMaskLayoutConstraint:0xbd54fe6c0 h=--& v=--& _NSTextViewportElementView:0xbd20b4500.minX == 3   (active, names: '|':_NSTextContentView:0xbd2475180 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd54fe710 h=--& v=--& _NSTextViewportElementView:0xbd20b4500.width == 93   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd54fe760 h=--& v=--& _NSTextViewportElementView:0xbd20b4500.minY == 8   (active, names: '|':_NSTextContentView:0xbd2475180 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd54fe7b0 h=--& v=--& _NSTextViewportElementView:0xbd20b4500.height == 22   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd54fe800 h=--& v=--& _NSTextViewportElementView:0xbd20b4780.minX == 3   (active, names: '|':_NSTextContentView:0xbd2475180 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd54fe850 h=--& v=--& _NSTextViewportElementView:0xbd20b4780.width == 24070   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd54fe8a0 h=--& v=--& _NSTextViewportElementView:0xbd20b4780.minY == 42   (active, names: '|':_NSTextContentView:0xbd2475180 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd54fe8f0 h=--& v=--& _NSTextViewportElementView:0xbd20b4780.height == 39   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd54fe940 h=--& v=--& _NSTextViewportElementView:0xbd20b4a00.minX == 3   (active, names: '|':_NSTextContentView:0xbd2475180 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd54fe990 h=--& v=--& _NSTextViewportElementView:0xbd20b4a00.width == 84   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd54fe9e0 h=--& v=--& _NSTextViewportElementView:0xbd20b4a00.minY == 93   (active, names: '|':_NSTextContentView:0xbd2475180 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd54fea30 h=--& v=--& _NSTextViewportElementView:0xbd20b4a00.height == 22   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd54fea80 h=--& v=--& _NSTextViewportElementView:0xbd20b4c80.minX == 3   (active, names: '|':_NSTextContentView:0xbd2475180 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd54fead0 h=--& v=--& _NSTextViewportElementView:0xbd20b4c80.width == 135   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd54feb20 h=--& v=--& _NSTextViewportElementView:0xbd20b4c80.minY == 110   (active, names: '|':_NSTextContentView:0xbd2475180 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd54feb70 h=--& v=--& _NSTextViewportElementView:0xbd20b4c80.height == 22   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd54febc0 h=--& v=--& _NSTextViewportElementView:0xbd20b4f00.minX == 3   (active, names: '|':_NSTextContentView:0xbd2475180 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd54fec10 h=--& v=--& _NSTextViewportElementView:0xbd20b4f00.width == 42   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd54fec60 h=--& v=--& _NSTextViewportElementView:0xbd20b4f00.minY == 127   (active, names: '|':_NSTextContentView:0xbd2475180 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd54fecb0 h=--& v=--& _NSTextViewportElementView:0xbd20b4f00.height == 22   (active)>"
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : false,
+    "type" : "_NSTextContentView",
+    "width" : 24089
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "_NSTextViewportElementView",
+    "width" : 93
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "_NSTextViewportElementView",
+    "width" : 24070
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "_NSTextViewportElementView",
+    "width" : 84
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "_NSTextViewportElementView",
+    "width" : 135
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "_NSTextViewportElementView",
+    "width" : 42
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : false,
+    "type" : "NSTextInsertionIndicator",
+    "width" : 0
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "NSScroller",
+    "width" : 17
+  },
+  {
+    "constraints" : [
+      "<NSLayoutConstraint:0xbd3dae2b0 'NSSplitViewItem.Leading' H:|-(0)-[_TtGC7SwiftUI13NSHostingViewGVS_15ModifiedContentVS_14_ViewList_ViewGVS_22NavigationPaneModifierVS_21ContainerStyleContext___:0xbd28e6800]   (active, names: '|':_NSSplitViewItemViewWrapper:0xbd25d8a80 )>",
+      "<NSLayoutConstraint:0xbd3dae300 'NSSplitViewItem.Trailing' _TtGC7SwiftUI13NSHostingViewGVS_15ModifiedContentVS_14_ViewList_ViewGVS_22NavigationPaneModifierVS_21ContainerStyleContext___:0xbd28e6800.trailing == _NSSplitViewItemViewWrapper:0xbd25d8a80.trailing   (active)>",
+      "<NSLayoutConstraint:0xbd3dae350 _NSSplitViewItemViewWrapper:0xbd25d8a80.top == _TtGC7SwiftUI13NSHostingViewGVS_15ModifiedContentVS_14_ViewList_ViewGVS_22NavigationPaneModifierVS_21ContainerStyleContext___:0xbd28e6800.top   (active)>",
+      "<NSLayoutConstraint:0xbd3dae3a0 V:[_TtGC7SwiftUI13NSHostingViewGVS_15ModifiedContentVS_14_ViewList_ViewGVS_22NavigationPaneModifierVS_21ContainerStyleContext___:0xbd28e6800]-(0)-|   (active, names: '|':_NSSplitViewItemViewWrapper:0xbd25d8a80 )>",
+      "<NSLayoutConstraint:0xbd3dae3f0 'NSSplitViewWrapperView-EqualBreadth' _NSSplitViewItemViewWrapper:0xbd25d8a80.width == _TtGC7SwiftUI13NSHostingViewGVS_15ModifiedContentVS_14_ViewList_ViewGVS_22NavigationPaneModifierVS_21ContainerStyleContext___:0xbd28e6800.width priority:999.99   (active)>",
+      "<NSLayoutConstraint:0xbd3f96080 V:|-(0@999)-[NSLayoutGuide:0xbd3e21dc0] priority:999   (active, names: '|':_NSSplitViewItemViewWrapper:0xbd25d8a80 )>",
+      "<NSLayoutConstraint:0xbd3f960d0 NSLayoutGuide:0xbd3e21dc0.bottom == _NSSplitViewItemViewWrapper:0xbd25d8a80.bottom   (active)>",
+      "<NSLayoutConstraint:0xbd3f96120 H:|-(0)-[NSLayoutGuide:0xbd3e21dc0]   (active, names: '|':_NSSplitViewItemViewWrapper:0xbd25d8a80 )>",
+      "<NSLayoutConstraint:0xbd3f96170 NSLayoutGuide:0xbd3e21dc0.trailing == _NSSplitViewItemViewWrapper:0xbd25d8a80.trailing   (active)>",
+      "<NSLayoutConstraint:0xbd3f961c0 NSLayoutGuide:0xbd3e21dc0.width >= - 1   (active)>",
+      "<NSLayoutConstraint:0xbd3f96260 H:|-(>=0)-[NSLayoutGuide:0xbd3e21dc0]   (active, names: '|':_NSSplitViewItemViewWrapper:0xbd25d8a80 )>",
+      "<NSLayoutConstraint:0xbd3f962b0 NSLayoutGuide:0xbd3e21dc0.trailing <= _NSSplitViewItemViewWrapper:0xbd25d8a80.trailing   (active)>"
+    ],
+    "fittingWidth" : 300,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : false,
+    "type" : "_NSSplitViewItemViewWrapper",
+    "width" : 300
+  },
+  {
+    "constraints" : [
+      "<NSLayoutConstraint:0xbd3f95720 'NSHostingView.minWidth' _TtGC7SwiftUI13NSHostingViewGVS_15ModifiedContentVS_14_ViewList_ViewGVS_22NavigationPaneModifierVS_21ContainerStyleContext___:0xbd28e6800.width >= 300 priority:999.9   (active)>",
+      "<NSLayoutConstraint:0xbd3f957c0 'NSHostingView.minHeight' _TtGC7SwiftUI13NSHostingViewGVS_15ModifiedContentVS_14_ViewList_ViewGVS_22NavigationPaneModifierVS_21ContainerStyleContext___:0xbd28e6800.height >= 52 priority:999.9   (active)>",
+      "<NSLayoutConstraint:0xbd3f95860 'NSHostingView.maxWidth' _TtGC7SwiftUI13NSHostingViewGVS_15ModifiedContentVS_14_ViewList_ViewGVS_22NavigationPaneModifierVS_21ContainerStyleContext___:0xbd28e6800.width <= 300 priority:999.9   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5601f40 h=--& v=--& _TtCC7SwiftUI17HostingScrollView17PlatformContainer:0xbd2477700.minX == 0   (active, names: '|':_TtGC7SwiftUI13NSHostingViewGVS_15ModifiedContentVS_14_ViewList_ViewGVS_22NavigationPaneModifierVS_21ContainerStyleContext___:0xbd28e6800 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5601f90 h=--& v=--& _TtCC7SwiftUI17HostingScrollView17PlatformContainer:0xbd2477700.width == 300   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5601fe0 h=--& v=--& _TtCC7SwiftUI17HostingScrollView17PlatformContainer:0xbd2477700.minY == 52   (active, names: '|':_TtGC7SwiftUI13NSHostingViewGVS_15ModifiedContentVS_14_ViewList_ViewGVS_22NavigationPaneModifierVS_21ContainerStyleContext___:0xbd28e6800 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5602030 h=--& v=--& _TtCC7SwiftUI17HostingScrollView17PlatformContainer:0xbd2477700.height == 598   (active)>"
+    ],
+    "fittingWidth" : 300,
+    "fontSize" : -1,
+    "intrinsicWidth" : 300,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : false,
+    "type" : "NSHostingView<ModifiedContent<_ViewList_View, NavigationPaneModifier<ContainerStyleContext>>>",
+    "width" : 300
+  },
+  {
+    "constraints" : [
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5601e00 h=--& v=--& SwiftUI.HostingScrollView:0xbd2b1c800.minX == 0   (active, names: '|':_TtCC7SwiftUI17HostingScrollView17PlatformContainer:0xbd2477700 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5601e50 h=--& v=--& SwiftUI.HostingScrollView:0xbd2b1c800.width == 300   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5601ea0 h=--& v=--& SwiftUI.HostingScrollView:0xbd2b1c800.minY == 0   (active, names: '|':_TtCC7SwiftUI17HostingScrollView17PlatformContainer:0xbd2477700 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5601ef0 h=--& v=--& SwiftUI.HostingScrollView:0xbd2b1c800.height == 598   (active)>"
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "PlatformContainer",
+    "width" : 300
+  },
+  {
+    "constraints" : [
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5601b80 h=-&- v=-&- NSClipView:0xbd2b9a700.minX == 0   (active, names: '|':SwiftUI.HostingScrollView:0xbd2b1c800 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5601bd0 h=-&- v=-&- H:[NSClipView:0xbd2b9a700]-(17)-|   (active, names: '|':SwiftUI.HostingScrollView:0xbd2b1c800 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5601c20 h=-&- v=-&- NSClipView:0xbd2b9a700.minY == 0   (active, names: '|':SwiftUI.HostingScrollView:0xbd2b1c800 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5601c70 h=-&- v=-&- V:[NSClipView:0xbd2b9a700]-(0)-|   (active, names: '|':SwiftUI.HostingScrollView:0xbd2b1c800 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5601cc0 h=--& v=--& NSScroller:0xbd2b9aa00.minX == 283   (active, names: '|':SwiftUI.HostingScrollView:0xbd2b1c800 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5601d10 h=--& v=--& NSScroller:0xbd2b9aa00.width == 17   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5601d60 h=--& v=--& NSScroller:0xbd2b9aa00.minY == 0   (active, names: '|':SwiftUI.HostingScrollView:0xbd2b1c800 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5601db0 h=--& v=--& NSScroller:0xbd2b9aa00.height == 590.5   (active)>"
+    ],
+    "fittingWidth" : 17,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "HostingScrollView",
+    "width" : 300
+  },
+  {
+    "constraints" : [
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5601a40 h=--& v=--& _TtC7SwiftUIP33_6B9589E2B2301F373BAB5CF17408C38412DocumentView:0xbd2477200.minX == 0   (active, names: '|':NSClipView:0xbd2b9a700 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5601a90 h=--& v=--& _TtC7SwiftUIP33_6B9589E2B2301F373BAB5CF17408C38412DocumentView:0xbd2477200.width == 283   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5601ae0 h=--& v=--& _TtC7SwiftUIP33_6B9589E2B2301F373BAB5CF17408C38412DocumentView:0xbd2477200.minY == 0   (active, names: '|':NSClipView:0xbd2b9a700 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5601b30 h=--& v=--& _TtC7SwiftUIP33_6B9589E2B2301F373BAB5CF17408C38412DocumentView:0xbd2477200.height == 659   (active)>"
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "NSClipView",
+    "width" : 283
+  },
+  {
+    "constraints" : [
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5601900 h=--& v=--& _TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477480.minX == 0   (active, names: '|':_TtC7SwiftUIP33_6B9589E2B2301F373BAB5CF17408C38412DocumentView:0xbd2477200 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5601950 h=--& v=--& _TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477480.width == 283   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd56019a0 h=--& v=--& _TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477480.minY == 0   (active, names: '|':_TtC7SwiftUIP33_6B9589E2B2301F373BAB5CF17408C38412DocumentView:0xbd2477200 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd56019f0 h=--& v=--& _TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477480.height == 659   (active)>"
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "DocumentView",
+    "width" : 283
+  },
+  {
+    "constraints" : [
+      "<NSAutoresizingMaskLayoutConstraint:0xbd54ff3e0 h=--& v=--& _TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7ea064432PlatformViewRepresentableAdaptorGVVS_P10$1b7ef285018AppKitPopUpAdaptor12PlatformViewGVS_23PickerCurrentValueLabelGVVS_24PickerStyleConfiguration7ContentGSqV10Foundation4UUID___GSqS8_______:0xbd25d9180.minX == 80   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477480 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd54ff430 h=--& v=--& _TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7ea064432PlatformViewRepresentableAdaptorGVVS_P10$1b7ef285018AppKitPopUpAdaptor12PlatformViewGVS_23PickerCurrentValueLabelGVVS_24PickerStyleConfiguration7ContentGSqV10Foundation4UUID___GSqS8_______:0xbd25d9180.width == 134   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd54ff480 h=--& v=--& _TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7ea064432PlatformViewRepresentableAdaptorGVVS_P10$1b7ef285018AppKitPopUpAdaptor12PlatformViewGVS_23PickerCurrentValueLabelGVVS_24PickerStyleConfiguration7ContentGSqV10Foundation4UUID___GSqS8_______:0xbd25d9180.minY == 39   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477480 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd54ff4d0 h=--& v=--& _TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7ea064432PlatformViewRepresentableAdaptorGVVS_P10$1b7ef285018AppKitPopUpAdaptor12PlatformViewGVS_23PickerCurrentValueLabelGVVS_24PickerStyleConfiguration7ContentGSqV10Foundation4UUID___GSqS8_______:0xbd25d9180.height == 24   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5598a00 h=--& v=--& SwiftUI._NSGraphicsView:0xbd20b5180.minX == 16   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477480 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5598a50 h=--& v=--& SwiftUI._NSGraphicsView:0xbd20b5180.width == 251   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5598aa0 h=--& v=--& SwiftUI._NSGraphicsView:0xbd20b5180.minY == 110   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477480 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5598af0 h=--& v=--& SwiftUI._NSGraphicsView:0xbd20b5180.height == 27   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5601680 h=--& v=--& SwiftUI._NSGraphicsView:0xbd20b5400.minX == 16   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477480 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd56016d0 h=--& v=--& SwiftUI._NSGraphicsView:0xbd20b5400.width == 251   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5601720 h=--& v=--& SwiftUI._NSGraphicsView:0xbd20b5400.minY == 149   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477480 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5601770 h=--& v=--& SwiftUI._NSGraphicsView:0xbd20b5400.height == 150   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd56017c0 h=--& v=--& SwiftUI._NSGraphicsView:0xbd21a9b80.minX == 16   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477480 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5601810 h=--& v=--& SwiftUI._NSGraphicsView:0xbd21a9b80.width == 251   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5601860 h=--& v=--& SwiftUI._NSGraphicsView:0xbd21a9b80.minY == 342   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477480 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd56018b0 h=--& v=--& SwiftUI._NSGraphicsView:0xbd21a9b80.height == 136   (active)>"
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "PlatformGroupContainer",
+    "width" : 283
+  },
+  {
+    "constraints" : [
+      "<NSLayoutConstraint:0xbd54ff160 _TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7ea064432PlatformViewRepresentableAdaptorGVVS_P10$1b7ef285018AppKitPopUpAdaptor12PlatformViewGVS_23PickerCurrentValueLabelGVVS_24PickerStyleConfiguration7ContentGSqV10Foundation4UUID___GSqS8_______:0xbd25d9180.top == _TtGCVV7SwiftUIP10$1b7ef285018AppKitPopUpAdaptor12PlatformView18SwiftUIPopupButtonGVS_23PickerCurrentValueLabelGVVS_24PickerStyleConfiguration7ContentGSqV10Foundation4UUID___GSqS7______:0xbd24a9000.top   (active)>",
+      "<NSLayoutConstraint:0xbd54ff1b0 V:[_TtGCVV7SwiftUIP10$1b7ef285018AppKitPopUpAdaptor12PlatformView18SwiftUIPopupButtonGVS_23PickerCurrentValueLabelGVVS_24PickerStyleConfiguration7ContentGSqV10Foundation4UUID___GSqS7______:0xbd24a9000]-(0)-|   (active, names: '|':_TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7ea064432PlatformViewRepresentableAdaptorGVVS_P10$1b7ef285018AppKitPopUpAdaptor12PlatformViewGVS_23PickerCurrentValueLabelGVVS_24PickerStyleConfiguration7ContentGSqV10Foundation4UUID___GSqS8_______:0xbd25d9180 )>",
+      "<NSLayoutConstraint:0xbd54ff200 _TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7ea064432PlatformViewRepresentableAdaptorGVVS_P10$1b7ef285018AppKitPopUpAdaptor12PlatformViewGVS_23PickerCurrentValueLabelGVVS_24PickerStyleConfiguration7ContentGSqV10Foundation4UUID___GSqS8_______:0xbd25d9180.leading == _TtGCVV7SwiftUIP10$1b7ef285018AppKitPopUpAdaptor12PlatformView18SwiftUIPopupButtonGVS_23PickerCurrentValueLabelGVVS_24PickerStyleConfiguration7ContentGSqV10Foundation4UUID___GSqS7______:0xbd24a9000.leading   (active)>",
+      "<NSLayoutConstraint:0xbd54ff250 H:[_TtGCVV7SwiftUIP10$1b7ef285018AppKitPopUpAdaptor12PlatformView18SwiftUIPopupButtonGVS_23PickerCurrentValueLabelGVVS_24PickerStyleConfiguration7ContentGSqV10Foundation4UUID___GSqS7______:0xbd24a9000]-(0)-|   (active, names: '|':_TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7ea064432PlatformViewRepresentableAdaptorGVVS_P10$1b7ef285018AppKitPopUpAdaptor12PlatformViewGVS_23PickerCurrentValueLabelGVVS_24PickerStyleConfiguration7ContentGSqV10Foundation4UUID___GSqS8_______:0xbd25d9180 )>",
+      "<NSLayoutConstraint:0xbd54ff2a0 'NSView-Encapsulated-Layout-Width' _TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7ea064432PlatformViewRepresentableAdaptorGVVS_P10$1b7ef285018AppKitPopUpAdaptor12PlatformViewGVS_23PickerCurrentValueLabelGVVS_24PickerStyleConfiguration7ContentGSqV10Foundation4UUID___GSqS8_______:0xbd25d9180.width == 134 priority:500   (active)>",
+      "<NSLayoutConstraint:0xbd54ff2f0 'NSView-Encapsulated-Layout-Height' _TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7ea064432PlatformViewRepresentableAdaptorGVVS_P10$1b7ef285018AppKitPopUpAdaptor12PlatformViewGVS_23PickerCurrentValueLabelGVVS_24PickerStyleConfiguration7ContentGSqV10Foundation4UUID___GSqS8_______:0xbd25d9180.height == 24 priority:500   (active)>"
+    ],
+    "fittingWidth" : 134,
+    "fontSize" : -1,
+    "intrinsicWidth" : 134,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "AppKitPlatformViewHost<PlatformViewRepresentableAdaptor<PlatformView>>",
+    "width" : 134
+  },
+  {
+    "constraints" : [
+      "<NSContentSizeLayoutConstraint:0xbd3c6ab20 _TtGCVV7SwiftUIP10$1b7ef285018AppKitPopUpAdaptor12PlatformView18SwiftUIPopupButtonGVS_23PickerCurrentValueLabelGVVS_24PickerStyleConfiguration7ContentGSqV10Foundation4UUID___GSqS7______:0xbd24a9000.width == 134 Hug:250 CompressionResistance:250   (active)>",
+      "<NSContentSizeLayoutConstraint:0xbd3c6abe0 _TtGCVV7SwiftUIP10$1b7ef285018AppKitPopUpAdaptor12PlatformView18SwiftUIPopupButtonGVS_23PickerCurrentValueLabelGVVS_24PickerStyleConfiguration7ContentGSqV10Foundation4UUID___GSqS7______:0xbd24a9000.height == 24 Hug:750 CompressionResistance:750   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd54ff9d0 h=--& v=--& _TtGC6AppKit18_NSCoreHostingViewVS_17AppKitPopUpButton_:0xbd2b99800.minX == 0   (active, names: '|':_TtGCVV7SwiftUIP10$1b7ef285018AppKitPopUpAdaptor12PlatformView18SwiftUIPopupButtonGVS_23PickerCurrentValueLabelGVVS_24PickerStyleConfiguration7ContentGSqV10Foundation4UUID___GSqS7______:0xbd24a9000 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd54ffa20 h=--& v=--& _TtGC6AppKit18_NSCoreHostingViewVS_17AppKitPopUpButton_:0xbd2b99800.width == 134   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd54ffa70 h=--& v=--& _TtGC6AppKit18_NSCoreHostingViewVS_17AppKitPopUpButton_:0xbd2b99800.minY == 0   (active, names: '|':_TtGCVV7SwiftUIP10$1b7ef285018AppKitPopUpAdaptor12PlatformView18SwiftUIPopupButtonGVS_23PickerCurrentValueLabelGVVS_24PickerStyleConfiguration7ContentGSqV10Foundation4UUID___GSqS7______:0xbd24a9000 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd54ffac0 h=--& v=--& _TtGC6AppKit18_NSCoreHostingViewVS_17AppKitPopUpButton_:0xbd2b99800.height == 24   (active)>"
+    ],
+    "fittingWidth" : 134,
+    "fontSize" : -1,
+    "intrinsicWidth" : 134,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : false,
+    "type" : "SwiftUIPopupButton",
+    "width" : 134
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 134,
+    "fontSize" : -1,
+    "intrinsicWidth" : 134,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "_NSCoreHostingView<AppKitPopUpButton>",
+    "width" : 134
+  },
+  {
+    "constraints" : [
+      "<NSAutoresizingMaskLayoutConstraint:0xbd54ffed0 h=--& v=--& _TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7ea064432PlatformViewRepresentableAdaptorVS_P10$1b7ee66c424PlatformTextFieldAdaptor__:0xbd25d9880.minX == 10   (active, names: '|':SwiftUI._NSGraphicsView:0xbd20b5180 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd54fff20 h=--& v=--& _TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7ea064432PlatformViewRepresentableAdaptorVS_P10$1b7ee66c424PlatformTextFieldAdaptor__:0xbd25d9880.width == 231   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd54fff70 h=--& v=--& _TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7ea064432PlatformViewRepresentableAdaptorVS_P10$1b7ee66c424PlatformTextFieldAdaptor__:0xbd25d9880.minY == 6   (active, names: '|':SwiftUI._NSGraphicsView:0xbd20b5180 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd3f97520 h=--& v=--& _TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7ea064432PlatformViewRepresentableAdaptorVS_P10$1b7ee66c424PlatformTextFieldAdaptor__:0xbd25d9880.height == 15   (active)>"
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "_NSGraphicsView",
+    "width" : 251
+  },
+  {
+    "constraints" : [
+      "<NSLayoutConstraint:0xbd54ffc50 _TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7ea064432PlatformViewRepresentableAdaptorVS_P10$1b7ee66c424PlatformTextFieldAdaptor__:0xbd25d9880.top == SwiftUI.AppKitTextField:0xbd24a9800.top   (active)>",
+      "<NSLayoutConstraint:0xbd54ffca0 V:[SwiftUI.AppKitTextField:0xbd24a9800]-(0)-|   (active, names: '|':_TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7ea064432PlatformViewRepresentableAdaptorVS_P10$1b7ee66c424PlatformTextFieldAdaptor__:0xbd25d9880 )>",
+      "<NSLayoutConstraint:0xbd54ffcf0 _TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7ea064432PlatformViewRepresentableAdaptorVS_P10$1b7ee66c424PlatformTextFieldAdaptor__:0xbd25d9880.leading == SwiftUI.AppKitTextField:0xbd24a9800.leading   (active)>",
+      "<NSLayoutConstraint:0xbd54ffd40 H:[SwiftUI.AppKitTextField:0xbd24a9800]-(0)-|   (active, names: '|':_TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7ea064432PlatformViewRepresentableAdaptorVS_P10$1b7ee66c424PlatformTextFieldAdaptor__:0xbd25d9880 )>",
+      "<NSLayoutConstraint:0xbd54ffd90 'NSView-Encapsulated-Layout-Width' _TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7ea064432PlatformViewRepresentableAdaptorVS_P10$1b7ee66c424PlatformTextFieldAdaptor__:0xbd25d9880.width == 231 priority:500   (active)>",
+      "<NSLayoutConstraint:0xbd54ffde0 'NSView-Encapsulated-Layout-Height' _TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7ea064432PlatformViewRepresentableAdaptorVS_P10$1b7ee66c424PlatformTextFieldAdaptor__:0xbd25d9880.height == 15 priority:500   (active)>"
+    ],
+    "fittingWidth" : 4,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "AppKitPlatformViewHost<PlatformViewRepresentableAdaptor<PlatformTextFieldAdaptor>>",
+    "width" : 231
+  },
+  {
+    "constraints" : [
+      "<NSContentSizeLayoutConstraint:0xbd3c6ac40 SwiftUI.AppKitTextField:0xbd24a9800.height == 15 Hug:750 CompressionResistance:750   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd3f97c50 h=--& v=--& _TtC6AppKitP33_72EBFCF981BE77E1C6F26FD717D0893922NSTextFieldSimpleLabel:0xbd20c4600.minX == - 2   (active, names: '|':SwiftUI.AppKitTextField:0xbd24a9800 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd3f97ca0 h=--& v=--& _TtC6AppKitP33_72EBFCF981BE77E1C6F26FD717D0893922NSTextFieldSimpleLabel:0xbd20c4600.width == 235   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5598000 h=--& v=--& _TtC6AppKitP33_72EBFCF981BE77E1C6F26FD717D0893922NSTextFieldSimpleLabel:0xbd20c4600.minY == 0   (active, names: '|':SwiftUI.AppKitTextField:0xbd24a9800 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5598050 h=--& v=--& _TtC6AppKitP33_72EBFCF981BE77E1C6F26FD717D0893922NSTextFieldSimpleLabel:0xbd20c4600.height == 15   (active)>"
+    ],
+    "fittingWidth" : 4,
+    "fontSize" : 12,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : 0,
+    "translatesAutoresizing" : false,
+    "type" : "AppKitTextField",
+    "width" : 235
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "NSTextFieldSimpleLabel",
+    "width" : 235
+  },
+  {
+    "constraints" : [
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5601540 h=--& v=--& _TtCC7SwiftUI17HostingScrollView17PlatformContainer:0xbd20b4000.minX == 0   (active, names: '|':SwiftUI._NSGraphicsView:0xbd20b5400 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5601590 h=--& v=--& _TtCC7SwiftUI17HostingScrollView17PlatformContainer:0xbd20b4000.width == 251   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd56015e0 h=--& v=--& _TtCC7SwiftUI17HostingScrollView17PlatformContainer:0xbd20b4000.minY == 0   (active, names: '|':SwiftUI._NSGraphicsView:0xbd20b5400 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5601630 h=--& v=--& _TtCC7SwiftUI17HostingScrollView17PlatformContainer:0xbd20b4000.height == 150   (active)>"
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "_NSGraphicsView",
+    "width" : 251
+  },
+  {
+    "constraints" : [
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5601400 h=--& v=--& SwiftUI.HostingScrollView:0xbd2b1d000.minX == 0   (active, names: '|':_TtCC7SwiftUI17HostingScrollView17PlatformContainer:0xbd20b4000 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5601450 h=--& v=--& SwiftUI.HostingScrollView:0xbd2b1d000.width == 251   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd56014a0 h=--& v=--& SwiftUI.HostingScrollView:0xbd2b1d000.minY == 0   (active, names: '|':_TtCC7SwiftUI17HostingScrollView17PlatformContainer:0xbd20b4000 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd56014f0 h=--& v=--& SwiftUI.HostingScrollView:0xbd2b1d000.height == 150   (active)>"
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "PlatformContainer",
+    "width" : 251
+  },
+  {
+    "constraints" : [
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5601180 h=-&- v=-&- NSClipView:0xbd2b9ad00.minX == 0   (active, names: '|':SwiftUI.HostingScrollView:0xbd2b1d000 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd56011d0 h=-&- v=-&- H:[NSClipView:0xbd2b9ad00]-(17)-|   (active, names: '|':SwiftUI.HostingScrollView:0xbd2b1d000 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5601220 h=-&- v=-&- NSClipView:0xbd2b9ad00.minY == 0   (active, names: '|':SwiftUI.HostingScrollView:0xbd2b1d000 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5601270 h=-&- v=-&- V:[NSClipView:0xbd2b9ad00]-(0)-|   (active, names: '|':SwiftUI.HostingScrollView:0xbd2b1d000 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd56012c0 h=--& v=--& NSScroller:0xbd2b9b000.minX == 234   (active, names: '|':SwiftUI.HostingScrollView:0xbd2b1d000 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5601310 h=--& v=--& NSScroller:0xbd2b9b000.width == 17   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5601360 h=--& v=--& NSScroller:0xbd2b9b000.minY == 0   (active, names: '|':SwiftUI.HostingScrollView:0xbd2b1d000 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd56013b0 h=--& v=--& NSScroller:0xbd2b9b000.height == 150   (active)>"
+    ],
+    "fittingWidth" : 17,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "HostingScrollView",
+    "width" : 251
+  },
+  {
+    "constraints" : [
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559ae40 h=--& v=--& _TtC7SwiftUIP33_6B9589E2B2301F373BAB5CF17408C38412DocumentView:0xbd2477980.minX == 0   (active, names: '|':NSClipView:0xbd2b9ad00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559ae90 h=--& v=--& _TtC7SwiftUIP33_6B9589E2B2301F373BAB5CF17408C38412DocumentView:0xbd2477980.width == 234   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559aee0 h=--& v=--& _TtC7SwiftUIP33_6B9589E2B2301F373BAB5CF17408C38412DocumentView:0xbd2477980.minY == 0   (active, names: '|':NSClipView:0xbd2b9ad00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559af30 h=--& v=--& _TtC7SwiftUIP33_6B9589E2B2301F373BAB5CF17408C38412DocumentView:0xbd2477980.height == 307   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559af80 h=--& v=--& SwiftUI.KeyViewProxy:0xbd2b9b300.minX == 8   (active, names: '|':NSClipView:0xbd2b9ad00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559afd0 h=--& v=--& SwiftUI.KeyViewProxy:0xbd2b9b300.width == 57.5   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559b020 h=--& v=--& SwiftUI.KeyViewProxy:0xbd2b9b300.minY == 8   (active, names: '|':NSClipView:0xbd2b9ad00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559b070 h=--& v=--& SwiftUI.KeyViewProxy:0xbd2b9b300.height == 21   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559b0c0 h=--& v=--& SwiftUI.KeyViewProxy:0xbd2b9b600.minX == 71.5   (active, names: '|':NSClipView:0xbd2b9ad00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559b110 h=--& v=--& SwiftUI.KeyViewProxy:0xbd2b9b600.width == 136.5   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559b160 h=--& v=--& SwiftUI.KeyViewProxy:0xbd2b9b600.minY == 8   (active, names: '|':NSClipView:0xbd2b9ad00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559b1b0 h=--& v=--& SwiftUI.KeyViewProxy:0xbd2b9b600.height == 21   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559b200 h=--& v=--& SwiftUI.KeyViewProxy:0xbd2b9b900.minX == 8   (active, names: '|':NSClipView:0xbd2b9ad00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559b250 h=--& v=--& SwiftUI.KeyViewProxy:0xbd2b9b900.width == 60   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559b2a0 h=--& v=--& SwiftUI.KeyViewProxy:0xbd2b9b900.minY == 35   (active, names: '|':NSClipView:0xbd2b9ad00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559b2f0 h=--& v=--& SwiftUI.KeyViewProxy:0xbd2b9b900.height == 21   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559b340 h=--& v=--& SwiftUI.KeyViewProxy:0xbd2b9bc00.minX == 74   (active, names: '|':NSClipView:0xbd2b9ad00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559b390 h=--& v=--& SwiftUI.KeyViewProxy:0xbd2b9bc00.width == 72.5   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559b3e0 h=--& v=--& SwiftUI.KeyViewProxy:0xbd2b9bc00.minY == 35   (active, names: '|':NSClipView:0xbd2b9ad00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559b430 h=--& v=--& SwiftUI.KeyViewProxy:0xbd2b9bc00.height == 21   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559b480 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c0000.minX == 8   (active, names: '|':NSClipView:0xbd2b9ad00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559b4d0 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c0000.width == 78   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559b520 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c0000.minY == 62   (active, names: '|':NSClipView:0xbd2b9ad00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559b570 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c0000.height == 21   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559b5c0 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c0300.minX == 92   (active, names: '|':NSClipView:0xbd2b9ad00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559b610 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c0300.width == 101.5   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559b660 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c0300.minY == 62   (active, names: '|':NSClipView:0xbd2b9ad00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559b6b0 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c0300.height == 21   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559b700 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c0600.minX == 8   (active, names: '|':NSClipView:0xbd2b9ad00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559b750 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c0600.width == 46   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559b7a0 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c0600.minY == 89   (active, names: '|':NSClipView:0xbd2b9ad00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559b7f0 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c0600.height == 21   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559b840 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c0900.minX == 60   (active, names: '|':NSClipView:0xbd2b9ad00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559b890 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c0900.width == 63   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559b8e0 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c0900.minY == 89   (active, names: '|':NSClipView:0xbd2b9ad00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559b930 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c0900.height == 21   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559b980 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c0c00.minX == 129   (active, names: '|':NSClipView:0xbd2b9ad00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559b9d0 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c0c00.width == 56.5   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559ba20 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c0c00.minY == 89   (active, names: '|':NSClipView:0xbd2b9ad00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559ba70 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c0c00.height == 21   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559bac0 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c0f00.minX == 8   (active, names: '|':NSClipView:0xbd2b9ad00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559bb10 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c0f00.width == 100   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559bb60 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c0f00.minY == 116   (active, names: '|':NSClipView:0xbd2b9ad00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559bbb0 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c0f00.height == 21   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559bc00 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c1200.minX == 114   (active, names: '|':NSClipView:0xbd2b9ad00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559bc50 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c1200.width == 94.5   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559bca0 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c1200.minY == 116   (active, names: '|':NSClipView:0xbd2b9ad00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559bcf0 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c1200.height == 21   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559bd40 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c1500.minX == 8   (active, names: '|':NSClipView:0xbd2b9ad00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559bd90 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c1500.width == 64   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559bde0 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c1500.minY == 143   (active, names: '|':NSClipView:0xbd2b9ad00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559be30 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c1500.height == 21   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559be80 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c1800.minX == 78   (active, names: '|':NSClipView:0xbd2b9ad00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559bed0 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c1800.width == 76   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559bf20 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c1800.minY == 143   (active, names: '|':NSClipView:0xbd2b9ad00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559bf70 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c1800.height == 21   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5600000 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c1b00.minX == 8   (active, names: '|':NSClipView:0xbd2b9ad00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5600050 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c1b00.width == 67.5   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd56000a0 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c1b00.minY == 170   (active, names: '|':NSClipView:0xbd2b9ad00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd56000f0 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c1b00.height == 21   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5600140 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c1e00.minX == 81.5   (active, names: '|':NSClipView:0xbd2b9ad00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5600190 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c1e00.width == 59.5   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd56001e0 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c1e00.minY == 170   (active, names: '|':NSClipView:0xbd2b9ad00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5600230 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c1e00.height == 21   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5600280 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c2100.minX == 147   (active, names: '|':NSClipView:0xbd2b9ad00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd56002d0 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c2100.width == 55   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5600320 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c2100.minY == 170   (active, names: '|':NSClipView:0xbd2b9ad00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5600370 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c2100.height == 21   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd56003c0 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c2400.minX == 8   (active, names: '|':NSClipView:0xbd2b9ad00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5600410 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c2400.width == 53   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5600460 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c2400.minY == 197   (active, names: '|':NSClipView:0xbd2b9ad00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd56004b0 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c2400.height == 21   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5600500 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c2700.minX == 67   (active, names: '|':NSClipView:0xbd2b9ad00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5600550 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c2700.width == 64.5   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd56005a0 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c2700.minY == 197   (active, names: '|':NSClipView:0xbd2b9ad00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd56005f0 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c2700.height == 21   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5600640 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c2a00.minX == 137.5   (active, names: '|':NSClipView:0xbd2b9ad00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5600690 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c2a00.width == 68.5   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd56006e0 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c2a00.minY == 197   (active, names: '|':NSClipView:0xbd2b9ad00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5600730 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c2a00.height == 21   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5600780 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c2d00.minX == 8   (active, names: '|':NSClipView:0xbd2b9ad00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd56007d0 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c2d00.width == 76   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5600820 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c2d00.minY == 224   (active, names: '|':NSClipView:0xbd2b9ad00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5600870 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c2d00.height == 21   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd56008c0 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c3000.minX == 90   (active, names: '|':NSClipView:0xbd2b9ad00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5600910 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c3000.width == 64   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5600960 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c3000.minY == 224   (active, names: '|':NSClipView:0xbd2b9ad00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd56009b0 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c3000.height == 21   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5600a00 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c3300.minX == 160   (active, names: '|':NSClipView:0xbd2b9ad00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5600a50 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c3300.width == 49   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5600aa0 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c3300.minY == 224   (active, names: '|':NSClipView:0xbd2b9ad00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5600af0 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c3300.height == 21   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5600b40 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c3600.minX == 8   (active, names: '|':NSClipView:0xbd2b9ad00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5600b90 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c3600.width == 51.5   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5600be0 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c3600.minY == 251   (active, names: '|':NSClipView:0xbd2b9ad00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5600c30 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c3600.height == 21   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5600c80 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c3900.minX == 65.5   (active, names: '|':NSClipView:0xbd2b9ad00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5600cd0 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c3900.width == 51.5   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5600d20 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c3900.minY == 251   (active, names: '|':NSClipView:0xbd2b9ad00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5600d70 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c3900.height == 21   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5600dc0 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c3c00.minX == 123   (active, names: '|':NSClipView:0xbd2b9ad00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5600e10 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c3c00.width == 71.5   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5600e60 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c3c00.minY == 251   (active, names: '|':NSClipView:0xbd2b9ad00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5600eb0 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c3c00.height == 21   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5600f00 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c4000.minX == 8   (active, names: '|':NSClipView:0xbd2b9ad00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5600f50 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c4000.width == 71.5   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5600fa0 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c4000.minY == 278   (active, names: '|':NSClipView:0xbd2b9ad00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5600ff0 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c4000.height == 21   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5601040 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c4300.minX == 85.5   (active, names: '|':NSClipView:0xbd2b9ad00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5601090 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c4300.width == 51.5   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd56010e0 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c4300.minY == 278   (active, names: '|':NSClipView:0xbd2b9ad00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5601130 h=--& v=--& SwiftUI.KeyViewProxy:0xbd20c4300.height == 21   (active)>"
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "NSClipView",
+    "width" : 234
+  },
+  {
+    "constraints" : [
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559ad00 h=--& v=--& _TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477c00.minX == 0   (active, names: '|':_TtC7SwiftUIP33_6B9589E2B2301F373BAB5CF17408C38412DocumentView:0xbd2477980 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559ad50 h=--& v=--& _TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477c00.width == 234   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559ada0 h=--& v=--& _TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477c00.minY == 0   (active, names: '|':_TtC7SwiftUIP33_6B9589E2B2301F373BAB5CF17408C38412DocumentView:0xbd2477980 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559adf0 h=--& v=--& _TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477c00.height == 307   (active)>"
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "DocumentView",
+    "width" : 234
+  },
+  {
+    "constraints" : [
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5598b40 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b5680.minX == 8   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477c00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5598b90 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b5680.width == 57.5   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5598be0 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b5680.minY == 8   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477c00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5598c30 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b5680.height == 21   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5598c80 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b5900.minX == 71.5   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477c00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5598cd0 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b5900.width == 136.5   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5598d20 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b5900.minY == 8   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477c00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5598d70 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b5900.height == 21   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5598dc0 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b5b80.minX == 8   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477c00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5598e10 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b5b80.width == 60   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5598e60 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b5b80.minY == 35   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477c00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5598eb0 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b5b80.height == 21   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5598f00 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b5e00.minX == 74   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477c00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5598f50 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b5e00.width == 72.5   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5598fa0 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b5e00.minY == 35   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477c00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5598ff0 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b5e00.height == 21   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5599040 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b6080.minX == 8   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477c00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5599090 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b6080.width == 78   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd55990e0 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b6080.minY == 62   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477c00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5599130 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b6080.height == 21   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5599180 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b6300.minX == 92   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477c00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd55991d0 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b6300.width == 101.5   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5599220 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b6300.minY == 62   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477c00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5599270 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b6300.height == 21   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd55992c0 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b6580.minX == 8   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477c00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5599310 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b6580.width == 46   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5599360 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b6580.minY == 89   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477c00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd55993b0 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b6580.height == 21   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5599400 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b6800.minX == 60   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477c00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5599450 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b6800.width == 63   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd55994a0 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b6800.minY == 89   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477c00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd55994f0 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b6800.height == 21   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5599540 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b6a80.minX == 129   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477c00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5599590 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b6a80.width == 56.5   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd55995e0 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b6a80.minY == 89   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477c00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5599630 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b6a80.height == 21   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5599680 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b6d00.minX == 8   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477c00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd55996d0 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b6d00.width == 100   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5599720 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b6d00.minY == 116   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477c00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5599770 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b6d00.height == 21   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd55997c0 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b6f80.minX == 114   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477c00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5599810 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b6f80.width == 94.5   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5599860 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b6f80.minY == 116   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477c00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd55998b0 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b6f80.height == 21   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5599900 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b7200.minX == 8   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477c00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5599950 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b7200.width == 64   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd55999a0 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b7200.minY == 143   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477c00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd55999f0 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b7200.height == 21   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5599a40 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b7480.minX == 78   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477c00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5599a90 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b7480.width == 76   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5599ae0 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b7480.minY == 143   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477c00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5599b30 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b7480.height == 21   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5599b80 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b7700.minX == 8   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477c00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5599bd0 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b7700.width == 67.5   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5599c20 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b7700.minY == 170   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477c00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5599c70 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b7700.height == 21   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5599cc0 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b7980.minX == 81.5   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477c00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5599d10 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b7980.width == 59.5   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5599d60 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b7980.minY == 170   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477c00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5599db0 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b7980.height == 21   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5599e00 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b7c00.minX == 147   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477c00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5599e50 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b7c00.width == 55   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5599ea0 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b7c00.minY == 170   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477c00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5599ef0 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd20b7c00.height == 21   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5599f40 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd21a8000.minX == 8   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477c00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5599f90 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd21a8000.width == 53   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5599fe0 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd21a8000.minY == 197   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477c00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559a030 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd21a8000.height == 21   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559a080 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd21a8280.minX == 67   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477c00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559a0d0 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd21a8280.width == 64.5   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559a120 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd21a8280.minY == 197   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477c00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559a170 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd21a8280.height == 21   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559a1c0 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd21a8500.minX == 137.5   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477c00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559a210 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd21a8500.width == 68.5   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559a260 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd21a8500.minY == 197   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477c00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559a2b0 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd21a8500.height == 21   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559a300 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd21a8780.minX == 8   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477c00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559a350 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd21a8780.width == 76   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559a3a0 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd21a8780.minY == 224   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477c00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559a3f0 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd21a8780.height == 21   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559a440 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd21a8a00.minX == 90   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477c00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559a490 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd21a8a00.width == 64   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559a4e0 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd21a8a00.minY == 224   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477c00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559a530 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd21a8a00.height == 21   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559a580 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd21a8c80.minX == 160   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477c00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559a5d0 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd21a8c80.width == 49   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559a620 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd21a8c80.minY == 224   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477c00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559a670 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd21a8c80.height == 21   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559a6c0 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd21a8f00.minX == 8   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477c00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559a710 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd21a8f00.width == 51.5   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559a760 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd21a8f00.minY == 251   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477c00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559a7b0 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd21a8f00.height == 21   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559a800 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd21a9180.minX == 65.5   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477c00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559a850 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd21a9180.width == 51.5   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559a8a0 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd21a9180.minY == 251   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477c00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559a8f0 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd21a9180.height == 21   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559a940 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd21a9400.minX == 123   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477c00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559a990 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd21a9400.width == 71.5   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559a9e0 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd21a9400.minY == 251   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477c00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559aa30 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd21a9400.height == 21   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559aa80 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd21a9680.minX == 8   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477c00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559aad0 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd21a9680.width == 71.5   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559ab20 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd21a9680.minY == 278   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477c00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559ab70 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd21a9680.height == 21   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559abc0 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd21a9900.minX == 85.5   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477c00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559ac10 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd21a9900.width == 51.5   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559ac60 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd21a9900.minY == 278   (active, names: '|':_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer:0xbd2477c00 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd559acb0 h=--& v=--& _TtC7SwiftUIP33_B9E8471D77A01696E0731B43A95A934614_FocusRingView:0xbd21a9900.height == 21   (active)>"
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "PlatformGroupContainer",
+    "width" : 234
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "_FocusRingView",
+    "width" : 57.5
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "_FocusRingView",
+    "width" : 136.5
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "_FocusRingView",
+    "width" : 60
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "_FocusRingView",
+    "width" : 72.5
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "_FocusRingView",
+    "width" : 78
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "_FocusRingView",
+    "width" : 101.5
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "_FocusRingView",
+    "width" : 46
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "_FocusRingView",
+    "width" : 63
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "_FocusRingView",
+    "width" : 56.5
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "_FocusRingView",
+    "width" : 100
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "_FocusRingView",
+    "width" : 94.5
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "_FocusRingView",
+    "width" : 64
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "_FocusRingView",
+    "width" : 76
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "_FocusRingView",
+    "width" : 67.5
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "_FocusRingView",
+    "width" : 59.5
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "_FocusRingView",
+    "width" : 55
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "_FocusRingView",
+    "width" : 53
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "_FocusRingView",
+    "width" : 64.5
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "_FocusRingView",
+    "width" : 68.5
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "_FocusRingView",
+    "width" : 76
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "_FocusRingView",
+    "width" : 64
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "_FocusRingView",
+    "width" : 49
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "_FocusRingView",
+    "width" : 51.5
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "_FocusRingView",
+    "width" : 51.5
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "_FocusRingView",
+    "width" : 71.5
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "_FocusRingView",
+    "width" : 71.5
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "_FocusRingView",
+    "width" : 51.5
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "KeyViewProxy",
+    "width" : 57.5
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "KeyViewProxy",
+    "width" : 136.5
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "KeyViewProxy",
+    "width" : 60
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "KeyViewProxy",
+    "width" : 72.5
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "KeyViewProxy",
+    "width" : 78
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "KeyViewProxy",
+    "width" : 101.5
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "KeyViewProxy",
+    "width" : 46
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "KeyViewProxy",
+    "width" : 63
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "KeyViewProxy",
+    "width" : 56.5
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "KeyViewProxy",
+    "width" : 100
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "KeyViewProxy",
+    "width" : 94.5
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "KeyViewProxy",
+    "width" : 64
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "KeyViewProxy",
+    "width" : 76
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "KeyViewProxy",
+    "width" : 67.5
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "KeyViewProxy",
+    "width" : 59.5
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "KeyViewProxy",
+    "width" : 55
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "KeyViewProxy",
+    "width" : 53
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "KeyViewProxy",
+    "width" : 64.5
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "KeyViewProxy",
+    "width" : 68.5
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "KeyViewProxy",
+    "width" : 76
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "KeyViewProxy",
+    "width" : 64
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "KeyViewProxy",
+    "width" : 49
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "KeyViewProxy",
+    "width" : 51.5
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "KeyViewProxy",
+    "width" : 51.5
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "KeyViewProxy",
+    "width" : 71.5
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "KeyViewProxy",
+    "width" : 71.5
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "KeyViewProxy",
+    "width" : 51.5
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "NSScroller",
+    "width" : 17
+  },
+  {
+    "constraints" : [
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5598640 h=--& v=--& _TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7ea064432PlatformViewRepresentableAdaptorVS_23AppKitTextEditorAdaptor__:0xbd25d9c00.minX == 8   (active, names: '|':SwiftUI._NSGraphicsView:0xbd21a9b80 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5598690 h=--& v=--& _TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7ea064432PlatformViewRepresentableAdaptorVS_23AppKitTextEditorAdaptor__:0xbd25d9c00.width == 235   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd55986e0 h=--& v=--& _TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7ea064432PlatformViewRepresentableAdaptorVS_23AppKitTextEditorAdaptor__:0xbd25d9c00.minY == 8   (active, names: '|':SwiftUI._NSGraphicsView:0xbd21a9b80 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd5598730 h=--& v=--& _TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7ea064432PlatformViewRepresentableAdaptorVS_23AppKitTextEditorAdaptor__:0xbd25d9c00.height == 120   (active)>"
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "_NSGraphicsView",
+    "width" : 251
+  },
+  {
+    "constraints" : [
+      "<NSLayoutConstraint:0xbd55983c0 _TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7ea064432PlatformViewRepresentableAdaptorVS_23AppKitTextEditorAdaptor__:0xbd25d9c00.top == SwiftUI.AppKitScrollView:0xbd546c000.top   (active)>",
+      "<NSLayoutConstraint:0xbd5598410 V:[SwiftUI.AppKitScrollView:0xbd546c000]-(0)-|   (active, names: '|':_TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7ea064432PlatformViewRepresentableAdaptorVS_23AppKitTextEditorAdaptor__:0xbd25d9c00 )>",
+      "<NSLayoutConstraint:0xbd5598460 _TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7ea064432PlatformViewRepresentableAdaptorVS_23AppKitTextEditorAdaptor__:0xbd25d9c00.leading == SwiftUI.AppKitScrollView:0xbd546c000.leading   (active)>",
+      "<NSLayoutConstraint:0xbd55984b0 H:[SwiftUI.AppKitScrollView:0xbd546c000]-(0)-|   (active, names: '|':_TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7ea064432PlatformViewRepresentableAdaptorVS_23AppKitTextEditorAdaptor__:0xbd25d9c00 )>",
+      "<NSLayoutConstraint:0xbd5598500 'NSView-Encapsulated-Layout-Width' _TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7ea064432PlatformViewRepresentableAdaptorVS_23AppKitTextEditorAdaptor__:0xbd25d9c00.width == 235 priority:500   (active)>",
+      "<NSLayoutConstraint:0xbd5598550 'NSView-Encapsulated-Layout-Height' _TtGC7SwiftUI22AppKitPlatformViewHostGVS_P10$1b7ea064432PlatformViewRepresentableAdaptorVS_23AppKitTextEditorAdaptor__:0xbd25d9c00.height == 120 priority:500   (active)>"
+    ],
+    "fittingWidth" : 17,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "AppKitPlatformViewHost<PlatformViewRepresentableAdaptor<AppKitTextEditorAdaptor>>",
+    "width" : 235
+  },
+  {
+    "constraints" : [
+      "<NSAutoresizingMaskLayoutConstraint:0xbd3f950e0 h=-&- v=-&- NSClipView:0xbd2b9a100.minX == 0   (active, names: '|':SwiftUI.AppKitScrollView:0xbd546c000 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd3f95130 h=-&- v=-&- H:[NSClipView:0xbd2b9a100]-(17)-|   (active, names: '|':SwiftUI.AppKitScrollView:0xbd546c000 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd3f95180 h=-&- v=-&- NSClipView:0xbd2b9a100.minY == 0   (active, names: '|':SwiftUI.AppKitScrollView:0xbd546c000 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd3f951d0 h=-&- v=-&- V:[NSClipView:0xbd2b9a100]-(0)-|   (active, names: '|':SwiftUI.AppKitScrollView:0xbd546c000 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd3f95220 h=--& v=--& NSScroller:0xbd2b9a400.minX == 218   (active, names: '|':SwiftUI.AppKitScrollView:0xbd546c000 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd3f95270 h=--& v=--& NSScroller:0xbd2b9a400.width == 17   (active)>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd3f952c0 h=--& v=--& NSScroller:0xbd2b9a400.minY == 0   (active, names: '|':SwiftUI.AppKitScrollView:0xbd546c000 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd3f95310 h=--& v=--& NSScroller:0xbd2b9a400.height == 120   (active)>"
+    ],
+    "fittingWidth" : 17,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : false,
+    "type" : "AppKitScrollView",
+    "width" : 235
+  },
+  {
+    "constraints" : [
+      "<NSAutoresizingMaskLayoutConstraint:0xbd3f94fa0 h=-&- v=-&- SwiftUI.PlatformTextView:0xbd24a9c00.minX == 0   (active, names: '|':NSClipView:0xbd2b9a100 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd3f94ff0 h=-&- v=-&- H:[SwiftUI.PlatformTextView:0xbd24a9c00]-(0)-|   (active, names: '|':NSClipView:0xbd2b9a100 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd3f95040 h=-&- v=-&- SwiftUI.PlatformTextView:0xbd24a9c00.minY == 0   (active, names: '|':NSClipView:0xbd2b9a100 )>",
+      "<NSAutoresizingMaskLayoutConstraint:0xbd3f95090 h=-&- v=-&- V:[SwiftUI.PlatformTextView:0xbd24a9c00]-(0)-|   (active, names: '|':NSClipView:0xbd2b9a100 )>"
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "NSClipView",
+    "width" : 218
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "PlatformTextView",
+    "width" : 218
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : false,
+    "type" : "_NSTextSelectionView",
+    "width" : 218
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : false,
+    "type" : "_NSTextRenderingSurfacesGroupView",
+    "width" : 218
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : false,
+    "type" : "_NSTextContentView",
+    "width" : 218
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : false,
+    "type" : "NSTextInsertionIndicator",
+    "width" : 0
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "NSScroller",
+    "width" : 17
+  },
+  {
+    "constraints" : [
+
+    ],
+    "fittingWidth" : 0,
+    "fontSize" : -1,
+    "intrinsicWidth" : -1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : true,
+    "type" : "NSScroller",
+    "width" : 17
+  },
+  {
+    "constraints" : [
+      "<NSContentSizeLayoutConstraint:0xbd3c6a1c0 NSSplitDividerView:0xbd2474f00.width == 1 Hug:1000 CompressionResistance:1000   (active)>",
+      "<NSLayoutConstraint:0xbd3f95cc0 'NSViewSafeAreaLayoutGuide-top' V:|-(0)-[NSViewSafeAreaLayoutGuide]   (active, names: NSViewSafeAreaLayoutGuide:0xbd3e21ce0, '|':NSSplitDividerView:0xbd2474f00 )>",
+      "<NSLayoutConstraint:0xbd3f95ea0 'NSViewSafeAreaLayoutGuide-left' H:|-(0)-[NSViewSafeAreaLayoutGuide](LTR)   (active, names: NSViewSafeAreaLayoutGuide:0xbd3e21ce0, '|':NSSplitDividerView:0xbd2474f00 )>",
+      "<NSLayoutConstraint:0xbd3f95ef0 'NSViewSafeAreaLayoutGuide-bottom' V:[NSViewSafeAreaLayoutGuide]-(0)-|   (active, names: NSViewSafeAreaLayoutGuide:0xbd3e21ce0, '|':NSSplitDividerView:0xbd2474f00 )>",
+      "<NSLayoutConstraint:0xbd3f95f40 'NSViewSafeAreaLayoutGuide-right' H:[NSViewSafeAreaLayoutGuide]-(0)-|(LTR)   (active, names: NSViewSafeAreaLayoutGuide:0xbd3e21ce0, '|':NSSplitDividerView:0xbd2474f00 )>"
+    ],
+    "fittingWidth" : 5,
+    "fontSize" : -1,
+    "intrinsicWidth" : 1,
+    "prefix" : "",
+    "stringCount" : -1,
+    "translatesAutoresizing" : false,
+    "type" : "NSSplitDividerView",
+    "width" : 5
+  }
+]

@@ -199,6 +199,7 @@ actor AIManager {
                 throw AIError.webFetchError("Invalid response from server")
             }
             
+            try WebPageAccess.check(response: httpResponse, data: data)
             guard (200...299).contains(httpResponse.statusCode) else {
                 throw AIError.webFetchError("HTTP \(httpResponse.statusCode): \(HTTPURLResponse.localizedString(forStatusCode: httpResponse.statusCode))")
             }
@@ -221,10 +222,12 @@ actor AIManager {
             let content = cleanHTML(html)
             
             return (title, content)
+        } catch let error as WebPageAccessError {
+            throw error
         } catch let error as AIError {
             throw error
         } catch {
-            throw AIError.webFetchError("Network error: \(error.localizedDescription)")
+            throw AIError.webFetchError(ErrorLocalization.canonical(error))
         }
     }
     

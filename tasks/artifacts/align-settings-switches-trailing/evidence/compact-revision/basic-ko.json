@@ -1,0 +1,1139 @@
+{
+  "executed": 1,
+  "failed_step": null,
+  "observation": {
+    "ok": true,
+    "state": {
+      "app_name": "Native Settings Probe",
+      "element_count": 41,
+      "elements": [
+        {
+          "actions": [
+            "AXRaise"
+          ],
+          "depth": 0,
+          "element_index": 0,
+          "element_token": "s00000176:0",
+          "frame": {
+            "h": 832.0,
+            "w": 600.0,
+            "x": 100.0,
+            "y": 508.0
+          },
+          "label": "Native Settings Probe",
+          "role": "AXWindow",
+          "subrole": "AXStandardWindow",
+          "title": "Native Settings Probe"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 1,
+          "description": "English",
+          "element_index": 1,
+          "element_token": "s00000176:1",
+          "enabled": true,
+          "frame": {
+            "h": 24.0,
+            "w": 68.0,
+            "x": 213.5,
+            "y": 548.0
+          },
+          "label": "English",
+          "parent_index": 0,
+          "role": "AXButton"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 1,
+          "description": "简体中文",
+          "element_index": 2,
+          "element_token": "s00000176:2",
+          "enabled": true,
+          "frame": {
+            "h": 24.0,
+            "w": 76.0,
+            "x": 289.5,
+            "y": 548.0
+          },
+          "label": "简体中文",
+          "parent_index": 0,
+          "role": "AXButton"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 1,
+          "description": "繁體中文",
+          "element_index": 3,
+          "element_token": "s00000176:3",
+          "enabled": true,
+          "frame": {
+            "h": 24.0,
+            "w": 76.0,
+            "x": 373.5,
+            "y": 548.0
+          },
+          "label": "繁體中文",
+          "parent_index": 0,
+          "role": "AXButton"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 1,
+          "description": "日本語",
+          "element_index": 4,
+          "element_token": "s00000176:4",
+          "enabled": true,
+          "frame": {
+            "h": 24.0,
+            "w": 63.0,
+            "x": 457.5,
+            "y": 548.0
+          },
+          "label": "日本語",
+          "parent_index": 0,
+          "role": "AXButton"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 1,
+          "description": "한국어",
+          "element_index": 5,
+          "element_token": "s00000176:5",
+          "enabled": true,
+          "frame": {
+            "h": 24.0,
+            "w": 58.0,
+            "x": 528.5,
+            "y": 548.0
+          },
+          "label": "한국어",
+          "parent_index": 0,
+          "role": "AXButton"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 1,
+          "description": "基础",
+          "element_index": 6,
+          "element_token": "s00000176:6",
+          "enabled": true,
+          "frame": {
+            "h": 24.0,
+            "w": 50.0,
+            "x": 138.0,
+            "y": 586.0
+          },
+          "label": "基础",
+          "parent_index": 0,
+          "role": "AXButton"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 1,
+          "description": "AI",
+          "element_index": 7,
+          "element_token": "s00000176:7",
+          "enabled": true,
+          "frame": {
+            "h": 24.0,
+            "w": 36.5,
+            "x": 196.0,
+            "y": 586.0
+          },
+          "label": "AI",
+          "parent_index": 0,
+          "role": "AXButton"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 1,
+          "description": "高级",
+          "element_index": 8,
+          "element_token": "s00000176:8",
+          "enabled": true,
+          "frame": {
+            "h": 24.0,
+            "w": 50.0,
+            "x": 240.5,
+            "y": 586.0
+          },
+          "label": "高级",
+          "parent_index": 0,
+          "role": "AXButton"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 1,
+          "description": "Permission",
+          "element_index": 9,
+          "element_token": "s00000176:9",
+          "enabled": true,
+          "frame": {
+            "h": 24.0,
+            "w": 90.5,
+            "x": 298.5,
+            "y": 586.0
+          },
+          "label": "Permission",
+          "parent_index": 0,
+          "role": "AXButton"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 1,
+          "description": "MCP busy",
+          "element_index": 10,
+          "element_token": "s00000176:10",
+          "enabled": true,
+          "frame": {
+            "h": 24.0,
+            "w": 85.5,
+            "x": 397.0,
+            "y": 586.0
+          },
+          "label": "MCP busy",
+          "parent_index": 0,
+          "role": "AXButton"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 1,
+          "description": "浅色",
+          "element_index": 11,
+          "element_token": "s00000176:11",
+          "enabled": true,
+          "frame": {
+            "h": 24.0,
+            "w": 50.0,
+            "x": 490.5,
+            "y": 586.0
+          },
+          "label": "浅色",
+          "parent_index": 0,
+          "role": "AXButton"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 1,
+          "description": "深色",
+          "element_index": 12,
+          "element_token": "s00000176:12",
+          "enabled": true,
+          "frame": {
+            "h": 24.0,
+            "w": 50.0,
+            "x": 548.5,
+            "y": 586.0
+          },
+          "label": "深色",
+          "parent_index": 0,
+          "role": "AXButton"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 1,
+          "description": "State",
+          "element_index": 13,
+          "element_token": "s00000176:13",
+          "enabled": true,
+          "frame": {
+            "h": 24.0,
+            "w": 56.0,
+            "x": 606.5,
+            "y": 586.0
+          },
+          "label": "State",
+          "parent_index": 0,
+          "role": "AXButton"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 1,
+          "description": "표시 언어",
+          "element_index": 14,
+          "element_token": "s00000176:14",
+          "enabled": true,
+          "frame": {
+            "h": 24.0,
+            "w": 99.5,
+            "x": 146.0,
+            "y": 714.0
+          },
+          "label": "표시 언어",
+          "parent_index": 0,
+          "role": "AXPopUpButton",
+          "value": "한국어"
+        },
+        {
+          "actions": [
+            "AXPress",
+            "AXPress"
+          ],
+          "depth": 1,
+          "description": "로그인 시 실행",
+          "element_index": 15,
+          "element_token": "s00000176:15",
+          "enabled": true,
+          "frame": {
+            "h": 20.0,
+            "w": 44.0,
+            "x": 610.0,
+            "y": 802.0
+          },
+          "label": "로그인 시 실행",
+          "parent_index": 0,
+          "role": "AXCheckBox",
+          "selected": false,
+          "subrole": "AXSwitch",
+          "value": "0"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 2,
+          "description": "라이트",
+          "element_index": 16,
+          "element_token": "s00000176:16",
+          "enabled": true,
+          "frame": {
+            "h": 24.0,
+            "w": 55.0,
+            "x": 146.0,
+            "y": 911.0
+          },
+          "label": "라이트",
+          "parent_index": 0,
+          "role": "AXRadioButton",
+          "selected": false,
+          "subrole": "AXSegment",
+          "value": "0"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 2,
+          "description": "다크",
+          "element_index": 17,
+          "element_token": "s00000176:17",
+          "enabled": true,
+          "frame": {
+            "h": 24.0,
+            "w": 54.0,
+            "x": 202.0,
+            "y": 911.0
+          },
+          "label": "다크",
+          "parent_index": 0,
+          "role": "AXRadioButton",
+          "selected": false,
+          "subrole": "AXSegment",
+          "value": "0"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 2,
+          "description": "시스템",
+          "element_index": 18,
+          "element_token": "s00000176:18",
+          "enabled": true,
+          "frame": {
+            "h": 24.0,
+            "w": 54.0,
+            "x": 257.0,
+            "y": 911.0
+          },
+          "label": "시스템",
+          "parent_index": 0,
+          "role": "AXRadioButton",
+          "selected": true,
+          "subrole": "AXSegment",
+          "value": "1"
+        },
+        {
+          "actions": [
+            "AXPress",
+            "AXPress"
+          ],
+          "depth": 1,
+          "element_index": 19,
+          "element_token": "s00000176:19",
+          "enabled": true,
+          "frame": {
+            "h": 20.0,
+            "w": 44.0,
+            "x": 610.0,
+            "y": 1006.5
+          },
+          "label": "그리드 열 개수",
+          "parent_index": 0,
+          "role": "AXCheckBox",
+          "selected": true,
+          "subrole": "AXSwitch",
+          "title": "그리드 열 개수",
+          "value": "1"
+        },
+        {
+          "actions": [
+            "AXShowMenu",
+            "AXConfirm"
+          ],
+          "depth": 1,
+          "element_index": 20,
+          "element_token": "s00000176:20",
+          "enabled": true,
+          "frame": {
+            "h": 24.0,
+            "w": 70.0,
+            "x": 146.0,
+            "y": 1089.0
+          },
+          "label": "280",
+          "parent_index": 0,
+          "role": "AXTextField",
+          "value": "280"
+        },
+        {
+          "actions": [
+            "AXShowMenu",
+            "AXConfirm"
+          ],
+          "depth": 1,
+          "element_index": 21,
+          "element_token": "s00000176:21",
+          "enabled": true,
+          "frame": {
+            "h": 24.0,
+            "w": 70.0,
+            "x": 146.0,
+            "y": 1169.0
+          },
+          "label": "20",
+          "parent_index": 0,
+          "role": "AXTextField",
+          "value": "20"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 2,
+          "description": "1:1",
+          "element_index": 22,
+          "element_token": "s00000176:22",
+          "enabled": true,
+          "frame": {
+            "h": 24.0,
+            "w": 47.5,
+            "x": 146.0,
+            "y": 1249.0
+          },
+          "label": "1:1",
+          "parent_index": 0,
+          "role": "AXRadioButton",
+          "selected": false,
+          "subrole": "AXSegment",
+          "value": "0"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 2,
+          "description": "4:3",
+          "element_index": 23,
+          "element_token": "s00000176:23",
+          "enabled": true,
+          "frame": {
+            "h": 24.0,
+            "w": 46.5,
+            "x": 194.5,
+            "y": 1249.0
+          },
+          "label": "4:3",
+          "parent_index": 0,
+          "role": "AXRadioButton",
+          "selected": true,
+          "subrole": "AXSegment",
+          "value": "1"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 2,
+          "description": "16:9",
+          "element_index": 24,
+          "element_token": "s00000176:24",
+          "enabled": true,
+          "frame": {
+            "h": 24.0,
+            "w": 46.5,
+            "x": 242.0,
+            "y": 1249.0
+          },
+          "label": "16:9",
+          "parent_index": 0,
+          "role": "AXRadioButton",
+          "selected": false,
+          "subrole": "AXSegment",
+          "value": "0"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 2,
+          "description": "3:2",
+          "element_index": 25,
+          "element_token": "s00000176:25",
+          "enabled": true,
+          "frame": {
+            "h": 24.0,
+            "w": 46.5,
+            "x": 289.5,
+            "y": 1249.0
+          },
+          "label": "3:2",
+          "parent_index": 0,
+          "role": "AXRadioButton",
+          "selected": false,
+          "subrole": "AXSegment",
+          "value": "0"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 1,
+          "description": "변경…",
+          "element_index": 26,
+          "element_token": "s00000176:26",
+          "enabled": true,
+          "frame": {
+            "h": 24.0,
+            "w": 57.0,
+            "x": 146.0,
+            "y": 1416.0
+          },
+          "label": "변경…",
+          "parent_index": 0,
+          "role": "AXButton"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 1,
+          "description": "초기화",
+          "element_index": 27,
+          "element_token": "s00000176:27",
+          "enabled": true,
+          "frame": {
+            "h": 24.0,
+            "w": 58.0,
+            "x": 211.0,
+            "y": 1416.0
+          },
+          "label": "초기화",
+          "parent_index": 0,
+          "role": "AXButton"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 1,
+          "description": "백업",
+          "element_index": 28,
+          "element_token": "s00000176:28",
+          "enabled": true,
+          "frame": {
+            "h": 24.0,
+            "w": 66.5,
+            "x": 277.0,
+            "y": 1416.0
+          },
+          "label": "백업",
+          "parent_index": 0,
+          "role": "AXButton"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 1,
+          "description": "내보내기",
+          "element_index": 29,
+          "element_token": "s00000176:29",
+          "enabled": true,
+          "frame": {
+            "h": 25.5,
+            "w": 144.0,
+            "x": 146.0,
+            "y": 1541.0
+          },
+          "label": "내보내기",
+          "parent_index": 0,
+          "role": "AXButton"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 1,
+          "description": "가져오기",
+          "element_index": 30,
+          "element_token": "s00000176:30",
+          "enabled": true,
+          "frame": {
+            "h": 25.0,
+            "w": 144.0,
+            "x": 302.0,
+            "y": 1541.5
+          },
+          "label": "가져오기",
+          "parent_index": 0,
+          "role": "AXButton"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 2,
+          "element_index": 31,
+          "element_token": "s00000176:31",
+          "parent_index": 0,
+          "role": "AXButton",
+          "subrole": "AXIncrementArrow"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 2,
+          "element_index": 32,
+          "element_token": "s00000176:32",
+          "parent_index": 0,
+          "role": "AXButton",
+          "subrole": "AXDecrementArrow"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 2,
+          "element_index": 33,
+          "element_token": "s00000176:33",
+          "frame": {
+            "h": 250.5,
+            "w": 6.0,
+            "x": 691.0,
+            "y": 1079.0
+          },
+          "parent_index": 0,
+          "role": "AXButton",
+          "subrole": "AXIncrementPage"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 2,
+          "element_index": 34,
+          "element_token": "s00000176:34",
+          "parent_index": 0,
+          "role": "AXButton",
+          "subrole": "AXDecrementPage"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 1,
+          "element_index": 35,
+          "element_token": "s00000176:35",
+          "enabled": true,
+          "frame": {
+            "h": 16.0,
+            "w": 16.0,
+            "x": 108.0,
+            "y": 516.0
+          },
+          "parent_index": 0,
+          "role": "AXButton",
+          "subrole": "AXCloseButton"
+        },
+        {
+          "actions": [
+            "AXPress",
+            "AXZoomWindow",
+            "AXShowMenu"
+          ],
+          "depth": 1,
+          "element_index": 36,
+          "element_token": "s00000176:36",
+          "enabled": true,
+          "frame": {
+            "h": 16.0,
+            "w": 16.0,
+            "x": 154.0,
+            "y": 516.0
+          },
+          "parent_index": 0,
+          "role": "AXButton",
+          "subrole": "AXFullScreenButton"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 1,
+          "element_index": 37,
+          "element_token": "s00000176:37",
+          "enabled": false,
+          "frame": {
+            "h": 16.0,
+            "w": 16.0,
+            "x": 131.0,
+            "y": 516.0
+          },
+          "parent_index": 0,
+          "role": "AXButton",
+          "subrole": "AXMinimizeButton"
+        },
+        {
+          "actions": [
+            "AXCancel"
+          ],
+          "depth": 0,
+          "element_index": 38,
+          "element_token": "s00000176:38",
+          "enabled": true,
+          "frame": {
+            "h": 30.0,
+            "w": 2560.0,
+            "x": 0.0,
+            "y": 0.0
+          },
+          "role": "AXMenuBar",
+          "selected": false
+        },
+        {
+          "actions": [
+            "AXCancel",
+            "AXPress",
+            "AXPick"
+          ],
+          "depth": 1,
+          "element_index": 39,
+          "element_token": "s00000176:39",
+          "enabled": true,
+          "frame": {
+            "h": 30.0,
+            "w": 34.0,
+            "x": 10.0,
+            "y": 0.0
+          },
+          "label": "Apple",
+          "parent_index": 38,
+          "role": "AXMenuBarItem",
+          "selected": false,
+          "title": "Apple"
+        },
+        {
+          "actions": [
+            "AXCancel",
+            "AXPress",
+            "AXPick"
+          ],
+          "depth": 1,
+          "element_index": 40,
+          "element_token": "s00000176:40",
+          "enabled": true,
+          "frame": {
+            "h": 30.0,
+            "w": 161.0,
+            "x": 44.0,
+            "y": 0.0
+          },
+          "label": "Native Settings Probe",
+          "parent_index": 38,
+          "role": "AXMenuBarItem",
+          "selected": false,
+          "title": "Native Settings Probe"
+        }
+      ],
+      "elements_complete": false,
+      "invalidated_snapshot_ids": [
+        "s00000175"
+      ],
+      "observations": [
+        {
+          "depth": 1,
+          "frame": {
+            "h": 16.0,
+            "w": 22.5,
+            "x": 134.0,
+            "y": 646.0
+          },
+          "label": "일반",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "일반"
+        },
+        {
+          "depth": 1,
+          "frame": {
+            "h": 16.0,
+            "w": 48.5,
+            "x": 146.0,
+            "y": 688.0
+          },
+          "label": "표시 언어",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "표시 언어"
+        },
+        {
+          "depth": 1,
+          "frame": {
+            "h": 14.0,
+            "w": 333.5,
+            "x": 146.0,
+            "y": 748.0
+          },
+          "label": "표시 언어는 앱을 다시 시작하지 않아도 열려 있는 모든 창에 즉시 적용됩니다.",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "표시 언어는 앱을 다시 시작하지 않아도 열려 있는 모든 창에 즉시 적용됩니다."
+        },
+        {
+          "depth": 1,
+          "frame": {
+            "h": 16.0,
+            "w": 74.5,
+            "x": 146.0,
+            "y": 795.0
+          },
+          "label": "로그인 시 실행",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "로그인 시 실행"
+        },
+        {
+          "depth": 1,
+          "frame": {
+            "h": 14.0,
+            "w": 255.0,
+            "x": 146.0,
+            "y": 815.0
+          },
+          "label": "macOS에 로그인하면 자동으로 Seahorse를 시작합니다.",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "macOS에 로그인하면 자동으로 Seahorse를 시작합니다."
+        },
+        {
+          "depth": 1,
+          "frame": {
+            "h": 16.0,
+            "w": 22.5,
+            "x": 146.0,
+            "y": 885.0
+          },
+          "label": "외관",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "외관"
+        },
+        {
+          "depth": 1,
+          "frame": {
+            "h": 24.0,
+            "w": 165.0,
+            "x": 146.0,
+            "y": 911.0
+          },
+          "label": "외관",
+          "parent_index": 0,
+          "role": "AXRadioGroup"
+        },
+        {
+          "depth": 1,
+          "frame": {
+            "h": 16.0,
+            "w": 60.0,
+            "x": 146.0,
+            "y": 968.0
+          },
+          "label": "카드 스타일",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "카드 스타일"
+        },
+        {
+          "depth": 1,
+          "frame": {
+            "h": 15.0,
+            "w": 69.0,
+            "x": 146.0,
+            "y": 1000.0
+          },
+          "label": "그리드 열 개수",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "그리드 열 개수"
+        },
+        {
+          "depth": 1,
+          "frame": {
+            "h": 14.0,
+            "w": 19.5,
+            "x": 146.0,
+            "y": 1019.0
+          },
+          "label": "자동",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "자동"
+        },
+        {
+          "depth": 1,
+          "frame": {
+            "h": 15.0,
+            "w": 69.0,
+            "x": 146.0,
+            "y": 1066.0
+          },
+          "label": "최소 카드 너비",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "최소 카드 너비"
+        },
+        {
+          "depth": 1,
+          "frame": {
+            "h": 15.0,
+            "w": 12.0,
+            "x": 224.0,
+            "y": 1093.5
+          },
+          "label": "pt",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "pt"
+        },
+        {
+          "depth": 1,
+          "frame": {
+            "h": 15.0,
+            "w": 45.0,
+            "x": 146.0,
+            "y": 1146.0
+          },
+          "label": "카드 간격",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "카드 간격"
+        },
+        {
+          "depth": 1,
+          "frame": {
+            "h": 15.0,
+            "w": 12.0,
+            "x": 224.0,
+            "y": 1173.5
+          },
+          "label": "pt",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "pt"
+        },
+        {
+          "depth": 1,
+          "frame": {
+            "h": 15.0,
+            "w": 55.5,
+            "x": 146.0,
+            "y": 1226.0
+          },
+          "label": "카드 종횡비",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "카드 종횡비"
+        },
+        {
+          "depth": 1,
+          "frame": {
+            "h": 16.0,
+            "w": 34.0,
+            "x": 134.0,
+            "y": 1313.0
+          },
+          "label": "데이터",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "데이터"
+        },
+        {
+          "depth": 1,
+          "frame": {
+            "h": 16.0,
+            "w": 60.0,
+            "x": 146.0,
+            "y": 1355.0
+          },
+          "label": "데이터 폴더",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "데이터 폴더"
+        },
+        {
+          "depth": 1,
+          "frame": {
+            "h": 15.0,
+            "w": 309.5,
+            "x": 156.0,
+            "y": 1387.0
+          },
+          "label": "/private/tmp/seahorse-native-settings-probe/Seahorse",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "/private/tmp/seahorse-native-settings-probe/Seahorse"
+        },
+        {
+          "depth": 1,
+          "frame": {
+            "h": 14.0,
+            "w": 224.5,
+            "x": 146.0,
+            "y": 1450.0
+          },
+          "label": "모든 데이터(북마크, 이미지, 설정)를 이 위치에 저장",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "모든 데이터(북마크, 이미지, 설정)를 이 위치에 저장"
+        },
+        {
+          "depth": 1,
+          "frame": {
+            "h": 16.0,
+            "w": 60.0,
+            "x": 146.0,
+            "y": 1515.0
+          },
+          "label": "데이터 관리",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "데이터 관리"
+        },
+        {
+          "depth": 1,
+          "frame": {
+            "h": 14.0,
+            "w": 435.0,
+            "x": 146.0,
+            "y": 1576.5
+          },
+          "label": "내보내면 데이터 폴더와 같은 구조의 폴더가 생성됩니다. 데이터 이전이나 백업에 사용할 수 있습니다.",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "내보내면 데이터 폴더와 같은 구조의 폴더가 생성됩니다. 데이터 이전이나 백업에 사용할 수 있습니다."
+        },
+        {
+          "depth": 1,
+          "frame": {
+            "h": 16.0,
+            "w": 128.5,
+            "x": 146.0,
+            "y": 1646.5
+          },
+          "label": "Firebase 북마크 동기화",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "Firebase 북마크 동기화"
+        },
+        {
+          "depth": 1,
+          "frame": {
+            "h": 16.0,
+            "w": 242.0,
+            "x": 146.0,
+            "y": 1672.5
+          },
+          "label": "이 빌드에서는 Firebase를 사용할 수 없습니다.",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "이 빌드에서는 Firebase를 사용할 수 없습니다."
+        },
+        {
+          "depth": 1,
+          "frame": {
+            "h": 16.0,
+            "w": 145.0,
+            "x": 182.0,
+            "y": 516.0
+          },
+          "label": "Native Settings Probe",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "Native Settings Probe"
+        }
+      ],
+      "pid": 40801,
+      "returned_element_count": 41,
+      "snapshot_id": "s00000176",
+      "timeout_ms": 1000,
+      "total_element_count": 41,
+      "tree_format": "elements",
+      "truncated": false,
+      "ui_tree_revision": 1796743289087556,
+      "window_id": 6312,
+      "window_title": "Native Settings Probe"
+    },
+    "tool": "get_window_state"
+  },
+  "ok": true,
+  "steps": [
+    {
+      "index": 0,
+      "message": "Sent, effect not verified: Performed AXPress on [6] AXButton \"\".",
+      "ok": true,
+      "refound": "element s00000174:6 went stale (the window changed); found the same AXButton \"基础\" again as [6] AXButton \"基础\"",
+      "tool": "click"
+    }
+  ],
+  "total": 1
+}

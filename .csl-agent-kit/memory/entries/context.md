@@ -1,7 +1,7 @@
 ---
 title: 项目基础信息
 summary: Seahorse 的 MIT 授权、Swift 6 工具链、Codex 与 Provider
-  配置交互、聊天面板设计、书签解析与渲染、海报提取、macOS 设置、本地存储、Raycast、Firebase 配置及类型菜单交互要求。
+  配置交互、聊天面板设计、书签解析与渲染、海报提取、macOS 设置、本地存储、Raycast、Firebase 配置及菜单交互要求。
 ---
 
 - [2026-11-10] Seahorse 的 Codex 集成涉及 Agent 调用、授权连接状态及图片模型选择；`MCPHelper/src/helperServer.ts` 提供模型能力信息，`MCPHelper/src/codexAuth.ts` 处理授权状态、登录及断开连接。
@@ -26,3 +26,4 @@ summary: Seahorse 的 MIT 授权、Swift 6 工具链、Codex 与 Provider
 - [2026-12-03] 用户要求 Seahorse About 页的更新入口 MUST 放在版本号标签左侧，MUST NOT 使用独立更新分区。最终会话报告更新入口已改为版本号左侧、与版本号同一行的小图标菜单，独立的 Updates 标题、分隔线和按钮区已移除；About 整体保持居中，菜单保留“检查更新”和“更新日志”。Debug 构建通过，已在实际窗口确认布局、菜单展开及更新日志显示；本轮未报告重新执行“检查更新”或真实升级安装，未运行测试套件。本批未独立核验源码、构建或界面；[调整后 About 截图](/Users/caishilin/Desktop/personal/Seahorse/tasks/artifacts/inline-about-update-menu/evidence/about.png)。旧 About 截图及较早的更新检查结果不能代表本轮布局或本轮检查更新验证，MUST NOT 据旧资料恢复独立更新分区。此要求限于 Seahorse About 页，不推定为跨项目布局偏好。
 - [2026-12-07] Seahorse 海报提取会话报告：`Seahorse/Services/OpenGraphService.swift` 依次读取 `og:image` 和 `twitter:image`，没有使用网页 Logo、站点图标或正文图片作为海报的回退逻辑。当次实测今日热榜首页 HTML 两项均缺失，因此当前解析器不能从该首页自动提取海报；此结论不代表该网页没有图片，也不保证网站日后仍无这些元数据。详情页相机图标可框选网页区域并保存为该书签封面，相关保存入口为 `Seahorse/Views/Previews/BookmarkDetailContentView.swift`。上述源码、HTML 检查及截图入口仅据会话报告，本记忆批次未独立核验；用户只询问该书签能否获取海报，没有要求增加回退逻辑，亦无代码修改或手动截图成功的报告。
 - [2026-12-07] 用户要求 Seahorse 截图所示类型菜单 MUST 移除二级菜单，点击工具栏菜单时 MUST 直接显示类型选项，并以 yes 确认 All、Bookmark、Image、Note 四项及保留筛选逻辑、选中标记和本地化的方案。最终会话报告默认样式使类型选择器显示为 Kind 二级菜单，已仅修改一行菜单样式，改为 SwiftUI 原生内联样式，保留原选择绑定、筛选逻辑、选中标记和本地化。Debug 构建报告通过，尚未启动新版本实际点击验证，未运行测试套件、提交或推送；本记忆批次未独立核验源码、构建或界面。此确认及交付报告取代此前尚未确认细化方案、没有实现或验证报告的描述；构建通过不能证明菜单实际交互已实测。要求仅限此 Seahorse 菜单，不推定为跨项目禁止二级菜单的偏好。
+- [2026-12-08] 用户要求 Seahorse 截图所示菜单的首项 MUST 为批量解析，并 MUST 删除同步菜单及其全部逻辑，随后以 yes 确认范围。最终会话报告首项原本打开现有批量解析面板，已将菜单、面板标题及五语文案统一为“批量解析”，保留选择、开始和暂停动作；已删除“同步移动端书签页”入口及其专属状态、同步方法、通知和翻译。HTML 书签页生成逻辑同时供正常导出和备份使用，报告已保留，正常导出实现与修改前一致。macOS Debug 构建、源码残留与差异检查报告通过；未实际操作新版菜单，未运行测试套件，未提交或推送。本批未独立核验截图、源码、构建或交互；此确认与交付报告取代此前尚无实现或验证结果、附加范围未获确认的描述，MUST NOT 将构建和静态检查记为新版菜单交互实测。旧 Firebase 配置案例保留为既有背景，MUST NOT 据本次删除移动端书签页同步推定 Firebase 集成、设置入口或远程数据库已经删除。

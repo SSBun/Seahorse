@@ -1,0 +1,74 @@
+[
+  {
+    "file": "README.md",
+    "headings": 7,
+    "brokenImages": [],
+    "overflow": false
+  },
+  {
+    "file": "README_ZH.md",
+    "headings": 7,
+    "brokenImages": [],
+    "overflow": false
+  },
+  {
+    "file": "docs/i18n/de/README.md",
+    "headings": 7,
+    "brokenImages": [],
+    "overflow": false
+  },
+  {
+    "file": "docs/i18n/es/README.md",
+    "headings": 7,
+    "brokenImages": [],
+    "overflow": false
+  },
+  {
+    "file": "docs/i18n/fr/README.md",
+    "headings": 7,
+    "brokenImages": [],
+    "overflow": false
+  },
+  {
+    "file": "docs/i18n/ja/README.md",
+    "headings": 7,
+    "brokenImages": [],
+    "overflow": false
+  },
+  {
+    "file": "docs/i18n/ko/README.md",
+    "headings": 7,
+    "brokenImages": [],
+    "overflow": false
+  },
+  {
+    "file": "docs/i18n/pt-BR/README.md",
+    "headings": 7,
+    "brokenImages": [],
+    "overflow": false
+  },
+  {
+    "file": "docs/i18n/ru/README.md",
+    "headings": 7,
+    "brokenImages": [],
+    "overflow": false
+  },
+  {
+    "file": "docs/i18n/zh-TW/README.md",
+    "headings": 7,
+    "brokenImages": [],
+    "overflow": false
+  },
+  {
+    "file": "raycast-extension/README.md",
+    "headings": 4,
+    "brokenImages": [],
+    "overflow": false
+  },
+  {
+    "file": "docs/assets/README.md",
+    "headings": 4,
+    "brokenImages": [],
+    "overflow": false
+  }
+]

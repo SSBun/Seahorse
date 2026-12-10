@@ -17,7 +17,7 @@
 
 ![Eine macOS-Sammlung für Links, Bilder und Text.](../../assets/library.png)
 
-<sub>Die Seahorse-Sammlung mit Lesezeichenvorschau, Kategorien und Tags.</sub>
+<sub>Die Seahorse-Sammlung mit Lesezeichenvorschau, Kategorien und Tags. Diese ältere Aufnahme kann von der aktuellen Symbolleiste und Oberfläche abweichen.</sub>
 
 <a id="quick-start"></a>
 
@@ -39,15 +39,30 @@ Wenn macOS den Start blockiert, prüfe Quelle und Release-Informationen, bevor d
 - **AI bei Bedarf**：Nutze einen Agent, analysiere einzelne oder mehrere Lesezeichen und erzeuge Titelbilder. Verbinde unter Einstellungen → AI Codex oder konfiguriere einen OpenAI- oder Claude-kompatiblen Provider. Automatische Analyse ist optional. Modellzugang, Netzwerkdienste und Kosten hängen vom Konto ab.
 - **Kopie behalten**：Wähle den Speicherort, importiere Browser-Lesezeichen als HTML oder exportiere die ganze Sammlung mit JSON und lokalen Bildern. Bewahre zur Wiederherstellung den vollständigen Exportordner auf.
 
+## Neue Funktionen im aktuellen Quellcode
+
+Die folgenden Angaben beziehen sich auf den aktuellen Arbeitsstand. Sie sind nicht zwangsläufig in der Download-Version v1.15.1 enthalten.
+
+- **Oberfläche und Sprachen**: Neues App-Symbol, kompakte native Einstellungen und ein GitHub-Star-Badge. Englisch, vereinfachtes und traditionelles Chinesisch, Japanisch und Koreanisch lassen sich ohne Neustart wechseln.
+- **Werkzeugmenü**: Im Menü **Tools** der Hauptsymbolleiste findest du Stapelanalyse, Linkprüfung und die Erzeugung von Titelbildern.
+- **Manuelle Website-Prüfung**: Erledige nötige Prüfungen oder Anmeldungen selbst in der Webansicht der App. Mit **Use this page** wird der geladene Inhalt für Metadaten oder die AI-Analyse übernommen. Manche Websites können den Zugriff weiterhin verweigern.
+- **Durchsuchbarer Export**: Ein vollständiger Export erzeugt zusätzlich eine für Mobilgeräte geeignete `index.html`. Suche im Browser nach Lesezeichen und filtere nach Kategorie oder Favoriten. Für eine vollständige Wiederherstellung bleiben `Data` und `Images` nötig.
+- **Agent und MCP**: Die Werkzeuge des integrierten Lesezeichen-Agents sind nur lesend. Externe MCP-Clients können Daten anlegen, ändern und löschen. Gib den MCP-Token nur vertrauenswürdigen Clients.
+- **Markdown-Notizen**: Lies und bearbeite Notizen im Detailfenster eines Eintrags.
+
 ## Konfiguration und Daten
 
-Einstellungen → Allgemein enthält Sprache, Darstellung, Speicher, Sicherung sowie Import und Export. Einstellungen → Erweitert enthält Kopiererkennung und Updates. Einstellungen → AI enthält Provider, Analyse und MCP.
+In den Einstellungen enthält **Basic** Sprache, Darstellung, Speicher, Sicherung und Import/Export. **Organization** verwaltet Kategorien und Tags. **AI** enthält Provider, Analyse und MCP. **Advanced** enthält Kopiererkennung, Speicherrückmeldung und Benachrichtigungen. **About** bietet Updateprüfung und Änderungsverlauf.
+
+Die exportierte `index.html` enthält URLs und Notizen der Lesezeichen. Sie lädt Website-Symbole über Googles Favicon-Dienst; beim Öffnen können deshalb Website-Domains an Google gesendet werden. Prüfe den Inhalt vor dem Teilen.
 
 Die lokale Sammlung nutzt `Data` und `Images`. Web-Metadaten, entfernte Bilder und AI-Anfragen benötigen Netzwerkdienste. AI sendet relevante Inhalte an den gewählten Provider. Prüfe vor dem Aktivieren dessen Datenrichtlinie.
 
+Die Firebase-Unterstützung wurde aus dem aktuellen Quellcode entfernt. Die Sammlung verwendet weiterhin den gewählten Speicherort und lässt sich vollständig exportieren und wiederherstellen.
+
 ## Versionen und Grenzen
 
-Das am 2026-12-01 geprüfte neueste GitHub-Release ist **v1.15.1**. Veröffentlichte Änderungen stehen im [Änderungsprotokoll](../../../CHANGELOG.md). Diese README behandelt macOS. Vorhandener iOS-Quellcode bedeutet keinen veröffentlichten iOS-Download.
+Das am 2026-12-09 geprüfte neueste GitHub-Release ist **v1.15.1**. Veröffentlichte Änderungen stehen im [Änderungsprotokoll](../../../CHANGELOG.md). Diese README behandelt macOS. Vorhandener iOS-Quellcode bedeutet keinen veröffentlichten iOS-Download.
 
 Die [Raycast-Erweiterung](../../../raycast-extension/README.md) erfordert eine separate lokale Einrichtung aus dem aktuellen Arbeitsverzeichnis. Ihre Aufnahme in die DMG von v1.15.1 wird nicht zugesagt. Änderungen im Arbeitsverzeichnis sind nicht automatisch veröffentlicht.
 

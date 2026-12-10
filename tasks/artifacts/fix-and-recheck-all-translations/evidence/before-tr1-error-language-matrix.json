@@ -1,0 +1,212 @@
+[
+  {
+    "diagnosticDetails" : [
+      "Invalid URL",
+      "Only HTTP and HTTPS URLs are supported.",
+      "The server did not return an HTTP response.",
+      "A secure connection could not be established (TLS)."
+    ],
+    "diagnostics" : [
+      "Authentication is required (HTTP 401).",
+      "Access was denied (HTTP 403).",
+      "The page was not found (HTTP 404).",
+      "The page is no longer available (HTTP 410).",
+      "Too many requests. Please try again later (HTTP 429).",
+      "The request failed (HTTP 499).",
+      "The server encountered an error (HTTP 503).",
+      "Unexpected HTTP status (999)."
+    ],
+    "language" : "en",
+    "legacyAndCanonical" : [
+      "Failed to fetch web content: Network error: A secure connection could not be established (TLS).",
+      "Failed to fetch web content: Access was denied (HTTP 403).",
+      "Failed to fetch web content: Too many requests. Please try again later (HTTP 429).",
+      "The server returned an invalid response.",
+      "The server returned an invalid response.",
+      "Failed to fetch web content: Access was denied (HTTP 403).",
+      "Failed to fetch web content: Too many requests. Please try again later (HTTP 429)."
+    ],
+    "live" : [
+      "The request timed out.",
+      "A secure connection could not be established (TLS).",
+      "The server returned an invalid response.",
+      "You are not connected to the internet."
+    ],
+    "title" : "Enrichment Issues",
+    "unknown" : "Backend supplied detail 123",
+    "wrapped" : [
+      "Failed to fetch web content: The request timed out.",
+      "Failed to fetch web content: A secure connection could not be established (TLS).",
+      "Failed to fetch web content: The server returned an invalid response.",
+      "Failed to fetch web content: You are not connected to the internet."
+    ]
+  },
+  {
+    "diagnosticDetails" : [
+      "无效的URL",
+      "仅支持 HTTP 和 HTTPS 网址。",
+      "服务器未返回 HTTP 响应。",
+      "无法建立安全连接（TLS）。"
+    ],
+    "diagnostics" : [
+      "需要身份验证（HTTP 401）。",
+      "访问被拒绝（HTTP 403）。",
+      "找不到网页（HTTP 404）。",
+      "网页已移除（HTTP 410）。",
+      "请求过于频繁，请稍后重试（HTTP 429）。",
+      "请求失败（HTTP 499）。",
+      "服务器发生错误（HTTP 503）。",
+      "收到意外的 HTTP 状态码（999）。"
+    ],
+    "language" : "zh-Hans",
+    "legacyAndCanonical" : [
+      "无法获取网页内容：网络错误：无法建立安全连接（TLS）。",
+      "无法获取网页内容：访问被拒绝（HTTP 403）。",
+      "无法获取网页内容：请求过于频繁，请稍后重试（HTTP 429）。",
+      "服务器返回了无效响应。",
+      "服务器返回了无效响应。",
+      "无法获取网页内容：Access was denied (HTTP 403).",
+      "无法获取网页内容：Too many requests. Please try again later (HTTP 429)."
+    ],
+    "live" : [
+      "请求超时。",
+      "无法建立安全连接（TLS）。",
+      "服务器返回了无效响应。",
+      "未连接互联网。"
+    ],
+    "title" : "信息补全问题",
+    "unknown" : "Backend supplied detail 123",
+    "wrapped" : [
+      "无法获取网页内容：请求超时。",
+      "无法获取网页内容：无法建立安全连接（TLS）。",
+      "无法获取网页内容：服务器返回了无效响应。",
+      "无法获取网页内容：未连接互联网。"
+    ]
+  },
+  {
+    "diagnosticDetails" : [
+      "無效的URL",
+      "僅支援 HTTP 和 HTTPS 網址。",
+      "伺服器未傳回 HTTP 回應。",
+      "無法建立安全連線（TLS）。"
+    ],
+    "diagnostics" : [
+      "需要身分驗證（HTTP 401）。",
+      "存取遭拒（HTTP 403）。",
+      "找不到網頁（HTTP 404）。",
+      "網頁已移除（HTTP 410）。",
+      "請求過於頻繁，請稍後重試（HTTP 429）。",
+      "請求失敗（HTTP 499）。",
+      "伺服器發生錯誤（HTTP 503）。",
+      "收到非預期的 HTTP 狀態碼（999）。"
+    ],
+    "language" : "zh-Hant",
+    "legacyAndCanonical" : [
+      "無法獲取網頁內容：網路錯誤：無法建立安全連線（TLS）。",
+      "無法獲取網頁內容：存取遭拒（HTTP 403）。",
+      "無法獲取網頁內容：請求過於頻繁，請稍後重試（HTTP 429）。",
+      "伺服器傳回無效回應。",
+      "伺服器傳回無效回應。",
+      "無法獲取網頁內容：Access was denied (HTTP 403).",
+      "無法獲取網頁內容：Too many requests. Please try again later (HTTP 429)."
+    ],
+    "live" : [
+      "請求逾時。",
+      "無法建立安全連線（TLS）。",
+      "伺服器傳回無效回應。",
+      "未連接網際網路。"
+    ],
+    "title" : "資訊補全問題",
+    "unknown" : "Backend supplied detail 123",
+    "wrapped" : [
+      "無法獲取網頁內容：請求逾時。",
+      "無法獲取網頁內容：無法建立安全連線（TLS）。",
+      "無法獲取網頁內容：伺服器傳回無效回應。",
+      "無法獲取網頁內容：未連接網際網路。"
+    ]
+  },
+  {
+    "diagnosticDetails" : [
+      "無効な URL",
+      "HTTP と HTTPS の URL のみ対応しています。",
+      "サーバから HTTP 応答が返されませんでした。",
+      "安全な接続を確立できませんでした（TLS）。"
+    ],
+    "diagnostics" : [
+      "認証が必要です（HTTP 401）。",
+      "アクセスが拒否されました（HTTP 403）。",
+      "ページが見つかりません（HTTP 404）。",
+      "ページは削除されています（HTTP 410）。",
+      "リクエストが多すぎます。しばらくしてから再試行してください（HTTP 429）。",
+      "リクエストに失敗しました（HTTP 499）。",
+      "サーバでエラーが発生しました（HTTP 503）。",
+      "予期しない HTTP ステータスです（999）。"
+    ],
+    "language" : "ja",
+    "legacyAndCanonical" : [
+      "ウェブページの内容を取得できません：ネットワークエラー：安全な接続を確立できませんでした（TLS）。",
+      "ウェブページの内容を取得できません：アクセスが拒否されました（HTTP 403）。",
+      "ウェブページの内容を取得できません：リクエストが多すぎます。しばらくしてから再試行してください（HTTP 429）。",
+      "サーバから無効な応答が返されました。",
+      "サーバから無効な応答が返されました。",
+      "ウェブページの内容を取得できません：Access was denied (HTTP 403).",
+      "ウェブページの内容を取得できません：Too many requests. Please try again later (HTTP 429)."
+    ],
+    "live" : [
+      "リクエストがタイムアウトしました。",
+      "安全な接続を確立できませんでした（TLS）。",
+      "サーバから無効な応答が返されました。",
+      "インターネットに接続されていません。"
+    ],
+    "title" : "情報補完の問題",
+    "unknown" : "Backend supplied detail 123",
+    "wrapped" : [
+      "ウェブページの内容を取得できません：リクエストがタイムアウトしました。",
+      "ウェブページの内容を取得できません：安全な接続を確立できませんでした（TLS）。",
+      "ウェブページの内容を取得できません：サーバから無効な応答が返されました。",
+      "ウェブページの内容を取得できません：インターネットに接続されていません。"
+    ]
+  },
+  {
+    "diagnosticDetails" : [
+      "유효하지 않은 URL",
+      "HTTP 및 HTTPS URL만 지원합니다.",
+      "서버에서 HTTP 응답을 반환하지 않았습니다.",
+      "보안 연결을 설정할 수 없습니다(TLS)."
+    ],
+    "diagnostics" : [
+      "인증이 필요합니다(HTTP 401).",
+      "접근이 거부되었습니다(HTTP 403).",
+      "페이지를 찾을 수 없습니다(HTTP 404).",
+      "페이지가 삭제되었습니다(HTTP 410).",
+      "요청이 너무 많습니다. 나중에 다시 시도하세요(HTTP 429).",
+      "요청에 실패했습니다(HTTP 499).",
+      "서버 오류가 발생했습니다(HTTP 503).",
+      "예상하지 못한 HTTP 상태입니다(999)."
+    ],
+    "language" : "ko",
+    "legacyAndCanonical" : [
+      "웹 콘텐츠를 가져올 수 없습니다: 네트워크 오류: 보안 연결을 설정할 수 없습니다(TLS).",
+      "웹 콘텐츠를 가져올 수 없습니다: 접근이 거부되었습니다(HTTP 403).",
+      "웹 콘텐츠를 가져올 수 없습니다: 요청이 너무 많습니다. 나중에 다시 시도하세요(HTTP 429).",
+      "서버에서 잘못된 응답을 받았습니다.",
+      "서버에서 잘못된 응답을 받았습니다.",
+      "웹 콘텐츠를 가져올 수 없습니다: Access was denied (HTTP 403).",
+      "웹 콘텐츠를 가져올 수 없습니다: Too many requests. Please try again later (HTTP 429)."
+    ],
+    "live" : [
+      "요청 시간이 초과되었습니다.",
+      "보안 연결을 설정할 수 없습니다(TLS).",
+      "서버에서 잘못된 응답을 받았습니다.",
+      "인터넷에 연결되어 있지 않습니다."
+    ],
+    "title" : "정보 보완 문제",
+    "unknown" : "Backend supplied detail 123",
+    "wrapped" : [
+      "웹 콘텐츠를 가져올 수 없습니다: 요청 시간이 초과되었습니다.",
+      "웹 콘텐츠를 가져올 수 없습니다: 보안 연결을 설정할 수 없습니다(TLS).",
+      "웹 콘텐츠를 가져올 수 없습니다: 서버에서 잘못된 응답을 받았습니다.",
+      "웹 콘텐츠를 가져올 수 없습니다: 인터넷에 연결되어 있지 않습니다."
+    ]
+  }
+]

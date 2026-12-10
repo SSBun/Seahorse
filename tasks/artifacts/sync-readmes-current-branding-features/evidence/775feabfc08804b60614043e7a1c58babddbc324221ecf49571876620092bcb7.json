@@ -1,0 +1,873 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "sync-readmes-current-branding-features",
+  "files": [
+    {
+      "path": ".github/workflows/build.yml",
+      "sha256": "dfde2b4f16c13d6804f574c4ca4aac05d2519af156d8d2b0796271b0cc76d033",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "0e6fcfe09dfea385d286a6db7cbdfcbf88d0a068"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "0e6fcfe09dfea385d286a6db7cbdfcbf88d0a068",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "MCPHelper/src/agentRuntime.ts",
+      "sha256": "c86d9c41ffe796b3fd9c3feb9324cb9a9d99acee217e73e7299113841c30ee05",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "b82d17f56b07b950099f9bc8e918cb9410066375"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "b82d17f56b07b950099f9bc8e918cb9410066375",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "MCPHelper/src/helperServer.ts",
+      "sha256": "2cac21d82c4d1ff827b5fc372fbf0642abe7c56cf688785fe0fa8885251122e2",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "7532de44c5cb5c31a458c63ccf4a2d4bb78c4025"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "7532de44c5cb5c31a458c63ccf4a2d4bb78c4025",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "MCPHelper/src/tools.ts",
+      "sha256": "e5ae05452623c0043375c1bf39b48b2a71e290891191b0b07e6e034aa4538487",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "bc6442166096b10604310adbc1b53825f4ce027c"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "bc6442166096b10604310adbc1b53825f4ce027c",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "README.md",
+      "sha256": "8979e816f17e39d388d2a8fdf3fad9af6acb34c4133d78a4cc747fcf24d1f0fc",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "bb6e38db03b30a29376330cc9979aeff2fa5f2d2"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "bb6e38db03b30a29376330cc9979aeff2fa5f2d2",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "README_ZH.md",
+      "sha256": "f57411add061a94a7a43518417b8ff09c8fd51613e2a81dffa0f57b719612634",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "dbc45d6711864d18fb433f5efa622cd76a27c43f"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "dbc45d6711864d18fb433f5efa622cd76a27c43f",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse.xcodeproj/project.pbxproj",
+      "sha256": "c6a7a5500e0eb267154962195aeafa45a03ebf99002e858eb4f3c62a24ea6db9",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "8ca8f0c229beca1b8e4be0768b75a1d0c59baa49"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "8ca8f0c229beca1b8e4be0768b75a1d0c59baa49",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Assets.xcassets/AppIcon.appiconset/icon_512x512@2x.png",
+      "sha256": "db25b505642595a8d2f874d0e3726a944b6125438a7d73c10c48ba65fe5bcca2",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "e2bb45b890fff571732dfcc5dd110f632d421e9d"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "e2bb45b890fff571732dfcc5dd110f632d421e9d",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/ContentView.swift",
+      "sha256": "9807499e45f6141c3001400590e7871ad7b24d294b7ac02349b94ee3cd77f06b",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "e127b70c8acfa1d69a15c418081f649ffbcb8d63"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "e127b70c8acfa1d69a15c418081f649ffbcb8d63",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Models/Language.swift",
+      "sha256": "d46548eb578d0bb3ff31f2f7860debfccfe9926f32afe2572665ec3643b70979",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "cf4d03f2d973fbe94e1e34f91a807e61b32f3bc4"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "cf4d03f2d973fbe94e1e34f91a807e61b32f3bc4",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/SeahorseApp.swift",
+      "sha256": "27dbe0cf2e181dca668dc391a759b361e126f06a2b6ec5d31aa363455fa33bcf",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "a2bde07fce6314588f841c6b84caddf9207ce93c"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "a2bde07fce6314588f841c6b84caddf9207ce93c",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Services/BookmarkParsingSession.swift",
+      "sha256": "e65dc90854494329d9cc394ac75c4696b22cb1565ecfc047777ba3c6a5c70551",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "88538faf195c840d6149115f35dfaa809b3ed6d8"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "88538faf195c840d6149115f35dfaa809b3ed6d8",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Services/ExportImportManager.swift",
+      "sha256": "800a955e115f548835637b110c3b0b4fa8a10a3bcb13c633d90b310587cc2078",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "6aed0028b0bd6ae689f41423062329bc2677f7ff"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "6aed0028b0bd6ae689f41423062329bc2677f7ff",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Services/LanguageManager.swift",
+      "sha256": "83ee160230cf6e362807d95e4f461b587c5fdc0c2a4ab1fbb5b6511b0c57ec67",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "f390fb42a4cdbd8a3f3a358c9d52f3d80441271a"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "f390fb42a4cdbd8a3f3a358c9d52f3d80441271a",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Services/MCP/MCPBookmarkBridgeService.swift",
+      "sha256": "fef1b7d7be51883641ee8136283c6fb215f3fc912b11a12aa1fa06d95691c0d2",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "2cf158ab668b6b62fb7a5d305b221d994fbb4249"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "2cf158ab668b6b62fb7a5d305b221d994fbb4249",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Services/WebPageAccess.swift",
+      "sha256": "a0545d2b5cc111a1bd3c847774b22f9be816eaf8ace0a45b336c4429a7eb4c42",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "Seahorse/Views/AddItems/AddBookmarkView.swift",
+      "sha256": "8f3432369ee5c0624c96f8789e070f2c57de2f65929a64fa49e8c453b92274fd",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "db090496595d64e2c30a88536dd5c48a6ee3f2fd"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "db090496595d64e2c30a88536dd5c48a6ee3f2fd",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Components/WebPageVerificationView.swift",
+      "sha256": "da483f5e60396ecd06b62c93800fe043eba5267a1af31d54e54b334b19d99698",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "Seahorse/Views/Previews/ItemDetailView.swift",
+      "sha256": "1d31931bd9bdf0f995bc307f8344f73260aa6aef9fb4b4f1f839396f1ca6e400",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "d9832fdda0ee6c2eede58b92b3983a4bd6173107"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "d9832fdda0ee6c2eede58b92b3983a4bd6173107",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Settings/AboutSettingsView.swift",
+      "sha256": "f8b2998cfc140d4ca46312195165b758adb00290f11220ffce91c4f4c440dcec",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "589924712f0bf45eeba00ca024fe3576d4d1c165"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "589924712f0bf45eeba00ca024fe3576d4d1c165",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Settings/SettingsView.swift",
+      "sha256": "9b03b949e981334a31a10fb8bdca9cbb284f3bfd39cb05262941c5496940db70",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "bc4691e28246e6f2a4f1f6cff44be809967e98e8"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "bc4691e28246e6f2a4f1f6cff44be809967e98e8",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/assets/README.md",
+      "sha256": "0a3a6038e4df7ec22ac3782e422e5905b3c3a502fe42874e1ee85d83c700bce5",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "908d8aefa78c65da9b31fd2d185155ed2cd865fa"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "908d8aefa78c65da9b31fd2d185155ed2cd865fa",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/assets/logo.png",
+      "sha256": "db25b505642595a8d2f874d0e3726a944b6125438a7d73c10c48ba65fe5bcca2",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "4065ad998739b7740cbdd694dce77af14b795e1b"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "4065ad998739b7740cbdd694dce77af14b795e1b",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/assets/social-preview.png",
+      "sha256": "81617738908bfca43265d7bc7fc3ba247e625ae06469957f9f62f5ce9ddff163",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "70b5e1177920994bc0cf7d2430b7cbe729708fd0"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "70b5e1177920994bc0cf7d2430b7cbe729708fd0",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/assets/social-preview.svg",
+      "sha256": "44930c6c05d397b16a904803b5f6e8d076d0e6d81209136eb3e49fedd38fca2b",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "1890fccc2c8fc3cefe4260711486306235f79822"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "1890fccc2c8fc3cefe4260711486306235f79822",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/i18n/de/README.md",
+      "sha256": "c0a34cfff2e890004a7f5b5e0f066e8e8c7354362c23fd5af19b47be606bda09",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "fb9071fcffd245dc330ced0e31f316555d990a95"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "fb9071fcffd245dc330ced0e31f316555d990a95",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/i18n/es/README.md",
+      "sha256": "8aa743f91a70f17f3a826fb129d1e3d3409a4e7d80114539ee59f112bcd22bff",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "b43b2606a195b523f53eada6c36a4ff26c80c783"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "b43b2606a195b523f53eada6c36a4ff26c80c783",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/i18n/fr/README.md",
+      "sha256": "99cf0bb12b2be27767109651bd2ab192e0cbbd06af9f116c35db0bc68cc85905",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "0260c7171e24e2aa5dae6c0b4c37c4d36f583acc"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "0260c7171e24e2aa5dae6c0b4c37c4d36f583acc",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/i18n/ja/README.md",
+      "sha256": "c2530d8950c767e781fd1aad80f46b16e1122936309bf94840329ae2cc32269e",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "5e72ad3790e20165e9acebcd519081788326d38f"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "5e72ad3790e20165e9acebcd519081788326d38f",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/i18n/ko/README.md",
+      "sha256": "6e168bf8326081e6887627861d611ee724b2ab70affd0991d933ee5735bb20a6",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "feccfd45acc3dbd59d8fca57cdd8bbfda147c42e"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "feccfd45acc3dbd59d8fca57cdd8bbfda147c42e",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/i18n/pt-BR/README.md",
+      "sha256": "cf29d444e9806e8fe889d3f47712e091819f5fa5a23c2bf8cbb1decaa800473d",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "30ae8c761fde275b6f62824ee00524d9ccb090f1"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "30ae8c761fde275b6f62824ee00524d9ccb090f1",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/i18n/ru/README.md",
+      "sha256": "2dfca4ffdf08efd8799b5785d6c0cf7e6b6e52b8686cf045265de8f7fcf92e3b",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "9747d8f377502200e921d6e396fe2b563457b805"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "9747d8f377502200e921d6e396fe2b563457b805",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs/i18n/zh-TW/README.md",
+      "sha256": "188ba0de7ea4a2cf62832121c9e3da1e0026f3e954621ae21f6a94f916de865b",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "86a588b11f1304b629f07fd45ecd7027e6851bdc"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "86a588b11f1304b629f07fd45ecd7027e6851bdc",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "raycast-extension/README.md",
+      "sha256": "26542292dc8c9676056fcfa0e9fd7d9e5545c996bcadb59ed9b0097c526982c9",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "17d11bab144c056ab666b0fcf3487fba9820db98"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "17d11bab144c056ab666b0fcf3487fba9820db98",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "raycast-extension/package.json",
+      "sha256": "2b61c9557f83cffa051296fe7fd1d208dc924ae843d89e40b6fda4adc24cb188",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "1371d691ee111c4da0707841273d0506aebb5356"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "1371d691ee111c4da0707841273d0506aebb5356",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "raycast-extension/src/bookmarks.ts",
+      "sha256": "fd1b18c95e1f533278ddcb05d47b8da8126167412254859d0fdc313ccd8c1998",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "c810d7400d3da3fa6f1d2276f516a2f0e3efcdfc"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "c810d7400d3da3fa6f1d2276f516a2f0e3efcdfc",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "raycast-extension/src/search-bookmarks.tsx",
+      "sha256": "41bd0805b9535c4c4fe64b1f7b6a5c3e29e9883b122c50527878b6ed93edeccb",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "36cfc6d54626ce92b88c8111e25b4dc93943f87f"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "36cfc6d54626ce92b88c8111e25b4dc93943f87f",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "tasks/artifacts/sync-readmes-current-branding-features/evidence/asset-hashes.json",
+      "sha256": "a1ec08e29aec7a3e4ff1470d7bcb5dd5c44c7459fdc687b89a1b376d88120c77",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/sync-readmes-current-branding-features/evidence/baseline/README.md",
+      "sha256": "2a43f778405f984dfc6d2570083bc9c5e49f81b99c1a50355e9aff09d4b51f14",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/sync-readmes-current-branding-features/evidence/baseline/README_ZH.md",
+      "sha256": "4fbae120aefc330ec0ae0b1ed583e9ad7fbaea1b8f65bd6fb2986b22743b1732",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/sync-readmes-current-branding-features/evidence/baseline/docs/assets/README.md",
+      "sha256": "0c31f60f297572f05df2b363fda626e0eb6b830a2c40c17eec7fff65bde1bde6",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/sync-readmes-current-branding-features/evidence/baseline/docs/assets/logo.png",
+      "sha256": "d6044dee02e8f1a9df40e736823e7b347090c2f7acdbf86784aaded5a33a587f",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/sync-readmes-current-branding-features/evidence/baseline/docs/assets/social-preview.png",
+      "sha256": "4ec7e6409913c8aca459cb3317850cb1437a42d7970eadda05a548dd42f2e0e7",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/sync-readmes-current-branding-features/evidence/baseline/docs/assets/social-preview.svg",
+      "sha256": "b047f9fdd133167a59563892dda61ccb5a89e69cb43a259d0a41496e839878bc",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/sync-readmes-current-branding-features/evidence/baseline/docs/i18n/de/README.md",
+      "sha256": "cbf35063f98a4d170254587c99026639f61dc9dbf4b2b397366bea160f2a093f",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/sync-readmes-current-branding-features/evidence/baseline/docs/i18n/es/README.md",
+      "sha256": "aa2c2cdc885e70479505baa9209ab481f910f4111c6599818823baba6bba7ff6",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/sync-readmes-current-branding-features/evidence/baseline/docs/i18n/fr/README.md",
+      "sha256": "69e3ae7fa988a1bd37e2746f891eea35ef322fc3af0db3306ceda4c404141fcd",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/sync-readmes-current-branding-features/evidence/baseline/docs/i18n/ja/README.md",
+      "sha256": "a91b231e9517fce9b17759b795ac5153a0dd8c04360091ce19104cb68e053768",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/sync-readmes-current-branding-features/evidence/baseline/docs/i18n/ko/README.md",
+      "sha256": "84a41db4e729f94c32785c57acd164a435b0fb95a75cf2325f732768f72a5bc6",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/sync-readmes-current-branding-features/evidence/baseline/docs/i18n/pt-BR/README.md",
+      "sha256": "dce9471f85e7fe3edd6f33295199acafd7e8f7b1ab1b0d62c2f0bf7dd35b77c1",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/sync-readmes-current-branding-features/evidence/baseline/docs/i18n/ru/README.md",
+      "sha256": "375ebdc98077639a690389dacdd941127252183f8d9dde9b59c95156640d72af",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/sync-readmes-current-branding-features/evidence/baseline/docs/i18n/zh-TW/README.md",
+      "sha256": "8ec38a85eab6315a97f742d8338ea37f12a7a971ebbbe65b61a3f2bfac50eb06",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/sync-readmes-current-branding-features/evidence/baseline/raycast-extension/README.md",
+      "sha256": "113076cb08535547048977483ffc576b9512e143ade10ec8ff7e70ac98c025ae",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/sync-readmes-current-branding-features/evidence/browser-checks.json",
+      "sha256": "e31e24928e7dbbd92127cf60a63379f92a9b358c6a0a404340871e61a0f47e32",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/sync-readmes-current-branding-features/evidence/deliverable-identities.json",
+      "sha256": "87923f3a6882b1e36cb2947d532f1a66bf223424b0a7a32c6ba759e4e92d49d6",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/sync-readmes-current-branding-features/evidence/external-link-results.json",
+      "sha256": "03bf12856f71508b1c4c5355353f11feba7fd74a91adef3b4cb970caf0d439de",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/sync-readmes-current-branding-features/evidence/external-links.json",
+      "sha256": "3139e38451347ee9e4bca369a4fd967b9a7567cd8a44a9a30f58b5e03dd5cbeb",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/sync-readmes-current-branding-features/evidence/feature-facts.md",
+      "sha256": "1b9114604ac0cc84756a3dcf008f9762aecefbbaa4b581aa7f8768c09e7da8a0",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/sync-readmes-current-branding-features/evidence/latest-release.json",
+      "sha256": "c061024f8323c165ba3183c47e605a5cfd3f32b2ce54188d9a420b18a20efc87",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/sync-readmes-current-branding-features/evidence/protected-source-hashes.json",
+      "sha256": "d06d95814bd56455ed2059063e8248756fa434dd3f8f90a4a94e3bfeb90863c0",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/sync-readmes-current-branding-features/evidence/readme-en-light.png",
+      "sha256": "c29e6a66d91ae58cb4f0f8bcfc07c1785153b247b77922dd76b33897ecae3d7c",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/sync-readmes-current-branding-features/evidence/readme-preview.html",
+      "sha256": "4afdf7138dd52e8dd408c356eabe79bb2ec2d7b4e398eec4832fdac2b158a70a",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/sync-readmes-current-branding-features/evidence/readme-zh-dark.png",
+      "sha256": "4ef36f4d24b72dfe74ea60df224041d8f8fcdf547722bc47be282d46f62c7479",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/sync-readmes-current-branding-features/evidence/readme-zh-light.png",
+      "sha256": "232f67728bc19b6d6e5d4c40cc025c87ff4b8c5daa4a4534c962bb1f40266620",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/sync-readmes-current-branding-features/evidence/render-readmes.mjs",
+      "sha256": "991f17fa7c58454460f2b33e0e163aead2ef08c16e9ea8c10967fba1acd7b6dc",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/sync-readmes-current-branding-features/evidence/rendered-readmes.json",
+      "sha256": "29a5cd0c5ecc8ff89e2e5c2c138b8bafa73ac1091fee2387b01b09b2a3dae87a",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/sync-readmes-current-branding-features/evidence/verification.json",
+      "sha256": "d331b29451798a1c16d5b847c195220c58bcbde7521c72a30ad836804e921b06",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/sync-readmes-current-branding-features/evidence/verification.md",
+      "sha256": "eef194e669dc46df47f3f6d8d06b40202934d797313fcafcf26115b14c87a527",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/sync-readmes-current-branding-features/evidence/verify-readmes.py",
+      "sha256": "93811fd06a90e3b2eaf1425112807c39fc088f383ce8e236560bd764360703d7",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

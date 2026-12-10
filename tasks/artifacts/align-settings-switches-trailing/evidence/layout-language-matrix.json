@@ -1,0 +1,242 @@
+[
+  {
+    "language": "en",
+    "page": "Basic",
+    "nativeRole": "AXCheckBox",
+    "count": 2,
+    "expectedCount": 2,
+    "rightEdges": [
+      654.0,
+      654.0
+    ],
+    "expectedRight": 654.0,
+    "rightAligned": true,
+    "nativeSizes": true,
+    "treeTruncated": false
+  },
+  {
+    "language": "en",
+    "page": "AI",
+    "nativeRole": "AXCheckBox",
+    "count": 3,
+    "expectedCount": 3,
+    "rightEdges": [
+      654.0,
+      654.0,
+      654.0
+    ],
+    "expectedRight": 654.0,
+    "rightAligned": true,
+    "nativeSizes": true,
+    "treeTruncated": false
+  },
+  {
+    "language": "en",
+    "page": "Advanced",
+    "nativeRole": "AXCheckBox",
+    "count": 4,
+    "expectedCount": 4,
+    "rightEdges": [
+      654.0,
+      654.0,
+      654.0,
+      654.0
+    ],
+    "expectedRight": 654.0,
+    "rightAligned": true,
+    "nativeSizes": true,
+    "treeTruncated": false
+  },
+  {
+    "language": "zh-Hans",
+    "page": "Basic",
+    "nativeRole": "AXCheckBox",
+    "count": 2,
+    "expectedCount": 2,
+    "rightEdges": [
+      654.0,
+      654.0
+    ],
+    "expectedRight": 654.0,
+    "rightAligned": true,
+    "nativeSizes": true,
+    "treeTruncated": false
+  },
+  {
+    "language": "zh-Hans",
+    "page": "AI",
+    "nativeRole": "AXCheckBox",
+    "count": 3,
+    "expectedCount": 3,
+    "rightEdges": [
+      654.0,
+      654.0,
+      654.0
+    ],
+    "expectedRight": 654.0,
+    "rightAligned": true,
+    "nativeSizes": true,
+    "treeTruncated": false
+  },
+  {
+    "language": "zh-Hans",
+    "page": "Advanced",
+    "nativeRole": "AXCheckBox",
+    "count": 4,
+    "expectedCount": 4,
+    "rightEdges": [
+      654.0,
+      654.0,
+      654.0,
+      654.0
+    ],
+    "expectedRight": 654.0,
+    "rightAligned": true,
+    "nativeSizes": true,
+    "treeTruncated": false
+  },
+  {
+    "language": "zh-Hant",
+    "page": "Basic",
+    "nativeRole": "AXCheckBox",
+    "count": 2,
+    "expectedCount": 2,
+    "rightEdges": [
+      654.0,
+      654.0
+    ],
+    "expectedRight": 654.0,
+    "rightAligned": true,
+    "nativeSizes": true,
+    "treeTruncated": false
+  },
+  {
+    "language": "zh-Hant",
+    "page": "AI",
+    "nativeRole": "AXCheckBox",
+    "count": 3,
+    "expectedCount": 3,
+    "rightEdges": [
+      654.0,
+      654.0,
+      654.0
+    ],
+    "expectedRight": 654.0,
+    "rightAligned": true,
+    "nativeSizes": true,
+    "treeTruncated": false
+  },
+  {
+    "language": "zh-Hant",
+    "page": "Advanced",
+    "nativeRole": "AXCheckBox",
+    "count": 4,
+    "expectedCount": 4,
+    "rightEdges": [
+      654.0,
+      654.0,
+      654.0,
+      654.0
+    ],
+    "expectedRight": 654.0,
+    "rightAligned": true,
+    "nativeSizes": true,
+    "treeTruncated": false
+  },
+  {
+    "language": "ja",
+    "page": "Basic",
+    "nativeRole": "AXCheckBox",
+    "count": 2,
+    "expectedCount": 2,
+    "rightEdges": [
+      654.0,
+      654.0
+    ],
+    "expectedRight": 654.0,
+    "rightAligned": true,
+    "nativeSizes": true,
+    "treeTruncated": false
+  },
+  {
+    "language": "ja",
+    "page": "AI",
+    "nativeRole": "AXCheckBox",
+    "count": 3,
+    "expectedCount": 3,
+    "rightEdges": [
+      654.0,
+      654.0,
+      654.0
+    ],
+    "expectedRight": 654.0,
+    "rightAligned": true,
+    "nativeSizes": true,
+    "treeTruncated": false
+  },
+  {
+    "language": "ja",
+    "page": "Advanced",
+    "nativeRole": "AXCheckBox",
+    "count": 4,
+    "expectedCount": 4,
+    "rightEdges": [
+      654.0,
+      654.0,
+      654.0,
+      654.0
+    ],
+    "expectedRight": 654.0,
+    "rightAligned": true,
+    "nativeSizes": true,
+    "treeTruncated": false
+  },
+  {
+    "language": "ko",
+    "page": "Basic",
+    "nativeRole": "AXCheckBox",
+    "count": 2,
+    "expectedCount": 2,
+    "rightEdges": [
+      654.0,
+      654.0
+    ],
+    "expectedRight": 654.0,
+    "rightAligned": true,
+    "nativeSizes": true,
+    "treeTruncated": false
+  },
+  {
+    "language": "ko",
+    "page": "AI",
+    "nativeRole": "AXCheckBox",
+    "count": 3,
+    "expectedCount": 3,
+    "rightEdges": [
+      654.0,
+      654.0,
+      654.0
+    ],
+    "expectedRight": 654.0,
+    "rightAligned": true,
+    "nativeSizes": true,
+    "treeTruncated": false
+  },
+  {
+    "language": "ko",
+    "page": "Advanced",
+    "nativeRole": "AXCheckBox",
+    "count": 4,
+    "expectedCount": 4,
+    "rightEdges": [
+      654.0,
+      654.0,
+      654.0,
+      654.0
+    ],
+    "expectedRight": 654.0,
+    "rightAligned": true,
+    "nativeSizes": true,
+    "treeTruncated": false
+  }
+]

@@ -1,0 +1,3326 @@
+[
+  {
+    "key": "%lld broken",
+    "language": "zh-Hans",
+    "before": "%lld坏了",
+    "after": "%lld 条失效"
+  },
+  {
+    "key": "%lld broken",
+    "language": "zh-Hant",
+    "before": "%lld壞了",
+    "after": "%lld 條失效"
+  },
+  {
+    "key": "%lld broken",
+    "language": "ja",
+    "before": "%lldが壊れています",
+    "after": "リンク切れ %lld 件"
+  },
+  {
+    "key": "%lld broken",
+    "language": "ko",
+    "before": "%lld 파손됨",
+    "after": "깨진 링크 %lld개"
+  },
+  {
+    "key": "%lld broken bookmarks found",
+    "language": "zh-Hans",
+    "before": "%lld 发现损坏的书签",
+    "after": "发现 %lld 条失效书签"
+  },
+  {
+    "key": "%lld broken bookmarks found",
+    "language": "zh-Hant",
+    "before": "%lld 發現損壞的書籤",
+    "after": "發現 %lld 條失效書籤"
+  },
+  {
+    "key": "%lld broken bookmarks found",
+    "language": "ja",
+    "before": "%lld 壊れたブックマークが見つかりました",
+    "after": "リンク切れのブックマークが %lld 件見つかりました"
+  },
+  {
+    "key": "%lld broken bookmarks found",
+    "language": "ko",
+    "before": "%lld 깨진 북마크가 발견되었습니다.",
+    "after": "깨진 북마크 %lld개를 찾았습니다"
+  },
+  {
+    "key": "%lld issue(s)",
+    "language": "zh-Hans",
+    "before": "%lld 问题",
+    "after": "%lld 个问题"
+  },
+  {
+    "key": "%lld issue(s)",
+    "language": "zh-Hant",
+    "before": "%lld 問題",
+    "after": "%lld 個問題"
+  },
+  {
+    "key": "%lld issue(s)",
+    "language": "ja",
+    "before": "%lld 問題",
+    "after": "%lld 件の問題"
+  },
+  {
+    "key": "%lld issue(s)",
+    "language": "ko",
+    "before": "%lld 문제(들)",
+    "after": "문제 %lld개"
+  },
+  {
+    "key": "%lld item(s) will be deleted. This cannot be undone.",
+    "language": "zh-Hans",
+    "before": "%lld项目将被删除。此操作无法撤消。",
+    "after": "将删除 %lld 个条目，此操作无法撤销。"
+  },
+  {
+    "key": "%lld item(s) will be deleted. This cannot be undone.",
+    "language": "zh-Hant",
+    "before": "%lld項目將會被刪除。此操作無法撤銷。",
+    "after": "將刪除 %lld 個項目，此操作無法復原。"
+  },
+  {
+    "key": "%lld item(s) will be deleted. This cannot be undone.",
+    "language": "ja",
+    "before": "%lld 項目が削除されます。これを元に戻すことはできません。",
+    "after": "%lld 件の項目を削除します。この操作は取り消せません。"
+  },
+  {
+    "key": "%lld item(s) will be deleted. This cannot be undone.",
+    "language": "ko",
+    "before": "%lld 항목이 삭제됩니다. 이 작업은 취소할 수 없습니다.",
+    "after": "항목 %lld개가 삭제됩니다. 이 작업은 되돌릴 수 없습니다."
+  },
+  {
+    "key": "%lld running",
+    "language": "zh-Hans",
+    "before": "%lld运行中",
+    "after": "%lld 项运行中"
+  },
+  {
+    "key": "%lld running",
+    "language": "zh-Hant",
+    "before": "%lld運行中",
+    "after": "%lld 項執行中"
+  },
+  {
+    "key": "%lld running",
+    "language": "ja",
+    "before": "%lld 実行中",
+    "after": "%lld 件実行中"
+  },
+  {
+    "key": "%lld running",
+    "language": "ko",
+    "before": "%lld 실행 중",
+    "after": "%lld개 실행 중"
+  },
+  {
+    "key": "%lld selected",
+    "language": "zh-Hans",
+    "before": "选择%lld",
+    "after": "已选择 %lld 项"
+  },
+  {
+    "key": "%lld selected",
+    "language": "zh-Hant",
+    "before": "選擇%lld",
+    "after": "已選取 %lld 項"
+  },
+  {
+    "key": "%lld selected",
+    "language": "ja",
+    "before": "%lld が選択されました",
+    "after": "%lld 件を選択中"
+  },
+  {
+    "key": "%lld selected",
+    "language": "ko",
+    "before": "%lld가 선택됨",
+    "after": "%lld개 선택됨"
+  },
+  {
+    "key": "%lld unverified",
+    "language": "zh-Hans",
+    "before": "%lld 未验证",
+    "after": "%lld 条未验证"
+  },
+  {
+    "key": "%lld unverified",
+    "language": "zh-Hant",
+    "before": "%lld 未驗證",
+    "after": "%lld 條未驗證"
+  },
+  {
+    "key": "%lld unverified",
+    "language": "ja",
+    "before": "%lld 未検証",
+    "after": "未確認 %lld 件"
+  },
+  {
+    "key": "%lld unverified",
+    "language": "ko",
+    "before": "%lld 미검증",
+    "after": "확인되지 않은 항목 %lld개"
+  },
+  {
+    "key": "5s",
+    "language": "ja",
+    "before": "５秒",
+    "after": "5秒"
+  },
+  {
+    "key": "A category with this name already exists",
+    "language": "zh-Hans",
+    "before": "具有该名称的类别已存在",
+    "after": "具有该名称的分类已存在"
+  },
+  {
+    "key": "A category with this name already exists",
+    "language": "zh-Hant",
+    "before": "具有該名稱的類別已經存在",
+    "after": "具有該名稱的分類已經存在"
+  },
+  {
+    "key": "A smart collection named ‘%@’ already exists. Rename it before importing.",
+    "language": "zh-Hant",
+    "before": "已存在名為“%@”的智能收藏，請先重命名再匯入。",
+    "after": "已存在名為“%@”的智慧收藏，請先重命名再匯入。"
+  },
+  {
+    "key": "A smart collection with this name already exists.",
+    "language": "zh-Hans",
+    "before": "具有该名称的智能集合已经存在。",
+    "after": "已存在同名智能收藏。"
+  },
+  {
+    "key": "A smart collection with this name already exists.",
+    "language": "zh-Hant",
+    "before": "具有該名稱的智慧集合已經存在。",
+    "after": "已存在同名智慧收藏。"
+  },
+  {
+    "key": "A smart collection with this name already exists.",
+    "language": "ja",
+    "before": "この名前のスマートコレクションはすでに存在する。",
+    "after": "同じ名前のスマートコレクションがすでに存在します。"
+  },
+  {
+    "key": "A smart collection with this name already exists.",
+    "language": "ko",
+    "before": "이 이름을 가진 스마트 컬렉션이 이미 존재합니다.",
+    "after": "같은 이름의 스마트 컬렉션이 이미 있습니다."
+  },
+  {
+    "key": "AI Parse",
+    "language": "ko",
+    "before": "AI 구문 분석",
+    "after": "AI 분석"
+  },
+  {
+    "key": "AI Parsed",
+    "language": "zh-Hans",
+    "before": "已解析AI",
+    "after": "已由 AI 解析"
+  },
+  {
+    "key": "AI Parsed",
+    "language": "zh-Hant",
+    "before": "已解析AI",
+    "after": "已由 AI 解析"
+  },
+  {
+    "key": "AI Parsed",
+    "language": "ja",
+    "before": "AI解析",
+    "after": "AI 解析済み"
+  },
+  {
+    "key": "AI Parsed",
+    "language": "ko",
+    "before": "AI 분석됨",
+    "after": "AI 분석 완료"
+  },
+  {
+    "key": "AI Parse…",
+    "language": "ko",
+    "before": "AI 구문 분석…",
+    "after": "AI 분석…"
+  },
+  {
+    "key": "AI suggested new categories and tags that don't exist yet. Select which ones you'd like to create:",
+    "language": "zh-Hans",
+    "before": "AI建议了尚不存在的新类别和标签。选择您要创建的：",
+    "after": "AI 建议了尚不存在的分类和标签，请选择要创建的条目："
+  },
+  {
+    "key": "AI suggested new categories and tags that don't exist yet. Select which ones you'd like to create:",
+    "language": "zh-Hant",
+    "before": "AI建議了尚不存在的新類別和標籤。選擇您要建立的：",
+    "after": "AI 建議了尚不存在的分類和標籤，請選擇要建立的項目："
+  },
+  {
+    "key": "AI suggested new categories and tags that don't exist yet. Select which ones you'd like to create:",
+    "language": "ja",
+    "before": "ＡＩは、まだ存在しない新しいカテゴリおよびタグを提案した。作成したいものを選択してください:",
+    "after": "AI が新しいカテゴリとタグを提案しました。作成するものを選択してください："
+  },
+  {
+    "key": "AI suggested new categories and tags that don't exist yet. Select which ones you'd like to create:",
+    "language": "ko",
+    "before": "AI는 아직 존재하지 않는 새로운 카테고리와 태그를 제안했습니다. 생성하려는 항목을 선택하세요.",
+    "after": "AI가 아직 없는 카테고리와 태그를 제안했습니다. 생성할 항목을 선택하세요:"
+  },
+  {
+    "key": "API Base URL",
+    "language": "zh-Hans",
+    "before": "API 底座 URL",
+    "after": "API 基础网址"
+  },
+  {
+    "key": "API Base URL",
+    "language": "zh-Hant",
+    "before": "API 底座 URL",
+    "after": "API 基礎網址"
+  },
+  {
+    "key": "API Base URL",
+    "language": "ja",
+    "before": "ＡＰＩベースＵＲＬ",
+    "after": "API ベース URL"
+  },
+  {
+    "key": "API Base URL",
+    "language": "ko",
+    "before": "API 베이스 URL",
+    "after": "API 기본 URL"
+  },
+  {
+    "key": "API Key",
+    "language": "zh-Hans",
+    "before": "API 钥匙",
+    "after": "API 密钥"
+  },
+  {
+    "key": "API Key",
+    "language": "zh-Hant",
+    "before": "API 鑰匙",
+    "after": "API 金鑰"
+  },
+  {
+    "key": "API Key",
+    "language": "ja",
+    "before": "APIキー",
+    "after": "API キー"
+  },
+  {
+    "key": "API Token",
+    "language": "ja",
+    "before": "ＡＰＩトークン",
+    "after": "APIトークン"
+  },
+  {
+    "key": "API key is not configured. Please set it in Settings > AI",
+    "language": "zh-Hant",
+    "before": "尚未配置 API 密鑰，請在“設定 > AI”中配置",
+    "after": "尚未配置 API 金鑰，請在“設定 > AI”中配置"
+  },
+  {
+    "key": "Access Denied (401/403)",
+    "language": "zh-Hans",
+    "before": "访问被拒绝（401/403)",
+    "after": "拒绝访问（401/403）"
+  },
+  {
+    "key": "Access Denied (401/403)",
+    "language": "zh-Hant",
+    "before": "訪問被拒絕（401/403)",
+    "after": "拒絕存取（401/403）"
+  },
+  {
+    "key": "Access Denied (401/403)",
+    "language": "ko",
+    "before": "액세스 거부됨(401/403)",
+    "after": "접근 거부 (401/403)"
+  },
+  {
+    "key": "Add %@ Provider",
+    "language": "zh-Hans",
+    "before": "添加%@提供商",
+    "after": "添加%@服务商"
+  },
+  {
+    "key": "Add %@ Provider",
+    "language": "ko",
+    "before": "%@ 제공자 추가",
+    "after": "%@ 제공업체 추가"
+  },
+  {
+    "key": "Add Image",
+    "language": "zh-Hans",
+    "before": "添加图像",
+    "after": "添加图片"
+  },
+  {
+    "key": "Add Image",
+    "language": "zh-Hant",
+    "before": "新增影像",
+    "after": "新增圖片"
+  },
+  {
+    "key": "Add New Category",
+    "language": "zh-Hans",
+    "before": "添加新类别",
+    "after": "添加新分类"
+  },
+  {
+    "key": "Add New Category",
+    "language": "zh-Hant",
+    "before": "新增類別",
+    "after": "新增分類"
+  },
+  {
+    "key": "Add Note",
+    "language": "zh-Hans",
+    "before": "添加注释",
+    "after": "添加笔记"
+  },
+  {
+    "key": "Add Note",
+    "language": "zh-Hant",
+    "before": "新增註釋",
+    "after": "新增筆記"
+  },
+  {
+    "key": "Add Note",
+    "language": "ja",
+    "before": "メモの追加",
+    "after": "メモを追加"
+  },
+  {
+    "key": "Add Text Note",
+    "language": "zh-Hans",
+    "before": "添加文本注释",
+    "after": "添加文本笔记"
+  },
+  {
+    "key": "Add Text Note",
+    "language": "zh-Hant",
+    "before": "新增文字註釋",
+    "after": "新增文字筆記"
+  },
+  {
+    "key": "Add Text Note",
+    "language": "ja",
+    "before": "テキストメモの追加",
+    "after": "テキストメモを追加"
+  },
+  {
+    "key": "Add a provider to get started.",
+    "language": "zh-Hans",
+    "before": "添加提供商以开始。",
+    "after": "请先添加服务商。"
+  },
+  {
+    "key": "Add a provider to get started.",
+    "language": "zh-Hant",
+    "before": "新增提供者以開始。",
+    "after": "請先新增供應商。"
+  },
+  {
+    "key": "Add a provider to get started.",
+    "language": "ja",
+    "before": "プロバイダを追加して開始する。",
+    "after": "プロバイダを追加して始めましょう。"
+  },
+  {
+    "key": "Add a provider to get started.",
+    "language": "ko",
+    "before": "시작하려면 공급자를 추가하세요.",
+    "after": "시작하려면 제공업체를 추가하세요."
+  },
+  {
+    "key": "Add additional notes or metadata...",
+    "language": "zh-Hans",
+    "before": "添加附加注释或元数据...",
+    "after": "添加补充笔记或元数据…"
+  },
+  {
+    "key": "Add additional notes or metadata...",
+    "language": "zh-Hant",
+    "before": "新增附加註解或元資料...",
+    "after": "新增補充筆記或中繼資料…"
+  },
+  {
+    "key": "Add additional notes or metadata...",
+    "language": "ja",
+    "before": "追加のメモまたはメタデータを追加します...",
+    "after": "補足メモやメタデータを追加…"
+  },
+  {
+    "key": "Add additional notes or metadata...",
+    "language": "ko",
+    "before": "추가 메모 또는 메타데이터를 추가합니다...",
+    "after": "추가 메모 또는 메타데이터 입력…"
+  },
+  {
+    "key": "Add notes or description...",
+    "language": "zh-Hans",
+    "before": "添加注释或描述...",
+    "after": "添加笔记或描述…"
+  },
+  {
+    "key": "Add notes or description...",
+    "language": "zh-Hant",
+    "before": "新增註解或描述...",
+    "after": "新增筆記或描述…"
+  },
+  {
+    "key": "Add notes or description...",
+    "language": "ja",
+    "before": "メモまたは説明を追加します...",
+    "after": "メモや説明を追加…"
+  },
+  {
+    "key": "Add notes or description...",
+    "language": "ko",
+    "before": "메모 또는 설명을 추가합니다...",
+    "after": "메모 또는 설명 입력…"
+  },
+  {
+    "key": "Add your first note to get started",
+    "language": "zh-Hans",
+    "before": "添加您的第一个注释以开始",
+    "after": "添加第一条笔记，开始使用"
+  },
+  {
+    "key": "Add your first note to get started",
+    "language": "zh-Hant",
+    "before": "加入您的第一個註釋以開始",
+    "after": "新增第一則筆記，開始使用"
+  },
+  {
+    "key": "Add your first note to get started",
+    "language": "ja",
+    "before": "開始するには、最初のメモを追加してください",
+    "after": "最初のメモを追加して始めましょう"
+  },
+  {
+    "key": "Add your first note to get started",
+    "language": "ko",
+    "before": "시작하려면 첫 번째 메모를 추가하세요.",
+    "after": "첫 번째 메모를 추가하여 시작하세요"
+  },
+  {
+    "key": "Additional Notes",
+    "language": "zh-Hans",
+    "before": "附加注释",
+    "after": "补充笔记"
+  },
+  {
+    "key": "Additional Notes",
+    "language": "zh-Hant",
+    "before": "附加註釋",
+    "after": "補充筆記"
+  },
+  {
+    "key": "Additional Notes",
+    "language": "ja",
+    "before": "追記",
+    "after": "補足メモ"
+  },
+  {
+    "key": "Additional Notes",
+    "language": "ko",
+    "before": "추가 참고사항",
+    "after": "추가 메모"
+  },
+  {
+    "key": "All Categories",
+    "language": "zh-Hans",
+    "before": "所有类别",
+    "after": "所有分类"
+  },
+  {
+    "key": "All Categories",
+    "language": "zh-Hant",
+    "before": "所有類別",
+    "after": "所有分類"
+  },
+  {
+    "key": "All Good!",
+    "language": "zh-Hans",
+    "before": "一切都好！",
+    "after": "一切正常！"
+  },
+  {
+    "key": "All Good!",
+    "language": "zh-Hant",
+    "before": "一切都好！",
+    "after": "一切正常！"
+  },
+  {
+    "key": "All Good!",
+    "language": "ja",
+    "before": "大丈夫！",
+    "after": "問題ありません！"
+  },
+  {
+    "key": "All Good!",
+    "language": "ko",
+    "before": "모두 좋다!",
+    "after": "모두 정상입니다!"
+  },
+  {
+    "key": "All bookmark enrichment tasks are complete.",
+    "language": "zh-Hans",
+    "before": "所有书签丰富任务均已完成。",
+    "after": "所有书签的信息补全任务均已完成。"
+  },
+  {
+    "key": "All bookmark enrichment tasks are complete.",
+    "language": "zh-Hant",
+    "before": "所有書籤豐富任務均已完成。",
+    "after": "所有書籤的資訊補全任務均已完成。"
+  },
+  {
+    "key": "All bookmark enrichment tasks are complete.",
+    "language": "ja",
+    "before": "すべてのブックマーク強化タスクが完了した。",
+    "after": "すべてのブックマークの情報補完が完了しました。"
+  },
+  {
+    "key": "All bookmark enrichment tasks are complete.",
+    "language": "ko",
+    "before": "모든 북마크 강화 작업이 완료되었습니다.",
+    "after": "모든 북마크의 정보 보완이 완료되었습니다."
+  },
+  {
+    "key": "All items in Trash will be permanently deleted. This cannot be undone.",
+    "language": "zh-Hans",
+    "before": "垃圾箱中的所有项目将被永久删除。此操作无法撤消。",
+    "after": "回收站中的所有项目将被永久删除。此操作无法撤消。"
+  },
+  {
+    "key": "All items in Trash will be permanently deleted. This cannot be undone.",
+    "language": "zh-Hant",
+    "before": "垃圾箱中的所有項目將永久刪除。此操作無法撤銷。",
+    "after": "垃圾桶中的所有項目將永久刪除。此操作無法撤銷。"
+  },
+  {
+    "key": "Allow AI to create new categories when parsing",
+    "language": "zh-Hans",
+    "before": "允许AI在解析时创建新类别",
+    "after": "允许AI在解析时创建新分类"
+  },
+  {
+    "key": "Allow AI to create new categories when parsing",
+    "language": "zh-Hant",
+    "before": "允許AI在解析時建立新類別",
+    "after": "允許AI在解析時建立新分類"
+  },
+  {
+    "key": "Allow AI to create new tags when parsing",
+    "language": "ko",
+    "before": "구문 분석 시 AI가 새 태그를 생성하도록 허용",
+    "after": "분석 시 AI가 새 태그를 생성하도록 허용"
+  },
+  {
+    "key": "Anthropic Compatible",
+    "language": "zh-Hant",
+    "before": "兼容 Anthropic",
+    "after": "相容 Anthropic"
+  },
+  {
+    "key": "Any Category",
+    "language": "zh-Hans",
+    "before": "任何类别",
+    "after": "任何分类"
+  },
+  {
+    "key": "Any Category",
+    "language": "zh-Hant",
+    "before": "任何類別",
+    "after": "任何分類"
+  },
+  {
+    "key": "Apple",
+    "language": "zh-Hans",
+    "before": "苹果",
+    "after": "Apple"
+  },
+  {
+    "key": "Apple",
+    "language": "zh-Hant",
+    "before": "蘋果",
+    "after": "Apple"
+  },
+  {
+    "key": "Apple",
+    "language": "ja",
+    "before": "アップル",
+    "after": "Apple"
+  },
+  {
+    "key": "Apple",
+    "language": "ko",
+    "before": "사과",
+    "after": "Apple"
+  },
+  {
+    "key": "Apple Developer",
+    "language": "zh-Hans",
+    "before": "苹果开发者",
+    "after": "Apple 开发者"
+  },
+  {
+    "key": "Apple Developer",
+    "language": "zh-Hant",
+    "before": "蘋果開發者",
+    "after": "Apple 開發者"
+  },
+  {
+    "key": "Apple Developer",
+    "language": "ja",
+    "before": "アップル開発者",
+    "after": "Apple Developer"
+  },
+  {
+    "key": "Apple Developer",
+    "language": "ko",
+    "before": "애플 개발자",
+    "after": "Apple 개발자"
+  },
+  {
+    "key": "Apply Selected Changes",
+    "language": "zh-Hans",
+    "before": "应用选定的改变",
+    "after": "应用所选修改"
+  },
+  {
+    "key": "Apply Selected Changes",
+    "language": "zh-Hant",
+    "before": "應用選定的改變",
+    "after": "套用所選變更"
+  },
+  {
+    "key": "Apply Selected Changes",
+    "language": "ja",
+    "before": "選択した変更を適用する",
+    "after": "選択した変更を適用"
+  },
+  {
+    "key": "Apply Selected Changes",
+    "language": "ko",
+    "before": "선택된 변경사항 적용",
+    "after": "선택한 변경 사항 적용"
+  },
+  {
+    "key": "Are you sure you want to delete '%@'? Bookmarks in this category will be moved to the 'None' category.",
+    "language": "zh-Hans",
+    "before": "您确定要删除“%@”吗？此类别中的书签将移至“无”类别。",
+    "after": "您确定要删除“%@”吗？此分类中的书签将移至“无”分类。"
+  },
+  {
+    "key": "Are you sure you want to delete '%@'? Bookmarks in this category will be moved to the 'None' category.",
+    "language": "zh-Hant",
+    "before": "您確定要刪除「%@」嗎？此類別中的書籤將移至「無」類別。",
+    "after": "您確定要刪除「%@」嗎？此分類中的書籤將移至「無」分類。"
+  },
+  {
+    "key": "Bring All to Front",
+    "language": "zh-Hans",
+    "before": "将所有内容带到前面",
+    "after": "前置全部窗口"
+  },
+  {
+    "key": "Bring All to Front",
+    "language": "zh-Hant",
+    "before": "將所有內容帶到前面",
+    "after": "將所有視窗移至最前"
+  },
+  {
+    "key": "Bring All to Front",
+    "language": "ja",
+    "before": "すべてを前面に出す",
+    "after": "すべてを手前に移動"
+  },
+  {
+    "key": "Cannot connect",
+    "language": "zh-Hant",
+    "before": "無法連接",
+    "after": "無法連線"
+  },
+  {
+    "key": "Cannot connect",
+    "language": "ko",
+    "before": "접속할 수 없다",
+    "after": "연결할 수 없음"
+  },
+  {
+    "key": "Capitalize",
+    "language": "zh-Hans",
+    "before": "大写",
+    "after": "首字母大写"
+  },
+  {
+    "key": "Capitalize",
+    "language": "zh-Hant",
+    "before": "大寫",
+    "after": "字首大寫"
+  },
+  {
+    "key": "Capitalize",
+    "language": "ja",
+    "before": "大文字にする",
+    "after": "語頭を大文字にする"
+  },
+  {
+    "key": "Capitalize",
+    "language": "ko",
+    "before": "대문자로 표기",
+    "after": "첫 글자를 대문자로"
+  },
+  {
+    "key": "Card Aspect Ratio",
+    "language": "zh-Hans",
+    "before": "卡长宽比",
+    "after": "卡片宽高比"
+  },
+  {
+    "key": "Card Aspect Ratio",
+    "language": "zh-Hant",
+    "before": "卡長寬比",
+    "after": "卡片長寬比"
+  },
+  {
+    "key": "Card Aspect Ratio",
+    "language": "ja",
+    "before": "カードのアスペクト比",
+    "after": "カードの縦横比"
+  },
+  {
+    "key": "Card Spacing",
+    "language": "zh-Hans",
+    "before": "卡间距",
+    "after": "卡片间距"
+  },
+  {
+    "key": "Card Spacing",
+    "language": "zh-Hant",
+    "before": "卡間距",
+    "after": "卡片間距"
+  },
+  {
+    "key": "Categorizing Prompt",
+    "language": "zh-Hans",
+    "before": "分类提示",
+    "after": "分类提示词"
+  },
+  {
+    "key": "Categorizing Prompt",
+    "language": "zh-Hant",
+    "before": "分類提示",
+    "after": "分類提示詞"
+  },
+  {
+    "key": "Categorizing Prompt",
+    "language": "ko",
+    "before": "프롬프트 분류",
+    "after": "카테고리 분류 프롬프트"
+  },
+  {
+    "key": "Category name",
+    "language": "zh-Hans",
+    "before": "类别名称",
+    "after": "分类名称"
+  },
+  {
+    "key": "Category name",
+    "language": "zh-Hant",
+    "before": "類別名稱",
+    "after": "分類名稱"
+  },
+  {
+    "key": "Check Bookmark Links",
+    "language": "zh-Hant",
+    "before": "檢查書籤鏈接",
+    "after": "檢查書籤連結"
+  },
+  {
+    "key": "Check Grammar With Spelling",
+    "language": "zh-Hans",
+    "before": "用拼写检查语法",
+    "after": "同时检查拼写和语法"
+  },
+  {
+    "key": "Check Grammar With Spelling",
+    "language": "zh-Hant",
+    "before": "用拼字檢查文法",
+    "after": "同時檢查拼字與文法"
+  },
+  {
+    "key": "Check Grammar With Spelling",
+    "language": "ja",
+    "before": "スペルを使用して文法をチェックする",
+    "after": "スペルと文法をチェック"
+  },
+  {
+    "key": "Check Grammar With Spelling",
+    "language": "ko",
+    "before": "철자로 문법을 확인하세요.",
+    "after": "맞춤법 및 문법 검사"
+  },
+  {
+    "key": "Check Selected (%lld)",
+    "language": "zh-Hans",
+    "before": "检查所选择的(%lld)",
+    "after": "检查所选条目（%lld）"
+  },
+  {
+    "key": "Check Selected (%lld)",
+    "language": "zh-Hant",
+    "before": "檢查所選的(%lld)",
+    "after": "檢查所選項目（%lld）"
+  },
+  {
+    "key": "Check Selected (%lld)",
+    "language": "ja",
+    "before": "選択済みのチェック(%lld)",
+    "after": "選択した項目を確認 (%lld)"
+  },
+  {
+    "key": "Check Selected (%lld)",
+    "language": "ko",
+    "before": "선택됨 확인(%lld)",
+    "after": "선택 항목 확인 (%lld)"
+  },
+  {
+    "key": "Check for Broken Bookmarks",
+    "language": "zh-Hans",
+    "before": "检查损坏的书签",
+    "after": "检查失效书签"
+  },
+  {
+    "key": "Check for Broken Bookmarks",
+    "language": "zh-Hant",
+    "before": "檢查損壞的書籤",
+    "after": "檢查失效書籤"
+  },
+  {
+    "key": "Check for Broken Bookmarks",
+    "language": "ja",
+    "before": "壊れたブックマークのチェック",
+    "after": "リンク切れのブックマークを確認"
+  },
+  {
+    "key": "Checking %lld of %lld...",
+    "language": "zh-Hans",
+    "before": "检查 %2$lld 的 %1$lld...",
+    "after": "正在检查第 %1$lld 条，共 %2$lld 条…"
+  },
+  {
+    "key": "Checking %lld of %lld...",
+    "language": "zh-Hant",
+    "before": "檢查 %2$lld 的 %1$lld...",
+    "after": "正在檢查第 %1$lld 條，共 %2$lld 條…"
+  },
+  {
+    "key": "Checking %lld of %lld...",
+    "language": "ja",
+    "before": "%2$lld の %1$lld をチェックしています...",
+    "after": "%2$lld 件中 %1$lld 件目を確認中…"
+  },
+  {
+    "key": "Checking %lld of %lld...",
+    "language": "ko",
+    "before": "%2$lld의 %1$lld를 확인하는 중...",
+    "after": "총 %2$lld개 중 %1$lld번째 확인 중…"
+  },
+  {
+    "key": "Choose AI Model",
+    "language": "zh-Hans",
+    "before": "选择AI型号",
+    "after": "选择 AI 模型"
+  },
+  {
+    "key": "Choose AI Model",
+    "language": "zh-Hant",
+    "before": "選擇AI型號",
+    "after": "選擇 AI 模型"
+  },
+  {
+    "key": "Choose AI Model",
+    "language": "ja",
+    "before": "AIモデルの選択",
+    "after": "AI モデルを選択"
+  },
+  {
+    "key": "Choose AI Model",
+    "language": "ko",
+    "before": "AI 모델을 선택하세요",
+    "after": "AI 모델 선택"
+  },
+  {
+    "key": "Choose Icon",
+    "language": "zh-Hant",
+    "before": "選擇圖標",
+    "after": "選擇圖示"
+  },
+  {
+    "key": "Choose Image Model",
+    "language": "zh-Hans",
+    "before": "选择图像模型",
+    "after": "选择图片模型"
+  },
+  {
+    "key": "Choose Image Model",
+    "language": "zh-Hant",
+    "before": "選擇影像模型",
+    "after": "選擇圖片模型"
+  },
+  {
+    "key": "Choose Model",
+    "language": "zh-Hans",
+    "before": "选择型号",
+    "after": "选择模型"
+  },
+  {
+    "key": "Choose Model",
+    "language": "zh-Hant",
+    "before": "選擇型號",
+    "after": "選擇模型"
+  },
+  {
+    "key": "Choose Model",
+    "language": "ja",
+    "before": "モデルの選択",
+    "after": "モデルを選択"
+  },
+  {
+    "key": "Choose a folder to export your complete data (including images)",
+    "language": "zh-Hans",
+    "before": "选择一个文件夹来导出完整的数据（包括图像）",
+    "after": "选择一个文件夹来导出完整的数据（包括图片）"
+  },
+  {
+    "key": "Choose a folder to export your complete data (including images)",
+    "language": "zh-Hant",
+    "before": "選擇一個資料夾來匯出完整的資料（包括影像）",
+    "after": "選擇一個資料夾來匯出完整的資料（包括圖片）"
+  },
+  {
+    "key": "Click Parse to generate an AI summary, or write your own...",
+    "language": "ko",
+    "before": "AI 요약을 생성하려면 구문 분석을 클릭하거나 직접 작성하세요.",
+    "after": "AI 요약을 생성하려면 분석을 클릭하거나 직접 작성하세요."
+  },
+  {
+    "key": "Copy Link",
+    "language": "zh-Hant",
+    "before": "複製鏈接",
+    "after": "複製連結"
+  },
+  {
+    "key": "Copy detection requires Accessibility permission to monitor keyboard events globally.",
+    "language": "zh-Hans",
+    "before": "复制检测需要可访问性许可来全局监视键盘事件。",
+    "after": "复制检测需要辅助功能权限，以便在全局检测键盘事件。"
+  },
+  {
+    "key": "Copy detection requires Accessibility permission to monitor keyboard events globally.",
+    "language": "zh-Hant",
+    "before": "複製偵測需要輔助權限來全域監視鍵盤事件。",
+    "after": "複製偵測需要輔助使用權限，以便在全域偵測鍵盤事件。"
+  },
+  {
+    "key": "Copy detection requires Accessibility permission to monitor keyboard events globally.",
+    "language": "ja",
+    "before": "コピー検出には、キーボードイベントをグローバルに監視するためのアクセシビリティ許可が必要である。",
+    "after": "アプリ外のキーボードイベントを検出するには、アクセシビリティ権限が必要です。"
+  },
+  {
+    "key": "Copy detection requires Accessibility permission to monitor keyboard events globally.",
+    "language": "ko",
+    "before": "복사 감지에는 키보드 이벤트를 전역적으로 모니터링하려면 접근성 권한이 필요합니다.",
+    "after": "앱 외부의 키보드 이벤트를 감지하려면 손쉬운 사용 권한이 필요합니다."
+  },
+  {
+    "key": "Correct Spelling Automatically",
+    "language": "zh-Hans",
+    "before": "自动正确拼写",
+    "after": "自动纠正拼写"
+  },
+  {
+    "key": "Correct Spelling Automatically",
+    "language": "zh-Hant",
+    "before": "自動正確拼寫",
+    "after": "自動修正拼字"
+  },
+  {
+    "key": "Correct Spelling Automatically",
+    "language": "ja",
+    "before": "スペルを自動的に修正する",
+    "after": "スペルを自動修正"
+  },
+  {
+    "key": "Correct Spelling Automatically",
+    "language": "ko",
+    "before": "자동으로 철자 수정",
+    "after": "자동 맞춤법 수정"
+  },
+  {
+    "key": "Could not save snapshot image.",
+    "language": "zh-Hans",
+    "before": "无法保存快照图像。",
+    "after": "无法保存快照图片。"
+  },
+  {
+    "key": "Could not save snapshot image.",
+    "language": "zh-Hant",
+    "before": "無法儲存快照影像。",
+    "after": "無法儲存快照圖片。"
+  },
+  {
+    "key": "Cover Generation",
+    "language": "ko",
+    "before": "커버 생성",
+    "after": "표지 생성"
+  },
+  {
+    "key": "Cover Generation (%lld)",
+    "language": "ko",
+    "before": "커버 생성(%lld)",
+    "after": "표지 생성(%lld)"
+  },
+  {
+    "key": "Create New Categories",
+    "language": "zh-Hans",
+    "before": "创建新类别",
+    "after": "创建新分类"
+  },
+  {
+    "key": "Create New Categories",
+    "language": "zh-Hant",
+    "before": "建立新類別",
+    "after": "建立新分類"
+  },
+  {
+    "key": "Crop Page Snapshot",
+    "language": "ja",
+    "before": "クロップページのスナップショット",
+    "after": "ページのスナップショットを切り抜く"
+  },
+  {
+    "key": "Crop Page Snapshot",
+    "language": "ko",
+    "before": "자르기 페이지 스냅샷",
+    "after": "페이지 스냅샷 자르기"
+  },
+  {
+    "key": "Custom Filters",
+    "language": "zh-Hans",
+    "before": "定制过滤器",
+    "after": "自定义筛选"
+  },
+  {
+    "key": "Custom Filters",
+    "language": "zh-Hant",
+    "before": "客製化過濾器",
+    "after": "自訂篩選"
+  },
+  {
+    "key": "Custom Filters",
+    "language": "ko",
+    "before": "맞춤형 필터",
+    "after": "사용자 지정 필터"
+  },
+  {
+    "key": "Custom Range",
+    "language": "zh-Hans",
+    "before": "定制范围",
+    "after": "自定义范围"
+  },
+  {
+    "key": "Custom Range",
+    "language": "zh-Hant",
+    "before": "客製範圍",
+    "after": "自訂範圍"
+  },
+  {
+    "key": "Custom Range",
+    "language": "ko",
+    "before": "맞춤형 범위",
+    "after": "사용자 지정 범위"
+  },
+  {
+    "key": "Cut",
+    "language": "zh-Hans",
+    "before": "切",
+    "after": "剪切"
+  },
+  {
+    "key": "Cut",
+    "language": "zh-Hant",
+    "before": "切",
+    "after": "剪下"
+  },
+  {
+    "key": "Cut",
+    "language": "ko",
+    "before": "컷",
+    "after": "잘라내기"
+  },
+  {
+    "key": "Delete Category",
+    "language": "zh-Hans",
+    "before": "删除类别",
+    "after": "删除分类"
+  },
+  {
+    "key": "Delete Category",
+    "language": "zh-Hant",
+    "before": "刪除類別",
+    "after": "刪除分類"
+  },
+  {
+    "key": "Deleted %@",
+    "language": "zh-Hans",
+    "before": "删除%@",
+    "after": "已删除 %@"
+  },
+  {
+    "key": "Deleted %@",
+    "language": "zh-Hant",
+    "before": "刪除%@",
+    "after": "已刪除 %@"
+  },
+  {
+    "key": "Deleted %@",
+    "language": "ja",
+    "before": "%@を削除しました",
+    "after": "%@ を削除しました"
+  },
+  {
+    "key": "Deleted %@",
+    "language": "ko",
+    "before": "삭제된 %@",
+    "after": "%@ 삭제됨"
+  },
+  {
+    "key": "Deselect All",
+    "language": "zh-Hans",
+    "before": "取消选择全部",
+    "after": "取消全选"
+  },
+  {
+    "key": "Deselect All",
+    "language": "zh-Hant",
+    "before": "取消選擇全部",
+    "after": "取消全選"
+  },
+  {
+    "key": "Detail View",
+    "language": "zh-Hans",
+    "before": "详细视图",
+    "after": "详情视图"
+  },
+  {
+    "key": "Detail View",
+    "language": "zh-Hant",
+    "before": "詳細視圖",
+    "after": "詳細資訊檢視"
+  },
+  {
+    "key": "Detail View",
+    "language": "ja",
+    "before": "詳細図",
+    "after": "詳細表示"
+  },
+  {
+    "key": "Detail View",
+    "language": "ko",
+    "before": "상세도",
+    "after": "상세 보기"
+  },
+  {
+    "key": "Development",
+    "language": "zh-Hans",
+    "before": "发展",
+    "after": "开发"
+  },
+  {
+    "key": "Development",
+    "language": "zh-Hant",
+    "before": "發展",
+    "after": "開發"
+  },
+  {
+    "key": "Domain",
+    "language": "zh-Hans",
+    "before": "域",
+    "after": "域名"
+  },
+  {
+    "key": "Domain",
+    "language": "zh-Hant",
+    "before": "域",
+    "after": "網域"
+  },
+  {
+    "key": "Double Copy Time Window",
+    "language": "zh-Hans",
+    "before": "双重复制时间窗口",
+    "after": "连续两次复制的时间间隔"
+  },
+  {
+    "key": "Double Copy Time Window",
+    "language": "zh-Hant",
+    "before": "雙重複製時間窗口",
+    "after": "連續兩次複製的時間間隔"
+  },
+  {
+    "key": "Double Copy Time Window",
+    "language": "ja",
+    "before": "ダブルコピータイムウィンドウ",
+    "after": "連続コピーの判定時間"
+  },
+  {
+    "key": "Double Copy Time Window",
+    "language": "ko",
+    "before": "이중 복사 시간 창",
+    "after": "연속 복사 감지 시간"
+  },
+  {
+    "key": "Drop an image here or capture a snapshot to set the preview.",
+    "language": "zh-Hans",
+    "before": "将图像拖放至此处或捕捉快照以设置预览。",
+    "after": "将图片拖放至此处或捕捉快照以设置预览。"
+  },
+  {
+    "key": "Drop an image here or capture a snapshot to set the preview.",
+    "language": "zh-Hant",
+    "before": "將影像拖放至此處或捕捉快照以設定預覽。",
+    "after": "將圖片拖放至此處或捕捉快照以設定預覽。"
+  },
+  {
+    "key": "Drop an image or capture a snapshot to fill this area.",
+    "language": "zh-Hans",
+    "before": "放下图像或捕获快照以填充该区域。",
+    "after": "拖入图片或捕获快照以设置预览。"
+  },
+  {
+    "key": "Drop an image or capture a snapshot to fill this area.",
+    "language": "zh-Hant",
+    "before": "放下影像或捕捉快照以填滿該區域。",
+    "after": "拖入圖片或擷取快照以設定預覽。"
+  },
+  {
+    "key": "Drop an image or capture a snapshot to fill this area.",
+    "language": "ja",
+    "before": "画像をドロップするか、スナップショットをキャプチャして、この領域を埋める。",
+    "after": "画像をドロップするか、スナップショットを撮影してプレビューを設定してください。"
+  },
+  {
+    "key": "Drop an image or capture a snapshot to fill this area.",
+    "language": "ko",
+    "before": "이 영역을 채우기 위해 이미지를 드롭하거나 스냅샷을 캡처하세요.",
+    "after": "이미지를 끌어 놓거나 스냅샷을 캡처하여 미리보기를 설정하세요."
+  },
+  {
+    "key": "Edit Image",
+    "language": "zh-Hans",
+    "before": "编辑图像",
+    "after": "编辑图片"
+  },
+  {
+    "key": "Edit Image",
+    "language": "zh-Hant",
+    "before": "編輯影像",
+    "after": "編輯圖片"
+  },
+  {
+    "key": "Edit Smart Collection",
+    "language": "zh-Hant",
+    "before": "編輯智能收藏",
+    "after": "編輯智慧收藏"
+  },
+  {
+    "key": "Edit Text Note",
+    "language": "zh-Hans",
+    "before": "编辑文本注释",
+    "after": "编辑文本笔记"
+  },
+  {
+    "key": "Edit Text Note",
+    "language": "zh-Hant",
+    "before": "編輯文字註釋",
+    "after": "編輯文字筆記"
+  },
+  {
+    "key": "Edit Text Note",
+    "language": "ja",
+    "before": "テキストノートの編集",
+    "after": "テキストメモを編集"
+  },
+  {
+    "key": "Edit Text Note",
+    "language": "ko",
+    "before": "텍스트 참고 편집",
+    "after": "텍스트 메모 편집"
+  },
+  {
+    "key": "Empty Trash",
+    "language": "zh-Hans",
+    "before": "清空垃圾箱",
+    "after": "清空回收站"
+  },
+  {
+    "key": "Empty Trash",
+    "language": "zh-Hant",
+    "before": "清空垃圾箱",
+    "after": "清空垃圾桶"
+  },
+  {
+    "key": "Empty Trash?",
+    "language": "zh-Hans",
+    "before": "清空垃圾箱？",
+    "after": "清空回收站？"
+  },
+  {
+    "key": "Empty Trash?",
+    "language": "zh-Hant",
+    "before": "清空垃圾箱？",
+    "after": "清空垃圾桶？"
+  },
+  {
+    "key": "Enable Copy Detection",
+    "language": "zh-Hans",
+    "before": "启用复印检测",
+    "after": "启用复制检测"
+  },
+  {
+    "key": "Enable Copy Detection",
+    "language": "zh-Hant",
+    "before": "啟用影印偵測",
+    "after": "啟用複製偵測"
+  },
+  {
+    "key": "Enrichment Issues",
+    "language": "zh-Hans",
+    "before": "浓缩问题",
+    "after": "信息补全问题"
+  },
+  {
+    "key": "Enrichment Issues",
+    "language": "zh-Hant",
+    "before": "濃縮問題",
+    "after": "資訊補全問題"
+  },
+  {
+    "key": "Enrichment Issues",
+    "language": "ja",
+    "before": "濃縮の問題",
+    "after": "情報補完の問題"
+  },
+  {
+    "key": "Enrichment Issues",
+    "language": "ko",
+    "before": "강화 문제",
+    "after": "정보 보완 문제"
+  },
+  {
+    "key": "Enrichment Issues (%lld)",
+    "language": "zh-Hans",
+    "before": "富集问题（%lld)",
+    "after": "信息补全问题（%lld）"
+  },
+  {
+    "key": "Enrichment Issues (%lld)",
+    "language": "zh-Hant",
+    "before": "富集問題（%lld)",
+    "after": "資訊補全問題（%lld）"
+  },
+  {
+    "key": "Enrichment Issues (%lld)",
+    "language": "ja",
+    "before": "エンリッチメントの問題 (%lld)",
+    "after": "情報補完の問題 (%lld)"
+  },
+  {
+    "key": "Enrichment Issues (%lld)",
+    "language": "ko",
+    "before": "농축 문제(%lld)",
+    "after": "정보 보완 문제 (%lld)"
+  },
+  {
+    "key": "Enrichment failed. Click to retry.",
+    "language": "zh-Hans",
+    "before": "富集失败。单击重试。",
+    "after": "信息补全失败，点击重试。"
+  },
+  {
+    "key": "Enrichment failed. Click to retry.",
+    "language": "zh-Hant",
+    "before": "富集失敗。單擊重試。",
+    "after": "資訊補全失敗，點一下重試。"
+  },
+  {
+    "key": "Enrichment failed. Click to retry.",
+    "language": "ja",
+    "before": "濃縮は失敗した。クリックして再試行してください。",
+    "after": "情報補完に失敗しました。クリックして再試行してください。"
+  },
+  {
+    "key": "Enrichment failed. Click to retry.",
+    "language": "ko",
+    "before": "강화에 실패했습니다. 다시 시도하려면 클릭하세요.",
+    "after": "정보 보완에 실패했습니다. 클릭하여 다시 시도하세요."
+  },
+  {
+    "key": "Enrichment failure does not prove “%@” is invalid. Move it to Trash only after checking the link. You can restore it later.",
+    "language": "zh-Hans",
+    "before": "富集失败并不证明“%@”无效。仅在检查链接后将其移至垃圾箱。您可以稍后恢复它。",
+    "after": "信息补全失败不代表“%@”的链接已失效。请先检查链接，再决定是否移至回收站。移入后仍可恢复。"
+  },
+  {
+    "key": "Enrichment failure does not prove “%@” is invalid. Move it to Trash only after checking the link. You can restore it later.",
+    "language": "zh-Hant",
+    "before": "富集失敗並未證明「%@」無效。僅在檢查連結後將其移至垃圾箱。您可以稍後恢復它。",
+    "after": "資訊補全失敗不代表「%@」的連結已失效。請先檢查連結，再決定是否移至垃圾桶。移入後仍可還原。"
+  },
+  {
+    "key": "Enrichment failure does not prove “%@” is invalid. Move it to Trash only after checking the link. You can restore it later.",
+    "language": "ja",
+    "before": "エンリッチメントの失敗は、「%@」が無効であることを証明するものではない。リンクを確認してからゴミ箱に移動してください。後で復元できます。",
+    "after": "情報補完の失敗だけでは「%@」のリンク切れとは判断できません。リンクを確認してからゴミ箱への移動を判断してください。後で復元できます。"
+  },
+  {
+    "key": "Enrichment failure does not prove “%@” is invalid. Move it to Trash only after checking the link. You can restore it later.",
+    "language": "ko",
+    "before": "농축 실패는 \"%@\"가 유효하지 않음을 입증하지 않습니다. 링크 확인 후 휴지통으로 이동하세요. 나중에 복원할 수 있습니다.",
+    "after": "정보 보완에 실패해도 “%@”의 링크가 유효하지 않다는 뜻은 아닙니다. 링크를 확인한 후 휴지통으로 이동할지 결정하세요. 나중에 복원할 수 있습니다."
+  },
+  {
+    "key": "Enter a model name.",
+    "language": "zh-Hans",
+    "before": "输入型号名称。",
+    "after": "请输入模型名称。"
+  },
+  {
+    "key": "Enter a model name.",
+    "language": "zh-Hant",
+    "before": "輸入型號名稱。",
+    "after": "請輸入模型名稱。"
+  },
+  {
+    "key": "Enter a model name.",
+    "language": "ja",
+    "before": "機種名を入力する。",
+    "after": "モデル名を入力してください。"
+  },
+  {
+    "key": "Enter a model name.",
+    "language": "ko",
+    "before": "모델명을 입력하세요.",
+    "after": "모델 이름을 입력하세요."
+  },
+  {
+    "key": "Enter a provider name.",
+    "language": "zh-Hans",
+    "before": "输入提供商名称。",
+    "after": "请输入服务商名称。"
+  },
+  {
+    "key": "Enter a provider name.",
+    "language": "zh-Hant",
+    "before": "輸入提供者名稱。",
+    "after": "請輸入供應商名稱。"
+  },
+  {
+    "key": "Enter a provider name.",
+    "language": "ja",
+    "before": "プロバイダ名を入力する。",
+    "after": "プロバイダ名を入力してください。"
+  },
+  {
+    "key": "Enter a provider name.",
+    "language": "ko",
+    "before": "제공자 이름을 입력하세요.",
+    "after": "제공업체 이름을 입력하세요."
+  },
+  {
+    "key": "Enter a valid HTTP or HTTPS API Base URL.",
+    "language": "zh-Hans",
+    "before": "输入有效的HTTP或HTTPS API基础URL。",
+    "after": "请输入有效的 HTTP 或 HTTPS API 基础网址。"
+  },
+  {
+    "key": "Enter a valid HTTP or HTTPS API Base URL.",
+    "language": "zh-Hant",
+    "before": "輸入有效的HTTP或HTTPS API基礎URL。",
+    "after": "請輸入有效的 HTTP 或 HTTPS API 基礎網址。"
+  },
+  {
+    "key": "Enter a valid HTTP or HTTPS API Base URL.",
+    "language": "ja",
+    "before": "有効なＨＴＴＰまたはＨＴＴＰＳ ＡＰＩベースＵＲＬを入力する。",
+    "after": "有効な HTTP または HTTPS の API ベース URL を入力してください。"
+  },
+  {
+    "key": "Enter an API key.",
+    "language": "zh-Hans",
+    "before": "输入API密钥。",
+    "after": "请输入 API 密钥。"
+  },
+  {
+    "key": "Enter an API key.",
+    "language": "zh-Hant",
+    "before": "輸入API密鑰。",
+    "after": "請輸入 API 金鑰。"
+  },
+  {
+    "key": "Enter an API key.",
+    "language": "ja",
+    "before": "APIキーを入力する。",
+    "after": "API キーを入力してください。"
+  },
+  {
+    "key": "Enter the bookmark URL and click Parse to automatically fetch content and suggestions",
+    "language": "ko",
+    "before": "북마크 URL을 입력하고 구문 분석을 클릭하여 콘텐츠와 제안을 자동으로 가져옵니다.",
+    "after": "북마크 URL을 입력하고 분석을 클릭하여 콘텐츠와 제안을 자동으로 가져옵니다."
+  },
+  {
+    "key": "Example Image",
+    "language": "zh-Hans",
+    "before": "示例图像",
+    "after": "示例图片"
+  },
+  {
+    "key": "Example Image",
+    "language": "zh-Hant",
+    "before": "範例影像",
+    "after": "範例圖片"
+  },
+  {
+    "key": "Example image",
+    "language": "zh-Hans",
+    "before": "示例图像",
+    "after": "示例图片"
+  },
+  {
+    "key": "Example image",
+    "language": "zh-Hant",
+    "before": "範例影像",
+    "after": "範例圖片"
+  },
+  {
+    "key": "Existing Categories",
+    "language": "zh-Hans",
+    "before": "现有类别",
+    "after": "现有分类"
+  },
+  {
+    "key": "Existing Categories",
+    "language": "zh-Hant",
+    "before": "現有類別",
+    "after": "現有分類"
+  },
+  {
+    "key": "Failed to attach preview image to bookmark.",
+    "language": "zh-Hans",
+    "before": "未能将预览图像附加到书签。",
+    "after": "未能将预览图片附加到书签。"
+  },
+  {
+    "key": "Failed to attach preview image to bookmark.",
+    "language": "zh-Hant",
+    "before": "未能將預覽影像附加到書籤。",
+    "after": "未能將預覽圖片附加到書籤。"
+  },
+  {
+    "key": "Failed to copy image to storage",
+    "language": "zh-Hans",
+    "before": "无法将图像复制到存储器",
+    "after": "无法将图片复制到存储目录"
+  },
+  {
+    "key": "Failed to copy image to storage",
+    "language": "zh-Hant",
+    "before": "無法將影像複製到記憶體",
+    "after": "無法將圖片複製到儲存目錄"
+  },
+  {
+    "key": "Failed to copy image to storage",
+    "language": "ja",
+    "before": "画像をストレージにコピーできませんでした",
+    "after": "画像を保存先にコピーできませんでした"
+  },
+  {
+    "key": "Failed to copy image to storage",
+    "language": "ko",
+    "before": "이미지를 스토리지에 복사하지 못했습니다.",
+    "after": "이미지를 저장 위치에 복사하지 못했습니다"
+  },
+  {
+    "key": "Failed to delete data",
+    "language": "zh-Hant",
+    "before": "刪除資​​料失敗",
+    "after": "刪除資料失敗"
+  },
+  {
+    "key": "Failed to delete data",
+    "language": "ko",
+    "before": "데이터 삭제에 실패했습니다.",
+    "after": "데이터 삭제에 실패했습니다"
+  },
+  {
+    "key": "Failed to extract ZIP file",
+    "language": "zh-Hans",
+    "before": "无法提取 ZIP 文件",
+    "after": "无法解压 ZIP 文件"
+  },
+  {
+    "key": "Failed to extract ZIP file",
+    "language": "zh-Hant",
+    "before": "無法提​​取 ZIP 文件",
+    "after": "無法解壓縮 ZIP 檔案"
+  },
+  {
+    "key": "Failed to extract ZIP file",
+    "language": "ja",
+    "before": "ZIPファイルの解凍に失敗しました",
+    "after": "ZIP ファイルを展開できませんでした"
+  },
+  {
+    "key": "Failed to extract ZIP file",
+    "language": "ko",
+    "before": "ZIP 파일 추출에 실패했습니다.",
+    "after": "ZIP 파일 압축을 풀지 못했습니다"
+  },
+  {
+    "key": "Failed to load image",
+    "language": "zh-Hans",
+    "before": "无法加载图像",
+    "after": "无法加载图片"
+  },
+  {
+    "key": "Failed to save pasted image",
+    "language": "zh-Hans",
+    "before": "无法保存粘贴的图像",
+    "after": "无法保存粘贴的图片"
+  },
+  {
+    "key": "Failed to save pasted image",
+    "language": "zh-Hant",
+    "before": "無法儲存貼上的影像",
+    "after": "無法儲存貼上的圖片"
+  },
+  {
+    "key": "Failed to save preview image to bookmark.",
+    "language": "zh-Hans",
+    "before": "无法将预览图像保存到书签。",
+    "after": "无法将预览图片保存到书签。"
+  },
+  {
+    "key": "Failed to save preview image to bookmark.",
+    "language": "zh-Hant",
+    "before": "無法將預覽影像儲存到書籤。",
+    "after": "無法將預覽圖片儲存到書籤。"
+  },
+  {
+    "key": "Failed to save preview image.",
+    "language": "zh-Hans",
+    "before": "无法保存预览图像。",
+    "after": "无法保存预览图片。"
+  },
+  {
+    "key": "Failed to save preview image.",
+    "language": "zh-Hant",
+    "before": "無法儲存預覽影像。",
+    "after": "無法儲存預覽圖片。"
+  },
+  {
+    "key": "Fetch Info",
+    "language": "zh-Hant",
+    "before": "獲取訊息",
+    "after": "取得資訊"
+  },
+  {
+    "key": "Fetch Info",
+    "language": "ja",
+    "before": "情報のフェッチ",
+    "after": "情報を取得"
+  },
+  {
+    "key": "Forbidden",
+    "language": "zh-Hans",
+    "before": "禁止",
+    "after": "拒绝访问"
+  },
+  {
+    "key": "Forbidden",
+    "language": "zh-Hant",
+    "before": "禁止",
+    "after": "拒絕存取"
+  },
+  {
+    "key": "Forbidden",
+    "language": "ja",
+    "before": "禁止",
+    "after": "アクセス拒否"
+  },
+  {
+    "key": "Forbidden",
+    "language": "ko",
+    "before": "금지됨",
+    "after": "접근 거부"
+  },
+  {
+    "key": "GitHub is where over 100 million developers shape the future of software, together.",
+    "language": "ja",
+    "before": "ＧｉｔＨｕｂは、１億人を超える開発者が一緒にソフトウェアの未来を形作る場所である。",
+    "after": "GitHubは、1億人を超える開発者が一緒にソフトウェアの未来を形作る場所である。"
+  },
+  {
+    "key": "Gone",
+    "language": "zh-Hans",
+    "before": "[0328服]第0328服[双线] 新服",
+    "after": "已移除"
+  },
+  {
+    "key": "Gone",
+    "language": "zh-Hant",
+    "before": "[0328服]第0328服[雙線] 新服",
+    "after": "已移除"
+  },
+  {
+    "key": "Gone",
+    "language": "ja",
+    "before": "消えた",
+    "after": "削除済み"
+  },
+  {
+    "key": "Gone",
+    "language": "ko",
+    "before": "사라졌다",
+    "after": "삭제됨"
+  },
+  {
+    "key": "Grid Column Count",
+    "language": "zh-Hans",
+    "before": "网格列计数",
+    "after": "网格列数"
+  },
+  {
+    "key": "Grid Column Count",
+    "language": "zh-Hant",
+    "before": "網格列計數",
+    "after": "網格欄數"
+  },
+  {
+    "key": "Grid Column Count",
+    "language": "ja",
+    "before": "グリッド列数",
+    "after": "グリッドの列数"
+  },
+  {
+    "key": "Hide Others",
+    "language": "zh-Hans",
+    "before": "隐藏其他人",
+    "after": "隐藏其他应用"
+  },
+  {
+    "key": "Hide Others",
+    "language": "zh-Hant",
+    "before": "隱藏他人",
+    "after": "隱藏其他應用程式"
+  },
+  {
+    "key": "Hide Others",
+    "language": "ja",
+    "before": "その他を非表示にする",
+    "after": "ほかを隠す"
+  },
+  {
+    "key": "Hide Others",
+    "language": "ko",
+    "before": "기타 숨기기",
+    "after": "다른 앱 가리기"
+  },
+  {
+    "key": "Icon",
+    "language": "zh-Hant",
+    "before": "圖標",
+    "after": "圖示"
+  },
+  {
+    "key": "Image Metadata",
+    "language": "zh-Hans",
+    "before": "图像元数据",
+    "after": "图片元数据"
+  },
+  {
+    "key": "Image Metadata",
+    "language": "zh-Hant",
+    "before": "影像元資料",
+    "after": "圖片中繼資料"
+  },
+  {
+    "key": "Image Model",
+    "language": "zh-Hans",
+    "before": "图像模型",
+    "after": "图片模型"
+  },
+  {
+    "key": "Image Model",
+    "language": "zh-Hant",
+    "before": "影像模型",
+    "after": "圖片模型"
+  },
+  {
+    "key": "Image not available",
+    "language": "zh-Hans",
+    "before": "图像不可用",
+    "after": "图片不可用"
+  },
+  {
+    "key": "Image not available",
+    "language": "zh-Hant",
+    "before": "影像不可用",
+    "after": "圖片不可用"
+  },
+  {
+    "key": "Image not found",
+    "language": "zh-Hans",
+    "before": "未找到图像",
+    "after": "未找到图片"
+  },
+  {
+    "key": "Image not found",
+    "language": "zh-Hant",
+    "before": "找不到影像",
+    "after": "找不到圖片"
+  },
+  {
+    "key": "Imported %lld items, %lld categories, %lld tags, %lld smart collections",
+    "language": "zh-Hant",
+    "before": "已匯入 %1$lld 個條目、%2$lld 個分類、%3$lld 個標籤和 %4$lld 個智能收藏",
+    "after": "已匯入 %1$lld 個條目、%2$lld 個分類、%3$lld 個標籤和 %4$lld 個智慧收藏"
+  },
+  {
+    "key": "Imported %lld items, %lld categories, %lld tags, %lld smart collections, %lld images",
+    "language": "zh-Hant",
+    "before": "已匯入 %1$lld 個條目、%2$lld 個分類、%3$lld 個標籤、%4$lld 個智能收藏和 %5$lld 張圖片",
+    "after": "已匯入 %1$lld 個條目、%2$lld 個分類、%3$lld 個標籤、%4$lld 個智慧收藏和 %5$lld 張圖片"
+  },
+  {
+    "key": "Interrupted when the app closed",
+    "language": "zh-Hant",
+    "before": "套用關閉時生成中斷",
+    "after": "應用程式關閉時生成中斷"
+  },
+  {
+    "key": "Interrupted when the app closed",
+    "language": "ko",
+    "before": "앱 종료로 생성이 중단되었습니다.",
+    "after": "앱 종료로 생성이 중단되었습니다"
+  },
+  {
+    "key": "Invalid image",
+    "language": "zh-Hans",
+    "before": "无效图像",
+    "after": "无效图片"
+  },
+  {
+    "key": "Invalid image",
+    "language": "zh-Hant",
+    "before": "無效影像",
+    "after": "無效圖片"
+  },
+  {
+    "key": "Item restored",
+    "language": "zh-Hans",
+    "before": "物品恢复",
+    "after": "条目已恢复"
+  },
+  {
+    "key": "Item restored",
+    "language": "zh-Hant",
+    "before": "物品恢復",
+    "after": "項目已還原"
+  },
+  {
+    "key": "Item restored",
+    "language": "ja",
+    "before": "アイテムが復元されました",
+    "after": "項目を復元しました"
+  },
+  {
+    "key": "Item restored",
+    "language": "ko",
+    "before": "아이템이 복원되었습니다",
+    "after": "항목을 복원했습니다"
+  },
+  {
+    "key": "Keep",
+    "language": "ja",
+    "before": "キープ",
+    "after": "保持"
+  },
+  {
+    "key": "Keep",
+    "language": "ko",
+    "before": "유지하다",
+    "after": "유지"
+  },
+  {
+    "key": "Kind",
+    "language": "zh-Hans",
+    "before": "[0375服]第0375服[双线] 新服",
+    "after": "种类"
+  },
+  {
+    "key": "Kind",
+    "language": "zh-Hant",
+    "before": "[0375服]第0375服[雙線] 新服",
+    "after": "種類"
+  },
+  {
+    "key": "Later",
+    "language": "zh-Hans",
+    "before": "后来",
+    "after": "稍后"
+  },
+  {
+    "key": "Later",
+    "language": "zh-Hant",
+    "before": "後來",
+    "after": "稍後"
+  },
+  {
+    "key": "Later",
+    "language": "ja",
+    "before": "その後",
+    "after": "後で"
+  },
+  {
+    "key": "Missing category or tag",
+    "language": "zh-Hans",
+    "before": "缺少类别或标签",
+    "after": "缺少分类或标签"
+  },
+  {
+    "key": "Missing category or tag",
+    "language": "zh-Hant",
+    "before": "缺少類別或標籤",
+    "after": "缺少分類或標籤"
+  },
+  {
+    "key": "Model for generating cover images (e.g., gpt-image-2, dall-e-3)",
+    "language": "zh-Hans",
+    "before": "用于生成封面图像的模型(例如，gpt-image-2、dall-e-3)",
+    "after": "用于生成封面图片的模型(例如，gpt-image-2、dall-e-3)"
+  },
+  {
+    "key": "Model for generating cover images (e.g., gpt-image-2, dall-e-3)",
+    "language": "ko",
+    "before": "커버 이미지 생성을 위한 모델(예: gpt-image-2, dall-e-3)",
+    "after": "표지 이미지 생성을 위한 모델(예: gpt-image-2, dall-e-3)"
+  },
+  {
+    "key": "Move %@ to Trash",
+    "language": "zh-Hans",
+    "before": "将 %@ 移至垃圾箱",
+    "after": "将 %@ 移至回收站"
+  },
+  {
+    "key": "Move %@ to Trash",
+    "language": "zh-Hant",
+    "before": "將 %@ 移至垃圾箱",
+    "after": "將 %@ 移至垃圾桶"
+  },
+  {
+    "key": "Move %lld broken bookmark(s) to Trash? You can restore them later.",
+    "language": "zh-Hans",
+    "before": "将 %lld 损坏的书签移动到废纸篓吗？您可以稍后恢复它们。",
+    "after": "将 %lld 条失效书签移至回收站？移入后仍可恢复。"
+  },
+  {
+    "key": "Move %lld broken bookmark(s) to Trash? You can restore them later.",
+    "language": "zh-Hant",
+    "before": "將 %lld 損壞的書籤移到廢紙簍嗎？您可以稍後恢復它們。",
+    "after": "將 %lld 條失效書籤移至垃圾桶？移入後仍可還原。"
+  },
+  {
+    "key": "Move %lld broken bookmark(s) to Trash? You can restore them later.",
+    "language": "ja",
+    "before": "%lld の壊れたブックマークをゴミ箱に移動しますか?後で復元できます。",
+    "after": "リンク切れのブックマーク %lld 件をゴミ箱に移動しますか？後で復元できます。"
+  },
+  {
+    "key": "Move %lld broken bookmark(s) to Trash? You can restore them later.",
+    "language": "ko",
+    "before": "%lld 깨진 북마크를 휴지통으로 이동하시겠습니까? 나중에 복원할 수 있습니다.",
+    "after": "깨진 북마크 %lld개를 휴지통으로 이동할까요? 나중에 복원할 수 있습니다."
+  },
+  {
+    "key": "Move Bookmark to Trash?",
+    "language": "zh-Hans",
+    "before": "将书签移动到垃圾箱？",
+    "after": "将书签移动到回收站？"
+  },
+  {
+    "key": "Move Bookmark to Trash?",
+    "language": "zh-Hant",
+    "before": "將書籤移到垃圾箱？",
+    "after": "將書籤移到垃圾桶？"
+  },
+  {
+    "key": "Move Bookmarks to Trash",
+    "language": "zh-Hans",
+    "before": "将书签移至废纸篓",
+    "after": "将书签移至回收站"
+  },
+  {
+    "key": "Move Bookmarks to Trash",
+    "language": "zh-Hant",
+    "before": "將書籤移至廢紙簍",
+    "after": "將書籤移至垃圾桶"
+  },
+  {
+    "key": "Move Selected to Trash (%lld)",
+    "language": "zh-Hans",
+    "before": "将所选内容移至废纸篓（%lld)",
+    "after": "将所选条目移至回收站（%lld）"
+  },
+  {
+    "key": "Move Selected to Trash (%lld)",
+    "language": "zh-Hant",
+    "before": "將所選內容移至廢紙簍（%lld)",
+    "after": "將所選項目移至垃圾桶（%lld）"
+  },
+  {
+    "key": "Move Selected to Trash (%lld)",
+    "language": "ko",
+    "before": "선택한 항목을 휴지통으로 이동(%lld)",
+    "after": "선택한 항목을 휴지통으로 이동 (%lld)"
+  },
+  {
+    "key": "Move to Trash",
+    "language": "zh-Hans",
+    "before": "移至垃圾箱",
+    "after": "移至回收站"
+  },
+  {
+    "key": "Move to Trash",
+    "language": "zh-Hant",
+    "before": "移至垃圾箱",
+    "after": "移至垃圾桶"
+  },
+  {
+    "key": "New Category",
+    "language": "zh-Hans",
+    "before": "新类别",
+    "after": "新分类"
+  },
+  {
+    "key": "New Category",
+    "language": "zh-Hant",
+    "before": "新類別",
+    "after": "新分類"
+  },
+  {
+    "key": "Newest First",
+    "language": "zh-Hans",
+    "before": "[0442服]第0442服[双线] 新服",
+    "after": "最新优先"
+  },
+  {
+    "key": "Newest First",
+    "language": "zh-Hant",
+    "before": "[0442服]第0442服[雙線] 新服",
+    "after": "最新優先"
+  },
+  {
+    "key": "No Enrichment Issues",
+    "language": "zh-Hans",
+    "before": "无浓缩问题",
+    "after": "没有信息补全问题"
+  },
+  {
+    "key": "No Enrichment Issues",
+    "language": "zh-Hant",
+    "before": "無濃縮問題",
+    "after": "沒有資訊補全問題"
+  },
+  {
+    "key": "No Enrichment Issues",
+    "language": "ja",
+    "before": "濃縮の問題はない",
+    "after": "情報補完の問題はありません"
+  },
+  {
+    "key": "No Enrichment Issues",
+    "language": "ko",
+    "before": "농축 문제 없음",
+    "after": "정보 보완 문제 없음"
+  },
+  {
+    "key": "No Icons Found",
+    "language": "zh-Hant",
+    "before": "找不到圖標",
+    "after": "找不到圖示"
+  },
+  {
+    "key": "No Items",
+    "language": "zh-Hans",
+    "before": "没有物品",
+    "after": "没有条目"
+  },
+  {
+    "key": "No Items",
+    "language": "zh-Hant",
+    "before": "沒有物品",
+    "after": "沒有項目"
+  },
+  {
+    "key": "No Items",
+    "language": "ja",
+    "before": "アイテムがありません",
+    "after": "項目はありません"
+  },
+  {
+    "key": "No Notes",
+    "language": "zh-Hans",
+    "before": "[0447服]第0447服[双线] 新服",
+    "after": "没有笔记"
+  },
+  {
+    "key": "No Notes",
+    "language": "zh-Hant",
+    "before": "[0447服]第0447服[雙線] 新服",
+    "after": "沒有筆記"
+  },
+  {
+    "key": "No Notes",
+    "language": "ja",
+    "before": "メモなし",
+    "after": "メモはありません"
+  },
+  {
+    "key": "No bookmarks in None category",
+    "language": "zh-Hans",
+    "before": "无类别中没有书签",
+    "after": "未分类中没有书签"
+  },
+  {
+    "key": "No bookmarks in None category",
+    "language": "zh-Hant",
+    "before": "無類別中沒有書籤",
+    "after": "未分類中沒有書籤"
+  },
+  {
+    "key": "No bookmarks in None category",
+    "language": "ja",
+    "before": "なしカテゴリにはブックマークがありません",
+    "after": "未分類のブックマークはありません"
+  },
+  {
+    "key": "No bookmarks in None category",
+    "language": "ko",
+    "before": "없음 카테고리에는 북마크가 없습니다.",
+    "after": "미분류 북마크가 없습니다"
+  },
+  {
+    "key": "No broken bookmarks found yet",
+    "language": "zh-Hans",
+    "before": "尚未找到损坏的书签",
+    "after": "尚未发现失效书签"
+  },
+  {
+    "key": "No broken bookmarks found yet",
+    "language": "zh-Hant",
+    "before": "尚未找到損壞的書籤",
+    "after": "尚未發現失效書籤"
+  },
+  {
+    "key": "No broken bookmarks found yet",
+    "language": "ja",
+    "before": "壊れたブックマークはまだ見つかりません",
+    "after": "リンク切れのブックマークはまだ見つかっていません"
+  },
+  {
+    "key": "No broken bookmarks found yet",
+    "language": "ko",
+    "before": "깨진 북마크는 아직 발견되지 않았습니다.",
+    "after": "아직 깨진 북마크가 발견되지 않았습니다"
+  },
+  {
+    "key": "No changes suggested.",
+    "language": "zh-Hans",
+    "before": "没有建议改变。",
+    "after": "没有修改建议。"
+  },
+  {
+    "key": "No changes suggested.",
+    "language": "zh-Hant",
+    "before": "沒有建議改變。",
+    "after": "沒有修改建議。"
+  },
+  {
+    "key": "No changes suggested.",
+    "language": "ja",
+    "before": "変更は示唆されなかった。",
+    "after": "変更の提案はありません。"
+  },
+  {
+    "key": "No changes suggested.",
+    "language": "ko",
+    "before": "제안된 변경 사항은 없습니다.",
+    "after": "제안된 변경 사항이 없습니다."
+  },
+  {
+    "key": "No image available",
+    "language": "zh-Hans",
+    "before": "无可用图像",
+    "after": "无可用图片"
+  },
+  {
+    "key": "No image available",
+    "language": "zh-Hant",
+    "before": "無可用影像",
+    "after": "無可用圖片"
+  },
+  {
+    "key": "No internet",
+    "language": "zh-Hans",
+    "before": "没有互联网",
+    "after": "未连接互联网"
+  },
+  {
+    "key": "No internet",
+    "language": "zh-Hant",
+    "before": "沒有互聯網",
+    "after": "未連接網際網路"
+  },
+  {
+    "key": "No internet",
+    "language": "ja",
+    "before": "インターネットなし",
+    "after": "インターネット未接続"
+  },
+  {
+    "key": "No internet",
+    "language": "ko",
+    "before": "인터넷 없음",
+    "after": "인터넷 연결 없음"
+  },
+  {
+    "key": "No metadata yet. Add a snapshot or drop an image to set a preview.",
+    "language": "zh-Hans",
+    "before": "还没有元数据。添加快照或放置图像以设置预览。",
+    "after": "暂无元数据。可添加快照或拖入图片来设置预览。"
+  },
+  {
+    "key": "No metadata yet. Add a snapshot or drop an image to set a preview.",
+    "language": "zh-Hant",
+    "before": "還沒有元資料。新增快照或放置影像以設定預覽。",
+    "after": "尚無中繼資料。可新增快照或拖入圖片來設定預覽。"
+  },
+  {
+    "key": "No metadata yet. Add a snapshot or drop an image to set a preview.",
+    "language": "ja",
+    "before": "メタデータはまだない。スナップショットを追加するか、画像をドロップしてプレビューを設定します。",
+    "after": "メタデータはまだありません。スナップショットを追加するか画像をドロップして、プレビューを設定してください。"
+  },
+  {
+    "key": "No metadata yet. Add a snapshot or drop an image to set a preview.",
+    "language": "ko",
+    "before": "아직 메타데이터가 없습니다. 스냅샷을 추가하거나 이미지를 드롭하여 미리보기를 설정하세요.",
+    "after": "아직 메타데이터가 없습니다. 스냅샷을 추가하거나 이미지를 끌어 놓아 미리보기를 설정하세요."
+  },
+  {
+    "key": "No notes match your search",
+    "language": "zh-Hans",
+    "before": "没有符合您的搜索的注释",
+    "after": "没有符合搜索条件的笔记"
+  },
+  {
+    "key": "No notes match your search",
+    "language": "zh-Hant",
+    "before": "沒有符合您的搜尋的註釋",
+    "after": "沒有符合搜尋條件的筆記"
+  },
+  {
+    "key": "No notes match your search",
+    "language": "ko",
+    "before": "검색어와 일치하는 메모가 없습니다.",
+    "after": "검색어와 일치하는 메모가 없습니다"
+  },
+  {
+    "key": "No preview image",
+    "language": "zh-Hans",
+    "before": "无预览图像",
+    "after": "无预览图片"
+  },
+  {
+    "key": "No preview image",
+    "language": "zh-Hant",
+    "before": "無預覽影像",
+    "after": "無預覽圖片"
+  },
+  {
+    "key": "Open",
+    "language": "zh-Hant",
+    "before": "打開",
+    "after": "開啟"
+  },
+  {
+    "key": "Open %@ in Seahorse",
+    "language": "zh-Hant",
+    "before": "在 Seahorse 中打開 %@",
+    "after": "在 Seahorse 中開啟 %@"
+  },
+  {
+    "key": "Open Agent",
+    "language": "zh-Hant",
+    "before": "打開助手",
+    "after": "開啟助手"
+  },
+  {
+    "key": "Open Details",
+    "language": "zh-Hant",
+    "before": "打開詳情",
+    "after": "開啟詳情"
+  },
+  {
+    "key": "Open Image",
+    "language": "zh-Hant",
+    "before": "打開圖片",
+    "after": "開啟圖片"
+  },
+  {
+    "key": "Open Seahorse",
+    "language": "zh-Hant",
+    "before": "打開 Seahorse",
+    "after": "開啟 Seahorse"
+  },
+  {
+    "key": "Open System Settings",
+    "language": "zh-Hant",
+    "before": "打開系統設定",
+    "after": "開啟系統設定"
+  },
+  {
+    "key": "Open URL",
+    "language": "zh-Hant",
+    "before": "打開網址",
+    "after": "開啟網址"
+  },
+  {
+    "key": "Open in Browser",
+    "language": "zh-Hant",
+    "before": "在瀏覽器中打開",
+    "after": "在瀏覽器中開啟"
+  },
+  {
+    "key": "OpenAI Compatible",
+    "language": "zh-Hant",
+    "before": "兼容 OpenAI",
+    "after": "相容 OpenAI"
+  },
+  {
+    "key": "Reading metadata",
+    "language": "zh-Hant",
+    "before": "正在讀取元資料",
+    "after": "正在讀取中繼資料"
+  },
+  {
+    "key": "Retry %lld Bookmarks",
+    "language": "en",
+    "before": null,
+    "after": "Retry %lld Bookmarks"
+  },
+  {
+    "key": "Retry %lld Bookmarks",
+    "language": "zh-Hans",
+    "before": null,
+    "after": "重试 %lld 条书签"
+  },
+  {
+    "key": "Retry %lld Bookmarks",
+    "language": "zh-Hant",
+    "before": null,
+    "after": "重試 %lld 條書籤"
+  },
+  {
+    "key": "Retry %lld Bookmarks",
+    "language": "ja",
+    "before": null,
+    "after": "%lld 件のブックマークを再試行"
+  },
+  {
+    "key": "Retry %lld Bookmarks",
+    "language": "ko",
+    "before": null,
+    "after": "북마크 %lld개 다시 시도"
+  },
+  {
+    "key": "Search Codex models",
+    "language": "zh-Hant",
+    "before": "搜索 Codex 模型",
+    "after": "搜尋 Codex 模型"
+  },
+  {
+    "key": "Search bookmarks...",
+    "language": "zh-Hant",
+    "before": "搜索書籤…",
+    "after": "搜尋書籤…"
+  },
+  {
+    "key": "Search icons...",
+    "language": "zh-Hant",
+    "before": "搜索圖示…",
+    "after": "搜尋圖示…"
+  },
+  {
+    "key": "Search terms",
+    "language": "zh-Hant",
+    "before": "搜索關鍵詞",
+    "after": "搜尋關鍵詞"
+  },
+  {
+    "key": "Search your collection · ⌘Return to send",
+    "language": "zh-Hant",
+    "before": "搜索收藏 · ⌘Return 發送",
+    "after": "搜尋收藏 · ⌘Return 發送"
+  },
+  {
+    "key": "Searching your bookmarks…",
+    "language": "zh-Hant",
+    "before": "正在搜索書籤…",
+    "after": "正在搜尋書籤…"
+  },
+  {
+    "key": "Smart Collection",
+    "language": "zh-Hant",
+    "before": "智能收藏",
+    "after": "智慧收藏"
+  },
+  {
+    "key": "Smart Copy/Paste",
+    "language": "zh-Hant",
+    "before": "智能複製／貼上",
+    "after": "智慧複製／貼上"
+  },
+  {
+    "key": "Smart Dashes",
+    "language": "zh-Hant",
+    "before": "智能破折號",
+    "after": "智慧破折號"
+  },
+  {
+    "key": "Smart Links",
+    "language": "zh-Hant",
+    "before": "智能鏈接",
+    "after": "智慧連結"
+  },
+  {
+    "key": "Smart Quotes",
+    "language": "zh-Hant",
+    "before": "智能引號",
+    "after": "智慧引號"
+  },
+  {
+    "key": "Smart collection name",
+    "language": "zh-Hant",
+    "before": "智能收藏名稱",
+    "after": "智慧收藏名稱"
+  },
+  {
+    "key": "Storage Location Error",
+    "language": "zh-Hant",
+    "before": "存儲位置錯誤",
+    "after": "儲存位置錯誤"
+  },
+  {
+    "key": "SwiftUI Documentation - Building Modern Apps",
+    "language": "zh-Hant",
+    "before": "SwiftUI 文檔：構建現代套用",
+    "after": "SwiftUI 文件：開發現代應用程式"
+  },
+  {
+    "key": "The storage location has been changed.",
+    "language": "zh-Hant",
+    "before": "存儲位置已更改。",
+    "after": "儲存位置已更改。"
+  },
+  {
+    "key": "This smart collection references a missing category or tag.",
+    "language": "zh-Hant",
+    "before": "此智能收藏引用了不存在的分類或標籤。",
+    "after": "此智慧收藏引用了不存在的分類或標籤。"
+  },
+  {
+    "key": "Try a different search term",
+    "language": "zh-Hant",
+    "before": "請嘗試其他搜索詞",
+    "after": "請嘗試其他搜尋詞"
+  },
+  {
+    "key": "Your API token will be stored in UserDefaults",
+    "language": "zh-Hant",
+    "before": "API 權杖將存儲在 UserDefaults 中",
+    "after": "API 權杖將儲存在 UserDefaults 中"
+  },
+  {
+    "key": "file:///path/to/image.jpg or https://...",
+    "language": "zh-Hans",
+    "before": "file:///path/to/image.jpg or https://...",
+    "after": "file:///path/to/image.jpg 或 https://..."
+  },
+  {
+    "key": "file:///path/to/image.jpg or https://...",
+    "language": "zh-Hant",
+    "before": "file:///path/to/image.jpg or https://...",
+    "after": "file:///path/to/image.jpg 或 https://..."
+  },
+  {
+    "key": "file:///path/to/image.jpg or https://...",
+    "language": "ja",
+    "before": "file:///path/to/image.jpg or https://...",
+    "after": "file:///path/to/image.jpg または https://..."
+  },
+  {
+    "key": "file:///path/to/image.jpg or https://...",
+    "language": "ko",
+    "before": "file:///path/to/image.jpg or https://...",
+    "after": "file:///path/to/image.jpg 또는 https://..."
+  },
+  {
+    "key": "The request timed out.",
+    "language": "en",
+    "before": null,
+    "after": "The request timed out."
+  },
+  {
+    "key": "The request timed out.",
+    "language": "zh-Hans",
+    "before": null,
+    "after": "请求超时。"
+  },
+  {
+    "key": "The request timed out.",
+    "language": "zh-Hant",
+    "before": null,
+    "after": "請求逾時。"
+  },
+  {
+    "key": "The request timed out.",
+    "language": "ja",
+    "before": null,
+    "after": "リクエストがタイムアウトしました。"
+  },
+  {
+    "key": "The request timed out.",
+    "language": "ko",
+    "before": null,
+    "after": "요청 시간이 초과되었습니다."
+  },
+  {
+    "key": "The server could not be found.",
+    "language": "en",
+    "before": null,
+    "after": "The server could not be found."
+  },
+  {
+    "key": "The server could not be found.",
+    "language": "zh-Hans",
+    "before": null,
+    "after": "找不到服务器。"
+  },
+  {
+    "key": "The server could not be found.",
+    "language": "zh-Hant",
+    "before": null,
+    "after": "找不到伺服器。"
+  },
+  {
+    "key": "The server could not be found.",
+    "language": "ja",
+    "before": null,
+    "after": "サーバが見つかりません。"
+  },
+  {
+    "key": "The server could not be found.",
+    "language": "ko",
+    "before": null,
+    "after": "서버를 찾을 수 없습니다."
+  },
+  {
+    "key": "Could not connect to the server.",
+    "language": "en",
+    "before": null,
+    "after": "Could not connect to the server."
+  },
+  {
+    "key": "Could not connect to the server.",
+    "language": "zh-Hans",
+    "before": null,
+    "after": "无法连接服务器。"
+  },
+  {
+    "key": "Could not connect to the server.",
+    "language": "zh-Hant",
+    "before": null,
+    "after": "無法連線至伺服器。"
+  },
+  {
+    "key": "Could not connect to the server.",
+    "language": "ja",
+    "before": null,
+    "after": "サーバに接続できませんでした。"
+  },
+  {
+    "key": "Could not connect to the server.",
+    "language": "ko",
+    "before": null,
+    "after": "서버에 연결할 수 없습니다."
+  },
+  {
+    "key": "The network connection was lost.",
+    "language": "en",
+    "before": null,
+    "after": "The network connection was lost."
+  },
+  {
+    "key": "The network connection was lost.",
+    "language": "zh-Hans",
+    "before": null,
+    "after": "网络连接已中断。"
+  },
+  {
+    "key": "The network connection was lost.",
+    "language": "zh-Hant",
+    "before": null,
+    "after": "網路連線已中斷。"
+  },
+  {
+    "key": "The network connection was lost.",
+    "language": "ja",
+    "before": null,
+    "after": "ネットワーク接続が切れました。"
+  },
+  {
+    "key": "The network connection was lost.",
+    "language": "ko",
+    "before": null,
+    "after": "네트워크 연결이 끊어졌습니다."
+  },
+  {
+    "key": "You are not connected to the internet.",
+    "language": "en",
+    "before": null,
+    "after": "You are not connected to the internet."
+  },
+  {
+    "key": "You are not connected to the internet.",
+    "language": "zh-Hans",
+    "before": null,
+    "after": "未连接互联网。"
+  },
+  {
+    "key": "You are not connected to the internet.",
+    "language": "zh-Hant",
+    "before": null,
+    "after": "未連接網際網路。"
+  },
+  {
+    "key": "You are not connected to the internet.",
+    "language": "ja",
+    "before": null,
+    "after": "インターネットに接続されていません。"
+  },
+  {
+    "key": "You are not connected to the internet.",
+    "language": "ko",
+    "before": null,
+    "after": "인터넷에 연결되어 있지 않습니다."
+  },
+  {
+    "key": "The server returned an invalid response.",
+    "language": "en",
+    "before": null,
+    "after": "The server returned an invalid response."
+  },
+  {
+    "key": "The server returned an invalid response.",
+    "language": "zh-Hans",
+    "before": null,
+    "after": "服务器返回了无效响应。"
+  },
+  {
+    "key": "The server returned an invalid response.",
+    "language": "zh-Hant",
+    "before": null,
+    "after": "伺服器傳回無效回應。"
+  },
+  {
+    "key": "The server returned an invalid response.",
+    "language": "ja",
+    "before": null,
+    "after": "サーバから無効な応答が返されました。"
+  },
+  {
+    "key": "The server returned an invalid response.",
+    "language": "ko",
+    "before": null,
+    "after": "서버에서 잘못된 응답을 받았습니다."
+  },
+  {
+    "key": "A secure connection could not be established (TLS).",
+    "language": "en",
+    "before": null,
+    "after": "A secure connection could not be established (TLS)."
+  },
+  {
+    "key": "A secure connection could not be established (TLS).",
+    "language": "zh-Hans",
+    "before": null,
+    "after": "无法建立安全连接（TLS）。"
+  },
+  {
+    "key": "A secure connection could not be established (TLS).",
+    "language": "zh-Hant",
+    "before": null,
+    "after": "無法建立安全連線（TLS）。"
+  },
+  {
+    "key": "A secure connection could not be established (TLS).",
+    "language": "ja",
+    "before": null,
+    "after": "安全な接続を確立できませんでした（TLS）。"
+  },
+  {
+    "key": "A secure connection could not be established (TLS).",
+    "language": "ko",
+    "before": null,
+    "after": "보안 연결을 설정할 수 없습니다(TLS)."
+  },
+  {
+    "key": "The server certificate is invalid or expired.",
+    "language": "en",
+    "before": null,
+    "after": "The server certificate is invalid or expired."
+  },
+  {
+    "key": "The server certificate is invalid or expired.",
+    "language": "zh-Hans",
+    "before": null,
+    "after": "服务器证书无效或已过期。"
+  },
+  {
+    "key": "The server certificate is invalid or expired.",
+    "language": "zh-Hant",
+    "before": null,
+    "after": "伺服器憑證無效或已過期。"
+  },
+  {
+    "key": "The server certificate is invalid or expired.",
+    "language": "ja",
+    "before": null,
+    "after": "サーバの証明書が無効か、有効期限が切れています。"
+  },
+  {
+    "key": "The server certificate is invalid or expired.",
+    "language": "ko",
+    "before": null,
+    "after": "서버 인증서가 유효하지 않거나 만료되었습니다."
+  },
+  {
+    "key": "The server certificate is not trusted.",
+    "language": "en",
+    "before": null,
+    "after": "The server certificate is not trusted."
+  },
+  {
+    "key": "The server certificate is not trusted.",
+    "language": "zh-Hans",
+    "before": null,
+    "after": "服务器证书不受信任。"
+  },
+  {
+    "key": "The server certificate is not trusted.",
+    "language": "zh-Hant",
+    "before": null,
+    "after": "伺服器憑證不受信任。"
+  },
+  {
+    "key": "The server certificate is not trusted.",
+    "language": "ja",
+    "before": null,
+    "after": "サーバの証明書を信頼できません。"
+  },
+  {
+    "key": "The server certificate is not trusted.",
+    "language": "ko",
+    "before": null,
+    "after": "서버 인증서를 신뢰할 수 없습니다."
+  },
+  {
+    "key": "The server certificate is not yet valid.",
+    "language": "en",
+    "before": null,
+    "after": "The server certificate is not yet valid."
+  },
+  {
+    "key": "The server certificate is not yet valid.",
+    "language": "zh-Hans",
+    "before": null,
+    "after": "服务器证书尚未生效。"
+  },
+  {
+    "key": "The server certificate is not yet valid.",
+    "language": "zh-Hant",
+    "before": null,
+    "after": "伺服器憑證尚未生效。"
+  },
+  {
+    "key": "The server certificate is not yet valid.",
+    "language": "ja",
+    "before": null,
+    "after": "サーバの証明書はまだ有効ではありません。"
+  },
+  {
+    "key": "The server certificate is not yet valid.",
+    "language": "ko",
+    "before": null,
+    "after": "서버 인증서가 아직 유효하지 않습니다."
+  },
+  {
+    "key": "The request was cancelled.",
+    "language": "en",
+    "before": null,
+    "after": "The request was cancelled."
+  },
+  {
+    "key": "The request was cancelled.",
+    "language": "zh-Hans",
+    "before": null,
+    "after": "请求已取消。"
+  },
+  {
+    "key": "The request was cancelled.",
+    "language": "zh-Hant",
+    "before": null,
+    "after": "請求已取消。"
+  },
+  {
+    "key": "The request was cancelled.",
+    "language": "ja",
+    "before": null,
+    "after": "リクエストはキャンセルされました。"
+  },
+  {
+    "key": "The request was cancelled.",
+    "language": "ko",
+    "before": null,
+    "after": "요청이 취소되었습니다."
+  },
+  {
+    "key": "Authentication is required (HTTP %lld).",
+    "language": "en",
+    "before": null,
+    "after": "Authentication is required (HTTP %lld)."
+  },
+  {
+    "key": "Authentication is required (HTTP %lld).",
+    "language": "zh-Hans",
+    "before": null,
+    "after": "需要身份验证（HTTP %lld）。"
+  },
+  {
+    "key": "Authentication is required (HTTP %lld).",
+    "language": "zh-Hant",
+    "before": null,
+    "after": "需要身分驗證（HTTP %lld）。"
+  },
+  {
+    "key": "Authentication is required (HTTP %lld).",
+    "language": "ja",
+    "before": null,
+    "after": "認証が必要です（HTTP %lld）。"
+  },
+  {
+    "key": "Authentication is required (HTTP %lld).",
+    "language": "ko",
+    "before": null,
+    "after": "인증이 필요합니다(HTTP %lld)."
+  },
+  {
+    "key": "Access was denied (HTTP %lld).",
+    "language": "en",
+    "before": null,
+    "after": "Access was denied (HTTP %lld)."
+  },
+  {
+    "key": "Access was denied (HTTP %lld).",
+    "language": "zh-Hans",
+    "before": null,
+    "after": "访问被拒绝（HTTP %lld）。"
+  },
+  {
+    "key": "Access was denied (HTTP %lld).",
+    "language": "zh-Hant",
+    "before": null,
+    "after": "存取遭拒（HTTP %lld）。"
+  },
+  {
+    "key": "Access was denied (HTTP %lld).",
+    "language": "ja",
+    "before": null,
+    "after": "アクセスが拒否されました（HTTP %lld）。"
+  },
+  {
+    "key": "Access was denied (HTTP %lld).",
+    "language": "ko",
+    "before": null,
+    "after": "접근이 거부되었습니다(HTTP %lld)."
+  },
+  {
+    "key": "The page was not found (HTTP %lld).",
+    "language": "en",
+    "before": null,
+    "after": "The page was not found (HTTP %lld)."
+  },
+  {
+    "key": "The page was not found (HTTP %lld).",
+    "language": "zh-Hans",
+    "before": null,
+    "after": "找不到网页（HTTP %lld）。"
+  },
+  {
+    "key": "The page was not found (HTTP %lld).",
+    "language": "zh-Hant",
+    "before": null,
+    "after": "找不到網頁（HTTP %lld）。"
+  },
+  {
+    "key": "The page was not found (HTTP %lld).",
+    "language": "ja",
+    "before": null,
+    "after": "ページが見つかりません（HTTP %lld）。"
+  },
+  {
+    "key": "The page was not found (HTTP %lld).",
+    "language": "ko",
+    "before": null,
+    "after": "페이지를 찾을 수 없습니다(HTTP %lld)."
+  },
+  {
+    "key": "The page is no longer available (HTTP %lld).",
+    "language": "en",
+    "before": null,
+    "after": "The page is no longer available (HTTP %lld)."
+  },
+  {
+    "key": "The page is no longer available (HTTP %lld).",
+    "language": "zh-Hans",
+    "before": null,
+    "after": "网页已移除（HTTP %lld）。"
+  },
+  {
+    "key": "The page is no longer available (HTTP %lld).",
+    "language": "zh-Hant",
+    "before": null,
+    "after": "網頁已移除（HTTP %lld）。"
+  },
+  {
+    "key": "The page is no longer available (HTTP %lld).",
+    "language": "ja",
+    "before": null,
+    "after": "ページは削除されています（HTTP %lld）。"
+  },
+  {
+    "key": "The page is no longer available (HTTP %lld).",
+    "language": "ko",
+    "before": null,
+    "after": "페이지가 삭제되었습니다(HTTP %lld)."
+  },
+  {
+    "key": "Too many requests. Please try again later (HTTP %lld).",
+    "language": "en",
+    "before": null,
+    "after": "Too many requests. Please try again later (HTTP %lld)."
+  },
+  {
+    "key": "Too many requests. Please try again later (HTTP %lld).",
+    "language": "zh-Hans",
+    "before": null,
+    "after": "请求过于频繁，请稍后重试（HTTP %lld）。"
+  },
+  {
+    "key": "Too many requests. Please try again later (HTTP %lld).",
+    "language": "zh-Hant",
+    "before": null,
+    "after": "請求過於頻繁，請稍後重試（HTTP %lld）。"
+  },
+  {
+    "key": "Too many requests. Please try again later (HTTP %lld).",
+    "language": "ja",
+    "before": null,
+    "after": "リクエストが多すぎます。しばらくしてから再試行してください（HTTP %lld）。"
+  },
+  {
+    "key": "Too many requests. Please try again later (HTTP %lld).",
+    "language": "ko",
+    "before": null,
+    "after": "요청이 너무 많습니다. 나중에 다시 시도하세요(HTTP %lld)."
+  },
+  {
+    "key": "The server encountered an error (HTTP %lld).",
+    "language": "en",
+    "before": null,
+    "after": "The server encountered an error (HTTP %lld)."
+  },
+  {
+    "key": "The server encountered an error (HTTP %lld).",
+    "language": "zh-Hans",
+    "before": null,
+    "after": "服务器发生错误（HTTP %lld）。"
+  },
+  {
+    "key": "The server encountered an error (HTTP %lld).",
+    "language": "zh-Hant",
+    "before": null,
+    "after": "伺服器發生錯誤（HTTP %lld）。"
+  },
+  {
+    "key": "The server encountered an error (HTTP %lld).",
+    "language": "ja",
+    "before": null,
+    "after": "サーバでエラーが発生しました（HTTP %lld）。"
+  },
+  {
+    "key": "The server encountered an error (HTTP %lld).",
+    "language": "ko",
+    "before": null,
+    "after": "서버 오류가 발생했습니다(HTTP %lld)."
+  },
+  {
+    "key": "The request failed (HTTP %lld).",
+    "language": "en",
+    "before": null,
+    "after": "The request failed (HTTP %lld)."
+  },
+  {
+    "key": "The request failed (HTTP %lld).",
+    "language": "zh-Hans",
+    "before": null,
+    "after": "请求失败（HTTP %lld）。"
+  },
+  {
+    "key": "The request failed (HTTP %lld).",
+    "language": "zh-Hant",
+    "before": null,
+    "after": "請求失敗（HTTP %lld）。"
+  },
+  {
+    "key": "The request failed (HTTP %lld).",
+    "language": "ja",
+    "before": null,
+    "after": "リクエストに失敗しました（HTTP %lld）。"
+  },
+  {
+    "key": "The request failed (HTTP %lld).",
+    "language": "ko",
+    "before": null,
+    "after": "요청에 실패했습니다(HTTP %lld)."
+  },
+  {
+    "key": "Invalid response from server",
+    "language": "en",
+    "before": null,
+    "after": "Invalid response from server"
+  },
+  {
+    "key": "Invalid response from server",
+    "language": "zh-Hans",
+    "before": null,
+    "after": "服务器响应无效"
+  },
+  {
+    "key": "Invalid response from server",
+    "language": "zh-Hant",
+    "before": null,
+    "after": "伺服器回應無效"
+  },
+  {
+    "key": "Invalid response from server",
+    "language": "ja",
+    "before": null,
+    "after": "サーバからの応答が無効です"
+  },
+  {
+    "key": "Invalid response from server",
+    "language": "ko",
+    "before": null,
+    "after": "잘못된 서버 응답"
+  },
+  {
+    "key": "Unable to decode HTML content",
+    "language": "en",
+    "before": null,
+    "after": "Unable to decode HTML content"
+  },
+  {
+    "key": "Unable to decode HTML content",
+    "language": "zh-Hans",
+    "before": null,
+    "after": "无法解码网页内容"
+  },
+  {
+    "key": "Unable to decode HTML content",
+    "language": "zh-Hant",
+    "before": null,
+    "after": "無法解碼網頁內容"
+  },
+  {
+    "key": "Unable to decode HTML content",
+    "language": "ja",
+    "before": null,
+    "after": "ウェブページの内容をデコードできません"
+  },
+  {
+    "key": "Unable to decode HTML content",
+    "language": "ko",
+    "before": null,
+    "after": "웹페이지 내용을 디코딩할 수 없습니다"
+  },
+  {
+    "key": "Codex image generation is only available on macOS.",
+    "language": "en",
+    "before": null,
+    "after": "Codex image generation is only available on macOS."
+  },
+  {
+    "key": "Codex image generation is only available on macOS.",
+    "language": "zh-Hans",
+    "before": null,
+    "after": "Codex 图片生成仅支持 macOS。"
+  },
+  {
+    "key": "Codex image generation is only available on macOS.",
+    "language": "zh-Hant",
+    "before": null,
+    "after": "Codex 圖片生成僅支援 macOS。"
+  },
+  {
+    "key": "Codex image generation is only available on macOS.",
+    "language": "ja",
+    "before": null,
+    "after": "Codex の画像生成は macOS でのみ利用できます。"
+  },
+  {
+    "key": "Codex image generation is only available on macOS.",
+    "language": "ko",
+    "before": null,
+    "after": "Codex 이미지 생성은 macOS에서만 사용할 수 있습니다."
+  },
+  {
+    "key": "Only HTTP and HTTPS URLs are supported.",
+    "language": "en",
+    "before": null,
+    "after": "Only HTTP and HTTPS URLs are supported."
+  },
+  {
+    "key": "Only HTTP and HTTPS URLs are supported.",
+    "language": "zh-Hans",
+    "before": null,
+    "after": "仅支持 HTTP 和 HTTPS 网址。"
+  },
+  {
+    "key": "Only HTTP and HTTPS URLs are supported.",
+    "language": "zh-Hant",
+    "before": null,
+    "after": "僅支援 HTTP 和 HTTPS 網址。"
+  },
+  {
+    "key": "Only HTTP and HTTPS URLs are supported.",
+    "language": "ja",
+    "before": null,
+    "after": "HTTP と HTTPS の URL のみ対応しています。"
+  },
+  {
+    "key": "Only HTTP and HTTPS URLs are supported.",
+    "language": "ko",
+    "before": null,
+    "after": "HTTP 및 HTTPS URL만 지원합니다."
+  },
+  {
+    "key": "The server did not return an HTTP response.",
+    "language": "en",
+    "before": null,
+    "after": "The server did not return an HTTP response."
+  },
+  {
+    "key": "The server did not return an HTTP response.",
+    "language": "zh-Hans",
+    "before": null,
+    "after": "服务器未返回 HTTP 响应。"
+  },
+  {
+    "key": "The server did not return an HTTP response.",
+    "language": "zh-Hant",
+    "before": null,
+    "after": "伺服器未傳回 HTTP 回應。"
+  },
+  {
+    "key": "The server did not return an HTTP response.",
+    "language": "ja",
+    "before": null,
+    "after": "サーバから HTTP 応答が返されませんでした。"
+  },
+  {
+    "key": "The server did not return an HTTP response.",
+    "language": "ko",
+    "before": null,
+    "after": "서버에서 HTTP 응답을 반환하지 않았습니다."
+  },
+  {
+    "key": "Unexpected HTTP status (%lld).",
+    "language": "en",
+    "before": null,
+    "after": "Unexpected HTTP status (%lld)."
+  },
+  {
+    "key": "Unexpected HTTP status (%lld).",
+    "language": "zh-Hans",
+    "before": null,
+    "after": "收到意外的 HTTP 状态码（%lld）。"
+  },
+  {
+    "key": "Unexpected HTTP status (%lld).",
+    "language": "zh-Hant",
+    "before": null,
+    "after": "收到非預期的 HTTP 狀態碼（%lld）。"
+  },
+  {
+    "key": "Unexpected HTTP status (%lld).",
+    "language": "ja",
+    "before": null,
+    "after": "予期しない HTTP ステータスです（%lld）。"
+  },
+  {
+    "key": "Unexpected HTTP status (%lld).",
+    "language": "ko",
+    "before": null,
+    "after": "예상하지 못한 HTTP 상태입니다(%lld)."
+  }
+]

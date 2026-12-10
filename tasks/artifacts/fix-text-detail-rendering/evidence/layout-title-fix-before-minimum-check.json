@@ -1,0 +1,80 @@
+[
+  {
+    "containerWidth" : 834,
+    "contentMinWidth" : 601,
+    "editorWidth" : 867,
+    "hostFittingWidth" : 700,
+    "hostWidth" : 1200,
+    "lineFragments" : 46,
+    "requestedWidth" : 0,
+    "textUnchanged" : true,
+    "textViewRightWithinWindow" : true,
+    "usedWidth" : 834,
+    "windowWidth" : 1200
+  },
+  {
+    "containerWidth" : 534,
+    "contentMinWidth" : 601,
+    "editorWidth" : 567,
+    "hostFittingWidth" : 700,
+    "hostWidth" : 900,
+    "lineFragments" : 70,
+    "requestedWidth" : 900,
+    "textUnchanged" : true,
+    "textViewRightWithinWindow" : true,
+    "usedWidth" : 534,
+    "windowWidth" : 900
+  },
+  {
+    "containerWidth" : 284,
+    "contentMinWidth" : 601,
+    "editorWidth" : 317,
+    "hostFittingWidth" : 700,
+    "hostWidth" : 650,
+    "lineFragments" : 134,
+    "requestedWidth" : 650,
+    "textUnchanged" : true,
+    "textViewRightWithinWindow" : true,
+    "usedWidth" : 284,
+    "windowWidth" : 650
+  },
+  {
+    "containerWidth" : 834,
+    "contentMinWidth" : 601,
+    "editorWidth" : 867,
+    "hostFittingWidth" : 700,
+    "hostWidth" : 1200,
+    "lineFragments" : 46,
+    "requestedWidth" : 1200,
+    "textUnchanged" : true,
+    "textViewRightWithinWindow" : true,
+    "usedWidth" : 834,
+    "windowWidth" : 1200
+  },
+  {
+    "containerWidth" : 235,
+    "contentMinWidth" : 601,
+    "editorWidth" : 268,
+    "hostFittingWidth" : 700,
+    "hostWidth" : 500,
+    "lineFragments" : 165,
+    "requestedWidth" : 500,
+    "textUnchanged" : true,
+    "textViewRightWithinWindow" : false,
+    "usedWidth" : 235,
+    "windowWidth" : 500
+  },
+  {
+    "containerWidth" : 534,
+    "contentMinWidth" : 601,
+    "editorWidth" : 567,
+    "hostFittingWidth" : 700,
+    "hostWidth" : 900,
+    "lineFragments" : 70,
+    "requestedWidth" : 900,
+    "textUnchanged" : true,
+    "textViewRightWithinWindow" : true,
+    "usedWidth" : 534,
+    "windowWidth" : 900
+  }
+]

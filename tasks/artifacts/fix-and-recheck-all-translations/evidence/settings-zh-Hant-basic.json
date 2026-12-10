@@ -1,0 +1,38 @@
+{
+  "executed": 1,
+  "failed_step": null,
+  "observation": {
+    "ok": true,
+    "state": {
+      "app_name": "Translation Preview",
+      "element_count": 40,
+      "elements_complete": false,
+      "invalidated_snapshot_ids": [
+        "s00000684"
+      ],
+      "pid": 45336,
+      "returned_element_count": 40,
+      "snapshot_id": "s00000685",
+      "timeout_ms": 1000,
+      "total_element_count": 40,
+      "tree_format": "markdown",
+      "tree_markdown": "- [0] AXWindow \"Translation Preview\" [actions=[raise]]\n  - [1] AXButton (English) [actions=[press]]\n  - [2] AXButton (简体中文) [actions=[press]]\n  - [3] AXButton (繁體中文) [actions=[press]]\n  - [4] AXButton (日本語) [actions=[press]]\n  - [5] AXButton (한국어) [actions=[press]]\n  - [6] AXButton (Issues) [actions=[press]]\n  - [7] AXButton (Diagnostics) [actions=[press]]\n  - [8] AXButton (Basic) [actions=[press]]\n  - [9] AXButton (Organization) [actions=[press]]\n  - [10] AXButton (AI) [actions=[press]]\n  - [11] AXButton (Advanced) [actions=[press]]\n  - [12] AXButton (About) [actions=[press]]\n  - AXStaticText = \"一般\"\n  - AXStaticText = \"介面語言\"\n  - [13] AXPopUpButton = \"繁體中文\" (介面語言) [help=\"語言切換會立即更新所有視窗，無需重新啟動。\" actions=[press]]\n  - AXStaticText = \"語言切換會立即更新所有視窗，無需重新啟動。\"\n  - AXStaticText = \"登入時啟動\"\n  - AXStaticText = \"登入macOS時自動啟動Seahorse\"\n  - [14] AXCheckBox (登入時啟動) [help=\"登入macOS時自動啟動Seahorse\" actions=[press]]\n  - AXStaticText = \"外觀\"\n  - AXRadioGroup (外觀)\n    - [15] AXRadioButton (淺色) [actions=[press]]\n    - [16] AXRadioButton (深色) [actions=[press]]\n    - [17] AXRadioButton (跟隨系統) [actions=[press]]\n  - AXStaticText = \"卡片樣式\"\n  - AXStaticText = \"網格欄數\"\n  - [18] AXCheckBox (自動) [actions=[press]]\n  - AXStaticText = \"最小卡片寬度\"\n  - [19] AXTextField = \"280\" [actions=[confirm]]\n  - AXStaticText = \"pt\"\n  - AXStaticText = \"卡片間距\"\n  - [20] AXTextField = \"20\" [actions=[confirm]]\n  - AXStaticText = \"pt\"\n  - AXStaticText = \"卡片長寬比\"\n    - [21] AXRadioButton (1:1) [actions=[press]]\n    - [22] AXRadioButton (4:3) [actions=[press]]\n    - [23] AXRadioButton (16:9) [actions=[press]]\n    - [24] AXRadioButton (3:2) [actions=[press]]\n  - AXStaticText = \"資料\"\n  - AXStaticText = \"資料夾\"\n  - AXStaticText = \"/tmp/seahorse-translation-preview-data\"\n  - [25] AXButton (變更…) [actions=[press]]\n  - [26] AXButton (重設) [help=\"重置為預設位置\" actions=[press]]\n  - [27] AXButton (備份) [help=\"在資料資料夾中建立備份\" actions=[press]]\n  - AXStaticText = \"在此位置存放所有資料（書籤、圖片和設定）\"\n  - AXStaticText = \"資料管理\"\n  - [28] AXButton (匯出) [actions=[press]]\n  - [29] AXButton (匯入) [actions=[press]]\n  - AXStaticText = \"匯出會創建與資料資料夾結構相同的資料夾，可用於遷移或備份。\"\n  - AXStaticText = \"Firebase 書籤同步\"\n  - AXStaticText = \"此構建不支持 Firebase。\"\n    - [30] AXButton [actions=[press]]\n    - [31] AXButton [actions=[press]]\n    - [32] AXButton [actions=[press]]\n    - [33] AXButton [actions=[press]]\n  - [34] AXButton [actions=[press]]\n  - [35] AXButton [help=\"이 버튼을 누르면 윈도우를 확대/축소합니다.\" actions=[press,zoomwindow]]\n  - [36] AXButton [enabled=false actions=[press]]\n- [37] AXMenuBar [actions=[cancel]] (menus collapsed: run an item with invoke_menu path, or pass query to search menu items)\n  - [38] AXMenuBarItem \"Apple\" [actions=[cancel,press,pick]]\n  - [39] AXMenuBarItem \"Translation Preview\" [actions=[cancel,press,pick]]\n",
+      "truncated": false,
+      "ui_tree_revision": 1796708188500667,
+      "window_id": 84848,
+      "window_title": "Translation Preview"
+    },
+    "tool": "get_window_state"
+  },
+  "ok": true,
+  "steps": [
+    {
+      "index": 0,
+      "message": "Sent, effect not verified: Performed AXPress on [8] AXButton \"\".",
+      "ok": true,
+      "refound": "element s00000683:8 went stale (the window changed); found the same AXButton \"Basic\" again as [8] AXButton \"Basic\"",
+      "tool": "click"
+    }
+  ],
+  "total": 1
+}

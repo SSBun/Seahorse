@@ -26,7 +26,7 @@ struct AdvancedSettingsView: View {
                             .font(.system(size: 13, weight: .semibold))
 
                         // Enable/Disable Switch
-                        VStack(alignment: .leading, spacing: 8) {
+                        Toggle(isOn: $copyMonitor.isEnabled) {
                             VStack(alignment: .leading, spacing: 4) {
                                 Text("Enable Copy Detection")
                                     .font(.system(size: 13, weight: .medium))
@@ -35,12 +35,13 @@ struct AdvancedSettingsView: View {
                                     .font(.system(size: 11))
                                     .foregroundStyle(.secondary)
                             }
-
-                            Toggle("", isOn: $copyMonitor.isEnabled)
-                                .accessibilityLabel("Enable Copy Detection")
-                                .toggleStyle(LeadingSettingsToggleStyle())
-                                .disabled(!copyMonitor.hasAccessibilityPermission)
+                            .frame(maxWidth: .infinity, alignment: .leading)
                         }
+                        .toggleStyle(.switch)
+                        .controlSize(.small)
+                        .accessibilityLabel("Enable Copy Detection")
+                        .accessibilityHint("Automatically save items when you copy the same content twice within the time window")
+                        .disabled(!copyMonitor.hasAccessibilityPermission)
                         .padding(.vertical, 8)
 
                         // Permission Status
@@ -93,7 +94,7 @@ struct AdvancedSettingsView: View {
                             Divider()
 
                             // Feedback Setting
-                            VStack(alignment: .leading, spacing: 8) {
+                            Toggle(isOn: $copyMonitor.enableFeedback) {
                                 VStack(alignment: .leading, spacing: 4) {
                                     Text("Success Feedback")
                                         .font(.system(size: 13, weight: .medium))
@@ -102,11 +103,12 @@ struct AdvancedSettingsView: View {
                                         .font(.system(size: 11))
                                         .foregroundStyle(.secondary)
                                 }
-
-                                Toggle("", isOn: $copyMonitor.enableFeedback)
-                                    .accessibilityLabel("Success Feedback")
-                                    .toggleStyle(LeadingSettingsToggleStyle())
+                                .frame(maxWidth: .infinity, alignment: .leading)
                             }
+                            .toggleStyle(.switch)
+                            .controlSize(.small)
+                            .accessibilityLabel("Success Feedback")
+                            .accessibilityHint("Play sound and haptic feedback when an item is saved")
                         }
                     }
 
@@ -145,7 +147,7 @@ struct AdvancedSettingsView: View {
                         Text("Duplicate Bookmarks")
                             .font(.system(size: 13, weight: .semibold))
 
-                        VStack(alignment: .leading, spacing: 8) {
+                        Toggle(isOn: $updateDuplicateBookmarkAddedDate) {
                             VStack(alignment: .leading, spacing: 4) {
                                 Text("Update Added Time When Collected Again")
                                     .font(.system(size: 13, weight: .medium))
@@ -154,11 +156,12 @@ struct AdvancedSettingsView: View {
                                     .font(.system(size: 11))
                                     .foregroundStyle(.secondary)
                             }
-
-                            Toggle("", isOn: $updateDuplicateBookmarkAddedDate)
-                                .accessibilityLabel("Update Added Time When Collected Again")
-                                .toggleStyle(LeadingSettingsToggleStyle())
+                            .frame(maxWidth: .infinity, alignment: .leading)
                         }
+                        .toggleStyle(.switch)
+                        .controlSize(.small)
+                        .accessibilityLabel("Update Added Time When Collected Again")
+                        .accessibilityHint("Move the existing bookmark to the top by updating its added time without replacing its content")
                         .padding(.vertical, 8)
                     }
 
@@ -169,7 +172,7 @@ struct AdvancedSettingsView: View {
                         Text("System Notifications")
                             .font(.system(size: 13, weight: .semibold))
 
-                        VStack(alignment: .leading, spacing: 8) {
+                        Toggle(isOn: $isNotificationEnabled) {
                             VStack(alignment: .leading, spacing: 4) {
                                 Text("Show Notification When Saving Items")
                                     .font(.system(size: 13, weight: .medium))
@@ -178,15 +181,16 @@ struct AdvancedSettingsView: View {
                                     .font(.system(size: 11))
                                     .foregroundStyle(.secondary)
                             }
-
-                            Toggle("", isOn: $isNotificationEnabled)
-                                .accessibilityLabel("Show Notification When Saving Items")
-                                .toggleStyle(LeadingSettingsToggleStyle())
-                                .onChange(of: isNotificationEnabled) { oldValue, newValue in
-                                    if newValue {
-                                        NotificationService.shared.requestAuthorization()
-                                    }
-                                }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        }
+                        .toggleStyle(.switch)
+                        .controlSize(.small)
+                        .accessibilityLabel("Show Notification When Saving Items")
+                        .accessibilityHint("Display a system notification at the top right when a new item is saved")
+                        .onChange(of: isNotificationEnabled) { oldValue, newValue in
+                            if newValue {
+                                NotificationService.shared.requestAuthorization()
+                            }
                         }
                         .padding(.vertical, 8)
                     }

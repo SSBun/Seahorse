@@ -18,7 +18,7 @@ struct StoredAIError: Codable, Sendable {
         case .missingAPIKey: value = (.missingAPIKey, nil)
         case .missingProvider: value = (.missingProvider, nil)
         case .missingBaseURL: value = (.missingBaseURL, nil)
-        case .networkError(let error): value = (.networkError, error.localizedDescription)
+        case .networkError(let error): value = (.networkError, ErrorLocalization.canonical(error))
         case .apiError(let message): value = (.apiError, message)
         case .webFetchError(let message): value = (.webFetchError, message)
         }
@@ -31,6 +31,13 @@ struct StoredAIError: Codable, Sendable {
     }
 
     func message(locale: Locale? = nil) -> String {
+        let template = template(locale: locale)
+        guard let detail else { return template }
+        let translated = code == .invalidURL ? detail : ErrorLocalization.message(detail, locale: locale)
+        return String(format: template, locale: locale ?? Locale(identifier: Localization.language.code), translated)
+    }
+
+    func template(locale: Locale? = nil) -> String {
         let key: String
         switch code {
         case .invalidURL: key = "Invalid API URL: '%@'. Must be a valid URL (e.g., https://api.openai.com/v1)"
@@ -42,9 +49,7 @@ struct StoredAIError: Codable, Sendable {
         case .apiError: key = "API error: %@"
         case .webFetchError: key = "Failed to fetch web content: %@"
         }
-        let template = Localization.string(key, locale: locale)
-        guard let detail else { return template }
-        return String(format: template, locale: locale ?? Locale(identifier: Localization.language.code), detail)
+        return Localization.string(key, locale: locale)
     }
 
     /// 旧记录仍保留原始字符串；仅恢复与已知应用模板完整匹配的错误。

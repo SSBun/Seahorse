@@ -1,0 +1,25 @@
+{
+  "current_space_id": 3,
+  "windows": [
+    {
+      "app_name": "Text Detail Probe",
+      "bounds": {
+        "height": 682.0,
+        "width": 601.0,
+        "x": 704.0,
+        "y": 188.0
+      },
+      "current_space_id": 3,
+      "is_on_screen": true,
+      "layer": 0,
+      "on_current_space": true,
+      "pid": 60471,
+      "space_ids": [
+        3
+      ],
+      "title": "Item Detail",
+      "window_id": 87274,
+      "z_index": 0
+    }
+  ]
+}

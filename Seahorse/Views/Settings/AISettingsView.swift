@@ -34,21 +34,32 @@ struct AISettingsView: View {
                 SettingsSection("Parsing") {
                     // Auto AI Parsing
                     VStack(alignment: .leading, spacing: 10) {
-                        Toggle("Auto AI Parsing", isOn: $aiSettings.autoParsingEnabled)
-                            .font(.system(size: 13, weight: .semibold))
-
-                        Text("Automatically parse new bookmarks with AI to refine title, generate summary, and suggest tags")
-                            .font(.system(size: 11))
-                            .foregroundStyle(.secondary)
-
-                        if aiSettings.autoParsingEnabled {
-                            VStack(alignment: .leading, spacing: 8) {
-                                Toggle("Create New Tags", isOn: $aiSettings.autoParsingCreateTags)
-                                    .font(.system(size: 12))
-                                Text("Allow AI to create at most two new tags when an existing tag does not fit")
+                        Toggle(isOn: $aiSettings.autoParsingEnabled) {
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text("Auto AI Parsing")
+                                    .font(.system(size: 13, weight: .semibold))
+                                Text("Automatically parse new bookmarks with AI to refine title, generate summary, and suggest tags")
                                     .font(.system(size: 11))
                                     .foregroundStyle(.secondary)
                             }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        }
+                        .toggleStyle(.switch)
+                        .controlSize(.small)
+
+                        if aiSettings.autoParsingEnabled {
+                            Toggle(isOn: $aiSettings.autoParsingCreateTags) {
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text("Create New Tags")
+                                        .font(.system(size: 12))
+                                    Text("Allow AI to create at most two new tags when an existing tag does not fit")
+                                        .font(.system(size: 11))
+                                        .foregroundStyle(.secondary)
+                                }
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                            }
+                            .toggleStyle(.switch)
+                            .controlSize(.small)
                         }
                     }
 

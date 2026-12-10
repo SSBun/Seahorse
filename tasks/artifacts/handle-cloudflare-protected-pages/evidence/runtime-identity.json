@@ -1,0 +1,10 @@
+[
+  {
+    "path": "/Users/caishilin/Desktop/personal/Seahorse/tasks/artifacts/handle-cloudflare-protected-pages/evidence/DerivedData/Build/Products/Debug/Seahorse.app/Contents/MacOS/Seahorse.debug.dylib",
+    "sha256": "1de660180e93ae92973c5b886786e28bb5d69dd2744b57a676de660fb33a8331"
+  },
+  {
+    "path": "/Users/caishilin/Desktop/personal/Seahorse/tasks/artifacts/handle-cloudflare-protected-pages/evidence/DerivedData/Build/Products/Debug/Seahorse.app/Contents/MacOS/Seahorse",
+    "sha256": "697dbc01752dac2da8216551a30cf4da30e6ae34c9ed65b79989eb065bc23ed9"
+  }
+]

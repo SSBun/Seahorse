@@ -1,0 +1,10 @@
+{
+  "Seahorse/Views/Cards/StandardCardView.swift": "6102cd2238e8afcc12a73e99938dbe174d4d62dd94ee09f22295c46dfd20d94b",
+  "Seahorse/Views/AddItems/AddBookmarkView.swift": "fbb67d99a84ddc5b60394526ef4cd472ce736993d80122227078a9824af094a8",
+  "Seahorse/Views/Cards/BookmarkPosterPlaceholder.swift": "4f14e19aad0f932330a11f8aed6574aa101659535872017e8f591715c7c2f7b1",
+  "Seahorse/Assets.xcassets/BookmarkPlaceholderMark.imageset/Contents.json": "57ae2afa53770e7cbe3ec835d9e980271573576cf9894b4513e014e37a23beaf",
+  "Seahorse/Assets.xcassets/BookmarkPlaceholderMark.imageset/bookmark-placeholder-mark.png": "4c8770cdc44f2dc9b4669c163941398231502e1c7ac25ab89163a627403a022d",
+  "docs/design/bookmark-placeholders.html": "de00a87ba8d576b40f25319e11d011c30a3dc777d43c4dc7b03727daf384dcce",
+  "docs/design/originals/seahorse-mark-original.png": "a497ca1de9ac3eb215234b60f6d25eb01306fd76dbc65ce4fe3e86c9eddcd5c7",
+  "docs/design/originals/README.md": "9481a849fee4c1f1887da95248244e8ba560ef574ad5e12bdbcb41245401a2ef"
+}

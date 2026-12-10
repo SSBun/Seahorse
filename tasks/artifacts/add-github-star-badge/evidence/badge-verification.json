@@ -1,0 +1,69 @@
+{
+  "cases": [
+    {
+      "language": "en",
+      "label": "Star Seahorse on GitHub",
+      "role": "AXLink",
+      "frame": {
+        "h": 27.0,
+        "w": 144.5,
+        "x": 328.0,
+        "y": 1133.0
+      },
+      "enabled": true
+    },
+    {
+      "language": "zh-Hans",
+      "label": "在 GitHub 上为 Seahorse 点 Star",
+      "role": "AXLink",
+      "frame": {
+        "h": 27.0,
+        "w": 144.5,
+        "x": 328.0,
+        "y": 1133.0
+      },
+      "enabled": true
+    },
+    {
+      "language": "zh-Hant",
+      "label": "在 GitHub 上為 Seahorse 按 Star",
+      "role": "AXLink",
+      "frame": {
+        "h": 27.0,
+        "w": 144.5,
+        "x": 328.0,
+        "y": 1133.0
+      },
+      "enabled": true
+    },
+    {
+      "language": "ja",
+      "label": "GitHub で Seahorse にスターを付ける",
+      "role": "AXLink",
+      "frame": {
+        "h": 27.0,
+        "w": 144.5,
+        "x": 328.0,
+        "y": 1133.0
+      },
+      "enabled": true
+    },
+    {
+      "language": "ko",
+      "label": "GitHub에서 Seahorse에 스타 추가",
+      "role": "AXLink",
+      "frame": {
+        "h": 27.0,
+        "w": 144.5,
+        "x": 328.0,
+        "y": 1133.0
+      },
+      "enabled": true
+    }
+  ],
+  "nativeOpenURL": "https://github.com/SSBun/Seahorse",
+  "externalBrowserOpened": false,
+  "updateService": "in-memory fixture",
+  "pid": 15907,
+  "window_id": 7086
+}

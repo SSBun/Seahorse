@@ -1,0 +1,36 @@
+{
+  "app_name": "Text Detail Probe",
+  "capture_id": "capture_126bb0923aae470085653ac4f86c8efe_00000000000001a5",
+  "diff_counts": {
+    "added": 26,
+    "changed": 0,
+    "removed": 0
+  },
+  "element_count": 19,
+  "elements_complete": false,
+  "pid": 60471,
+  "returned_element_count": 19,
+  "screenshot_file_path": "/Users/caishilin/Desktop/personal/Seahorse/tasks/artifacts/fix-text-detail-rendering/evidence/detail-minimum.png",
+  "screenshot_frame_valid": true,
+  "screenshot_height": 1364,
+  "screenshot_mime_type": "image/png",
+  "screenshot_scale": 2.0,
+  "screenshot_width": 1202,
+  "since": "s00000731",
+  "since_status": "diff",
+  "snapshot_id": "s00000732",
+  "timeout_ms": 1000,
+  "total_element_count": 19,
+  "tree_diff": "since s00000731: 26 added, 0 changed, 0 removed. Use element_tokens s00000732:N for + and ~ rows and unchanged rows; - ids are from s00000731.\n+ AXStaticText = \"Details\"\n+ AXStaticText = \"Category\"\n+ AXStaticText = \"Category\"\n+ [6] AXPopUpButton \"Category\" = \"All Bookmarks\" [actions=[press]]\n+ AXStaticText = \"Tags\"\n+ [7] AXTextField = \"Type to add tag...\" [actions=[confirm]]\n+ AXStaticText = \"No tags available\"\n+ AXStaticText = \"Notes\"\n+ [8] AXTextArea\n+ AXStaticText = \"Metadata\"\n+ AXStaticText = \"Type\"\n+ AXStaticText = \"Text\"\n+ AXStaticText = \"Added\"\n+ AXStaticText = \"Dec 8, 2026 at 3:12 PM\"\n+ AXStaticText = \"Modified\"\n+ AXStaticText = \"Dec 8, 2026 at 3:12 PM\"\n+ AXStaticText = \"Characters\"\n+ AXStaticText = \"3692\"\n+ AXStaticText = \"Words\"\n+ AXStaticText = \"381\"\n+ AXStaticText = \"Lines\"\n+ AXStaticText = \"9\"\n+ [9] AXButton [actions=[press]]\n+ [10] AXButton [actions=[press]]\n+ [11] AXButton [actions=[press]]\n+ [12] AXButton [actions=[press]]\nreindexed: [6-11] -> [13-18]",
+  "tree_format": "markdown",
+  "truncated": false,
+  "ui_tree_revision": 1796714010122312,
+  "window_bounds": {
+    "height": 682.0,
+    "width": 601.0,
+    "x": 704.0,
+    "y": 188.0
+  },
+  "window_id": 87274,
+  "window_title": "Item Detail"
+}

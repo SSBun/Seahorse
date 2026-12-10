@@ -37,7 +37,7 @@ struct AgentProvidersSettingsView: View {
                     }
                 }
                 .fixedSize()
-                .accessibilityLabel("Add \(purpose.title) Provider")
+                .accessibilityLabel("Add Provider")
             }
 
             if providers.isEmpty {
@@ -134,7 +134,7 @@ struct AgentProvidersSettingsView: View {
             .disabled(provider.kind == .openAICodex && codexStatus.state != .connected)
             .accessibilityLabel("Use \(provider.name) for \(Localization.string(purpose.title, locale: locale))")
             .accessibilityValue(isSelected ? Text("Selected") : Text("Not selected"))
-            .accessibilityHint("\(provider.kind.displayName), \(model)")
+            .accessibilityHint("\(Localization.string(provider.kind.displayName, locale: locale)), \(model)")
 
             Menu("Provider Actions", systemImage: "ellipsis") {
                 Button("Configure", systemImage: "slider.horizontal.3") {

@@ -1,0 +1,527 @@
+{
+  "Apply webpage metadata": {
+    "extractionState": "manual",
+    "localizations": {
+      "en": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Apply webpage metadata"
+        }
+      },
+      "zh-Hans": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "应用网页元数据"
+        }
+      },
+      "zh-Hant": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "套用網頁中繼資料"
+        }
+      },
+      "ja": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "ページのメタデータを適用"
+        }
+      },
+      "ko": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "웹페이지 메타데이터 적용"
+        }
+      }
+    }
+  },
+  "Complete any verification or sign-in below, then use the loaded page.": {
+    "extractionState": "manual",
+    "localizations": {
+      "en": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Complete any verification or sign-in below, then use the loaded page."
+        }
+      },
+      "zh-Hans": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "请在下方完成验证或登录，然后使用加载后的网页。"
+        }
+      },
+      "zh-Hant": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "請在下方完成驗證或登入，然後使用載入後的網頁。"
+        }
+      },
+      "ja": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "下のページで確認やログインを完了してから、読み込まれたページを使用してください。"
+        }
+      },
+      "ko": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "아래에서 확인 또는 로그인을 완료한 후 로드된 페이지를 사용하세요."
+        }
+      }
+    }
+  },
+  "Open webpage to verify access": {
+    "extractionState": "manual",
+    "localizations": {
+      "en": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Open webpage to verify access"
+        }
+      },
+      "zh-Hans": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "打开网页验证访问"
+        }
+      },
+      "zh-Hant": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "開啟網頁驗證存取"
+        }
+      },
+      "ja": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "ページを開いてアクセスを確認"
+        }
+      },
+      "ko": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "웹페이지를 열어 접근 확인"
+        }
+      }
+    }
+  },
+  "Original page": {
+    "extractionState": "manual",
+    "localizations": {
+      "en": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Original page"
+        }
+      },
+      "zh-Hans": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "原始网页"
+        }
+      },
+      "zh-Hant": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "原始網頁"
+        }
+      },
+      "ja": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "元のページ"
+        }
+      },
+      "ko": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "원래 페이지"
+        }
+      }
+    }
+  },
+  "Return to the original website before using this page.": {
+    "extractionState": "manual",
+    "localizations": {
+      "en": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Return to the original website before using this page."
+        }
+      },
+      "zh-Hans": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "请返回原网站后再使用此网页。"
+        }
+      },
+      "zh-Hant": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "請返回原網站後再使用此網頁。"
+        }
+      },
+      "ja": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "元のサイトに戻ってから、このページを使用してください。"
+        }
+      },
+      "ko": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "원래 웹사이트로 돌아간 후 이 페이지를 사용하세요."
+        }
+      }
+    }
+  },
+  "The loaded page does not match the bookmark URL.": {
+    "extractionState": "manual",
+    "localizations": {
+      "en": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "The loaded page does not match the bookmark URL."
+        }
+      },
+      "zh-Hans": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "已加载的网页与书签网址不匹配，请重新打开对应网页。"
+        }
+      },
+      "zh-Hant": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "已載入的網頁與書籤網址不符，請重新開啟對應網頁。"
+        }
+      },
+      "ja": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "読み込まれたページがブックマークのURLと一致しません。対応するページを開き直してください。"
+        }
+      },
+      "ko": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "로드된 페이지가 북마크 URL과 일치하지 않습니다. 해당 페이지를 다시 여세요."
+        }
+      }
+    }
+  },
+  "The webpage changed while it was being read. Try again.": {
+    "extractionState": "manual",
+    "localizations": {
+      "en": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "The webpage changed while it was being read. Try again."
+        }
+      },
+      "zh-Hans": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "读取过程中网页发生了变化，请重试。"
+        }
+      },
+      "zh-Hant": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "讀取過程中網頁發生了變化，請重試。"
+        }
+      },
+      "ja": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "読み取り中にページが変わりました。もう一度お試しください。"
+        }
+      },
+      "ko": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "읽는 동안 웹페이지가 변경되었습니다. 다시 시도하세요."
+        }
+      }
+    }
+  },
+  "The webpage has no readable content yet.": {
+    "extractionState": "manual",
+    "localizations": {
+      "en": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "The webpage has no readable content yet."
+        }
+      },
+      "zh-Hans": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "网页尚未加载出可读取的内容。"
+        }
+      },
+      "zh-Hant": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "網頁尚未載入可讀取的內容。"
+        }
+      },
+      "ja": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "読み取れる内容がまだ読み込まれていません。"
+        }
+      },
+      "ko": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "웹페이지에 아직 읽을 수 있는 내용이 로드되지 않았습니다."
+        }
+      }
+    }
+  },
+  "The webpage is still returning an error.": {
+    "extractionState": "manual",
+    "localizations": {
+      "en": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "The webpage is still returning an error."
+        }
+      },
+      "zh-Hans": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "网页仍返回错误，请完成验证或检查网站是否可访问。"
+        }
+      },
+      "zh-Hant": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "網頁仍傳回錯誤，請完成驗證或檢查網站是否可存取。"
+        }
+      },
+      "ja": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "ページが引き続きエラーを返しています。確認を完了するか、サイトにアクセスできるか確認してください。"
+        }
+      },
+      "ko": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "웹페이지에서 계속 오류가 발생합니다. 확인을 완료하거나 웹사이트에 접근할 수 있는지 확인하세요."
+        }
+      }
+    }
+  },
+  "This website denied direct access. Open the page to verify access or sign in.": {
+    "extractionState": "manual",
+    "localizations": {
+      "en": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "This website denied direct access. Open the page to verify access or sign in."
+        }
+      },
+      "zh-Hans": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "此网站拒绝直接访问。请打开网页完成验证或登录。"
+        }
+      },
+      "zh-Hant": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "此網站拒絕直接存取。請開啟網頁完成驗證或登入。"
+        }
+      },
+      "ja": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "このサイトは直接のアクセスを拒否しました。ページを開いて確認を完了するか、ログインしてください。"
+        }
+      },
+      "ko": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "이 웹사이트가 직접 접근을 거부했습니다. 페이지를 열어 확인을 완료하거나 로그인하세요."
+        }
+      }
+    }
+  },
+  "This website requires browser verification.": {
+    "extractionState": "manual",
+    "localizations": {
+      "en": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "This website requires browser verification."
+        }
+      },
+      "zh-Hans": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "此网站需要在浏览器中完成验证。"
+        }
+      },
+      "zh-Hant": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "此網站需要在瀏覽器中完成驗證。"
+        }
+      },
+      "ja": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "このサイトにアクセスするには、ブラウザでの確認が必要です。"
+        }
+      },
+      "ko": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "이 웹사이트에 접근하려면 브라우저에서 확인을 완료해야 합니다."
+        }
+      }
+    }
+  },
+  "Use this page": {
+    "extractionState": "manual",
+    "localizations": {
+      "en": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Use this page"
+        }
+      },
+      "zh-Hans": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "使用此网页"
+        }
+      },
+      "zh-Hant": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "使用此網頁"
+        }
+      },
+      "ja": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "このページを使用"
+        }
+      },
+      "ko": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "이 페이지 사용"
+        }
+      }
+    }
+  },
+  "Verification is still required. Complete it before using this page.": {
+    "extractionState": "manual",
+    "localizations": {
+      "en": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Verification is still required. Complete it before using this page."
+        }
+      },
+      "zh-Hans": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "网页仍需要验证。请完成验证后再使用此网页。"
+        }
+      },
+      "zh-Hant": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "網頁仍需要驗證。請完成驗證後再使用此網頁。"
+        }
+      },
+      "ja": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "確認がまだ完了していません。このページを使用する前に確認を完了してください。"
+        }
+      },
+      "ko": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "아직 확인이 필요합니다. 이 페이지를 사용하기 전에 확인을 완료하세요."
+        }
+      }
+    }
+  },
+  "Webpage access": {
+    "extractionState": "manual",
+    "localizations": {
+      "en": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Webpage access"
+        }
+      },
+      "zh-Hans": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "网页访问"
+        }
+      },
+      "zh-Hant": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "網頁存取"
+        }
+      },
+      "ja": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "ウェブページへのアクセス"
+        }
+      },
+      "ko": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "웹페이지 접근"
+        }
+      }
+    }
+  },
+  "Webpage metadata updated.": {
+    "extractionState": "manual",
+    "localizations": {
+      "en": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Webpage metadata updated."
+        }
+      },
+      "zh-Hans": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "网页元数据已更新。"
+        }
+      },
+      "zh-Hant": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "網頁中繼資料已更新。"
+        }
+      },
+      "ja": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "ページのメタデータを更新しました。"
+        }
+      },
+      "ko": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "웹페이지 메타데이터가 업데이트되었습니다."
+        }
+      }
+    }
+  }
+}

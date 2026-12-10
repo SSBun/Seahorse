@@ -25,6 +25,9 @@ struct AddBookmarkView: View {
     @StateObject private var parsingSession = BookmarkParsingSession()
     @State private var parsingTask: Task<Void, Never>?
     @State private var isFetchingMetadata = false
+    @State private var verificationPurpose: WebPageVerificationRequest.Purpose?
+    @State private var verificationRequest: WebPageVerificationRequest?
+    @State private var verifiedPageToUse: (page: VerifiedWebPage, purpose: WebPageVerificationRequest.Purpose)?
     @State private var showingError = false
     @State private var errorMessage: LocalizedMessage = ""
     @State private var wasParsed = false // Track if bookmark was AI-parsed
@@ -102,6 +105,15 @@ struct AddBookmarkView: View {
                             .foregroundStyle(.secondary)
 
                         BookmarkParsingProgressView(session: parsingSession)
+
+                        if let verificationPurpose {
+                            Button("Open webpage to verify access") {
+                                guard let url = URL(string: urlString) else { return }
+                                verifiedPageToUse = nil
+                                verificationRequest = WebPageVerificationRequest(url: url, purpose: verificationPurpose)
+                            }
+                            .disabled(isBusy)
+                        }
                     }
                     
                     Divider()
@@ -248,8 +260,11 @@ struct AddBookmarkView: View {
                                 Text("Add to Favorites")
                                     .font(.system(size: 13))
                             }
+                            .frame(maxWidth: .infinity, alignment: .leading)
                         }
                         .toggleStyle(.switch)
+                        .controlSize(.small)
+                        .accessibilityLabel("Add to Favorites")
                     }
                 }
                 .padding(24)
@@ -282,6 +297,7 @@ struct AddBookmarkView: View {
             setDefaultCategory()
         }
         .onChange(of: urlString) { _, _ in
+            verificationPurpose = nil
             // Keep the default category until the user or parsing flow selects one.
             if !hasManuallySelectedCategory {
                 setDefaultCategory()
@@ -289,6 +305,8 @@ struct AddBookmarkView: View {
         }
         .onDisappear {
             parsingTask?.cancel()
+            verifiedPageToUse = nil
+            verificationRequest = nil
         }
         .alert("Error", isPresented: $showingError) {
             Button("OK", role: .cancel) { }
@@ -314,6 +332,12 @@ struct AddBookmarkView: View {
             )
             .liveAppLanguage()
         }
+        .sheet(item: $verificationRequest, onDismiss: useVerifiedPage) { request in
+            WebPageVerificationView(url: request.url) { page in
+                verifiedPageToUse = (page, request.purpose)
+            }
+            .liveAppLanguage()
+        }
         .toast(isPresented: $showingToast, message: toastMessage, icon: "checkmark.circle.fill")
     }
 
@@ -334,21 +358,18 @@ struct AddBookmarkView: View {
         let imageURL = webMetadata?.imageURL
 
         ZStack(alignment: .bottom) {
-            // Layer 1: OGP poster image if available, otherwise gradient + icon (matching StandardCardView previewArea)
+            // Layer 1: Saved poster over the shared branded fallback.
             ZStack {
-                // Fallback gradient + icon (same as StandardCardView)
-                LinearGradient(
-                    colors: [Color.blue.opacity(0.5), Color.purple.opacity(0.5)],
-                    startPoint: .topLeading,
-                    endPoint: .bottomTrailing
+                BookmarkPosterPlaceholder(
+                    title: title,
+                    url: urlString,
+                    siteName: webMetadata?.siteName
                 )
-
-                Image(systemName: "link.circle.fill")
-                    .font(.system(size: 60))
-                    .foregroundStyle(.secondary.opacity(0.5))
+                .padding(.bottom, 54)
 
                 // Overlay the poster image if available (handles both HTTP URLs and local snapshot paths)
-                if let imageURL = imageURL {
+                if let imageURL = imageURL,
+                   !imageURL.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                     if let url = URL(string: imageURL),
                        url.scheme == "http" || url.scheme == "https" {
                         // Remote URL
@@ -461,7 +482,24 @@ struct AddBookmarkView: View {
         .frame(width: 200)
     }
 
+    private func useVerifiedPage() {
+        guard let selection = verifiedPageToUse else { return }
+        verifiedPageToUse = nil
+        switch selection.purpose {
+        case .aiParsing:
+            parseURL(using: selection.page)
+        case .metadata:
+            parsingTask = Task { await fetchMetadataOnly(verifiedPage: selection.page) }
+        }
+    }
+
     private func parseURL() {
+        parseURL(using: nil)
+    }
+
+    private func parseURL(using verifiedPage: VerifiedWebPage?) {
+        verificationPurpose = nil
+        let requestedURL = urlString
         let fillsTitle = BookmarkParsingPolicy.isPlaceholderTitle(title)
         let fillsSummary = summary.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         let fillsTags = selectedTagIds.isEmpty
@@ -472,10 +510,13 @@ struct AddBookmarkView: View {
                 let categories = dataStorage.categories
                     .filter { $0.name != "All Bookmarks" && $0.name != "Favorites" }
                 let output = try await parsingSession.parse(
-                    url: urlString,
+                    url: requestedURL,
                     categories: categories,
-                    tags: dataStorage.tags
+                    tags: dataStorage.tags,
+                    verifiedPage: verifiedPage
                 )
+                guard urlString == requestedURL else { throw WebPageAccessError.sourceChanged }
+                verificationPurpose = parsingSession.requiresBrowserVerification ? .aiParsing : nil
 
                 let resolution = output.resolution
                 if fillsTitle {
@@ -526,21 +567,30 @@ struct AddBookmarkView: View {
             } catch is CancellationError {
                 return
             } catch {
+                verificationPurpose = (error as? WebPageAccessError)?.offersBrowserVerification == true ? .aiParsing : nil
                 errorMessage = LocalizedMessage(error)
                 showingError = true
             }
         }
     }
     
-    private func fetchMetadataOnly() async {
-        guard let url = URL(string: urlString) else { return }
-        
+    private func fetchMetadataOnly(verifiedPage: VerifiedWebPage? = nil) async {
+        let requestedURL = urlString
+        guard let url = URL(string: requestedURL) else { return }
+        verificationPurpose = nil
         isFetchingMetadata = true
         defer { isFetchingMetadata = false }
         
         do {
-            let metadata = try await OpenGraphService.shared.fetchMetadata(url: url)
-            print("Fetched Metadata: \(metadata)")
+            let metadata: WebMetadata
+            if let verifiedPage {
+                try verifiedPage.validate(for: url)
+                metadata = try verifiedPage.metadata()
+            } else {
+                metadata = try await OpenGraphService.shared.fetchMetadata(url: url)
+            }
+            try Task.checkCancellation()
+            guard urlString == requestedURL else { throw WebPageAccessError.sourceChanged }
             
             await MainActor.run {
                 self.webMetadata = metadata
@@ -561,8 +611,12 @@ struct AddBookmarkView: View {
                 // If we found a site name, maybe use it as a default category or tag?
                 // For now, just leaving it in metadata
             }
+        } catch is CancellationError {
+            return
         } catch {
-            print("Failed to fetch metadata: \(error)")
+            verificationPurpose = (error as? WebPageAccessError)?.offersBrowserVerification == true ? .metadata : nil
+            errorMessage = LocalizedMessage(error)
+            showingError = true
         }
     }
     

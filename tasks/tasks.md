@@ -1,5 +1,31 @@
 # 任务索引
 
+- [移除 Seahorse 的 Firebase 支持](tasks/remove-firebase-support.md) — Completed (2026-12-10 14:07)
+
+- [整理全局设计SOP并新增About页GitHub推广组件规范](tasks/organize-global-design-sops.md) — Blocked (2026-12-10 11:55)
+
+- [为缺少图片的书签提供元数据占位封面](tasks/metadata-bookmark-placeholder.md) — Completed (2026-12-10 10:42)
+
+- [Raycast 跟随 Seahorse 当前资料库](tasks/raycast-current-library.md) — Completed (2026-12-09 15:52)
+
+- [调查 Raycast 本地书签缺失](tasks/investigate-raycast-missing-bookmarks.md) — Completed (2026-12-09 11:01)
+
+- [Raycast 书签显示海报图片](tasks/raycast-bookmark-poster.md) — Completed (2026-12-09 10:58)
+
+- [同步全部 README 的当前图标与功能](tasks/sync-readmes-current-branding-features.md) — Completed (2026-12-09 11:25)
+
+- [关于页面增加 GitHub Star 引导徽章](tasks/add-github-star-badge.md) — Completed (2026-12-09 00:09)
+
+- [统一设置面板开关右侧布局方案](tasks/align-settings-switches-trailing.md) — Blocked (2026-12-08 22:46)
+
+- [调整批量解析菜单并移除移动端书签同步](tasks/simplify-toolbar-batch-menu.md) — Completed (2026-12-08 14:51)
+
+- [修复文本详情页渲染与长行布局](tasks/fix-text-detail-rendering.md) — Completed (2026-12-08 15:24)
+
+- [改善受Cloudflare验证保护网页的元数据解析](tasks/handle-cloudflare-protected-pages.md) — Completed (2026-12-08 15:18)
+
+- [修正并全面复核应用五语翻译](tasks/fix-and-recheck-all-translations.md) — Completed (2026-12-08 13:43)
+
 - [提交全部本地改动](tasks/commit-all-local-changes.md) — Completed (2026-12-08 12:46)
 
 - [创建全局Apple应用图标制作SOP（macOS首版）](tasks/create-global-apple-app-icon-sop.md) — Completed (2026-12-08 11:56)

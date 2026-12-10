@@ -1,0 +1,12 @@
+{
+  "GET /normal": 5,
+  "GET /protected": 8,
+  "GET /challenge200": 2,
+  "GET /header-challenge200": 3,
+  "GET /forbidden": 2,
+  "GET /turnstile-article": 1,
+  "POST /complete": 2,
+  "GET /other": 1,
+  "GET /redirect": 1,
+  "GET /poster.png": 1
+}

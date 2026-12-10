@@ -1,0 +1,34 @@
+{
+  "observations" : [
+    {
+      "case" : "challenge-before-completion",
+      "rejected" : true
+    },
+    {
+      "case" : "after-fixture-completion",
+      "content" : "Verified fixture article Readable protected article content after normal verification.    Other article",
+      "image" : "http:\/\/127.0.0.1:56033\/poster.png",
+      "metadataTitle" : "Verified fixture title",
+      "privateFieldsExcluded" : true,
+      "title" : "Verified fixture article"
+    },
+    {
+      "case" : "cancelled-read",
+      "rejected" : true
+    },
+    {
+      "case" : "unrelated-page-on-same-site",
+      "rejected" : true
+    },
+    {
+      "accepted" : true,
+      "case" : "source-http-redirect",
+      "resolvedPath" : "\/protected"
+    },
+    {
+      "case" : "http200-custom-title-challenge-header",
+      "rejected" : true
+    }
+  ],
+  "passed" : true
+}

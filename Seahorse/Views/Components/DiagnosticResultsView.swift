@@ -610,7 +610,7 @@ struct DiagnosticResultsView: View {
             diagnosticService.brokenBookmarks.removeAll { selectedResults.contains($0.id) }
             selectedResults.removeAll()
         } catch {
-            GlobalToastManager.shared.show(message: error.localizedDescription, icon: "xmark.circle.fill")
+            GlobalToastManager.shared.show(localizedMessage: LocalizedMessage(error), icon: "xmark.circle.fill")
         }
     }
 }
@@ -664,6 +664,7 @@ private struct DiagnosticBookmarkRow: View {
 // MARK: - Result Row
 
 struct DiagnosticResultRow: View {
+    @Environment(\.locale) private var locale
     let result: BookmarkDiagnosticResult
     let isSelected: Bool
     let onToggle: () -> Void
@@ -723,12 +724,12 @@ struct DiagnosticResultRow: View {
                             .font(.system(size: 10))
                             .foregroundStyle(isBroken ? .red : .orange)
 
-                        Text(LocalizedStringKey(reason))
+                        Text(verbatim: ErrorLocalization.message(reason, locale: locale))
                             .font(.system(size: 11))
                             .foregroundStyle(isBroken ? .red : .orange)
 
                         if let errorMessage = result.errorMessage {
-                            Text("• \(errorMessage)")
+                            Text("• \(ErrorLocalization.message(errorMessage, locale: locale))")
                                 .font(.system(size: 10))
                                 .foregroundStyle(.secondary)
                                 .lineLimit(1)

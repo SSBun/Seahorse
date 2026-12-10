@@ -1,0 +1,15 @@
+{
+  "layoutSamples": 6,
+  "testedWidths": [
+    601,
+    650,
+    900,
+    1200
+  ],
+  "interactionChecks": 9,
+  "minimumWidthReadback": 601.0,
+  "storageGuardPassed": true,
+  "legacyCleanupRemainingCount": 23,
+  "errors": [],
+  "scope": "本次实际Debug模块和正式详情开窗路径；独立临时资料库；非项目测试套件"
+}

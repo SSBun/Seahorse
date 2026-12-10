@@ -126,7 +126,7 @@ struct TrashView: View {
             }
             GlobalToastManager.shared.show(localizedMessage: message, icon: "arrow.uturn.backward.circle.fill")
         } catch {
-            GlobalToastManager.shared.show(message: error.localizedDescription, icon: "xmark.circle.fill")
+            GlobalToastManager.shared.show(localizedMessage: LocalizedMessage(error), icon: "xmark.circle.fill")
         }
     }
 
@@ -142,7 +142,7 @@ struct TrashView: View {
             selectedIDs.removeAll()
             GlobalToastManager.shared.show(localizedMessage: message, icon: "arrow.uturn.backward.circle.fill")
         } catch {
-            GlobalToastManager.shared.show(message: error.localizedDescription, icon: "xmark.circle.fill")
+            GlobalToastManager.shared.show(localizedMessage: LocalizedMessage(error), icon: "xmark.circle.fill")
         }
     }
 
@@ -152,7 +152,7 @@ struct TrashView: View {
             try dataStorage.permanentlyDeleteItems(ids: Array(pendingPermanentDeletionIDs))
             selectedIDs.subtract(pendingPermanentDeletionIDs)
         } catch {
-            GlobalToastManager.shared.show(message: error.localizedDescription, icon: "xmark.circle.fill")
+            GlobalToastManager.shared.show(localizedMessage: LocalizedMessage(error), icon: "xmark.circle.fill")
         }
         pendingPermanentDeletionIDs.removeAll()
     }
@@ -161,7 +161,7 @@ struct TrashView: View {
         do {
             try dataStorage.emptyTrash()
         } catch {
-            GlobalToastManager.shared.show(message: error.localizedDescription, icon: "xmark.circle.fill")
+            GlobalToastManager.shared.show(localizedMessage: LocalizedMessage(error), icon: "xmark.circle.fill")
         }
     }
 

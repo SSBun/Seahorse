@@ -1,0 +1,14 @@
+{
+  "delivery": {
+    "mode": "not_applicable"
+  },
+  "effect": "confirmed",
+  "evidence": [
+    {
+      "detail": "WindowServer matched the requested frame within 2 points",
+      "kind": "value_readback"
+    }
+  ],
+  "route": "accessibility",
+  "summary": "Set and verified the requested window frame."
+}

@@ -1,0 +1,787 @@
+Command line invocation:
+    /Applications/Xcode-26.2.0.app/Contents/Developer/usr/bin/xcodebuild -project Seahorse.xcodeproj -scheme Seahorse -configuration Debug -destination platform=macOS -derivedDataPath /tmp/seahorse-translation-build CODE_SIGNING_ALLOWED=NO build
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  GoogleAdsOnDeviceConversion: https://github.com/googleads/google-ads-on-device-conversion-ios-sdk @ 3.7.0
+  ZipArchive: https://github.com/ZipArchive/ZipArchive @ 2.6.0
+  Sparkle: https://github.com/sparkle-project/Sparkle @ 2.9.4
+  GoogleAppMeasurement: https://github.com/google/GoogleAppMeasurement.git @ 12.19.2
+  leveldb: https://github.com/firebase/leveldb.git @ 1.22.5
+  gRPC: https://github.com/google/grpc-binary.git @ 1.69.1
+  abseil: https://github.com/google/abseil-cpp-binary.git @ 1.2024072200.0
+  GTMSessionFetcher: https://github.com/google/gtm-session-fetcher.git @ 5.3.1
+  AppCheck: https://github.com/google/app-check.git @ 11.3.2
+  Highlightr: https://github.com/raspu/Highlightr/ @ 2.3.0
+  Firebase: https://github.com/firebase/firebase-ios-sdk.git @ 12.19.3
+  InteropForGoogle: https://github.com/google/interop-ios-for-google-sdks.git @ 101.0.0
+  GoogleUtilities: https://github.com/google/GoogleUtilities.git @ 8.1.5
+  Promises: https://github.com/google/promises.git @ 2.4.1
+  nanopb: https://github.com/firebase/nanopb.git @ 2.30910.1
+  swift-http-types: https://github.com/apple/swift-http-types @ 1.5.1
+  OpenAI: https://github.com/MacPaw/OpenAI.git @ 0.4.7
+  swift-openapi-runtime: https://github.com/apple/swift-openapi-runtime @ 1.8.3
+  GoogleDataTransport: https://github.com/google/GoogleDataTransport.git @ 10.1.1
+  Kingfisher: https://github.com/onevcat/Kingfisher.git @ 8.17.1
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:macOS, arch:arm64, id:00008132-0016511C0CD9801C, name:My Mac }
+{ platform:macOS, arch:x86_64, id:00008132-0016511C0CD9801C, name:My Mac }
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (74 targets)
+    Target 'Seahorse' in project 'Seahorse'
+        ➜ Explicit dependency on target 'Highlightr' in project 'Highlightr'
+        ➜ Explicit dependency on target 'Kingfisher' in project 'Kingfisher'
+        ➜ Explicit dependency on target 'OpenAI' in project 'OpenAI'
+        ➜ Explicit dependency on target 'ZipArchive' in project 'ZipArchive'
+        ➜ Explicit dependency on target 'Sparkle' in project 'Sparkle'
+        ➜ Explicit dependency on target 'FirebaseAuth' in project 'Firebase'
+        ➜ Explicit dependency on target 'FirebaseFirestore' in project 'Firebase'
+    Target 'FirebaseFirestore' in project 'Firebase'
+        ➜ Explicit dependency on target 'FirebaseFirestoreTarget' in project 'Firebase'
+        ➜ Explicit dependency on target 'FirebaseFirestoreInternalWrapper' in project 'Firebase'
+        ➜ Explicit dependency on target 'FirebaseAppCheckInterop' in project 'Firebase'
+        ➜ Explicit dependency on target 'Firebase' in project 'Firebase'
+        ➜ Explicit dependency on target 'FirebaseCoreInternal' in project 'Firebase'
+        ➜ Explicit dependency on target 'FirebaseCore' in project 'Firebase'
+        ➜ Explicit dependency on target 'FirebaseCoreExtension' in project 'Firebase'
+        ➜ Explicit dependency on target 'FirebaseSharedSwift' in project 'Firebase'
+        ➜ Explicit dependency on target 'FirebaseFirestore' in project 'Firebase'
+        ➜ Explicit dependency on target 'GULNSData' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'GULEnvironment' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'GULLogger' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'abseil' in project 'abseil'
+        ➜ Explicit dependency on target 'gRPC-C++' in project 'gRPC'
+        ➜ Explicit dependency on target 'nanopb' in project 'nanopb'
+        ➜ Explicit dependency on target 'leveldb' in project 'leveldb'
+    Target 'FirebaseFirestoreTarget' in project 'Firebase'
+        ➜ Explicit dependency on target 'FirebaseFirestoreInternalWrapper' in project 'Firebase'
+        ➜ Explicit dependency on target 'FirebaseAppCheckInterop' in project 'Firebase'
+        ➜ Explicit dependency on target 'Firebase' in project 'Firebase'
+        ➜ Explicit dependency on target 'FirebaseCoreInternal' in project 'Firebase'
+        ➜ Explicit dependency on target 'FirebaseCore' in project 'Firebase'
+        ➜ Explicit dependency on target 'FirebaseCoreExtension' in project 'Firebase'
+        ➜ Explicit dependency on target 'FirebaseSharedSwift' in project 'Firebase'
+        ➜ Explicit dependency on target 'FirebaseFirestore' in project 'Firebase'
+        ➜ Explicit dependency on target 'GULNSData' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'GULEnvironment' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'GULLogger' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'abseil' in project 'abseil'
+        ➜ Explicit dependency on target 'gRPC-C++' in project 'gRPC'
+        ➜ Explicit dependency on target 'nanopb' in project 'nanopb'
+        ➜ Explicit dependency on target 'leveldb' in project 'leveldb'
+    Target 'FirebaseFirestore' in project 'Firebase'
+        ➜ Explicit dependency on target 'Firebase_FirebaseFirestore' in project 'Firebase'
+        ➜ Explicit dependency on target 'FirebaseFirestoreInternalWrapper' in project 'Firebase'
+        ➜ Explicit dependency on target 'FirebaseAppCheckInterop' in project 'Firebase'
+        ➜ Explicit dependency on target 'Firebase' in project 'Firebase'
+        ➜ Explicit dependency on target 'FirebaseCoreInternal' in project 'Firebase'
+        ➜ Explicit dependency on target 'FirebaseCore' in project 'Firebase'
+        ➜ Explicit dependency on target 'FirebaseCoreExtension' in project 'Firebase'
+        ➜ Explicit dependency on target 'FirebaseSharedSwift' in project 'Firebase'
+        ➜ Explicit dependency on target 'GULNSData' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'GULEnvironment' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'GULLogger' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'abseil' in project 'abseil'
+        ➜ Explicit dependency on target 'gRPC-C++' in project 'gRPC'
+        ➜ Explicit dependency on target 'nanopb' in project 'nanopb'
+        ➜ Explicit dependency on target 'leveldb' in project 'leveldb'
+    Target 'leveldb' in project 'leveldb'
+        ➜ Explicit dependency on target 'leveldb' in project 'leveldb'
+        ➜ Explicit dependency on target 'leveldb_leveldb' in project 'leveldb'
+    Target 'leveldb' in project 'leveldb'
+        ➜ Explicit dependency on target 'leveldb_leveldb' in project 'leveldb'
+    Target 'leveldb_leveldb' in project 'leveldb' (no dependencies)
+    Target 'nanopb' in project 'nanopb'
+        ➜ Explicit dependency on target 'nanopb' in project 'nanopb'
+        ➜ Explicit dependency on target 'nanopb_nanopb' in project 'nanopb'
+    Target 'nanopb' in project 'nanopb'
+        ➜ Explicit dependency on target 'nanopb_nanopb' in project 'nanopb'
+    Target 'nanopb_nanopb' in project 'nanopb' (no dependencies)
+    Target 'gRPC-C++' in project 'gRPC'
+        ➜ Explicit dependency on target 'grpcppWrapper' in project 'gRPC'
+        ➜ Explicit dependency on target 'gRPC_grpcppWrapper' in project 'gRPC'
+        ➜ Explicit dependency on target 'grpcWrapper' in project 'gRPC'
+        ➜ Explicit dependency on target 'opensslWrapper' in project 'gRPC'
+        ➜ Explicit dependency on target 'abseil' in project 'abseil'
+    Target 'grpcppWrapper' in project 'gRPC'
+        ➜ Explicit dependency on target 'gRPC_grpcppWrapper' in project 'gRPC'
+        ➜ Explicit dependency on target 'grpcWrapper' in project 'gRPC'
+        ➜ Explicit dependency on target 'opensslWrapper' in project 'gRPC'
+        ➜ Explicit dependency on target 'abseil' in project 'abseil'
+    Target 'opensslWrapper' in project 'gRPC'
+        ➜ Explicit dependency on target 'gRPC_opensslWrapper' in project 'gRPC'
+    Target 'gRPC_opensslWrapper' in project 'gRPC' (no dependencies)
+    Target 'grpcWrapper' in project 'gRPC'
+        ➜ Explicit dependency on target 'gRPC_grpcWrapper' in project 'gRPC'
+    Target 'gRPC_grpcWrapper' in project 'gRPC' (no dependencies)
+    Target 'gRPC_grpcppWrapper' in project 'gRPC' (no dependencies)
+    Target 'abseil' in project 'abseil'
+        ➜ Explicit dependency on target 'abslWrapper' in project 'abseil'
+        ➜ Explicit dependency on target 'abseil_abslWrapper' in project 'abseil'
+    Target 'abslWrapper' in project 'abseil'
+        ➜ Explicit dependency on target 'abseil_abslWrapper' in project 'abseil'
+    Target 'abseil_abslWrapper' in project 'abseil' (no dependencies)
+    Target 'Firebase_FirebaseFirestore' in project 'Firebase' (no dependencies)
+    Target 'FirebaseSharedSwift' in project 'Firebase' (no dependencies)
+    Target 'FirebaseFirestoreInternalWrapper' in project 'Firebase' (no dependencies)
+    Target 'FirebaseAuth' in project 'Firebase'
+        ➜ Explicit dependency on target 'FirebaseAuth' in project 'Firebase'
+        ➜ Explicit dependency on target 'Firebase_FirebaseAuth' in project 'Firebase'
+        ➜ Explicit dependency on target 'FirebaseAppCheckInterop' in project 'Firebase'
+        ➜ Explicit dependency on target 'FirebaseAuthInterop' in project 'Firebase'
+        ➜ Explicit dependency on target 'FirebaseAuthInternal' in project 'Firebase'
+        ➜ Explicit dependency on target 'Firebase' in project 'Firebase'
+        ➜ Explicit dependency on target 'FirebaseCoreInternal' in project 'Firebase'
+        ➜ Explicit dependency on target 'FirebaseCore' in project 'Firebase'
+        ➜ Explicit dependency on target 'FirebaseCoreExtension' in project 'Firebase'
+        ➜ Explicit dependency on target 'RecaptchaInterop' in project 'InteropForGoogle'
+        ➜ Explicit dependency on target 'GULNSData' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'GULEnvironment' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'GULLogger' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'GULAppDelegateSwizzler' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'GTMSessionFetcherCore' in project 'GTMSessionFetcher'
+    Target 'FirebaseAuth' in project 'Firebase'
+        ➜ Explicit dependency on target 'Firebase_FirebaseAuth' in project 'Firebase'
+        ➜ Explicit dependency on target 'FirebaseAppCheckInterop' in project 'Firebase'
+        ➜ Explicit dependency on target 'FirebaseAuthInterop' in project 'Firebase'
+        ➜ Explicit dependency on target 'FirebaseAuthInternal' in project 'Firebase'
+        ➜ Explicit dependency on target 'Firebase' in project 'Firebase'
+        ➜ Explicit dependency on target 'FirebaseCoreInternal' in project 'Firebase'
+        ➜ Explicit dependency on target 'FirebaseCore' in project 'Firebase'
+        ➜ Explicit dependency on target 'FirebaseCoreExtension' in project 'Firebase'
+        ➜ Explicit dependency on target 'RecaptchaInterop' in project 'InteropForGoogle'
+        ➜ Explicit dependency on target 'GULNSData' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'GULEnvironment' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'GULLogger' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'GULAppDelegateSwizzler' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'GTMSessionFetcherCore' in project 'GTMSessionFetcher'
+    Target 'GTMSessionFetcherCore' in project 'GTMSessionFetcher'
+        ➜ Explicit dependency on target 'GTMSessionFetcherCore' in project 'GTMSessionFetcher'
+        ➜ Explicit dependency on target 'GTMSessionFetcher_GTMSessionFetcherCore' in project 'GTMSessionFetcher'
+    Target 'GTMSessionFetcherCore' in project 'GTMSessionFetcher'
+        ➜ Explicit dependency on target 'GTMSessionFetcher_GTMSessionFetcherCore' in project 'GTMSessionFetcher'
+    Target 'GTMSessionFetcher_GTMSessionFetcherCore' in project 'GTMSessionFetcher' (no dependencies)
+    Target 'GULAppDelegateSwizzler' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'GoogleUtilities-AppDelegateSwizzler' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'GoogleUtilities_GoogleUtilities-AppDelegateSwizzler' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'third-party-IsAppEncrypted' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'GoogleUtilities-Environment' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'GoogleUtilities-Logger' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'GoogleUtilities-NSData' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'GoogleUtilities-Reachability' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'GoogleUtilities-Network' in project 'GoogleUtilities'
+    Target 'GoogleUtilities-AppDelegateSwizzler' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'GoogleUtilities_GoogleUtilities-AppDelegateSwizzler' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'third-party-IsAppEncrypted' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'GoogleUtilities-Environment' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'GoogleUtilities-Logger' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'GoogleUtilities-NSData' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'GoogleUtilities-Reachability' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'GoogleUtilities-Network' in project 'GoogleUtilities'
+    Target 'GoogleUtilities-Network' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'GoogleUtilities_GoogleUtilities-Network' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'third-party-IsAppEncrypted' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'GoogleUtilities-Environment' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'GoogleUtilities-Logger' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'GoogleUtilities-NSData' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'GoogleUtilities-Reachability' in project 'GoogleUtilities'
+    Target 'GoogleUtilities_GoogleUtilities-Network' in project 'GoogleUtilities' (no dependencies)
+    Target 'GoogleUtilities-Reachability' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'GoogleUtilities_GoogleUtilities-Reachability' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'third-party-IsAppEncrypted' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'GoogleUtilities-Environment' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'GoogleUtilities-Logger' in project 'GoogleUtilities'
+    Target 'GoogleUtilities_GoogleUtilities-Reachability' in project 'GoogleUtilities' (no dependencies)
+    Target 'GoogleUtilities_GoogleUtilities-AppDelegateSwizzler' in project 'GoogleUtilities' (no dependencies)
+    Target 'FirebaseCoreExtension' in project 'Firebase'
+        ➜ Explicit dependency on target 'Firebase_FirebaseCoreExtension' in project 'Firebase'
+    Target 'Firebase_FirebaseCoreExtension' in project 'Firebase' (no dependencies)
+    Target 'FirebaseCore' in project 'Firebase'
+        ➜ Explicit dependency on target 'Firebase_FirebaseCore' in project 'Firebase'
+        ➜ Explicit dependency on target 'Firebase' in project 'Firebase'
+        ➜ Explicit dependency on target 'FirebaseCoreInternal' in project 'Firebase'
+        ➜ Explicit dependency on target 'GULNSData' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'GULEnvironment' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'GULLogger' in project 'GoogleUtilities'
+    Target 'GULLogger' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'GoogleUtilities-Logger' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'GoogleUtilities_GoogleUtilities-Logger' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'third-party-IsAppEncrypted' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'GoogleUtilities-Environment' in project 'GoogleUtilities'
+    Target 'GoogleUtilities-Logger' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'GoogleUtilities_GoogleUtilities-Logger' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'third-party-IsAppEncrypted' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'GoogleUtilities-Environment' in project 'GoogleUtilities'
+    Target 'GoogleUtilities_GoogleUtilities-Logger' in project 'GoogleUtilities' (no dependencies)
+    Target 'GULEnvironment' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'GoogleUtilities-Environment' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'GoogleUtilities_GoogleUtilities-Environment' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'third-party-IsAppEncrypted' in project 'GoogleUtilities'
+    Target 'GoogleUtilities-Environment' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'GoogleUtilities_GoogleUtilities-Environment' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'third-party-IsAppEncrypted' in project 'GoogleUtilities'
+    Target 'third-party-IsAppEncrypted' in project 'GoogleUtilities' (no dependencies)
+    Target 'GoogleUtilities_GoogleUtilities-Environment' in project 'GoogleUtilities' (no dependencies)
+    Target 'Firebase_FirebaseCore' in project 'Firebase' (no dependencies)
+    Target 'FirebaseCoreInternal' in project 'Firebase'
+        ➜ Explicit dependency on target 'Firebase_FirebaseCoreInternal' in project 'Firebase'
+        ➜ Explicit dependency on target 'GULNSData' in project 'GoogleUtilities'
+    Target 'GULNSData' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'GoogleUtilities-NSData' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'GoogleUtilities_GoogleUtilities-NSData' in project 'GoogleUtilities'
+    Target 'GoogleUtilities-NSData' in project 'GoogleUtilities'
+        ➜ Explicit dependency on target 'GoogleUtilities_GoogleUtilities-NSData' in project 'GoogleUtilities'
+    Target 'GoogleUtilities_GoogleUtilities-NSData' in project 'GoogleUtilities' (no dependencies)
+    Target 'Firebase_FirebaseCoreInternal' in project 'Firebase' (no dependencies)
+    Target 'Firebase' in project 'Firebase' (no dependencies)
+    Target 'FirebaseAuthInternal' in project 'Firebase'
+        ➜ Explicit dependency on target 'RecaptchaInterop' in project 'InteropForGoogle'
+    Target 'RecaptchaInterop' in project 'InteropForGoogle'
+        ➜ Explicit dependency on target 'RecaptchaInterop' in project 'InteropForGoogle'
+    Target 'RecaptchaInterop' in project 'InteropForGoogle' (no dependencies)
+    Target 'FirebaseAuthInterop' in project 'Firebase' (no dependencies)
+    Target 'FirebaseAppCheckInterop' in project 'Firebase' (no dependencies)
+    Target 'Firebase_FirebaseAuth' in project 'Firebase' (no dependencies)
+    Target 'Sparkle' in project 'Sparkle' (no dependencies)
+    Target 'ZipArchive' in project 'ZipArchive'
+        ➜ Explicit dependency on target 'ZipArchive' in project 'ZipArchive'
+        ➜ Explicit dependency on target 'ZipArchive_ZipArchive' in project 'ZipArchive'
+    Target 'ZipArchive' in project 'ZipArchive'
+        ➜ Explicit dependency on target 'ZipArchive_ZipArchive' in project 'ZipArchive'
+    Target 'ZipArchive_ZipArchive' in project 'ZipArchive' (no dependencies)
+    Target 'OpenAI' in project 'OpenAI'
+        ➜ Explicit dependency on target 'OpenAI' in project 'OpenAI'
+        ➜ Explicit dependency on target 'OpenAPIRuntime' in project 'swift-openapi-runtime'
+    Target 'OpenAI' in project 'OpenAI'
+        ➜ Explicit dependency on target 'OpenAPIRuntime' in project 'swift-openapi-runtime'
+    Target 'OpenAPIRuntime' in project 'swift-openapi-runtime'
+        ➜ Explicit dependency on target 'OpenAPIRuntime' in project 'swift-openapi-runtime'
+        ➜ Explicit dependency on target 'HTTPTypes' in project 'swift-http-types'
+    Target 'OpenAPIRuntime' in project 'swift-openapi-runtime'
+        ➜ Explicit dependency on target 'HTTPTypes' in project 'swift-http-types'
+    Target 'HTTPTypes' in project 'swift-http-types'
+        ➜ Explicit dependency on target 'HTTPTypes' in project 'swift-http-types'
+    Target 'HTTPTypes' in project 'swift-http-types' (no dependencies)
+    Target 'Kingfisher' in project 'Kingfisher'
+        ➜ Explicit dependency on target 'Kingfisher' in project 'Kingfisher'
+        ➜ Explicit dependency on target 'Kingfisher_Kingfisher' in project 'Kingfisher'
+    Target 'Kingfisher' in project 'Kingfisher'
+        ➜ Explicit dependency on target 'Kingfisher_Kingfisher' in project 'Kingfisher'
+    Target 'Kingfisher_Kingfisher' in project 'Kingfisher' (no dependencies)
+    Target 'Highlightr' in project 'Highlightr'
+        ➜ Explicit dependency on target 'Highlightr' in project 'Highlightr'
+        ➜ Explicit dependency on target 'Highlightr_Highlightr' in project 'Highlightr'
+    Target 'Highlightr' in project 'Highlightr'
+        ➜ Explicit dependency on target 'Highlightr_Highlightr' in project 'Highlightr'
+    Target 'Highlightr_Highlightr' in project 'Highlightr' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -arch arm64 -isysroot /Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -x objective-c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode-26.2.0.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode-26.2.0.app/Contents/Developer/usr/bin/xcstringstool compile --dry-run --output-directory /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Localizable.xcstrings
+
+ExecuteExternalTool /Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -arch arm64 -isysroot /Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+ExecuteExternalTool /Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -arch arm64 -isysroot /Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -x c++ -c /dev/null
+
+ReadFileContents /Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/share/docc/features.json
+
+Build description signature: 1aa30f6f7c48dfce74c18694fdc5447c
+Build description path: /tmp/seahorse-translation-build/Build/Intermediates.noindex/XCBuildData/1aa30f6f7c48dfce74c18694fdc5447c.xcbuilddata
+ClangStatCache /Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk /tmp/seahorse-translation-build/SDKStatCaches.noindex/macosx26.2-25C57-8e261bc56bcf93cdf4ad792911627a89.sdkstatcache
+    cd /Users/caishilin/Desktop/personal/Seahorse/Seahorse.xcodeproj
+    /Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -o /tmp/seahorse-translation-build/SDKStatCaches.noindex/macosx26.2-25C57-8e261bc56bcf93cdf4ad792911627a89.sdkstatcache
+
+ProcessInfoPlistFile /tmp/seahorse-translation-build/Build/Products/Debug/Firebase_FirebaseAuth.bundle/Contents/Info.plist /tmp/seahorse-translation-build/Build/Intermediates.noindex/Firebase.build/Debug/Firebase_FirebaseAuth.build/empty-Firebase_FirebaseAuth.plist (in target 'Firebase_FirebaseAuth' from project 'Firebase')
+    cd /tmp/seahorse-translation-build/SourcePackages/checkouts/firebase-ios-sdk
+    builtin-infoPlistUtility /tmp/seahorse-translation-build/Build/Intermediates.noindex/Firebase.build/Debug/Firebase_FirebaseAuth.build/empty-Firebase_FirebaseAuth.plist -producttype com.apple.product-type.bundle -expandbuildsettings -platform macosx -o /tmp/seahorse-translation-build/Build/Products/Debug/Firebase_FirebaseAuth.bundle/Contents/Info.plist
+
+ProcessInfoPlistFile /tmp/seahorse-translation-build/Build/Products/Debug/Firebase_FirebaseCoreInternal.bundle/Contents/Info.plist /tmp/seahorse-translation-build/Build/Intermediates.noindex/Firebase.build/Debug/Firebase_FirebaseCoreInternal.build/empty-Firebase_FirebaseCoreInternal.plist (in target 'Firebase_FirebaseCoreInternal' from project 'Firebase')
+    cd /tmp/seahorse-translation-build/SourcePackages/checkouts/firebase-ios-sdk
+    builtin-infoPlistUtility /tmp/seahorse-translation-build/Build/Intermediates.noindex/Firebase.build/Debug/Firebase_FirebaseCoreInternal.build/empty-Firebase_FirebaseCoreInternal.plist -producttype com.apple.product-type.bundle -expandbuildsettings -platform macosx -o /tmp/seahorse-translation-build/Build/Products/Debug/Firebase_FirebaseCoreInternal.bundle/Contents/Info.plist
+
+ProcessInfoPlistFile /tmp/seahorse-translation-build/Build/Products/Debug/GoogleUtilities_GoogleUtilities-NSData.bundle/Contents/Info.plist /tmp/seahorse-translation-build/Build/Intermediates.noindex/GoogleUtilities.build/Debug/GoogleUtilities_GoogleUtilities-NSData.build/empty-GoogleUtilities_GoogleUtilities-NSData.plist (in target 'GoogleUtilities_GoogleUtilities-NSData' from project 'GoogleUtilities')
+    cd /tmp/seahorse-translation-build/SourcePackages/checkouts/GoogleUtilities
+    builtin-infoPlistUtility /tmp/seahorse-translation-build/Build/Intermediates.noindex/GoogleUtilities.build/Debug/GoogleUtilities_GoogleUtilities-NSData.build/empty-GoogleUtilities_GoogleUtilities-NSData.plist -producttype com.apple.product-type.bundle -expandbuildsettings -platform macosx -o /tmp/seahorse-translation-build/Build/Products/Debug/GoogleUtilities_GoogleUtilities-NSData.bundle/Contents/Info.plist
+
+ProcessInfoPlistFile /tmp/seahorse-translation-build/Build/Products/Debug/Firebase_FirebaseCore.bundle/Contents/Info.plist /tmp/seahorse-translation-build/Build/Intermediates.noindex/Firebase.build/Debug/Firebase_FirebaseCore.build/empty-Firebase_FirebaseCore.plist (in target 'Firebase_FirebaseCore' from project 'Firebase')
+    cd /tmp/seahorse-translation-build/SourcePackages/checkouts/firebase-ios-sdk
+    builtin-infoPlistUtility /tmp/seahorse-translation-build/Build/Intermediates.noindex/Firebase.build/Debug/Firebase_FirebaseCore.build/empty-Firebase_FirebaseCore.plist -producttype com.apple.product-type.bundle -expandbuildsettings -platform macosx -o /tmp/seahorse-translation-build/Build/Products/Debug/Firebase_FirebaseCore.bundle/Contents/Info.plist
+
+ProcessInfoPlistFile /tmp/seahorse-translation-build/Build/Products/Debug/GoogleUtilities_GoogleUtilities-Environment.bundle/Contents/Info.plist /tmp/seahorse-translation-build/Build/Intermediates.noindex/GoogleUtilities.build/Debug/GoogleUtilities_GoogleUtilities-Environment.build/empty-GoogleUtilities_GoogleUtilities-Environment.plist (in target 'GoogleUtilities_GoogleUtilities-Environment' from project 'GoogleUtilities')
+    cd /tmp/seahorse-translation-build/SourcePackages/checkouts/GoogleUtilities
+    builtin-infoPlistUtility /tmp/seahorse-translation-build/Build/Intermediates.noindex/GoogleUtilities.build/Debug/GoogleUtilities_GoogleUtilities-Environment.build/empty-GoogleUtilities_GoogleUtilities-Environment.plist -producttype com.apple.product-type.bundle -expandbuildsettings -platform macosx -o /tmp/seahorse-translation-build/Build/Products/Debug/GoogleUtilities_GoogleUtilities-Environment.bundle/Contents/Info.plist
+
+ProcessInfoPlistFile /tmp/seahorse-translation-build/Build/Products/Debug/GoogleUtilities_GoogleUtilities-Logger.bundle/Contents/Info.plist /tmp/seahorse-translation-build/Build/Intermediates.noindex/GoogleUtilities.build/Debug/GoogleUtilities_GoogleUtilities-Logger.build/empty-GoogleUtilities_GoogleUtilities-Logger.plist (in target 'GoogleUtilities_GoogleUtilities-Logger' from project 'GoogleUtilities')
+    cd /tmp/seahorse-translation-build/SourcePackages/checkouts/GoogleUtilities
+    builtin-infoPlistUtility /tmp/seahorse-translation-build/Build/Intermediates.noindex/GoogleUtilities.build/Debug/GoogleUtilities_GoogleUtilities-Logger.build/empty-GoogleUtilities_GoogleUtilities-Logger.plist -producttype com.apple.product-type.bundle -expandbuildsettings -platform macosx -o /tmp/seahorse-translation-build/Build/Products/Debug/GoogleUtilities_GoogleUtilities-Logger.bundle/Contents/Info.plist
+
+ProcessInfoPlistFile /tmp/seahorse-translation-build/Build/Products/Debug/Firebase_FirebaseCoreExtension.bundle/Contents/Info.plist /tmp/seahorse-translation-build/Build/Intermediates.noindex/Firebase.build/Debug/Firebase_FirebaseCoreExtension.build/empty-Firebase_FirebaseCoreExtension.plist (in target 'Firebase_FirebaseCoreExtension' from project 'Firebase')
+    cd /tmp/seahorse-translation-build/SourcePackages/checkouts/firebase-ios-sdk
+    builtin-infoPlistUtility /tmp/seahorse-translation-build/Build/Intermediates.noindex/Firebase.build/Debug/Firebase_FirebaseCoreExtension.build/empty-Firebase_FirebaseCoreExtension.plist -producttype com.apple.product-type.bundle -expandbuildsettings -platform macosx -o /tmp/seahorse-translation-build/Build/Products/Debug/Firebase_FirebaseCoreExtension.bundle/Contents/Info.plist
+
+ProcessInfoPlistFile /tmp/seahorse-translation-build/Build/Products/Debug/GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.bundle/Contents/Info.plist /tmp/seahorse-translation-build/Build/Intermediates.noindex/GoogleUtilities.build/Debug/GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.build/empty-GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.plist (in target 'GoogleUtilities_GoogleUtilities-AppDelegateSwizzler' from project 'GoogleUtilities')
+    cd /tmp/seahorse-translation-build/SourcePackages/checkouts/GoogleUtilities
+    builtin-infoPlistUtility /tmp/seahorse-translation-build/Build/Intermediates.noindex/GoogleUtilities.build/Debug/GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.build/empty-GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.plist -producttype com.apple.product-type.bundle -expandbuildsettings -platform macosx -o /tmp/seahorse-translation-build/Build/Products/Debug/GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.bundle/Contents/Info.plist
+
+ProcessInfoPlistFile /tmp/seahorse-translation-build/Build/Products/Debug/GoogleUtilities_GoogleUtilities-Reachability.bundle/Contents/Info.plist /tmp/seahorse-translation-build/Build/Intermediates.noindex/GoogleUtilities.build/Debug/GoogleUtilities_GoogleUtilities-Reachability.build/empty-GoogleUtilities_GoogleUtilities-Reachability.plist (in target 'GoogleUtilities_GoogleUtilities-Reachability' from project 'GoogleUtilities')
+    cd /tmp/seahorse-translation-build/SourcePackages/checkouts/GoogleUtilities
+    builtin-infoPlistUtility /tmp/seahorse-translation-build/Build/Intermediates.noindex/GoogleUtilities.build/Debug/GoogleUtilities_GoogleUtilities-Reachability.build/empty-GoogleUtilities_GoogleUtilities-Reachability.plist -producttype com.apple.product-type.bundle -expandbuildsettings -platform macosx -o /tmp/seahorse-translation-build/Build/Products/Debug/GoogleUtilities_GoogleUtilities-Reachability.bundle/Contents/Info.plist
+
+ProcessInfoPlistFile /tmp/seahorse-translation-build/Build/Products/Debug/GoogleUtilities_GoogleUtilities-Network.bundle/Contents/Info.plist /tmp/seahorse-translation-build/Build/Intermediates.noindex/GoogleUtilities.build/Debug/GoogleUtilities_GoogleUtilities-Network.build/empty-GoogleUtilities_GoogleUtilities-Network.plist (in target 'GoogleUtilities_GoogleUtilities-Network' from project 'GoogleUtilities')
+    cd /tmp/seahorse-translation-build/SourcePackages/checkouts/GoogleUtilities
+    builtin-infoPlistUtility /tmp/seahorse-translation-build/Build/Intermediates.noindex/GoogleUtilities.build/Debug/GoogleUtilities_GoogleUtilities-Network.build/empty-GoogleUtilities_GoogleUtilities-Network.plist -producttype com.apple.product-type.bundle -expandbuildsettings -platform macosx -o /tmp/seahorse-translation-build/Build/Products/Debug/GoogleUtilities_GoogleUtilities-Network.bundle/Contents/Info.plist
+
+ProcessInfoPlistFile /tmp/seahorse-translation-build/Build/Products/Debug/GTMSessionFetcher_GTMSessionFetcherCore.bundle/Contents/Info.plist /tmp/seahorse-translation-build/Build/Intermediates.noindex/GTMSessionFetcher.build/Debug/GTMSessionFetcher_GTMSessionFetcherCore.build/empty-GTMSessionFetcher_GTMSessionFetcherCore.plist (in target 'GTMSessionFetcher_GTMSessionFetcherCore' from project 'GTMSessionFetcher')
+    cd /tmp/seahorse-translation-build/SourcePackages/checkouts/gtm-session-fetcher
+    builtin-infoPlistUtility /tmp/seahorse-translation-build/Build/Intermediates.noindex/GTMSessionFetcher.build/Debug/GTMSessionFetcher_GTMSessionFetcherCore.build/empty-GTMSessionFetcher_GTMSessionFetcherCore.plist -producttype com.apple.product-type.bundle -expandbuildsettings -platform macosx -o /tmp/seahorse-translation-build/Build/Products/Debug/GTMSessionFetcher_GTMSessionFetcherCore.bundle/Contents/Info.plist
+
+ProcessInfoPlistFile /tmp/seahorse-translation-build/Build/Products/Debug/Firebase_FirebaseFirestore.bundle/Contents/Info.plist /tmp/seahorse-translation-build/Build/Intermediates.noindex/Firebase.build/Debug/Firebase_FirebaseFirestore.build/empty-Firebase_FirebaseFirestore.plist (in target 'Firebase_FirebaseFirestore' from project 'Firebase')
+    cd /tmp/seahorse-translation-build/SourcePackages/checkouts/firebase-ios-sdk
+    builtin-infoPlistUtility /tmp/seahorse-translation-build/Build/Intermediates.noindex/Firebase.build/Debug/Firebase_FirebaseFirestore.build/empty-Firebase_FirebaseFirestore.plist -producttype com.apple.product-type.bundle -expandbuildsettings -platform macosx -o /tmp/seahorse-translation-build/Build/Products/Debug/Firebase_FirebaseFirestore.bundle/Contents/Info.plist
+
+ProcessInfoPlistFile /tmp/seahorse-translation-build/Build/Products/Debug/abseil_abslWrapper.bundle/Contents/Info.plist /tmp/seahorse-translation-build/Build/Intermediates.noindex/abseil.build/Debug/abseil_abslWrapper.build/empty-abseil_abslWrapper.plist (in target 'abseil_abslWrapper' from project 'abseil')
+    cd /tmp/seahorse-translation-build/SourcePackages/checkouts/abseil-cpp-binary
+    builtin-infoPlistUtility /tmp/seahorse-translation-build/Build/Intermediates.noindex/abseil.build/Debug/abseil_abslWrapper.build/empty-abseil_abslWrapper.plist -producttype com.apple.product-type.bundle -expandbuildsettings -platform macosx -o /tmp/seahorse-translation-build/Build/Products/Debug/abseil_abslWrapper.bundle/Contents/Info.plist
+
+ProcessInfoPlistFile /tmp/seahorse-translation-build/Build/Products/Debug/gRPC_grpcppWrapper.bundle/Contents/Info.plist /tmp/seahorse-translation-build/Build/Intermediates.noindex/gRPC.build/Debug/gRPC_grpcppWrapper.build/empty-gRPC_grpcppWrapper.plist (in target 'gRPC_grpcppWrapper' from project 'gRPC')
+    cd /tmp/seahorse-translation-build/SourcePackages/checkouts/grpc-binary
+    builtin-infoPlistUtility /tmp/seahorse-translation-build/Build/Intermediates.noindex/gRPC.build/Debug/gRPC_grpcppWrapper.build/empty-gRPC_grpcppWrapper.plist -producttype com.apple.product-type.bundle -expandbuildsettings -platform macosx -o /tmp/seahorse-translation-build/Build/Products/Debug/gRPC_grpcppWrapper.bundle/Contents/Info.plist
+
+ProcessInfoPlistFile /tmp/seahorse-translation-build/Build/Products/Debug/gRPC_opensslWrapper.bundle/Contents/Info.plist /tmp/seahorse-translation-build/Build/Intermediates.noindex/gRPC.build/Debug/gRPC_opensslWrapper.build/empty-gRPC_opensslWrapper.plist (in target 'gRPC_opensslWrapper' from project 'gRPC')
+    cd /tmp/seahorse-translation-build/SourcePackages/checkouts/grpc-binary
+    builtin-infoPlistUtility /tmp/seahorse-translation-build/Build/Intermediates.noindex/gRPC.build/Debug/gRPC_opensslWrapper.build/empty-gRPC_opensslWrapper.plist -producttype com.apple.product-type.bundle -expandbuildsettings -platform macosx -o /tmp/seahorse-translation-build/Build/Products/Debug/gRPC_opensslWrapper.bundle/Contents/Info.plist
+
+ProcessInfoPlistFile /tmp/seahorse-translation-build/Build/Products/Debug/gRPC_grpcWrapper.bundle/Contents/Info.plist /tmp/seahorse-translation-build/Build/Intermediates.noindex/gRPC.build/Debug/gRPC_grpcWrapper.build/empty-gRPC_grpcWrapper.plist (in target 'gRPC_grpcWrapper' from project 'gRPC')
+    cd /tmp/seahorse-translation-build/SourcePackages/checkouts/grpc-binary
+    builtin-infoPlistUtility /tmp/seahorse-translation-build/Build/Intermediates.noindex/gRPC.build/Debug/gRPC_grpcWrapper.build/empty-gRPC_grpcWrapper.plist -producttype com.apple.product-type.bundle -expandbuildsettings -platform macosx -o /tmp/seahorse-translation-build/Build/Products/Debug/gRPC_grpcWrapper.bundle/Contents/Info.plist
+
+ProcessInfoPlistFile /tmp/seahorse-translation-build/Build/Products/Debug/nanopb_nanopb.bundle/Contents/Info.plist /tmp/seahorse-translation-build/Build/Intermediates.noindex/nanopb.build/Debug/nanopb_nanopb.build/empty-nanopb_nanopb.plist (in target 'nanopb_nanopb' from project 'nanopb')
+    cd /tmp/seahorse-translation-build/SourcePackages/checkouts/nanopb
+    builtin-infoPlistUtility /tmp/seahorse-translation-build/Build/Intermediates.noindex/nanopb.build/Debug/nanopb_nanopb.build/empty-nanopb_nanopb.plist -producttype com.apple.product-type.bundle -expandbuildsettings -platform macosx -o /tmp/seahorse-translation-build/Build/Products/Debug/nanopb_nanopb.bundle/Contents/Info.plist
+
+ProcessInfoPlistFile /tmp/seahorse-translation-build/Build/Products/Debug/leveldb_leveldb.bundle/Contents/Info.plist /tmp/seahorse-translation-build/Build/Intermediates.noindex/leveldb.build/Debug/leveldb_leveldb.build/empty-leveldb_leveldb.plist (in target 'leveldb_leveldb' from project 'leveldb')
+    cd /tmp/seahorse-translation-build/SourcePackages/checkouts/leveldb
+    builtin-infoPlistUtility /tmp/seahorse-translation-build/Build/Intermediates.noindex/leveldb.build/Debug/leveldb_leveldb.build/empty-leveldb_leveldb.plist -producttype com.apple.product-type.bundle -expandbuildsettings -platform macosx -o /tmp/seahorse-translation-build/Build/Products/Debug/leveldb_leveldb.bundle/Contents/Info.plist
+
+ProcessInfoPlistFile /tmp/seahorse-translation-build/Build/Products/Debug/Highlightr_Highlightr.bundle/Contents/Info.plist /tmp/seahorse-translation-build/Build/Intermediates.noindex/Highlightr.build/Debug/Highlightr_Highlightr.build/empty-Highlightr_Highlightr.plist (in target 'Highlightr_Highlightr' from project 'Highlightr')
+    cd /tmp/seahorse-translation-build/SourcePackages/checkouts/Highlightr
+    builtin-infoPlistUtility /tmp/seahorse-translation-build/Build/Intermediates.noindex/Highlightr.build/Debug/Highlightr_Highlightr.build/empty-Highlightr_Highlightr.plist -producttype com.apple.product-type.bundle -expandbuildsettings -platform macosx -o /tmp/seahorse-translation-build/Build/Products/Debug/Highlightr_Highlightr.bundle/Contents/Info.plist
+
+ProcessInfoPlistFile /tmp/seahorse-translation-build/Build/Products/Debug/Kingfisher_Kingfisher.bundle/Contents/Info.plist /tmp/seahorse-translation-build/Build/Intermediates.noindex/Kingfisher.build/Debug/Kingfisher_Kingfisher.build/empty-Kingfisher_Kingfisher.plist (in target 'Kingfisher_Kingfisher' from project 'Kingfisher')
+    cd /tmp/seahorse-translation-build/SourcePackages/checkouts/Kingfisher
+    builtin-infoPlistUtility /tmp/seahorse-translation-build/Build/Intermediates.noindex/Kingfisher.build/Debug/Kingfisher_Kingfisher.build/empty-Kingfisher_Kingfisher.plist -producttype com.apple.product-type.bundle -expandbuildsettings -platform macosx -o /tmp/seahorse-translation-build/Build/Products/Debug/Kingfisher_Kingfisher.bundle/Contents/Info.plist
+
+ProcessInfoPlistFile /tmp/seahorse-translation-build/Build/Products/Debug/ZipArchive_ZipArchive.bundle/Contents/Info.plist /tmp/seahorse-translation-build/Build/Intermediates.noindex/ZipArchive.build/Debug/ZipArchive_ZipArchive.build/empty-ZipArchive_ZipArchive.plist (in target 'ZipArchive_ZipArchive' from project 'ZipArchive')
+    cd /tmp/seahorse-translation-build/SourcePackages/checkouts/ZipArchive
+    builtin-infoPlistUtility /tmp/seahorse-translation-build/Build/Intermediates.noindex/ZipArchive.build/Debug/ZipArchive_ZipArchive.build/empty-ZipArchive_ZipArchive.plist -producttype com.apple.product-type.bundle -expandbuildsettings -platform macosx -o /tmp/seahorse-translation-build/Build/Products/Debug/ZipArchive_ZipArchive.bundle/Contents/Info.plist
+
+WriteAuxiliaryFile /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Objects-normal/arm64/Seahorse.SwiftConstValuesFileList (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    write-file /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Objects-normal/arm64/Seahorse.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Objects-normal/arm64/Seahorse.SwiftFileList (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    write-file /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Objects-normal/arm64/Seahorse.SwiftFileList
+
+WriteAuxiliaryFile /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Objects-normal/arm64/Seahorse.LinkFileList (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    write-file /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Objects-normal/arm64/Seahorse.LinkFileList
+
+WriteAuxiliaryFile /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Objects-normal/arm64/Seahorse-OutputFileMap.json (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    write-file /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Objects-normal/arm64/Seahorse-OutputFileMap.json
+
+SwiftDriver Seahorse normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    builtin-SwiftDriver -- /Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Seahorse -Onone -enforce-exclusivity\=checked @/tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Objects-normal/arm64/Seahorse.SwiftFileList -DDEBUG -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/ZipArchive.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/RecaptchaInterop.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/GoogleUtilities-Network.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/GoogleUtilities-Reachability.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/GoogleUtilities-AppDelegateSwizzler.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/GTMSessionFetcherCore.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/FirebaseAuthInternal.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/FirebaseAuthInterop.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/GoogleUtilities-NSData.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/GoogleUtilities-Environment.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/third-party-IsAppEncrypted.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/GoogleUtilities-Logger.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/abslWrapper.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/opensslWrapper.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/grpcWrapper.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/grpcppWrapper.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/nanopb.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/leveldb.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/FirebaseCoreExtension.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/FirebaseCore.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/FirebaseAppCheckInterop.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/FirebaseFirestoreInternalWrapper.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/FirebaseFirestoreTarget.modulemap -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -target arm64-apple-macos15.2 -g -module-cache-path /tmp/seahorse-translation-build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /tmp/seahorse-translation-build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/seahorse-translation-build/Build/Products/Debug -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug -emit-localized-strings -emit-localized-strings-path /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Objects-normal/arm64 -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/seahorse-translation-build/SDKStatCaches.noindex/macosx26.2-25C57-8e261bc56bcf93cdf4ad792911627a89.sdkstatcache -output-file-map /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Objects-normal/arm64/Seahorse-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/seahorse-translation-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/seahorse-translation-build/ModuleCache.noindex -sdk-module-cache-path /tmp/seahorse-translation-build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Objects-normal/arm64/Seahorse.swiftmodule -validate-clang-modules-once -clang-build-session-file /tmp/seahorse-translation-build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Objects-normal/arm64/Seahorse_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Seahorse-generated-files.hmap -Xcc -I/tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Seahorse-own-target-headers.hmap -Xcc -I/tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Seahorse-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse-eef396c783fdcb7f3f31c12ac965f453-VFS/all-product-headers.yaml -Xcc -iquote -Xcc /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Seahorse-project-headers.hmap -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/ZipArchive/SSZipArchive/include -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/interop-ios-for-google-sdks/RecaptchaEnterprise/RecaptchaInterop/Public -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/GoogleUtilities/GoogleUtilities/Network/Public -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/GoogleUtilities/GoogleUtilities/Reachability/Public -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/GoogleUtilities/GoogleUtilities/AppDelegateSwizzler/Public -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/gtm-session-fetcher/Sources/Core/Public -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/firebase-ios-sdk/FirebaseAuth/Sources/Public -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/firebase-ios-sdk/FirebaseAuth/Interop/Public -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/GoogleUtilities/GoogleUtilities/NSData+zlib/Public -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/GoogleUtilities/GoogleUtilities/Environment/Public -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/GoogleUtilities/third_party/IsAppEncrypted/Public -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/GoogleUtilities/GoogleUtilities/Logger/Public -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/abseil-cpp-binary/absl-Wrapper/include -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/grpc-binary/openssl-grpc-Wrapper/include -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/grpc-binary/grpc-Wrapper/include -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/grpc-binary/grpcpp-Wrapper/include -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/nanopb/spm_headers -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/leveldb/include -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/firebase-ios-sdk/FirebaseCore/Extension -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/firebase-ios-sdk/FirebaseCore/Sources/Public -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/firebase-ios-sdk/CoreOnly/Sources -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/firebase-ios-sdk/FirebaseAppCheck/Interop/Public -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/firebase-ios-sdk/FirebaseFirestoreInternal -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/firebase-ios-sdk/SwiftPM-PlatformExclude/FirebaseFirestoreWrap/include -Xcc -I/tmp/seahorse-translation-build/Build/Products/Debug/include -Xcc -I/tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/DerivedSources-normal/arm64 -Xcc -I/tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/DerivedSources/arm64 -Xcc -I/tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Objects-normal/arm64/Seahorse-Swift.h -working-directory /Users/caishilin/Desktop/personal/Seahorse -experimental-emit-module-separately -disable-cmo
+/tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/DerivedSources/GeneratedAssetSymbols.swift:61:14: warning: The "seahorse_icon" image asset name resolves to the symbol "seahorseIcon" which already exists. Try renaming the asset.
+    #warning("The \"seahorse_icon\" image asset name resolves to the symbol \"seahorseIcon\" which already exists. Try renaming the asset.")
+             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/DerivedSources/GeneratedAssetSymbols.swift:61:14: warning: The "seahorse_icon" image asset name resolves to the symbol "seahorseIcon" which already exists. Try renaming the asset.
+    #warning("The \"seahorse_icon\" image asset name resolves to the symbol \"seahorseIcon\" which already exists. Try renaming the asset.")
+             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ (in target 'Seahorse' from project 'Seahorse')
+
+CompileXCStrings /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/ /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Localizable.xcstrings (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    /Applications/Xcode-26.2.0.app/Contents/Developer/usr/bin/xcstringstool compile --output-directory /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Localizable.xcstrings
+
+CopyStringsFile /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.app/Contents/Resources/zh-Hant.lproj/Localizable.strings /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/zh-Hant.lproj/Localizable.strings (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    builtin-copyStrings --validate --outputencoding UTF-16 --outfilename Localizable.strings --outdir /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.app/Contents/Resources/zh-Hant.lproj -- /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/zh-Hant.lproj/Localizable.strings
+/tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/zh-Hant.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'Seahorse' from project 'Seahorse')
+
+CopyStringsFile /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.app/Contents/Resources/zh-Hans.lproj/Localizable.strings /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/zh-Hans.lproj/Localizable.strings (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    builtin-copyStrings --validate --outputencoding UTF-16 --outfilename Localizable.strings --outdir /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.app/Contents/Resources/zh-Hans.lproj -- /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/zh-Hans.lproj/Localizable.strings
+/tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/zh-Hans.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'Seahorse' from project 'Seahorse')
+
+CopyStringsFile /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.app/Contents/Resources/ko.lproj/Localizable.strings /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/ko.lproj/Localizable.strings (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    builtin-copyStrings --validate --outputencoding UTF-16 --outfilename Localizable.strings --outdir /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.app/Contents/Resources/ko.lproj -- /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/ko.lproj/Localizable.strings
+/tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/ko.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'Seahorse' from project 'Seahorse')
+
+CopyStringsFile /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.app/Contents/Resources/ja.lproj/Localizable.strings /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/ja.lproj/Localizable.strings (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    builtin-copyStrings --validate --outputencoding UTF-16 --outfilename Localizable.strings --outdir /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.app/Contents/Resources/ja.lproj -- /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/ja.lproj/Localizable.strings
+/tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/ja.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'Seahorse' from project 'Seahorse')
+
+CopyStringsFile /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.app/Contents/Resources/en.lproj/Localizable.strings /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/en.lproj/Localizable.strings (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    builtin-copyStrings --validate --outputencoding UTF-16 --outfilename Localizable.strings --outdir /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.app/Contents/Resources/en.lproj -- /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/en.lproj/Localizable.strings
+/tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/en.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'Seahorse' from project 'Seahorse')
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ Seahorse (in target 'Seahorse' from project 'Seahorse')
+
+EmitSwiftModule normal arm64 (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    
+/tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/DerivedSources/GeneratedAssetSymbols.swift:61:14: warning: The "seahorse_icon" image asset name resolves to the symbol "seahorseIcon" which already exists. Try renaming the asset.
+    #warning("The \"seahorse_icon\" image asset name resolves to the symbol \"seahorseIcon\" which already exists. Try renaming the asset.")
+             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+SwiftCompile normal arm64 Compiling\ WebPageVerificationView.swift /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/Components/WebPageVerificationView.swift (in target 'Seahorse' from project 'Seahorse')
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/Components/WebPageVerificationView.swift (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    
+
+SwiftCompile normal arm64 Compiling\ BatchOperationView.swift /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/Components/BatchOperationView.swift (in target 'Seahorse' from project 'Seahorse')
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/Components/BatchOperationView.swift (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    
+
+SwiftCompile normal arm64 Compiling\ ExportImportManager.swift /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Services/ExportImportManager.swift (in target 'Seahorse' from project 'Seahorse')
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Services/ExportImportManager.swift (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    
+
+SwiftCompile normal arm64 Compiling\ ItemDetailWindow.swift /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/Previews/ItemDetailWindow.swift (in target 'Seahorse' from project 'Seahorse')
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/Previews/ItemDetailWindow.swift (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    
+
+SwiftCompile normal arm64 Compiling\ WebPageAccess.swift /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Services/WebPageAccess.swift (in target 'Seahorse' from project 'Seahorse')
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Services/WebPageAccess.swift (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    
+
+SwiftCompile normal arm64 Compiling\ OpenGraphService.swift /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Services/OpenGraphService.swift (in target 'Seahorse' from project 'Seahorse')
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Services/OpenGraphService.swift (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    
+
+SwiftCompile normal arm64 Compiling\ ItemDetailView.swift /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/Previews/ItemDetailView.swift (in target 'Seahorse' from project 'Seahorse')
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/Previews/ItemDetailView.swift (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    
+/Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/Previews/ItemDetailView.swift:773:26: warning: result of call to 'loadObject(ofClass:completionHandler:)' is unused
+            fileProvider.loadObject(ofClass: URL.self) { object, _ in
+                         ^         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+SwiftCompile normal arm64 Compiling\ AddBookmarkView.swift /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/AddItems/AddBookmarkView.swift (in target 'Seahorse' from project 'Seahorse')
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/AddItems/AddBookmarkView.swift (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    
+/Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/AddItems/AddBookmarkView.swift:348:13: warning: immutable value 'resolvedIcon' was never used; consider replacing with '_' or removing it
+        let resolvedIcon: String = iconURL ?? "link.circle.fill"
+            ^~~~~~~~~~~~
+            _
+
+SwiftCompile normal arm64 Compiling\ AIManager.swift,\ BookmarkParsingSession.swift /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Services/AIManager.swift /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Services/BookmarkParsingSession.swift (in target 'Seahorse' from project 'Seahorse')
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Services/AIManager.swift (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Services/BookmarkParsingSession.swift (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    
+
+SwiftCompile normal arm64 Compiling\ ContentView.swift /Users/caishilin/Desktop/personal/Seahorse/Seahorse/ContentView.swift (in target 'Seahorse' from project 'Seahorse')
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Seahorse/Seahorse/ContentView.swift (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling OpenGraphService.swift (in target 'Seahorse' from project 'Seahorse')
+
+SwiftDriverJobDiscovery normal arm64 Compiling WebPageAccess.swift (in target 'Seahorse' from project 'Seahorse')
+
+SwiftDriverJobDiscovery normal arm64 Compiling WebPageVerificationView.swift (in target 'Seahorse' from project 'Seahorse')
+
+SwiftDriverJobDiscovery normal arm64 Compiling BatchOperationView.swift (in target 'Seahorse' from project 'Seahorse')
+
+SwiftDriverJobDiscovery normal arm64 Compiling ExportImportManager.swift (in target 'Seahorse' from project 'Seahorse')
+
+SwiftCompile normal arm64 Compiling\ TagManagementView.swift,\ BookmarkPreviewView.swift /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/Management/TagManagementView.swift /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/Previews/BookmarkPreviewView.swift (in target 'Seahorse' from project 'Seahorse')
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/Management/TagManagementView.swift (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/Previews/BookmarkPreviewView.swift (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    
+
+SwiftCompile normal arm64 Compiling\ IconPickerSheet.swift,\ NewItemsConfirmationView.swift,\ SortMenuView.swift /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/Components/IconPickerSheet.swift /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/Components/NewItemsConfirmationView.swift /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/Components/SortMenuView.swift (in target 'Seahorse' from project 'Seahorse')
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/Components/IconPickerSheet.swift (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/Components/NewItemsConfirmationView.swift (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/Components/SortMenuView.swift (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    
+
+SwiftCompile normal arm64 Compiling\ AdvancedSettingsView.swift,\ AISettingsView.swift /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/Settings/AdvancedSettingsView.swift /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/Settings/AISettingsView.swift (in target 'Seahorse' from project 'Seahorse')
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/Settings/AdvancedSettingsView.swift (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/Settings/AISettingsView.swift (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    
+
+SwiftCompile normal arm64 Compiling\ BookmarkActionPopover.swift,\ BookmarkIconView.swift,\ DiagnosticResultsView.swift /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/Components/BookmarkActionPopover.swift /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/Components/BookmarkIconView.swift /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/Components/DiagnosticResultsView.swift (in target 'Seahorse' from project 'Seahorse')
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/Components/BookmarkActionPopover.swift (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/Components/BookmarkIconView.swift (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/Components/DiagnosticResultsView.swift (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    
+
+SwiftCompile normal arm64 Compiling\ BookmarkCardView.swift,\ SeahorseApp.swift /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/BookmarkCardView.swift /Users/caishilin/Desktop/personal/Seahorse/Seahorse/SeahorseApp.swift (in target 'Seahorse' from project 'Seahorse')
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/BookmarkCardView.swift (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Seahorse/Seahorse/SeahorseApp.swift (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling AIManager.swift, BookmarkParsingSession.swift (in target 'Seahorse' from project 'Seahorse')
+
+SwiftCompile normal arm64 Compiling\ BookmarkParsingProgressView.swift /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/Components/BookmarkParsingProgressView.swift (in target 'Seahorse' from project 'Seahorse')
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/Components/BookmarkParsingProgressView.swift (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling ItemDetailWindow.swift (in target 'Seahorse' from project 'Seahorse')
+
+SwiftCompile normal arm64 Compiling\ BasicSettingsView.swift,\ SettingsView.swift /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/Settings/BasicSettingsView.swift /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/Settings/SettingsView.swift (in target 'Seahorse' from project 'Seahorse')
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/Settings/BasicSettingsView.swift (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/Settings/SettingsView.swift (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling BookmarkParsingProgressView.swift (in target 'Seahorse' from project 'Seahorse')
+
+SwiftCompile normal arm64 Compiling\ AddImageView.swift,\ AddTextView.swift,\ ImportBookmarksView.swift /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/AddItems/AddImageView.swift /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/AddItems/AddTextView.swift /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/AddItems/ImportBookmarksView.swift (in target 'Seahorse' from project 'Seahorse')
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/AddItems/AddImageView.swift (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    
+/Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/AddItems/AddImageView.swift:125:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+                            .onChange(of: imagePath) { newValue in
+                             ^
+/Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/AddItems/AddImageView.swift:469:17: warning: no calls to throwing functions occur within 'try' expression
+                try dataStorage.updateItem(AnyCollectionItem(updatedItem))
+                ^
+/Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/AddItems/AddImageView.swift:471:15: warning: 'catch' block is unreachable because no errors are thrown in 'do' block
+            } catch {
+              ^
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/AddItems/AddTextView.swift (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    
+/Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/AddItems/AddTextView.swift:258:17: warning: no calls to throwing functions occur within 'try' expression
+                try dataStorage.updateItem(AnyCollectionItem(updatedItem))
+                ^
+/Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/AddItems/AddTextView.swift:260:15: warning: 'catch' block is unreachable because no errors are thrown in 'do' block
+            } catch {
+              ^
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/AddItems/ImportBookmarksView.swift (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling TagManagementView.swift, BookmarkPreviewView.swift (in target 'Seahorse' from project 'Seahorse')
+
+SwiftCompile normal arm64 Compiling\ ToolbarView.swift,\ ItemCollectionView.swift /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/Components/ToolbarView.swift /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/Lists/ItemCollectionView.swift (in target 'Seahorse' from project 'Seahorse')
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/Components/ToolbarView.swift (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/Lists/ItemCollectionView.swift (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling IconPickerSheet.swift, NewItemsConfirmationView.swift, SortMenuView.swift (in target 'Seahorse' from project 'Seahorse')
+
+SwiftCompile normal arm64 Compiling\ ParsingFireEffect.swift,\ RectangleBookmarkCardView.swift,\ StandardCardView.swift /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/Cards/ParsingFireEffect.swift /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/Cards/RectangleBookmarkCardView.swift /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/Cards/StandardCardView.swift (in target 'Seahorse' from project 'Seahorse')
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/Cards/ParsingFireEffect.swift (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/Cards/RectangleBookmarkCardView.swift (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/Cards/StandardCardView.swift (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    
+/tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/DerivedSources/GeneratedAssetSymbols.swift:61:14: warning: The "seahorse_icon" image asset name resolves to the symbol "seahorseIcon" which already exists. Try renaming the asset.
+    #warning("The \"seahorse_icon\" image asset name resolves to the symbol \"seahorseIcon\" which already exists. Try renaming the asset.")
+             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/Cards/StandardCardView.swift:595:28: warning: 'ImageResource' is deprecated: This type conflicts with `GeneratedAssetSymbols.ImageResource` in Swift 5.9. Renamed to avoid issues in the future.
+            let resource = ImageResource(downloadURL: remoteURL, cacheKey: cacheKey)
+                           ^
+/Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/Cards/StandardCardView.swift:595:28: note: use 'KF.ImageResource' instead
+            let resource = ImageResource(downloadURL: remoteURL, cacheKey: cacheKey)
+                           ^~~~~~~~~~~~~
+                           KF.ImageResource
+
+SwiftDriverJobDiscovery normal arm64 Compiling AdvancedSettingsView.swift, AISettingsView.swift (in target 'Seahorse' from project 'Seahorse')
+
+SwiftCompile normal arm64 Compiling\ CategoryManagementView.swift,\ SidebarView.swift /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/Management/CategoryManagementView.swift /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/Management/SidebarView.swift (in target 'Seahorse' from project 'Seahorse')
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/Management/CategoryManagementView.swift (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Views/Management/SidebarView.swift (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling ContentView.swift (in target 'Seahorse' from project 'Seahorse')
+
+SwiftDriverJobDiscovery normal arm64 Compiling BookmarkCardView.swift, SeahorseApp.swift (in target 'Seahorse' from project 'Seahorse')
+
+SwiftDriverJobDiscovery normal arm64 Compiling ToolbarView.swift, ItemCollectionView.swift (in target 'Seahorse' from project 'Seahorse')
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for Seahorse (in target 'Seahorse' from project 'Seahorse')
+
+SwiftDriver\ Compilation\ Requirements Seahorse normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Seahorse -Onone -enforce-exclusivity\=checked @/tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Objects-normal/arm64/Seahorse.SwiftFileList -DDEBUG -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/ZipArchive.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/RecaptchaInterop.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/GoogleUtilities-Network.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/GoogleUtilities-Reachability.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/GoogleUtilities-AppDelegateSwizzler.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/GTMSessionFetcherCore.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/FirebaseAuthInternal.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/FirebaseAuthInterop.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/GoogleUtilities-NSData.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/GoogleUtilities-Environment.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/third-party-IsAppEncrypted.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/GoogleUtilities-Logger.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/abslWrapper.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/opensslWrapper.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/grpcWrapper.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/grpcppWrapper.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/nanopb.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/leveldb.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/FirebaseCoreExtension.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/FirebaseCore.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/FirebaseAppCheckInterop.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/FirebaseFirestoreInternalWrapper.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/FirebaseFirestoreTarget.modulemap -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -target arm64-apple-macos15.2 -g -module-cache-path /tmp/seahorse-translation-build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /tmp/seahorse-translation-build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/seahorse-translation-build/Build/Products/Debug -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug -emit-localized-strings -emit-localized-strings-path /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Objects-normal/arm64 -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/seahorse-translation-build/SDKStatCaches.noindex/macosx26.2-25C57-8e261bc56bcf93cdf4ad792911627a89.sdkstatcache -output-file-map /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Objects-normal/arm64/Seahorse-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/seahorse-translation-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/seahorse-translation-build/ModuleCache.noindex -sdk-module-cache-path /tmp/seahorse-translation-build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Objects-normal/arm64/Seahorse.swiftmodule -validate-clang-modules-once -clang-build-session-file /tmp/seahorse-translation-build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Objects-normal/arm64/Seahorse_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Seahorse-generated-files.hmap -Xcc -I/tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Seahorse-own-target-headers.hmap -Xcc -I/tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Seahorse-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse-eef396c783fdcb7f3f31c12ac965f453-VFS/all-product-headers.yaml -Xcc -iquote -Xcc /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Seahorse-project-headers.hmap -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/ZipArchive/SSZipArchive/include -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/interop-ios-for-google-sdks/RecaptchaEnterprise/RecaptchaInterop/Public -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/GoogleUtilities/GoogleUtilities/Network/Public -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/GoogleUtilities/GoogleUtilities/Reachability/Public -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/GoogleUtilities/GoogleUtilities/AppDelegateSwizzler/Public -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/gtm-session-fetcher/Sources/Core/Public -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/firebase-ios-sdk/FirebaseAuth/Sources/Public -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/firebase-ios-sdk/FirebaseAuth/Interop/Public -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/GoogleUtilities/GoogleUtilities/NSData+zlib/Public -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/GoogleUtilities/GoogleUtilities/Environment/Public -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/GoogleUtilities/third_party/IsAppEncrypted/Public -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/GoogleUtilities/GoogleUtilities/Logger/Public -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/abseil-cpp-binary/absl-Wrapper/include -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/grpc-binary/openssl-grpc-Wrapper/include -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/grpc-binary/grpc-Wrapper/include -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/grpc-binary/grpcpp-Wrapper/include -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/nanopb/spm_headers -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/leveldb/include -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/firebase-ios-sdk/FirebaseCore/Extension -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/firebase-ios-sdk/FirebaseCore/Sources/Public -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/firebase-ios-sdk/CoreOnly/Sources -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/firebase-ios-sdk/FirebaseAppCheck/Interop/Public -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/firebase-ios-sdk/FirebaseFirestoreInternal -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/firebase-ios-sdk/SwiftPM-PlatformExclude/FirebaseFirestoreWrap/include -Xcc -I/tmp/seahorse-translation-build/Build/Products/Debug/include -Xcc -I/tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/DerivedSources-normal/arm64 -Xcc -I/tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/DerivedSources/arm64 -Xcc -I/tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Objects-normal/arm64/Seahorse-Swift.h -working-directory /Users/caishilin/Desktop/personal/Seahorse -experimental-emit-module-separately -disable-cmo
+
+SwiftMergeGeneratedHeaders /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/DerivedSources/Seahorse-Swift.h /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Objects-normal/arm64/Seahorse-Swift.h (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    builtin-swiftHeaderTool -arch arm64 /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Objects-normal/arm64/Seahorse-Swift.h -o /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/DerivedSources/Seahorse-Swift.h
+
+Copy /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.swiftmodule/arm64-apple-macos.swiftmodule /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Objects-normal/arm64/Seahorse.swiftmodule (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Objects-normal/arm64/Seahorse.swiftmodule /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.swiftmodule/arm64-apple-macos.swiftmodule
+
+Copy /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.swiftmodule/arm64-apple-macos.swiftdoc /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Objects-normal/arm64/Seahorse.swiftdoc (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Objects-normal/arm64/Seahorse.swiftdoc /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.swiftmodule/arm64-apple-macos.swiftdoc
+
+Copy /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.swiftmodule/arm64-apple-macos.abi.json /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Objects-normal/arm64/Seahorse.abi.json (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Objects-normal/arm64/Seahorse.abi.json /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.swiftmodule/arm64-apple-macos.abi.json
+
+Copy /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Objects-normal/arm64/Seahorse.swiftsourceinfo (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Objects-normal/arm64/Seahorse.swiftsourceinfo /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo
+
+SwiftDriverJobDiscovery normal arm64 Compiling AddBookmarkView.swift (in target 'Seahorse' from project 'Seahorse')
+
+SwiftDriverJobDiscovery normal arm64 Compiling BookmarkActionPopover.swift, BookmarkIconView.swift, DiagnosticResultsView.swift (in target 'Seahorse' from project 'Seahorse')
+
+SwiftDriverJobDiscovery normal arm64 Compiling BasicSettingsView.swift, SettingsView.swift (in target 'Seahorse' from project 'Seahorse')
+
+SwiftDriverJobDiscovery normal arm64 Compiling CategoryManagementView.swift, SidebarView.swift (in target 'Seahorse' from project 'Seahorse')
+
+SwiftDriverJobDiscovery normal arm64 Compiling ItemDetailView.swift (in target 'Seahorse' from project 'Seahorse')
+
+SwiftDriverJobDiscovery normal arm64 Compiling AddImageView.swift, AddTextView.swift, ImportBookmarksView.swift (in target 'Seahorse' from project 'Seahorse')
+
+SwiftDriverJobDiscovery normal arm64 Compiling ParsingFireEffect.swift, RectangleBookmarkCardView.swift, StandardCardView.swift (in target 'Seahorse' from project 'Seahorse')
+
+SwiftDriver\ Compilation Seahorse normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    builtin-Swift-Compilation -- /Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Seahorse -Onone -enforce-exclusivity\=checked @/tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Objects-normal/arm64/Seahorse.SwiftFileList -DDEBUG -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/ZipArchive.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/RecaptchaInterop.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/GoogleUtilities-Network.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/GoogleUtilities-Reachability.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/GoogleUtilities-AppDelegateSwizzler.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/GTMSessionFetcherCore.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/FirebaseAuthInternal.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/FirebaseAuthInterop.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/GoogleUtilities-NSData.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/GoogleUtilities-Environment.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/third-party-IsAppEncrypted.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/GoogleUtilities-Logger.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/abslWrapper.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/opensslWrapper.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/grpcWrapper.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/grpcppWrapper.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/nanopb.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/leveldb.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/FirebaseCoreExtension.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/FirebaseCore.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/FirebaseAppCheckInterop.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/FirebaseFirestoreInternalWrapper.modulemap -Xcc -fmodule-map-file\=/tmp/seahorse-translation-build/Build/Intermediates.noindex/GeneratedModuleMaps/FirebaseFirestoreTarget.modulemap -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -target arm64-apple-macos15.2 -g -module-cache-path /tmp/seahorse-translation-build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /tmp/seahorse-translation-build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/seahorse-translation-build/Build/Products/Debug -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F /tmp/seahorse-translation-build/Build/Products/Debug -emit-localized-strings -emit-localized-strings-path /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Objects-normal/arm64 -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/seahorse-translation-build/SDKStatCaches.noindex/macosx26.2-25C57-8e261bc56bcf93cdf4ad792911627a89.sdkstatcache -output-file-map /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Objects-normal/arm64/Seahorse-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/seahorse-translation-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/seahorse-translation-build/ModuleCache.noindex -sdk-module-cache-path /tmp/seahorse-translation-build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Objects-normal/arm64/Seahorse.swiftmodule -validate-clang-modules-once -clang-build-session-file /tmp/seahorse-translation-build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Objects-normal/arm64/Seahorse_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Seahorse-generated-files.hmap -Xcc -I/tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Seahorse-own-target-headers.hmap -Xcc -I/tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Seahorse-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse-eef396c783fdcb7f3f31c12ac965f453-VFS/all-product-headers.yaml -Xcc -iquote -Xcc /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Seahorse-project-headers.hmap -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/ZipArchive/SSZipArchive/include -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/interop-ios-for-google-sdks/RecaptchaEnterprise/RecaptchaInterop/Public -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/GoogleUtilities/GoogleUtilities/Network/Public -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/GoogleUtilities/GoogleUtilities/Reachability/Public -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/GoogleUtilities/GoogleUtilities/AppDelegateSwizzler/Public -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/gtm-session-fetcher/Sources/Core/Public -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/firebase-ios-sdk/FirebaseAuth/Sources/Public -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/firebase-ios-sdk/FirebaseAuth/Interop/Public -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/GoogleUtilities/GoogleUtilities/NSData+zlib/Public -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/GoogleUtilities/GoogleUtilities/Environment/Public -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/GoogleUtilities/third_party/IsAppEncrypted/Public -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/GoogleUtilities/GoogleUtilities/Logger/Public -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/abseil-cpp-binary/absl-Wrapper/include -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/grpc-binary/openssl-grpc-Wrapper/include -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/grpc-binary/grpc-Wrapper/include -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/grpc-binary/grpcpp-Wrapper/include -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/nanopb/spm_headers -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/leveldb/include -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/firebase-ios-sdk/FirebaseCore/Extension -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/firebase-ios-sdk/FirebaseCore/Sources/Public -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/firebase-ios-sdk/CoreOnly/Sources -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/firebase-ios-sdk/FirebaseAppCheck/Interop/Public -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/firebase-ios-sdk/FirebaseFirestoreInternal -Xcc -I/tmp/seahorse-translation-build/SourcePackages/checkouts/firebase-ios-sdk/SwiftPM-PlatformExclude/FirebaseFirestoreWrap/include -Xcc -I/tmp/seahorse-translation-build/Build/Products/Debug/include -Xcc -I/tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/DerivedSources-normal/arm64 -Xcc -I/tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/DerivedSources/arm64 -Xcc -I/tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Objects-normal/arm64/Seahorse-Swift.h -working-directory /Users/caishilin/Desktop/personal/Seahorse -experimental-emit-module-separately -disable-cmo
+
+Ld /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.app/Contents/MacOS/Seahorse.debug.dylib normal (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    /Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos15.2 -dynamiclib -isysroot /Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -O0 -L/tmp/seahorse-translation-build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug -L/tmp/seahorse-translation-build/Build/Products/Debug -F/tmp/seahorse-translation-build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug -filelist /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Objects-normal/arm64/Seahorse.LinkFileList -install_name @rpath/Seahorse.debug.dylib -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -Xlinker -rpath -Xlinker @executable_path/../Frameworks -Xlinker -object_path_lto -Xlinker /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Objects-normal/arm64/Seahorse_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -debug_variant -Xlinker -dependency_info -Xlinker /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Objects-normal/arm64/Seahorse_dependency_info.dat -fobjc-link-runtime -fprofile-instr-generate -L/Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Objects-normal/arm64/Seahorse.swiftmodule @/tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Objects-normal/arm64/Seahorse-linker-args.resp -Wl,-no_warn_duplicate_libraries -Wl,-no_warn_duplicate_libraries -Wl,-no_warn_duplicate_libraries -Wl,-no_warn_duplicate_libraries -Wl,-no_warn_duplicate_libraries -Wl,-no_warn_duplicate_libraries -Wl,-no_warn_duplicate_libraries -Wl,-no_warn_duplicate_libraries -Wl,-no_warn_duplicate_libraries -Wl,-no_warn_duplicate_libraries -Wl,-no_warn_duplicate_libraries -Wl,-no_warn_duplicate_libraries -Wl,-no_warn_duplicate_libraries -Wl,-no_warn_duplicate_libraries -Wl,-no_warn_duplicate_libraries -Wl,-no_warn_duplicate_libraries -Wl,-no_warn_duplicate_libraries -Wl,-no_warn_duplicate_libraries -Wl,-no_warn_duplicate_libraries -Wl,-no_warn_duplicate_libraries -Wl,-no_warn_duplicate_libraries -Wl,-no_warn_duplicate_libraries -Wl,-no_warn_duplicate_libraries -lc++ -Wl,-no_warn_duplicate_libraries -Wl,-no_warn_duplicate_libraries -Wl,-no_warn_duplicate_libraries -Wl,-no_warn_duplicate_libraries -Wl,-no_warn_duplicate_libraries -Wl,-no_warn_duplicate_libraries -Wl,-no_warn_duplicate_libraries -Wl,-no_warn_duplicate_libraries -Wl,-no_warn_duplicate_libraries -Wl,-no_warn_duplicate_libraries -framework AppKit -lc++ -framework Network -framework SystemConfiguration -lz -framework Security -lz -liconv -framework Security -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -framework Sparkle -framework FirebaseFirestoreInternal -framework absl -framework grpcpp -framework grpc -framework openssl_grpc -o /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.app/Contents/MacOS/Seahorse.debug.dylib -Xlinker -add_ast_path -Xlinker /tmp/seahorse-translation-build/Build/Intermediates.noindex/Highlightr.build/Debug/Highlightr.build/Objects-normal/arm64/Highlightr.swiftmodule @/tmp/seahorse-translation-build/Build/Intermediates.noindex/Highlightr.build/Debug/Highlightr.build/Objects-normal/arm64/Highlightr-linker-args.resp -Xlinker -add_ast_path -Xlinker /tmp/seahorse-translation-build/Build/Intermediates.noindex/Kingfisher.build/Debug/Kingfisher.build/Objects-normal/arm64/Kingfisher.swiftmodule @/tmp/seahorse-translation-build/Build/Intermediates.noindex/Kingfisher.build/Debug/Kingfisher.build/Objects-normal/arm64/Kingfisher-linker-args.resp -Xlinker -add_ast_path -Xlinker /tmp/seahorse-translation-build/Build/Intermediates.noindex/OpenAI.build/Debug/OpenAI.build/Objects-normal/arm64/OpenAI.swiftmodule @/tmp/seahorse-translation-build/Build/Intermediates.noindex/OpenAI.build/Debug/OpenAI.build/Objects-normal/arm64/OpenAI-linker-args.resp -Xlinker -add_ast_path -Xlinker /tmp/seahorse-translation-build/Build/Intermediates.noindex/swift-openapi-runtime.build/Debug/OpenAPIRuntime.build/Objects-normal/arm64/OpenAPIRuntime.swiftmodule @/tmp/seahorse-translation-build/Build/Intermediates.noindex/swift-openapi-runtime.build/Debug/OpenAPIRuntime.build/Objects-normal/arm64/OpenAPIRuntime-linker-args.resp -Xlinker -add_ast_path -Xlinker /tmp/seahorse-translation-build/Build/Intermediates.noindex/swift-http-types.build/Debug/HTTPTypes.build/Objects-normal/arm64/HTTPTypes.swiftmodule @/tmp/seahorse-translation-build/Build/Intermediates.noindex/swift-http-types.build/Debug/HTTPTypes.build/Objects-normal/arm64/HTTPTypes-linker-args.resp -Xlinker -add_ast_path -Xlinker /tmp/seahorse-translation-build/Build/Intermediates.noindex/Firebase.build/Debug/FirebaseAuth.build/Objects-normal/arm64/FirebaseAuth.swiftmodule @/tmp/seahorse-translation-build/Build/Intermediates.noindex/Firebase.build/Debug/FirebaseAuth.build/Objects-normal/arm64/FirebaseAuth-linker-args.resp -Xlinker -add_ast_path -Xlinker /tmp/seahorse-translation-build/Build/Intermediates.noindex/Firebase.build/Debug/FirebaseCoreInternal.build/Objects-normal/arm64/FirebaseCoreInternal.swiftmodule @/tmp/seahorse-translation-build/Build/Intermediates.noindex/Firebase.build/Debug/FirebaseCoreInternal.build/Objects-normal/arm64/FirebaseCoreInternal-linker-args.resp -Xlinker -add_ast_path -Xlinker /tmp/seahorse-translation-build/Build/Intermediates.noindex/Firebase.build/Debug/FirebaseSharedSwift.build/Objects-normal/arm64/FirebaseSharedSwift.swiftmodule @/tmp/seahorse-translation-build/Build/Intermediates.noindex/Firebase.build/Debug/FirebaseSharedSwift.build/Objects-normal/arm64/FirebaseSharedSwift-linker-args.resp -Xlinker -add_ast_path -Xlinker /tmp/seahorse-translation-build/Build/Intermediates.noindex/Firebase.build/Debug/FirebaseFirestore.build/Objects-normal/arm64/FirebaseFirestore.swiftmodule @/tmp/seahorse-translation-build/Build/Intermediates.noindex/Firebase.build/Debug/FirebaseFirestore.build/Objects-normal/arm64/FirebaseFirestore-linker-args.resp
+
+ConstructStubExecutorLinkFileList /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Seahorse-ExecutorLinkFileList-normal-arm64.txt (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    construct-stub-executor-link-file-list /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.app/Contents/MacOS/Seahorse.debug.dylib /Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Seahorse-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'Seahorse' from project 'Seahorse')
+
+Ld /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.app/Contents/MacOS/Seahorse normal (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    /Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos15.2 -isysroot /Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -O0 -L/tmp/seahorse-translation-build/Build/Products/Debug -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -F/tmp/seahorse-translation-build/Build/Products/Debug -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker /tmp/seahorse-translation-build/Build/Products/Debug/PackageFrameworks -Xlinker -rpath -Xlinker @executable_path/../Frameworks -rdynamic -Xlinker -no_deduplicate -Xlinker -debug_variant -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Seahorse-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Seahorse-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Seahorse-ExecutorLinkFileList-normal-arm64.txt /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.app/Contents/MacOS/Seahorse.debug.dylib -o /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.app/Contents/MacOS/Seahorse
+
+ExtractAppIntentsMetadata (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    /Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name Seahorse --sdk-root /Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk --xcode-version 17C52 --platform-family macOS --deployment-target 15.2 --bundle-identifier com.csl.cool.Seahorse --output /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.app/Contents/Resources --target-triple arm64-apple-macos15.2 --binary-file /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.app/Contents/MacOS/Seahorse --dependency-file /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Objects-normal/arm64/Seahorse_dependency_info.dat --stringsdata-file /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Objects-normal/arm64/Seahorse.SwiftFileList --metadata-file-list /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Seahorse.DependencyMetadataFileList --static-metadata-file-list /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Seahorse.DependencyStaticMetadataFileList --swift-const-vals-list /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/Objects-normal/arm64/Seahorse.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-08 14:54:26.792 appintentsmetadataprocessor[57002:129862281] Starting appintentsmetadataprocessor export
+2026-12-08 14:54:26.795 appintentsmetadataprocessor[57002:129862281] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+ProcessInfoPlistFile /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.app/Contents/Info.plist /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Info.plist (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    builtin-infoPlistUtility /Users/caishilin/Desktop/personal/Seahorse/Seahorse/Info.plist -producttype com.apple.product-type.application -genpkginfo /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.app/Contents/PkgInfo -expandbuildsettings -platform macosx -additionalcontentfile /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/assetcatalog_generated_info.plist -scanforprivacyfile /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.app/Contents/Frameworks/FirebaseFirestoreInternal.framework -scanforprivacyfile /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.app/Contents/Frameworks/Sparkle.framework -scanforprivacyfile /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.app/Contents/Frameworks/absl.framework -scanforprivacyfile /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.app/Contents/Frameworks/grpc.framework -scanforprivacyfile /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.app/Contents/Frameworks/grpcpp.framework -scanforprivacyfile /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.app/Contents/Frameworks/openssl_grpc.framework -scanforprivacyfile /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.app/Contents/Resources/Firebase_FirebaseAuth.bundle -scanforprivacyfile /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.app/Contents/Resources/Firebase_FirebaseCore.bundle -scanforprivacyfile /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.app/Contents/Resources/Firebase_FirebaseCoreExtension.bundle -scanforprivacyfile /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.app/Contents/Resources/Firebase_FirebaseCoreInternal.bundle -scanforprivacyfile /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.app/Contents/Resources/Firebase_FirebaseFirestore.bundle -scanforprivacyfile /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.app/Contents/Resources/GTMSessionFetcher_GTMSessionFetcherCore.bundle -scanforprivacyfile /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.app/Contents/Resources/GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.bundle -scanforprivacyfile /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.app/Contents/Resources/GoogleUtilities_GoogleUtilities-Environment.bundle -scanforprivacyfile /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.app/Contents/Resources/GoogleUtilities_GoogleUtilities-Logger.bundle -scanforprivacyfile /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.app/Contents/Resources/GoogleUtilities_GoogleUtilities-NSData.bundle -scanforprivacyfile /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.app/Contents/Resources/GoogleUtilities_GoogleUtilities-Network.bundle -scanforprivacyfile /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.app/Contents/Resources/GoogleUtilities_GoogleUtilities-Reachability.bundle -scanforprivacyfile /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.app/Contents/Resources/Highlightr_Highlightr.bundle -scanforprivacyfile /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.app/Contents/Resources/Kingfisher_Kingfisher.bundle -scanforprivacyfile /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.app/Contents/Resources/ZipArchive_ZipArchive.bundle -scanforprivacyfile /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.app/Contents/Resources/abseil_abslWrapper.bundle -scanforprivacyfile /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.app/Contents/Resources/gRPC_grpcWrapper.bundle -scanforprivacyfile /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.app/Contents/Resources/gRPC_grpcppWrapper.bundle -scanforprivacyfile /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.app/Contents/Resources/gRPC_opensslWrapper.bundle -scanforprivacyfile /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.app/Contents/Resources/leveldb_leveldb.bundle -scanforprivacyfile /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.app/Contents/Resources/nanopb_nanopb.bundle -o /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.app/Contents/Info.plist
+
+CopySwiftLibs /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.app (in target 'Seahorse' from project 'Seahorse')
+    cd /Users/caishilin/Desktop/personal/Seahorse
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.app/Contents/MacOS/Seahorse.debug.dylib --scan-folder /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.app/Contents/Frameworks --scan-folder /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.app/Contents/PlugIns --scan-folder /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.app/Contents/Library/SystemExtensions --scan-folder /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.app/Contents/Extensions --platform macosx --toolchain /Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /tmp/seahorse-translation-build/Build/Products/Debug/Seahorse.app/Contents/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /tmp/seahorse-translation-build/Build/Intermediates.noindex/Seahorse.build/Debug/Seahorse.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+Ignoring --strip-bitcode because --sign was not passed
+
+** BUILD SUCCEEDED ** [61.066 sec]
+

@@ -48,23 +48,21 @@ struct BasicSettingsView: View {
                     Divider()
 
                     // Startup Setting
-                    VStack(alignment: .leading, spacing: 10) {
-                        VStack(alignment: .leading, spacing: 8) {
-                            VStack(alignment: .leading, spacing: 4) {
-                                Text(L10n.launchAtLogin)
-                                    .font(.system(size: 13, weight: .semibold))
+                    Toggle(isOn: $startupManager.launchAtLogin) {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(L10n.launchAtLogin)
+                                .font(.system(size: 13, weight: .semibold))
 
-                                Text(L10n.launchAtLoginHint)
-                                    .font(.system(size: 11))
-                                    .foregroundStyle(.secondary)
-                            }
-
-                            Toggle("", isOn: $startupManager.launchAtLogin)
-                                .toggleStyle(LeadingSettingsToggleStyle())
-                                .accessibilityLabel(L10n.launchAtLogin)
-                                .accessibilityHint(L10n.launchAtLoginHint)
+                            Text(L10n.launchAtLoginHint)
+                                .font(.system(size: 11))
+                                .foregroundStyle(.secondary)
                         }
+                        .frame(maxWidth: .infinity, alignment: .leading)
                     }
+                    .toggleStyle(.switch)
+                    .controlSize(.small)
+                    .accessibilityLabel(L10n.launchAtLogin)
+                    .accessibilityHint(L10n.launchAtLoginHint)
                 }
 
                 SettingsSection {
@@ -93,21 +91,27 @@ struct BasicSettingsView: View {
 
                         // Grid Column Count
                         VStack(alignment: .leading, spacing: 8) {
-                            Text("Grid Column Count")
-                                .font(.system(size: 12, weight: .medium))
-
-                            HStack(spacing: 12) {
-                                Toggle("Auto", isOn: $appearanceManager.isAutoColumnCount)
-                                    .toggleStyle(LeadingSettingsToggleStyle())
-
-                                if !appearanceManager.isAutoColumnCount {
-                                    Picker("", selection: $appearanceManager.gridColumnCount) {
-                                        ForEach(2...6, id: \.self) { count in
-                                            Text("\(count)").tag(count)
-                                        }
-                                    }
-                                    .pickerStyle(.segmented)
+                            Toggle(isOn: $appearanceManager.isAutoColumnCount) {
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text("Grid Column Count")
+                                        .font(.system(size: 12, weight: .medium))
+                                    Text("Auto")
+                                        .font(.system(size: 11))
+                                        .foregroundStyle(.secondary)
                                 }
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                            }
+                            .toggleStyle(.switch)
+                            .controlSize(.small)
+
+                            if !appearanceManager.isAutoColumnCount {
+                                Picker("Grid Column Count", selection: $appearanceManager.gridColumnCount) {
+                                    ForEach(2...6, id: \.self) { count in
+                                        Text("\(count)").tag(count)
+                                    }
+                                }
+                                .pickerStyle(.segmented)
+                                .labelsHidden()
                             }
                         }
 
@@ -283,10 +287,6 @@ struct BasicSettingsView: View {
                                 .foregroundStyle(.red)
                         }
                     }
-                }
-
-                SettingsSection {
-                    FirebaseSyncSettingsView()
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)

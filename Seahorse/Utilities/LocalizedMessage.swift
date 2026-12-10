@@ -34,7 +34,7 @@ struct LocalizedMessage: LocalizedError, ExpressibleByStringLiteral, Expressible
             return Localization.value(value, locale: locale)
         case .error(let error, let prefix):
             let detail = (error as? LocalizedMessage)?.string(locale: locale)
-                ?? Localization.string(error.localizedDescription, locale: locale)
+                ?? ErrorLocalization.message(ErrorLocalization.canonical(error), locale: locale)
             guard let prefix else { return detail }
             return String(format: Localization.string(prefix, locale: locale), detail)
         }

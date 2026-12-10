@@ -24,7 +24,8 @@ final class ItemDetailWindow: NSObject, NSWindowDelegate {
         window.title = Localization.string("Item Detail")
         window.animationBehavior = .none
         window.isReleasedWhenClosed = false
-        window.contentMinSize = NSSize(width: 500, height: 500)
+        // 左侧内容至少300 pt，右侧栏300 pt，另留1 pt分隔线。
+        window.contentMinSize = NSSize(width: 601, height: 500)
         window.center()
         window.setFrameAutosaveName("ItemDetailWindow")
 
@@ -32,6 +33,8 @@ final class ItemDetailWindow: NSObject, NSWindowDelegate {
         label.font = .preferredFont(forTextStyle: .title2)
         label.alignment = .center
         label.lineBreakMode = .byTruncatingTail
+        // 隐藏后的占位标题仍参与约束；允许截断，避免长标题反向撑开窗口。
+        label.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
         label.translatesAutoresizingMaskIntoConstraints = false
         if let contentView = window.contentView {
             contentView.addSubview(label)

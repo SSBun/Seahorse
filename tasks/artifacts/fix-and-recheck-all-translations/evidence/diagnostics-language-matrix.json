@@ -1,0 +1,32 @@
+[
+  {
+    "language": "en",
+    "sameWindow": true,
+    "knownReasonsLocalized": true,
+    "rawEnglishReasonsAbsent": true
+  },
+  {
+    "language": "zh-Hans",
+    "sameWindow": true,
+    "knownReasonsLocalized": true,
+    "rawEnglishReasonsAbsent": true
+  },
+  {
+    "language": "zh-Hant",
+    "sameWindow": true,
+    "knownReasonsLocalized": true,
+    "rawEnglishReasonsAbsent": true
+  },
+  {
+    "language": "ja",
+    "sameWindow": true,
+    "knownReasonsLocalized": true,
+    "rawEnglishReasonsAbsent": true
+  },
+  {
+    "language": "ko",
+    "sameWindow": true,
+    "knownReasonsLocalized": true,
+    "rawEnglishReasonsAbsent": true
+  }
+]

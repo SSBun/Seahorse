@@ -1,0 +1,118 @@
+[
+  {
+    "case" : "ordinary-network-path",
+    "metadataTitle" : "Verified fixture title",
+    "title" : "Verified fixture article"
+  },
+  {
+    "case" : "protected",
+    "error" : "This website requires browser verification.",
+    "metadataOnly" : false
+  },
+  {
+    "case" : "protected",
+    "error" : "This website requires browser verification.",
+    "metadataOnly" : true
+  },
+  {
+    "case" : "challenge200",
+    "error" : "This website requires browser verification.",
+    "metadataOnly" : false
+  },
+  {
+    "case" : "challenge200",
+    "error" : "This website requires browser verification.",
+    "metadataOnly" : true
+  },
+  {
+    "case" : "header-challenge200",
+    "error" : "This website requires browser verification.",
+    "metadataOnly" : false
+  },
+  {
+    "case" : "header-challenge200",
+    "error" : "This website requires browser verification.",
+    "metadataOnly" : true
+  },
+  {
+    "case" : "forbidden",
+    "error" : "This website denied direct access. Open the page to verify access or sign in.",
+    "metadataOnly" : false
+  },
+  {
+    "case" : "forbidden",
+    "error" : "This website denied direct access. Open the page to verify access or sign in.",
+    "metadataOnly" : true
+  },
+  {
+    "allowed" : true,
+    "case" : "normal-page-with-widget"
+  },
+  {
+    "bodyFetches" : 0,
+    "case" : "verified-session",
+    "faviconFetches" : 0,
+    "input" : "Visible article content",
+    "metadataFetches" : 0,
+    "modelCalls" : 1
+  },
+  {
+    "case" : "rejected-incomplete-and-stale-page",
+    "modelCallsUnchanged" : true
+  },
+  {
+    "bodyRequests" : 2,
+    "case" : "ordinary-session-and-secondary-metadata-recovery",
+    "iconRequests" : 2,
+    "metadataRequests" : 2,
+    "modelCalls" : 3
+  },
+  {
+    "case" : "cancelled-parsing",
+    "noOutput" : true
+  },
+  {
+    "case" : "error-language-roundtrip",
+    "key" : "This website requires browser verification.",
+    "messages" : {
+      "en" : "This website requires browser verification.",
+      "ja" : "このサイトにアクセスするには、ブラウザでの確認が必要です。",
+      "ko" : "이 웹사이트에 접근하려면 브라우저에서 확인을 완료해야 합니다.",
+      "zh-Hans" : "此网站需要在浏览器中完成验证。",
+      "zh-Hant" : "此網站需要在瀏覽器中完成驗證。"
+    }
+  },
+  {
+    "case" : "error-language-roundtrip",
+    "key" : "This website denied direct access. Open the page to verify access or sign in.",
+    "messages" : {
+      "en" : "This website denied direct access. Open the page to verify access or sign in.",
+      "ja" : "このサイトは直接のアクセスを拒否しました。ページを開いて確認を完了するか、ログインしてください。",
+      "ko" : "이 웹사이트가 직접 접근을 거부했습니다. 페이지를 열어 확인을 완료하거나 로그인하세요.",
+      "zh-Hans" : "此网站拒绝直接访问。请打开网页完成验证或登录。",
+      "zh-Hant" : "此網站拒絕直接存取。請開啟網頁完成驗證或登入。"
+    }
+  },
+  {
+    "case" : "error-language-roundtrip",
+    "key" : "Verification is still required. Complete it before using this page.",
+    "messages" : {
+      "en" : "Verification is still required. Complete it before using this page.",
+      "ja" : "確認がまだ完了していません。このページを使用する前に確認を完了してください。",
+      "ko" : "아직 확인이 필요합니다. 이 페이지를 사용하기 전에 확인을 완료하세요.",
+      "zh-Hans" : "网页仍需要验证。请完成验证后再使用此网页。",
+      "zh-Hant" : "網頁仍需要驗證。請完成驗證後再使用此網頁。"
+    }
+  },
+  {
+    "case" : "error-language-roundtrip",
+    "key" : "The loaded page does not match the bookmark URL.",
+    "messages" : {
+      "en" : "The loaded page does not match the bookmark URL.",
+      "ja" : "読み込まれたページがブックマークのURLと一致しません。対応するページを開き直してください。",
+      "ko" : "로드된 페이지가 북마크 URL과 일치하지 않습니다. 해당 페이지를 다시 여세요.",
+      "zh-Hans" : "已加载的网页与书签网址不匹配，请重新打开对应网页。",
+      "zh-Hant" : "已載入的網頁與書籤網址不符，請重新開啟對應網頁。"
+    }
+  }
+]

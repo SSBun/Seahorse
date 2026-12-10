@@ -1,0 +1,5 @@
+{
+  "actualStorageRoot" : "\/private\/tmp\/seahorse-native-settings-probe\/Seahorse",
+  "bundleID" : "com.csl.seahorse.native-settings-probe",
+  "guardBeforeViews" : true
+}

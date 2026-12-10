@@ -21,8 +21,12 @@ final class OpenGraphService: Sendable {
 
         let (data, response) = try await NetworkManager.shared.data(for: request)
 
-        guard let httpResponse = response as? HTTPURLResponse,
-              (200...299).contains(httpResponse.statusCode) else {
+        guard let httpResponse = response as? HTTPURLResponse else {
+            DLog("OGP: bad response", category: .network)
+            throw URLError(.badServerResponse)
+        }
+        try WebPageAccess.check(response: httpResponse, data: data)
+        guard (200...299).contains(httpResponse.statusCode) else {
             DLog("OGP: bad response", category: .network)
             throw URLError(.badServerResponse)
         }

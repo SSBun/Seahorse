@@ -1,0 +1,9 @@
+{
+  "copyBindingAndDependentRow": true,
+  "permissionDisabledPreservesValue": true,
+  "mcpRestartingDisablesSwitch": true,
+  "aiBindingAndDependentRow": true,
+  "autoColumnBinding": true,
+  "realPermissionsChanged": false,
+  "realServersStarted": false
+}

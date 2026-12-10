@@ -1,0 +1,46 @@
+[
+  {
+    "containerWidth" : 24073,
+    "contentMinWidth" : 500,
+    "editorWidth" : 24106,
+    "hostFittingWidth" : 700,
+    "hostWidth" : 24439,
+    "requestedWidth" : 0,
+    "textUnchanged" : true,
+    "usedWidth" : 24054.220703125,
+    "windowWidth" : 24439
+  },
+  {
+    "containerWidth" : 534,
+    "contentMinWidth" : 500,
+    "editorWidth" : 567,
+    "hostFittingWidth" : 700,
+    "hostWidth" : 900,
+    "requestedWidth" : 900,
+    "textUnchanged" : true,
+    "usedWidth" : 534,
+    "windowWidth" : 900
+  },
+  {
+    "containerWidth" : 284,
+    "contentMinWidth" : 500,
+    "editorWidth" : 317,
+    "hostFittingWidth" : 700,
+    "hostWidth" : 650,
+    "requestedWidth" : 650,
+    "textUnchanged" : true,
+    "usedWidth" : 284,
+    "windowWidth" : 650
+  },
+  {
+    "containerWidth" : 834,
+    "contentMinWidth" : 500,
+    "editorWidth" : 867,
+    "hostFittingWidth" : 700,
+    "hostWidth" : 1200,
+    "requestedWidth" : 1200,
+    "textUnchanged" : true,
+    "usedWidth" : 834,
+    "windowWidth" : 1200
+  }
+]

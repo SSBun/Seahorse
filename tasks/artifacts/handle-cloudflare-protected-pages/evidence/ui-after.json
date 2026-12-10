@@ -1,0 +1,34 @@
+{
+  "app_name": "WebAccessPreview",
+  "capture_id": "capture_126bb0923aae470085653ac4f86c8efe_000000000000019d",
+  "element_count": 21,
+  "elements_complete": false,
+  "invalidated_snapshot_ids": [
+    "s000006f8"
+  ],
+  "pid": 65766,
+  "returned_element_count": 21,
+  "screenshot_file_path": "/Users/caishilin/Desktop/personal/Seahorse/tasks/artifacts/handle-cloudflare-protected-pages/evidence/ui-metadata-applied.png",
+  "screenshot_frame_valid": true,
+  "screenshot_height": 1366,
+  "screenshot_mime_type": "image/png",
+  "screenshot_scale": 2.0,
+  "screenshot_width": 1120,
+  "since": "s000006f8",
+  "since_status": "too_much_changed",
+  "snapshot_id": "s000006f9",
+  "timeout_ms": 1000,
+  "total_element_count": 21,
+  "tree_format": "markdown",
+  "tree_markdown": "- [0] AXWindow \"Seahorse Web Access Preview\" [actions=[raise]]\n  - AXStaticText = \"添加书签\"\n  - [1] AXButton (关闭) [id=xmark.circle.fill actions=[press]]\n  - AXStaticText = \"URL\"\n  - [2] AXTextField = \"http://127.0.0.1:56033/protected\" [actions=[confirm]]\n  - [3] AXButton (获取信息) [actions=[press]]\n  - [4] AXButton (AI解析) [actions=[press]]\n  - AXStaticText = \"输入书签URL并点击解析自动获取内容和建议\"\n  - AXStaticText = \"预览\"\n  - AXImage (链接)\n  - AXStaticText = \"Verified fixture title\"\n  - AXImage (个人收藏)\n  - AXStaticText = \"#none\"\n  - AXImage (链接)\n  - AXStaticText = \"链接\"\n  - AXStaticText = \"图标\"\n  - AXStaticText = \"标题\"\n  - [5] AXTextField = \"Verified fixture title\" [actions=[confirm]]\n  - AXImage (链接)\n  - AXStaticText = \"摘要\"\n  - [6] AXTextArea = \"Verified fixture description\"\n  - AXStaticText = \"分类\"\n  - [7] AXButton (未分类) [actions=[press]]\n  - AXStaticText = \"标签\"\n  - AXStaticText = \"没有可用的标签。在“设置”中创建标签。\"\n  - AXImage (个人收藏)\n  - AXStaticText = \"添加到收藏夹\"\n  - [8] AXCheckBox [actions=[press,press]]\n    - [9] AXButton [actions=[press]]\n    - [10] AXButton [actions=[press]]\n    - [11] AXButton [actions=[press]]\n    - [12] AXButton [actions=[press]]\n  - [13] AXButton (取消) [actions=[press]]\n  - [14] AXButton (添加书签) [actions=[press]]\n  - [15] AXButton [actions=[press]]\n  - [16] AXButton [help=\"this button also has an action to zoom the window\" actions=[press,zoomwindow]]\n  - [17] AXButton [enabled=false actions=[press]]\n- [18] AXMenuBar [actions=[cancel]] (menus collapsed: run an item with invoke_menu path, or pass query to search menu items)\n  - [19] AXMenuBarItem \"Apple\" [actions=[cancel,press,pick]]\n  - [20] AXMenuBarItem \"WebAccessPreview\" [actions=[cancel,press,pick]]\n",
+  "truncated": false,
+  "ui_tree_revision": 1796713074788962,
+  "window_bounds": {
+    "height": 732.0,
+    "width": 600.0,
+    "x": 100.0,
+    "y": 860.0
+  },
+  "window_id": 86972,
+  "window_title": "Seahorse Web Access Preview"
+}

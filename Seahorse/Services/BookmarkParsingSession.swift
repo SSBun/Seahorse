@@ -66,6 +66,7 @@ final class BookmarkParsingSession: ObservableObject {
     @Published private(set) var hasStarted = false
     @Published private(set) var resolution: BookmarkParsingResolution?
     @Published private(set) var output: BookmarkParsingSessionOutput?
+    @Published private(set) var requiresBrowserVerification = false
     @Published private var statuses: [BookmarkParsingStep: BookmarkParsingStepStatus] = [:]
 
     private let operations: BookmarkParsingOperations
@@ -82,7 +83,8 @@ final class BookmarkParsingSession: ObservableObject {
     func parse(
         url: String,
         categories: [Category],
-        tags: [Tag]
+        tags: [Tag],
+        verifiedPage: VerifiedWebPage? = nil
     ) async throws -> BookmarkParsingSessionOutput {
         reset()
         hasStarted = true
@@ -90,7 +92,17 @@ final class BookmarkParsingSession: ObservableObject {
 
         do {
             statuses[.fetchingWebpage] = .running
-            let page = try await operations.fetchWebContent(url)
+            let page: (title: String, content: String)
+            let verifiedMetadata: WebMetadata?
+            if let verifiedPage {
+                guard let sourceURL = URL(string: url) else { throw URLError(.badURL) }
+                try verifiedPage.validate(for: sourceURL)
+                verifiedMetadata = try verifiedPage.metadata()
+                page = (verifiedPage.title, String(verifiedPage.content.prefix(4_000)))
+            } else {
+                verifiedMetadata = nil
+                page = try await operations.fetchWebContent(url)
+            }
             try Task.checkCancellation()
             statuses[.fetchingWebpage] = .completed(page.title)
 
@@ -101,13 +113,18 @@ final class BookmarkParsingSession: ObservableObject {
             statuses[.readingMetadata] = .running
             let metadataTask = Task {
                 do {
+                    if let verifiedMetadata { return MetadataAttempt.success(verifiedMetadata) }
                     return MetadataAttempt.success(try await operations.fetchMetadata(pageURL))
                 } catch {
-                    return MetadataAttempt.failure(error.localizedDescription)
+                    return MetadataAttempt.failure(
+                        ErrorLocalization.canonical(error),
+                        requiresVerification: (error as? WebPageAccessError)?.offersBrowserVerification == true
+                    )
                 }
             }
             let faviconTask = Task {
-                await operations.fetchFavicon(url)
+                if let verifiedMetadata { return verifiedMetadata.faviconURL }
+                return await operations.fetchFavicon(url)
             }
 
             statuses[.analyzingWithAI] = .running
@@ -129,7 +146,7 @@ final class BookmarkParsingSession: ObservableObject {
                 if error is CancellationError {
                     throw error
                 }
-                statuses[.analyzingWithAI] = .failed(error.localizedDescription)
+                statuses[.analyzingWithAI] = .failed(ErrorLocalization.canonical(error))
                 throw error
             }
 
@@ -145,7 +162,8 @@ final class BookmarkParsingSession: ObservableObject {
             case .success(let value):
                 metadata = value
                 statuses[.readingMetadata] = .completed(value.siteName ?? value.title)
-            case .failure(let message):
+            case .failure(let message, let requiresVerification):
+                requiresBrowserVerification = requiresVerification
                 metadata = nil
                 statuses[.readingMetadata] = .failed(message)
             }
@@ -167,8 +185,9 @@ final class BookmarkParsingSession: ObservableObject {
             isRunning = false
             throw CancellationError()
         } catch {
+            requiresBrowserVerification = (error as? WebPageAccessError)?.offersBrowserVerification == true
             if status(for: .fetchingWebpage) == .running {
-                statuses[.fetchingWebpage] = .failed(error.localizedDescription)
+                statuses[.fetchingWebpage] = .failed(ErrorLocalization.canonical(error))
             }
             resolution = nil
             output = nil
@@ -185,10 +204,11 @@ final class BookmarkParsingSession: ObservableObject {
         isRunning = false
         resolution = nil
         output = nil
+        requiresBrowserVerification = false
     }
 
     private enum MetadataAttempt {
         case success(WebMetadata)
-        case failure(String)
+        case failure(String, requiresVerification: Bool)
     }
 }

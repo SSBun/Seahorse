@@ -3,6 +3,7 @@ import AppKit
 import SwiftUI
 
 struct EnrichmentIssuesView: View {
+    @Environment(\.locale) private var locale
     @Environment(\.dismiss) private var dismiss
     @EnvironmentObject private var dataStorage: DataStorage
     @Environment(ItemDetailState.self) private var itemDetailState
@@ -58,7 +59,7 @@ struct EnrichmentIssuesView: View {
             "Retry recoverable enrichment issues?",
             isPresented: $showingBulkRetryConfirmation
         ) {
-            Button("Retry (recoverableIDs.count) Bookmarks") {
+            Button("Retry \(recoverableIDs.count) Bookmarks") {
                 for id in recoverableIDs {
                     autoParsingService.retryBookmark(id: id)
                 }
@@ -141,7 +142,8 @@ struct EnrichmentIssuesView: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
-                Text(LocalizedStringKey(autoParsingService.failureMessage(for: bookmark.id) ?? "Unknown enrichment error"))
+                Text(verbatim: autoParsingService.failureMessage(for: bookmark.id, locale: locale)
+                    ?? Localization.string("Unknown enrichment error", locale: locale))
                     .font(.caption)
                     .foregroundStyle(.red)
                     .lineLimit(2)

@@ -1,0 +1,96 @@
+{
+  "bindings": {
+    "BasicSettingsView": {
+      "before": [
+        "startupManager.launchAtLogin",
+        "appearanceManager.isAutoColumnCount"
+      ],
+      "after": [
+        "startupManager.launchAtLogin",
+        "appearanceManager.isAutoColumnCount"
+      ],
+      "same": true
+    },
+    "AdvancedSettingsView": {
+      "before": [
+        "copyMonitor.isEnabled",
+        "copyMonitor.enableFeedback",
+        "updateDuplicateBookmarkAddedDate",
+        "isNotificationEnabled"
+      ],
+      "after": [
+        "copyMonitor.isEnabled",
+        "copyMonitor.enableFeedback",
+        "updateDuplicateBookmarkAddedDate",
+        "isNotificationEnabled"
+      ],
+      "same": true
+    },
+    "AISettingsView": {
+      "before": [
+        "aiSettings.autoParsingEnabled",
+        "aiSettings.autoParsingCreateTags"
+      ],
+      "after": [
+        "aiSettings.autoParsingEnabled",
+        "aiSettings.autoParsingCreateTags"
+      ],
+      "same": true
+    },
+    "MCPSettingsSectionView": {
+      "before": [
+        "settings.isEnabled"
+      ],
+      "after": [
+        "settings.isEnabled"
+      ],
+      "same": true
+    },
+    "SettingsView": {
+      "before": [],
+      "after": [],
+      "same": true
+    },
+    "AddBookmarkView": {
+      "before": [
+        "isFavorite"
+      ],
+      "after": [
+        "isFavorite"
+      ],
+      "same": true
+    },
+    "AddImageView": {
+      "before": [
+        "isFavorite"
+      ],
+      "after": [
+        "isFavorite"
+      ],
+      "same": true
+    },
+    "AddTextView": {
+      "before": [
+        "isFavorite"
+      ],
+      "after": [
+        "isFavorite"
+      ],
+      "same": true
+    },
+    "ItemDetailView": {
+      "before": [
+        "isFavorite"
+      ],
+      "after": [
+        "isFavorite"
+      ],
+      "same": true
+    }
+  },
+  "errors": [],
+  "nativeSwitches": 13,
+  "settingsSwitches": 9,
+  "languagePageCases": 15,
+  "buildSucceeded": true
+}

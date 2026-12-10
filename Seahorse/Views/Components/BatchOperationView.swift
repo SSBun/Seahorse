@@ -40,7 +40,7 @@ struct BatchOperationView: View {
         VStack(spacing: 0) {
             // Header
             HStack {
-                Text("Batch Operation")
+                Text("Batch Parsing")
                     .font(.system(size: 16, weight: .semibold))
                 Spacer()
                 Button(action: { dismiss() }) {

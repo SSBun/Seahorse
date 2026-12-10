@@ -1,0 +1,13 @@
+{
+  "designs": 4,
+  "iconsLoaded": true,
+  "repository": "https://github.com/SSBun/Seahorse",
+  "themeSwitch": true,
+  "selection": "已选 B · 细边胶囊。把编号告诉我即可。",
+  "mobile": {
+    "width": 390,
+    "overflow": false,
+    "columns": "350px"
+  },
+  "finalTheme": "light"
+}

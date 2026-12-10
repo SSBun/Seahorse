@@ -58,6 +58,9 @@ struct ItemDetailView: View {
     @State private var showingParsingDiff = false
     @State private var parsingMessage: LocalizedMessage?
     @State private var parsingFailed = false
+    @State private var verificationRequest: WebPageVerificationRequest?
+    @State private var verifiedPageToUse: VerifiedWebPage?
+    @State private var verifiedMetadata: (sourceURL: URL, value: WebMetadata)?
     @Environment(\.locale) private var locale
     @EnvironmentObject var imageGenerationService: ImageGenerationService
     
@@ -94,6 +97,9 @@ struct ItemDetailView: View {
         }
         .onDisappear {
             parsingTask?.cancel()
+            verifiedPageToUse = nil
+            verifiedMetadata = nil
+            verificationRequest = nil
             flushPendingTextEdits()
         }
         .onChange(of: itemDetailState.parsingRequestItemId) { _, requestedItemId in
@@ -132,6 +138,12 @@ struct ItemDetailView: View {
                         onCancel: clearParsingDiff
                     )
                 }
+            }
+            .liveAppLanguage()
+        }
+        .sheet(item: $verificationRequest, onDismiss: useVerifiedPage) { request in
+            WebPageVerificationView(url: request.url) { page in
+                verifiedPageToUse = page
             }
             .liveAppLanguage()
         }
@@ -247,6 +259,8 @@ struct ItemDetailView: View {
                 .disabled(parsingSession.isRunning)
                 .onChange(of: bookmarkURL) { _, newValue in
                     scheduleBookmarkURLUpdate(newValue)
+                    verifiedMetadata = nil
+                    if !parsingSession.isRunning { parsingSession.reset() }
                 }
 
             Button(action: startAIParsing) {
@@ -262,6 +276,21 @@ struct ItemDetailView: View {
             .disabled(bookmarkURL.isEmpty || parsingSession.isRunning)
 
             BookmarkParsingProgressView(session: parsingSession)
+
+            if parsingSession.requiresBrowserVerification {
+                Button("Open webpage to verify access") {
+                    guard let url = URL(string: bookmarkURL) else { return }
+                    verifiedPageToUse = nil
+                    verifiedMetadata = nil
+                    verificationRequest = WebPageVerificationRequest(url: url, purpose: .aiParsing)
+                }
+                .disabled(parsingSession.isRunning)
+            }
+
+            if verifiedMetadata != nil {
+                Button("Apply webpage metadata", action: applyVerifiedMetadata)
+                    .disabled(parsingSession.isRunning)
+            }
 
             if let parsingMessage {
                 LocalizedMessageText(parsingMessage)
@@ -301,8 +330,11 @@ struct ItemDetailView: View {
             Label("Favorite", systemImage: isFavorite ? "star.fill" : "star")
                 .font(.system(size: 12, weight: .medium))
                 .foregroundStyle(isFavorite ? .yellow : .primary)
+                .frame(maxWidth: .infinity, alignment: .leading)
         }
         .toggleStyle(.switch)
+        .controlSize(.small)
+        .accessibilityLabel("Favorite")
         .onChange(of: isFavorite) { _, newValue in
             updateBookmarkFavorite(newValue)
         }
@@ -833,7 +865,63 @@ struct ItemDetailView: View {
         startAIParsing()
     }
 
+    private func useVerifiedPage() {
+        guard let page = verifiedPageToUse else { return }
+        verifiedPageToUse = nil
+        do {
+            guard let url = URL(string: bookmarkURL) else { throw WebPageAccessError.sourceChanged }
+            try page.validate(for: url)
+            verifiedMetadata = (page.requestedURL, try page.metadata())
+            startAIParsing(using: page)
+        } catch {
+            parsingMessage = LocalizedMessage(error)
+            parsingFailed = true
+        }
+    }
+
+    private func applyVerifiedMetadata() {
+        guard let loaded = verifiedMetadata, var updated = bookmark else { return }
+        guard let storedURL = URL(string: updated.url),
+              let editedURL = URL(string: bookmarkURL),
+              WebPageAccess.sameSource(loaded.sourceURL, storedURL),
+              WebPageAccess.sameSource(loaded.sourceURL, editedURL) else {
+            verifiedMetadata = nil
+            parsingMessage = LocalizedMessage(WebPageAccessError.sourceChanged)
+            parsingFailed = true
+            return
+        }
+        updated.title = bookmarkTitle
+        updated.notes = notes
+        updated.url = bookmarkURL
+        updated.metadata = loaded.value
+        updated.icon = loaded.value.faviconURL ?? updated.icon
+        if BookmarkParsingPolicy.isPlaceholderTitle(updated.title), let title = loaded.value.title {
+            updated.title = title
+        }
+        if updated.notes?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ?? true {
+            updated.notes = loaded.value.description
+        }
+        updated.modifiedDate = Date()
+        do {
+            try dataStorage.updateBookmark(updated)
+            titleSaveTask?.cancel()
+            urlSaveTask?.cancel()
+            notesSaveTask?.cancel()
+            verifiedMetadata = nil
+            loadItemData()
+            parsingMessage = "Webpage metadata updated."
+            parsingFailed = false
+        } catch {
+            parsingMessage = LocalizedMessage(error)
+            parsingFailed = true
+        }
+    }
+
     private func startAIParsing() {
+        startAIParsing(using: nil)
+    }
+
+    private func startAIParsing(using verifiedPage: VerifiedWebPage?) {
         guard bookmark != nil,
               !bookmarkURL.isEmpty,
               !parsingSession.isRunning else { return }
@@ -845,15 +933,18 @@ struct ItemDetailView: View {
         parsingMessage = nil
         parsingFailed = false
 
+        let requestedURL = bookmarkURL
         parsingTask = Task {
             do {
                 let categories = dataStorage.categories
                     .filter { $0.name != "All Bookmarks" && $0.name != "Favorites" }
                 let output = try await parsingSession.parse(
-                    url: bookmarkURL,
+                    url: requestedURL,
                     categories: categories,
-                    tags: dataStorage.tags
+                    tags: dataStorage.tags,
+                    verifiedPage: verifiedPage
                 )
+                guard bookmarkURL == requestedURL else { throw WebPageAccessError.sourceChanged }
                 guard let currentBookmark = bookmark else { return }
 
                 let currentCategory = dataStorage.category(for: currentBookmark.categoryId)
@@ -929,6 +1020,7 @@ struct ItemDetailView: View {
 
         do {
             try dataStorage.updateBookmark(updated)
+            verifiedMetadata = nil
             loadItemData()
             parsingMessage = "Selected changes applied."
             clearParsingDiff()

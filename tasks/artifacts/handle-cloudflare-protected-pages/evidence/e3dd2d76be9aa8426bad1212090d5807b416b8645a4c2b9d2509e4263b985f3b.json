@@ -1,0 +1,612 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "handle-cloudflare-protected-pages",
+  "files": [
+    {
+      "path": "Seahorse/Localizable.xcstrings",
+      "sha256": "7a9b022c2aca9fb1dc3dd7b32594d67f7f27857f1ed090fdb585192a47b6c0f4",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "0c87359a5919738dbc881f0dad74dc6285669c85"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "0c87359a5919738dbc881f0dad74dc6285669c85",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Models/WebMetadata.swift",
+      "sha256": "87a17486863a973a40c56d91e9d40ce6f7889a816b9edf4acdd826cd01f33510",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "c5755442e8dfd1fb3f1d4029e1a78d8b75849e59"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "c5755442e8dfd1fb3f1d4029e1a78d8b75849e59",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/SeahorseApp.swift",
+      "sha256": "27dbe0cf2e181dca668dc391a759b361e126f06a2b6ec5d31aa363455fa33bcf",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "a2bde07fce6314588f841c6b84caddf9207ce93c"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "a2bde07fce6314588f841c6b84caddf9207ce93c",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Services/AIManager.swift",
+      "sha256": "2a6cbcb094ba1ac7dc98b5632b0571e7b2c113045dd41d089b0a486691011039",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "de12cde1cbad861f2764d6d97c833fc367408449"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "de12cde1cbad861f2764d6d97c833fc367408449",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Services/BookmarkParsingSession.swift",
+      "sha256": "e65dc90854494329d9cc394ac75c4696b22cb1565ecfc047777ba3c6a5c70551",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "88538faf195c840d6149115f35dfaa809b3ed6d8"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "88538faf195c840d6149115f35dfaa809b3ed6d8",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Services/NetworkManager.swift",
+      "sha256": "b10b2c421c39abb1ff6e474c906b11d269927c7ab686c5017261ad358951bf4c",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "2551630cc9923e23a0ad1649ba80ba02592467c6"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "2551630cc9923e23a0ad1649ba80ba02592467c6",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Services/OpenGraphService.swift",
+      "sha256": "60e1c0dc738663d4d5635cb2c9db23fbe54fa50c84b193ed2a568b79f0eb73af",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "9300e318fa2d5ec5ec4b082f75e0fd63489cfc95"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "9300e318fa2d5ec5ec4b082f75e0fd63489cfc95",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Services/WebMetadataParser.swift",
+      "sha256": "88ef2929d3bd171604803bcaea17064a57deb3e0f59c759d03f7c82826a3cdf6",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "b22503bf37a80fe76dd039693d3f89e5f77b26ca"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "b22503bf37a80fe76dd039693d3f89e5f77b26ca",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Services/WebPageAccess.swift",
+      "sha256": "a0545d2b5cc111a1bd3c847774b22f9be816eaf8ace0a45b336c4429a7eb4c42",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "Seahorse/Utilities/ErrorLocalization.swift",
+      "sha256": "22addaae11a7b208b1c8e5f5f8cddb34a4cde4330626d8f7ecd062027c9d230f",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "Seahorse/Utilities/LocalizedMessage.swift",
+      "sha256": "59e155e7ccb1879e5676eaffa6062bd90b46a20973bb492c9aa27207c5f4d6df",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "1b5d12f450b73ec154e78dfcdfeb8ba0c37b9c06"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "1b5d12f450b73ec154e78dfcdfeb8ba0c37b9c06",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Utilities/StoredAIError.swift",
+      "sha256": "344c2531de1ea637d1788b6a03a2a61a99d285e5a3030b42a4102bd979670b1a",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "8aae572531ce45bcc1ece614fe33d69a05f6ba7f"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "8aae572531ce45bcc1ece614fe33d69a05f6ba7f",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Utilities/View+LiveAppLanguage.swift",
+      "sha256": "f6524a7d9973aa7a8b9ee9bae775bcec1dda0fbfafded7263e6271bf3ae7432a",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "45154e603f654f8e676249586c4c8d3e585d46b7"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "45154e603f654f8e676249586c4c8d3e585d46b7",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/AddItems/AddBookmarkView.swift",
+      "sha256": "04515f9dc65f74e9aa139128052d044b338d924eb94eefe21063341903c3c94d",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "db090496595d64e2c30a88536dd5c48a6ee3f2fd"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "db090496595d64e2c30a88536dd5c48a6ee3f2fd",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Components/WebPageVerificationView.swift",
+      "sha256": "da483f5e60396ecd06b62c93800fe043eba5267a1af31d54e54b334b19d99698",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "Seahorse/Views/Previews/ItemDetailView.swift",
+      "sha256": "f20a6eeec0c962550579b680f7d02d67d8cb1e3388aefd3de4c94fff98a80e92",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "d9832fdda0ee6c2eede58b92b3983a4bd6173107"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "d9832fdda0ee6c2eede58b92b3983a4bd6173107",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Previews/ItemDetailWindow.swift",
+      "sha256": "9e7fa404454b330951cef99b8d58d66841880abe962e7c29ff726b8619c4bb9b",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "32adcc1b0e32ef55c7ffa1b748157f4d399aca03"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "32adcc1b0e32ef55c7ffa1b748157f4d399aca03",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "tasks/artifacts/handle-cloudflare-protected-pages/evidence/AccessPipelineProbe-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/handle-cloudflare-protected-pages/evidence/AccessPipelineProbe.swift",
+      "sha256": "b5743142bffcaa2cd2878cdde7bc732945e93303a0445970108833b82d95bdbd",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/handle-cloudflare-protected-pages/evidence/BrowserAccessProbe-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/handle-cloudflare-protected-pages/evidence/BrowserAccessProbe.swift",
+      "sha256": "ccd72efe659b4b0dc2668289b347a72bf8d91c3b78570e3d041cd6ea63571f0a",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/handle-cloudflare-protected-pages/evidence/WebAccessPreview-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/handle-cloudflare-protected-pages/evidence/WebAccessPreview.swift",
+      "sha256": "33172d7f88e3b91701d7079ec218746291f55e9f30cd3d111c8851ce10a4b8c3",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/handle-cloudflare-protected-pages/evidence/baseline.json",
+      "sha256": "b96964255b7beed08f1264ec5bc2126ee725365e16639ecb8863d7049c4b19ee",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/handle-cloudflare-protected-pages/evidence/baseline/AIManager.swift",
+      "sha256": "b8a7607c5ae82e246aa2227518f42b80b0f6537e542ef57a124a12821b16d262",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/handle-cloudflare-protected-pages/evidence/baseline/AddBookmarkView.swift",
+      "sha256": "11c67c76152476c6f95ee504372557fd3f8b07bbae898ae9d2c4b62176bafc80",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/handle-cloudflare-protected-pages/evidence/baseline/BookmarkParsingSession.swift",
+      "sha256": "5c32d5b7122c25d604411c108c9d8ec4eef033b8b61a4be8585430326028cd9a",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/handle-cloudflare-protected-pages/evidence/baseline/ItemDetailView.swift",
+      "sha256": "50ce5d7a5cb227f0d34f57a65c23c94891504ad39cd02f03875ec570ae1530f1",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/handle-cloudflare-protected-pages/evidence/baseline/Localizable.xcstrings",
+      "sha256": "bcf9c404e021bc8218359de2c8736542155c99ef742125ef95a194844d570256",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/handle-cloudflare-protected-pages/evidence/baseline/OpenGraphService.swift",
+      "sha256": "7d32a62eb2501fa1bcc4eb567e31591bcd317dab4a1afb9be429c57ddf892381",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/handle-cloudflare-protected-pages/evidence/browser-before-policy-fix.json",
+      "sha256": "470be6753be4c808ddfbc9319fb389f19e939d6333c78fcadcbd902b8e31703a",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/handle-cloudflare-protected-pages/evidence/browser-results.json",
+      "sha256": "dd22b309721338eb70ca8b8374b93f0f7769ae5962656cb4ad65bf928b315d4c",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/handle-cloudflare-protected-pages/evidence/browser-results.json.states.log",
+      "sha256": "dc796eae3f5d6d1aaa96fab4b1c111c48fcb7856073cbecd4b25433e2dd6e643",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/handle-cloudflare-protected-pages/evidence/build-01.log",
+      "sha256": "7128fed380ff3001ecbccf398dd7b9f5e39ff76689f99561e5232fb5ab05f289",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/handle-cloudflare-protected-pages/evidence/build-02.log",
+      "sha256": "858a91096b1515feeac9e3087faddde523f189f3ba8755054e6fcab292cefe8b",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/handle-cloudflare-protected-pages/evidence/build-03.log",
+      "sha256": "4675549f25cca08e559022548acbbd14c6357781a8ac39b9d8b01cb777d4bf7d",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/handle-cloudflare-protected-pages/evidence/build-04.log",
+      "sha256": "1246bf86658519144cca21d345fc24c125dd0f413fb155c7f8f4b744fded9958",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/handle-cloudflare-protected-pages/evidence/build-05.log",
+      "sha256": "0d06ce96f3b0b330459d0f3fee601afdc1246d200eb80a57c4efd288a0bdf546",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/handle-cloudflare-protected-pages/evidence/build-06-dependency.json",
+      "sha256": "07b54b0232fc6bc99b5dad89252338749613e9573b9be1c762be72cc738966e5",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/handle-cloudflare-protected-pages/evidence/build-06.log",
+      "sha256": "f2c764d3945721ee553a1497787820cf420e082566aec204254eab8b72b60807",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/handle-cloudflare-protected-pages/evidence/build-command.json",
+      "sha256": "582b51f5f9110a46ecf53bcdb1e8bd0b09756370bc08d31aefd6677cc3651360",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/handle-cloudflare-protected-pages/evidence/build-probes.py",
+      "sha256": "65723ba7a323ef801eb75001e9b178b770a1b6370abd4846250218d9c8901a7d",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/handle-cloudflare-protected-pages/evidence/catalog-audit.json",
+      "sha256": "900c502efbbc38506855027e26901d9719dc66117aad51df8df7dafee02d6577",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/handle-cloudflare-protected-pages/evidence/catalog-task-owned.json",
+      "sha256": "1e97da1546d5b4dfc04b3fd0fa9af20345b9d70066f853b2d7de43fb58cf7cab",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/handle-cloudflare-protected-pages/evidence/fixture-pid.txt",
+      "sha256": "3fb174c0a8e61dd35ccad2f73c3f90e3b62a89d64f8bec8c95e0a03fe9d05135",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/handle-cloudflare-protected-pages/evidence/fixture-requests.json",
+      "sha256": "807b5d9ab3d55ec9311aff5576f2551b76be75e37e6d2f515dc94c3b188eba7e",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/handle-cloudflare-protected-pages/evidence/fixture-server.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/handle-cloudflare-protected-pages/evidence/fixture-server.py",
+      "sha256": "608cfb22370b27067fc864efa5e41e0b141642cf55e8a4fc41f519fa1b33a762",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/handle-cloudflare-protected-pages/evidence/fixture.json",
+      "sha256": "e1a44dc67ab88e88c386adc76042b554fa4848b66219b0be3a24ba7bca26fcc9",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/handle-cloudflare-protected-pages/evidence/pipeline-probe.log",
+      "sha256": "18b475420f43928d0b6581284fc639e9678bf094336a0c98dd7f88d3a01a2559",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/handle-cloudflare-protected-pages/evidence/pipeline-results.json",
+      "sha256": "9d3072ac221a5615250b036291d08b3d380e49ddd3527fb003caf16f895c3e85",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/handle-cloudflare-protected-pages/evidence/probe-apps.json",
+      "sha256": "8032424d92ecce7f1f8a4fc3febb9cd31d916d21dcc861c1c50c0043f0861d55",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/handle-cloudflare-protected-pages/evidence/reported-site-observation.json",
+      "sha256": "7cfab9653ff52385a5b3d3ee514b11c059ee7fc882fc4fd29ecf6d7e59b693d7",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/handle-cloudflare-protected-pages/evidence/runtime-identity.json",
+      "sha256": "901b85bad3252558213f79a7aaecabef951f0acc04e88e45fe42fc8bcd07283a",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/handle-cloudflare-protected-pages/evidence/task-owned.diff",
+      "sha256": "1df1824b743350e6da96cb74d9916b491610ae80526028fabce36ed44e4a8caa",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/handle-cloudflare-protected-pages/evidence/ui-after.json",
+      "sha256": "7d06a9c5f0fda6eaeb5d7846531f7df6d00e3eadbc81359d05ebdfad41c5510e",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/handle-cloudflare-protected-pages/evidence/ui-before.json",
+      "sha256": "4a53cf34ec25a3036a0a88167ed3d7357048b2897328ee3ca80e9646aff45b87",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/handle-cloudflare-protected-pages/evidence/ui-metadata-applied.png",
+      "sha256": "7161f461386e5e9e1c8d2e4d704e17182cb7c54d60d6824af718268e7271f93f",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/handle-cloudflare-protected-pages/evidence/ui-verification-before.png",
+      "sha256": "da68c966ceedf584e3142b02fbd47266e76c926c8c4740aac8800314465b1c3a",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/handle-cloudflare-protected-pages/verification.md",
+      "sha256": "21ba7074d71a0b1242d4965b134600e514473aa81b60169d4aa7dbbcbf7d75d1",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

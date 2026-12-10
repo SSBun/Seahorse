@@ -1,0 +1,376 @@
+--- a/Seahorse/Views/Settings/BasicSettingsView.swift
++++ b/Seahorse/Views/Settings/BasicSettingsView.swift
+@@ -48,23 +48,21 @@
+                     Divider()
+ 
+                     // Startup Setting
+-                    VStack(alignment: .leading, spacing: 10) {
+-                        VStack(alignment: .leading, spacing: 8) {
+-                            VStack(alignment: .leading, spacing: 4) {
+-                                Text(L10n.launchAtLogin)
+-                                    .font(.system(size: 13, weight: .semibold))
+-
+-                                Text(L10n.launchAtLoginHint)
+-                                    .font(.system(size: 11))
+-                                    .foregroundStyle(.secondary)
+-                            }
+-
+-                            Toggle("", isOn: $startupManager.launchAtLogin)
+-                                .toggleStyle(LeadingSettingsToggleStyle())
+-                                .accessibilityLabel(L10n.launchAtLogin)
+-                                .accessibilityHint(L10n.launchAtLoginHint)
+-                        }
+-                    }
++                    Toggle(isOn: $startupManager.launchAtLogin) {
++                        VStack(alignment: .leading, spacing: 4) {
++                            Text(L10n.launchAtLogin)
++                                .font(.system(size: 13, weight: .semibold))
++
++                            Text(L10n.launchAtLoginHint)
++                                .font(.system(size: 11))
++                                .foregroundStyle(.secondary)
++                        }
++                        .frame(maxWidth: .infinity, alignment: .leading)
++                    }
++                    .toggleStyle(.switch)
++                    .controlSize(.small)
++                    .accessibilityLabel(L10n.launchAtLogin)
++                    .accessibilityHint(L10n.launchAtLoginHint)
+                 }
+ 
+                 SettingsSection {
+@@ -93,21 +91,27 @@
+ 
+                         // Grid Column Count
+                         VStack(alignment: .leading, spacing: 8) {
+-                            Text("Grid Column Count")
+-                                .font(.system(size: 12, weight: .medium))
+-
+-                            HStack(spacing: 12) {
+-                                Toggle("Auto", isOn: $appearanceManager.isAutoColumnCount)
+-                                    .toggleStyle(LeadingSettingsToggleStyle())
+-
+-                                if !appearanceManager.isAutoColumnCount {
+-                                    Picker("", selection: $appearanceManager.gridColumnCount) {
+-                                        ForEach(2...6, id: \.self) { count in
+-                                            Text("\(count)").tag(count)
+-                                        }
++                            Toggle(isOn: $appearanceManager.isAutoColumnCount) {
++                                VStack(alignment: .leading, spacing: 4) {
++                                    Text("Grid Column Count")
++                                        .font(.system(size: 12, weight: .medium))
++                                    Text("Auto")
++                                        .font(.system(size: 11))
++                                        .foregroundStyle(.secondary)
++                                }
++                                .frame(maxWidth: .infinity, alignment: .leading)
++                            }
++                            .toggleStyle(.switch)
++                            .controlSize(.small)
++
++                            if !appearanceManager.isAutoColumnCount {
++                                Picker("Grid Column Count", selection: $appearanceManager.gridColumnCount) {
++                                    ForEach(2...6, id: \.self) { count in
++                                        Text("\(count)").tag(count)
+                                     }
+-                                    .pickerStyle(.segmented)
+-                                }
++                                }
++                                .pickerStyle(.segmented)
++                                .labelsHidden()
+                             }
+                         }
+ 
+--- a/Seahorse/Views/Settings/AdvancedSettingsView.swift
++++ b/Seahorse/Views/Settings/AdvancedSettingsView.swift
+@@ -26,7 +26,7 @@
+                             .font(.system(size: 13, weight: .semibold))
+ 
+                         // Enable/Disable Switch
+-                        VStack(alignment: .leading, spacing: 8) {
++                        Toggle(isOn: $copyMonitor.isEnabled) {
+                             VStack(alignment: .leading, spacing: 4) {
+                                 Text("Enable Copy Detection")
+                                     .font(.system(size: 13, weight: .medium))
+@@ -35,12 +35,13 @@
+                                     .font(.system(size: 11))
+                                     .foregroundStyle(.secondary)
+                             }
+-
+-                            Toggle("", isOn: $copyMonitor.isEnabled)
+-                                .accessibilityLabel("Enable Copy Detection")
+-                                .toggleStyle(LeadingSettingsToggleStyle())
+-                                .disabled(!copyMonitor.hasAccessibilityPermission)
+-                        }
++                            .frame(maxWidth: .infinity, alignment: .leading)
++                        }
++                        .toggleStyle(.switch)
++                        .controlSize(.small)
++                        .accessibilityLabel("Enable Copy Detection")
++                        .accessibilityHint("Automatically save items when you copy the same content twice within the time window")
++                        .disabled(!copyMonitor.hasAccessibilityPermission)
+                         .padding(.vertical, 8)
+ 
+                         // Permission Status
+@@ -93,7 +94,7 @@
+                             Divider()
+ 
+                             // Feedback Setting
+-                            VStack(alignment: .leading, spacing: 8) {
++                            Toggle(isOn: $copyMonitor.enableFeedback) {
+                                 VStack(alignment: .leading, spacing: 4) {
+                                     Text("Success Feedback")
+                                         .font(.system(size: 13, weight: .medium))
+@@ -102,11 +103,12 @@
+                                         .font(.system(size: 11))
+                                         .foregroundStyle(.secondary)
+                                 }
+-
+-                                Toggle("", isOn: $copyMonitor.enableFeedback)
+-                                    .accessibilityLabel("Success Feedback")
+-                                    .toggleStyle(LeadingSettingsToggleStyle())
+-                            }
++                                .frame(maxWidth: .infinity, alignment: .leading)
++                            }
++                            .toggleStyle(.switch)
++                            .controlSize(.small)
++                            .accessibilityLabel("Success Feedback")
++                            .accessibilityHint("Play sound and haptic feedback when an item is saved")
+                         }
+                     }
+ 
+@@ -145,7 +147,7 @@
+                         Text("Duplicate Bookmarks")
+                             .font(.system(size: 13, weight: .semibold))
+ 
+-                        VStack(alignment: .leading, spacing: 8) {
++                        Toggle(isOn: $updateDuplicateBookmarkAddedDate) {
+                             VStack(alignment: .leading, spacing: 4) {
+                                 Text("Update Added Time When Collected Again")
+                                     .font(.system(size: 13, weight: .medium))
+@@ -154,11 +156,12 @@
+                                     .font(.system(size: 11))
+                                     .foregroundStyle(.secondary)
+                             }
+-
+-                            Toggle("", isOn: $updateDuplicateBookmarkAddedDate)
+-                                .accessibilityLabel("Update Added Time When Collected Again")
+-                                .toggleStyle(LeadingSettingsToggleStyle())
+-                        }
++                            .frame(maxWidth: .infinity, alignment: .leading)
++                        }
++                        .toggleStyle(.switch)
++                        .controlSize(.small)
++                        .accessibilityLabel("Update Added Time When Collected Again")
++                        .accessibilityHint("Move the existing bookmark to the top by updating its added time without replacing its content")
+                         .padding(.vertical, 8)
+                     }
+ 
+@@ -169,7 +172,7 @@
+                         Text("System Notifications")
+                             .font(.system(size: 13, weight: .semibold))
+ 
+-                        VStack(alignment: .leading, spacing: 8) {
++                        Toggle(isOn: $isNotificationEnabled) {
+                             VStack(alignment: .leading, spacing: 4) {
+                                 Text("Show Notification When Saving Items")
+                                     .font(.system(size: 13, weight: .medium))
+@@ -178,15 +181,16 @@
+                                     .font(.system(size: 11))
+                                     .foregroundStyle(.secondary)
+                             }
+-
+-                            Toggle("", isOn: $isNotificationEnabled)
+-                                .accessibilityLabel("Show Notification When Saving Items")
+-                                .toggleStyle(LeadingSettingsToggleStyle())
+-                                .onChange(of: isNotificationEnabled) { oldValue, newValue in
+-                                    if newValue {
+-                                        NotificationService.shared.requestAuthorization()
+-                                    }
+-                                }
++                            .frame(maxWidth: .infinity, alignment: .leading)
++                        }
++                        .toggleStyle(.switch)
++                        .controlSize(.small)
++                        .accessibilityLabel("Show Notification When Saving Items")
++                        .accessibilityHint("Display a system notification at the top right when a new item is saved")
++                        .onChange(of: isNotificationEnabled) { oldValue, newValue in
++                            if newValue {
++                                NotificationService.shared.requestAuthorization()
++                            }
+                         }
+                         .padding(.vertical, 8)
+                     }
+--- a/Seahorse/Views/Settings/AISettingsView.swift
++++ b/Seahorse/Views/Settings/AISettingsView.swift
+@@ -34,21 +34,32 @@
+                 SettingsSection("Parsing") {
+                     // Auto AI Parsing
+                     VStack(alignment: .leading, spacing: 10) {
+-                        Toggle("Auto AI Parsing", isOn: $aiSettings.autoParsingEnabled)
+-                            .font(.system(size: 13, weight: .semibold))
+-
+-                        Text("Automatically parse new bookmarks with AI to refine title, generate summary, and suggest tags")
+-                            .font(.system(size: 11))
+-                            .foregroundStyle(.secondary)
+-
+-                        if aiSettings.autoParsingEnabled {
+-                            VStack(alignment: .leading, spacing: 8) {
+-                                Toggle("Create New Tags", isOn: $aiSettings.autoParsingCreateTags)
+-                                    .font(.system(size: 12))
+-                                Text("Allow AI to create at most two new tags when an existing tag does not fit")
++                        Toggle(isOn: $aiSettings.autoParsingEnabled) {
++                            VStack(alignment: .leading, spacing: 4) {
++                                Text("Auto AI Parsing")
++                                    .font(.system(size: 13, weight: .semibold))
++                                Text("Automatically parse new bookmarks with AI to refine title, generate summary, and suggest tags")
+                                     .font(.system(size: 11))
+                                     .foregroundStyle(.secondary)
+                             }
++                            .frame(maxWidth: .infinity, alignment: .leading)
++                        }
++                        .toggleStyle(.switch)
++                        .controlSize(.small)
++
++                        if aiSettings.autoParsingEnabled {
++                            Toggle(isOn: $aiSettings.autoParsingCreateTags) {
++                                VStack(alignment: .leading, spacing: 4) {
++                                    Text("Create New Tags")
++                                        .font(.system(size: 12))
++                                    Text("Allow AI to create at most two new tags when an existing tag does not fit")
++                                        .font(.system(size: 11))
++                                        .foregroundStyle(.secondary)
++                                }
++                                .frame(maxWidth: .infinity, alignment: .leading)
++                            }
++                            .toggleStyle(.switch)
++                            .controlSize(.small)
+                         }
+                     }
+ 
+--- a/Seahorse/Views/Settings/MCPSettingsSectionView.swift
++++ b/Seahorse/Views/Settings/MCPSettingsSectionView.swift
+@@ -11,7 +11,7 @@
+             Text("MCP Server")
+                 .font(.system(size: 13, weight: .semibold))
+ 
+-            VStack(alignment: .leading, spacing: 8) {
++            Toggle(isOn: $settings.isEnabled) {
+                 VStack(alignment: .leading, spacing: 4) {
+                     Text("Enable MCP Server")
+                         .font(.system(size: 13, weight: .medium))
+@@ -19,14 +19,15 @@
+                         .font(.system(size: 11))
+                         .foregroundStyle(.secondary)
+                 }
+-
+-                Toggle("", isOn: $settings.isEnabled)
+-                    .accessibilityLabel("Enable MCP Server")
+-                    .toggleStyle(LeadingSettingsToggleStyle())
+-                    .disabled(settings.status == .restarting)
+-                    .onChange(of: settings.isEnabled) { _, _ in
+-                        manager.restart()
+-                    }
++                .frame(maxWidth: .infinity, alignment: .leading)
++            }
++            .toggleStyle(.switch)
++            .controlSize(.small)
++            .accessibilityLabel("Enable MCP Server")
++            .accessibilityHint("Allow local agents to search, create, and update Seahorse bookmarks.")
++            .disabled(settings.status == .restarting)
++            .onChange(of: settings.isEnabled) { _, _ in
++                manager.restart()
+             }
+ 
+             Divider()
+--- a/Seahorse/Views/Settings/SettingsView.swift
++++ b/Seahorse/Views/Settings/SettingsView.swift
+@@ -80,7 +80,7 @@
+                 }
+                 .tag(SettingsTab.about)
+         }
+-        .toggleStyle(LeadingSettingsToggleStyle())
++        .toggleStyle(.switch)
+         .frame(width: 600)
+         .frame(minHeight: 1, idealHeight: 500, maxHeight: .infinity)
+         .onPreferenceChange(SettingsContentHeightsKey.self) { contentHeights = $0 }
+--- a/Seahorse/Views/AddItems/AddBookmarkView.swift
++++ b/Seahorse/Views/AddItems/AddBookmarkView.swift
+@@ -260,8 +260,11 @@
+                                 Text("Add to Favorites")
+                                     .font(.system(size: 13))
+                             }
++                            .frame(maxWidth: .infinity, alignment: .leading)
+                         }
+                         .toggleStyle(.switch)
++                        .controlSize(.small)
++                        .accessibilityLabel("Add to Favorites")
+                     }
+                 }
+                 .padding(24)
+--- a/Seahorse/Views/AddItems/AddImageView.swift
++++ b/Seahorse/Views/AddItems/AddImageView.swift
+@@ -221,8 +221,11 @@
+                                 Text("Add to Favorites")
+                                     .font(.system(size: 13))
+                             }
++                            .frame(maxWidth: .infinity, alignment: .leading)
+                         }
+                         .toggleStyle(.switch)
++                        .controlSize(.small)
++                        .accessibilityLabel("Add to Favorites")
+                     }
+                 }
+                 .padding(24)
+--- a/Seahorse/Views/AddItems/AddTextView.swift
++++ b/Seahorse/Views/AddItems/AddTextView.swift
+@@ -177,8 +177,11 @@
+                                 Text("Add to Favorites")
+                                     .font(.system(size: 13))
+                             }
++                            .frame(maxWidth: .infinity, alignment: .leading)
+                         }
+                         .toggleStyle(.switch)
++                        .controlSize(.small)
++                        .accessibilityLabel("Add to Favorites")
+                     }
+                 }
+                 .padding(24)
+--- a/Seahorse/Views/Previews/ItemDetailView.swift
++++ b/Seahorse/Views/Previews/ItemDetailView.swift
+@@ -330,8 +330,11 @@
+             Label("Favorite", systemImage: isFavorite ? "star.fill" : "star")
+                 .font(.system(size: 12, weight: .medium))
+                 .foregroundStyle(isFavorite ? .yellow : .primary)
++                .frame(maxWidth: .infinity, alignment: .leading)
+         }
+         .toggleStyle(.switch)
++        .controlSize(.small)
++        .accessibilityLabel("Favorite")
+         .onChange(of: isFavorite) { _, newValue in
+             updateBookmarkFavorite(newValue)
+         }
+--- a/Seahorse/Views/Settings/LeadingSettingsToggleStyle.swift
++++ /dev/null
+@@ -1,21 +0,0 @@
+-#if os(macOS)
+-import SwiftUI
+-
+-/// Keeps the switch and its label together at the leading edge.
+-struct LeadingSettingsToggleStyle: ToggleStyle {
+-    func makeBody(configuration: Configuration) -> some View {
+-        HStack(spacing: 8) {
+-            Toggle(isOn: configuration.$isOn) {
+-                configuration.label
+-            }
+-            .labelsHidden()
+-            .toggleStyle(.switch)
+-            .fixedSize()
+-
+-            configuration.label
+-                .accessibilityHidden(true)
+-        }
+-        .fixedSize(horizontal: true, vertical: false)
+-    }
+-}
+-#endif

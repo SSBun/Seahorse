@@ -1,0 +1,12 @@
+{
+  "autoColumns" : true,
+  "autoParsing" : true,
+  "copyEnabled" : true,
+  "feedback" : true,
+  "language" : "zh-Hans",
+  "mcpEnabled" : false,
+  "mcpStatus" : "Stopped",
+  "newTags" : true,
+  "page" : 2,
+  "permission" : true
+}

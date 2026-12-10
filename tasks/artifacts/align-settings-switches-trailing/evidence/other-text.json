@@ -1,0 +1,575 @@
+{
+  "executed": 1,
+  "failed_step": null,
+  "observation": {
+    "ok": true,
+    "state": {
+      "app_name": "Native Settings Probe",
+      "element_count": 22,
+      "elements": [
+        {
+          "actions": [
+            "AXRaise"
+          ],
+          "depth": 0,
+          "element_index": 0,
+          "element_token": "s00000090:0",
+          "frame": {
+            "h": 772.0,
+            "w": 600.0,
+            "x": 100.0,
+            "y": 508.0
+          },
+          "label": "Native Settings Probe",
+          "role": "AXWindow",
+          "subrole": "AXStandardWindow",
+          "title": "Native Settings Probe"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 1,
+          "description": "书签",
+          "element_index": 1,
+          "element_token": "s00000090:1",
+          "enabled": true,
+          "frame": {
+            "h": 24.0,
+            "w": 50.0,
+            "x": 245.5,
+            "y": 548.0
+          },
+          "label": "书签",
+          "parent_index": 0,
+          "role": "AXButton"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 1,
+          "description": "图片",
+          "element_index": 2,
+          "element_token": "s00000090:2",
+          "enabled": true,
+          "frame": {
+            "h": 24.0,
+            "w": 50.0,
+            "x": 303.5,
+            "y": 548.0
+          },
+          "label": "图片",
+          "parent_index": 0,
+          "role": "AXButton"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 1,
+          "description": "文本",
+          "element_index": 3,
+          "element_token": "s00000090:3",
+          "enabled": true,
+          "frame": {
+            "h": 24.0,
+            "w": 50.0,
+            "x": 361.5,
+            "y": 548.0
+          },
+          "label": "文本",
+          "parent_index": 0,
+          "role": "AXButton"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 1,
+          "description": "Detail",
+          "element_index": 4,
+          "element_token": "s00000090:4",
+          "enabled": true,
+          "frame": {
+            "h": 24.0,
+            "w": 59.0,
+            "x": 419.5,
+            "y": 548.0
+          },
+          "label": "Detail",
+          "parent_index": 0,
+          "role": "AXButton"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 1,
+          "description": "Bottom",
+          "element_index": 5,
+          "element_token": "s00000090:5",
+          "enabled": true,
+          "frame": {
+            "h": 24.0,
+            "w": 68.5,
+            "x": 486.5,
+            "y": 548.0
+          },
+          "label": "Bottom",
+          "parent_index": 0,
+          "role": "AXButton"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 1,
+          "description": "关闭",
+          "element_index": 6,
+          "element_token": "s00000090:6",
+          "enabled": true,
+          "frame": {
+            "h": 20.0,
+            "w": 20.0,
+            "x": 654.5,
+            "y": 602.0
+          },
+          "label": "关闭",
+          "parent_index": 0,
+          "role": "AXButton"
+        },
+        {
+          "actions": [
+            "AXShowMenu"
+          ],
+          "depth": 1,
+          "element_index": 7,
+          "element_token": "s00000090:7",
+          "frame": {
+            "h": 200.0,
+            "w": 552.0,
+            "x": 124.0,
+            "y": 693.0
+          },
+          "parent_index": 0,
+          "role": "AXTextArea"
+        },
+        {
+          "actions": [
+            "AXShowMenu"
+          ],
+          "depth": 1,
+          "element_index": 8,
+          "element_token": "s00000090:8",
+          "frame": {
+            "h": 80.0,
+            "w": 552.0,
+            "x": 124.0,
+            "y": 941.0
+          },
+          "parent_index": 0,
+          "role": "AXTextArea"
+        },
+        {
+          "actions": [
+            "AXPress",
+            "AXPress"
+          ],
+          "depth": 1,
+          "description": "添加到收藏夹",
+          "element_index": 9,
+          "element_token": "s00000090:9",
+          "enabled": true,
+          "frame": {
+            "h": 24.0,
+            "w": 54.0,
+            "x": 622.0,
+            "y": 1255.0
+          },
+          "label": "添加到收藏夹",
+          "parent_index": 0,
+          "role": "AXCheckBox",
+          "selected": false,
+          "subrole": "AXSwitch",
+          "value": "0"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 2,
+          "element_index": 10,
+          "element_token": "s00000090:10",
+          "parent_index": 0,
+          "role": "AXButton",
+          "subrole": "AXIncrementArrow"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 2,
+          "element_index": 11,
+          "element_token": "s00000090:11",
+          "parent_index": 0,
+          "role": "AXButton",
+          "subrole": "AXDecrementArrow"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 2,
+          "element_index": 12,
+          "element_token": "s00000090:12",
+          "frame": {
+            "h": 69.5,
+            "w": 6.0,
+            "x": 691.0,
+            "y": 1150.5
+          },
+          "parent_index": 0,
+          "role": "AXButton",
+          "subrole": "AXIncrementPage"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 2,
+          "element_index": 13,
+          "element_token": "s00000090:13",
+          "parent_index": 0,
+          "role": "AXButton",
+          "subrole": "AXDecrementPage"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 1,
+          "description": "取消",
+          "element_index": 14,
+          "element_token": "s00000090:14",
+          "enabled": true,
+          "frame": {
+            "h": 24.0,
+            "w": 50.0,
+            "x": 124.0,
+            "y": 1240.0
+          },
+          "label": "取消",
+          "parent_index": 0,
+          "role": "AXButton"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 1,
+          "description": "添加文本笔记",
+          "element_index": 15,
+          "element_token": "s00000090:15",
+          "enabled": false,
+          "frame": {
+            "h": 24.0,
+            "w": 101.5,
+            "x": 574.5,
+            "y": 1240.0
+          },
+          "label": "添加文本笔记",
+          "parent_index": 0,
+          "role": "AXButton"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 1,
+          "element_index": 16,
+          "element_token": "s00000090:16",
+          "enabled": true,
+          "frame": {
+            "h": 16.0,
+            "w": 16.0,
+            "x": 108.0,
+            "y": 516.0
+          },
+          "parent_index": 0,
+          "role": "AXButton",
+          "subrole": "AXCloseButton"
+        },
+        {
+          "actions": [
+            "AXPress",
+            "AXZoomWindow",
+            "AXShowMenu"
+          ],
+          "depth": 1,
+          "element_index": 17,
+          "element_token": "s00000090:17",
+          "enabled": true,
+          "frame": {
+            "h": 16.0,
+            "w": 16.0,
+            "x": 154.0,
+            "y": 516.0
+          },
+          "parent_index": 0,
+          "role": "AXButton",
+          "subrole": "AXFullScreenButton"
+        },
+        {
+          "actions": [
+            "AXPress"
+          ],
+          "depth": 1,
+          "element_index": 18,
+          "element_token": "s00000090:18",
+          "enabled": false,
+          "frame": {
+            "h": 16.0,
+            "w": 16.0,
+            "x": 131.0,
+            "y": 516.0
+          },
+          "parent_index": 0,
+          "role": "AXButton",
+          "subrole": "AXMinimizeButton"
+        },
+        {
+          "actions": [
+            "AXCancel"
+          ],
+          "depth": 0,
+          "element_index": 19,
+          "element_token": "s00000090:19",
+          "enabled": true,
+          "frame": {
+            "h": 30.0,
+            "w": 2560.0,
+            "x": 0.0,
+            "y": 0.0
+          },
+          "role": "AXMenuBar",
+          "selected": false
+        },
+        {
+          "actions": [
+            "AXCancel",
+            "AXPress",
+            "AXPick"
+          ],
+          "depth": 1,
+          "element_index": 20,
+          "element_token": "s00000090:20",
+          "enabled": true,
+          "frame": {
+            "h": 30.0,
+            "w": 34.0,
+            "x": 10.0,
+            "y": 0.0
+          },
+          "label": "Apple",
+          "parent_index": 19,
+          "role": "AXMenuBarItem",
+          "selected": false,
+          "title": "Apple"
+        },
+        {
+          "actions": [
+            "AXCancel",
+            "AXPress",
+            "AXPick"
+          ],
+          "depth": 1,
+          "element_index": 21,
+          "element_token": "s00000090:21",
+          "enabled": true,
+          "frame": {
+            "h": 30.0,
+            "w": 161.0,
+            "x": 44.0,
+            "y": 0.0
+          },
+          "label": "Native Settings Probe",
+          "parent_index": 19,
+          "role": "AXMenuBarItem",
+          "selected": false,
+          "title": "Native Settings Probe"
+        }
+      ],
+      "elements_complete": false,
+      "invalidated_snapshot_ids": [
+        "s0000008f"
+      ],
+      "observations": [
+        {
+          "depth": 1,
+          "frame": {
+            "h": 24.0,
+            "w": 115.0,
+            "x": 124.0,
+            "y": 600.0
+          },
+          "label": "添加文本笔记",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "添加文本笔记"
+        },
+        {
+          "depth": 1,
+          "frame": {
+            "h": 16.0,
+            "w": 105.5,
+            "x": 124.0,
+            "y": 669.0
+          },
+          "label": "内容 (Markdown)",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "内容 (Markdown)"
+        },
+        {
+          "depth": 1,
+          "frame": {
+            "h": 16.0,
+            "w": 184.5,
+            "x": 132.0,
+            "y": 703.0
+          },
+          "label": "在此输入您的 Markdown 内容...",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "在此输入您的 Markdown 内容..."
+        },
+        {
+          "depth": 1,
+          "frame": {
+            "h": 16.0,
+            "w": 52.0,
+            "x": 124.0,
+            "y": 917.0
+          },
+          "label": "补充笔记",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "补充笔记"
+        },
+        {
+          "depth": 1,
+          "frame": {
+            "h": 16.0,
+            "w": 139.5,
+            "x": 132.0,
+            "y": 951.0
+          },
+          "label": "添加补充笔记或元数据…",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "添加补充笔记或元数据…"
+        },
+        {
+          "depth": 1,
+          "frame": {
+            "h": 16.0,
+            "w": 26.0,
+            "x": 124.0,
+            "y": 1070.0
+          },
+          "label": "分类",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "分类"
+        },
+        {
+          "depth": 1,
+          "frame": {
+            "h": 16.0,
+            "w": 26.0,
+            "x": 124.0,
+            "y": 1147.0
+          },
+          "label": "标签",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "标签"
+        },
+        {
+          "depth": 1,
+          "frame": {
+            "h": 15.0,
+            "w": 213.0,
+            "x": 124.0,
+            "y": 1183.0
+          },
+          "label": "没有可用的标签。在“设置”中创建标签。",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "没有可用的标签。在“设置”中创建标签。"
+        },
+        {
+          "depth": 1,
+          "frame": {
+            "h": 15.0,
+            "w": 15.5,
+            "x": 125.5,
+            "y": 1259.5
+          },
+          "label": "个人收藏",
+          "parent_index": 0,
+          "role": "AXImage"
+        },
+        {
+          "depth": 1,
+          "frame": {
+            "h": 16.0,
+            "w": 77.5,
+            "x": 150.5,
+            "y": 1259.0
+          },
+          "label": "添加到收藏夹",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "添加到收藏夹"
+        },
+        {
+          "depth": 1,
+          "frame": {
+            "h": 16.0,
+            "w": 145.0,
+            "x": 182.0,
+            "y": 516.0
+          },
+          "label": "Native Settings Probe",
+          "parent_index": 0,
+          "role": "AXStaticText",
+          "value": "Native Settings Probe"
+        }
+      ],
+      "pid": 64281,
+      "returned_element_count": 22,
+      "snapshot_id": "s00000090",
+      "timeout_ms": 1000,
+      "total_element_count": 22,
+      "tree_format": "elements",
+      "truncated": false,
+      "ui_tree_revision": 1796740331768219,
+      "window_id": 5367,
+      "window_title": "Native Settings Probe"
+    },
+    "tool": "get_window_state"
+  },
+  "ok": true,
+  "steps": [
+    {
+      "index": 0,
+      "message": "Sent, effect not verified: Performed AXPress on [3] AXButton \"\".",
+      "ok": true,
+      "refound": "element s0000008e:3 went stale (the window changed); found the same AXButton \"文本\" again as [3] AXButton \"文本\"",
+      "tool": "click"
+    }
+  ],
+  "total": 1
+}
