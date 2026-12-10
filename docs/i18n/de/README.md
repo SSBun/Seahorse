@@ -23,7 +23,7 @@
 
 ## Installieren und den ersten Eintrag speichern
 
-Erfordert macOS 15.2 oder neuer. Das Release-Artefakt von v1.15.1 ist arm64 (Apple Silicon). Ein Intel-Installer wurde nicht verifiziert.
+Erfordert macOS 15.2 oder neuer. Das Release-Artefakt von v1.16.0 ist arm64 (Apple Silicon). Ein Intel-Installer wurde nicht verifiziert.
 
 1. Lade die DMG-Datei von [Releases](https://github.com/SSBun/Seahorse/releases/latest), öffne sie und ziehe `Seahorse.app` nach Applications.
 2. Starte Seahorse. Füge im Fenster mit ⌘V eine URL ein oder nutze die Schaltfläche +. Prüfe, ob der neue Eintrag in der Sammlung erscheint.
@@ -41,7 +41,7 @@ Wenn macOS den Start blockiert, prüfe Quelle und Release-Informationen, bevor d
 
 ## Neue Funktionen im aktuellen Quellcode
 
-Die folgenden Angaben beziehen sich auf den aktuellen Arbeitsstand. Sie sind nicht zwangsläufig in der Download-Version v1.15.1 enthalten.
+Version 1.16.0 entfernt Firebase und die npm-Installation. Das Kontextmenü in der Menüleiste ist jetzt ohne Symbole und linksbündig. Lade die DMG über GitHub Releases herunter oder suche in der App über Sparkle 2 nach Updates. Apple hat die DMG nicht notarisiert.
 
 - **Oberfläche und Sprachen**: Neues App-Symbol, kompakte native Einstellungen und ein GitHub-Star-Badge. Englisch, vereinfachtes und traditionelles Chinesisch, Japanisch und Koreanisch lassen sich ohne Neustart wechseln.
 - **Werkzeugmenü**: Im Menü **Tools** der Hauptsymbolleiste findest du Stapelanalyse, Linkprüfung und die Erzeugung von Titelbildern.
@@ -62,9 +62,9 @@ Die Firebase-Unterstützung wurde aus dem aktuellen Quellcode entfernt. Die Samm
 
 ## Versionen und Grenzen
 
-Das am 2026-12-09 geprüfte neueste GitHub-Release ist **v1.15.1**. Veröffentlichte Änderungen stehen im [Änderungsprotokoll](../../../CHANGELOG.md). Diese README behandelt macOS. Vorhandener iOS-Quellcode bedeutet keinen veröffentlichten iOS-Download.
+Das am 2026-12-10 geprüfte neueste GitHub-Release ist [**v1.16.0**](https://github.com/SSBun/Seahorse/releases/tag/v1.16.0). Veröffentlichte Änderungen stehen im [Änderungsprotokoll](../../../CHANGELOG.md). Diese README behandelt macOS. Vorhandener iOS-Quellcode bedeutet keinen veröffentlichten iOS-Download.
 
-Die [Raycast-Erweiterung](../../../raycast-extension/README.md) erfordert eine separate lokale Einrichtung aus dem aktuellen Arbeitsverzeichnis. Ihre Aufnahme in die DMG von v1.15.1 wird nicht zugesagt. Änderungen im Arbeitsverzeichnis sind nicht automatisch veröffentlicht.
+Die [Raycast-Erweiterung](../../../raycast-extension/README.md) wird separat aus dem Repository installiert.
 
 README-Übersetzungen garantieren keine vollständige Übersetzung der App oder der Anleitungen. Diese Dokumentationsänderung belegt weder Installation noch Leistung oder Zuverlässigkeit der AI-Dienste. Es gibt keine neuen Benchmark-Aussagen.
 

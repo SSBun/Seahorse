@@ -23,7 +23,7 @@
 
 ## 安装并保存第一条素材
 
-需要 macOS 15.2 或更高版本。v1.15.1 发布包为 arm64（Apple Silicon），尚未验证 Intel 安装包。
+需要 macOS 15.2 或更高版本。v1.16.0 发布包为 arm64（Apple Silicon），尚未验证 Intel 安装包。
 
 1. 从 [Releases](https://github.com/SSBun/Seahorse/releases/latest) 下载 DMG，打开后将 `Seahorse.app` 拖入 Applications。
 2. 启动 Seahorse，在窗口中按 ⌘V 粘贴网址，或用 + 按钮添加素材。确认新条目出现在资料库中。
@@ -41,7 +41,7 @@
 
 ## 当前源码的近期更新
 
-以下描述当前工作区能力，不代表已包含在 v1.15.1 下载包中。
+1.16.0 移除了 Firebase 和 npm 安装入口。菜单栏右键菜单改为纯文字并统一左对齐。通过 GitHub Releases 下载 DMG，或在应用内通过 Sparkle 2 检查更新。DMG 未经 Apple 公证。
 
 - **界面与语言**：新应用图标、紧凑的原生设置控件，以及 GitHub Star 徽章。支持英语、简体中文、繁体中文、日语、韩语即时切换，无需重启。
 - **工具菜单**：主工具栏的「工具」集中提供批量解析、检查书签链接和封面生成。
@@ -62,9 +62,9 @@
 
 ## 版本与限制
 
-截至 2026-12-09 核对的 GitHub 最新版本为 **v1.15.1**，已发布变更见[更新日志](CHANGELOG.md)。本 README 以 macOS 应用为主；存在 iOS 源码不代表已有公开的 iOS 下载。
+截至 2026-12-10 核对的 GitHub 最新版本为 [**v1.16.0**](https://github.com/SSBun/Seahorse/releases/tag/v1.16.0)，已发布变更见[更新日志](CHANGELOG.md)。本 README 以 macOS 应用为主；存在 iOS 源码不代表已有公开的 iOS 下载。
 
-[Raycast 扩展](raycast-extension/README.md) 需要单独本地配置，目前属于工作区内容，不承诺包含在 v1.15.1 DMG 中。不能将当前工作区改动视为已经发布。
+[Raycast 扩展](raycast-extension/README.md) 需从仓库单独安装。
 
 README 翻译不代表应用或专题指南已完整本地化。本次文档修改不能证明安装、性能或 AI 服务的可靠性，也没有新增性能基准结论。
 

@@ -23,7 +23,7 @@
 
 ## Install and save your first item
 
-Requires macOS 15.2 or later. The v1.15.1 release artifact is arm64 (Apple Silicon); an Intel installer has not been verified.
+Requires macOS 15.2 or later. The v1.16.0 release artifact is arm64 (Apple Silicon); an Intel installer has not been verified.
 
 1. Download the DMG from [Releases](https://github.com/SSBun/Seahorse/releases/latest), open it, and drag `Seahorse.app` to Applications.
 2. Launch Seahorse. In its window, paste a URL with ⌘V, or use the + button to add an item. Check that it appears in the library.
@@ -41,7 +41,7 @@ If macOS blocks launch, check the download source and the release information be
 
 ## Recent changes in the current source
 
-These changes describe the current checkout. Do not assume they are included in the v1.15.1 download.
+Version 1.16.0 removes Firebase and the npm installer, and aligns the menu bar context menu by removing its icons. Download the DMG from GitHub Releases or check for updates in the app with Sparkle 2. The DMG is not notarized by Apple.
 
 - **Interface and languages**: A new app icon, compact native settings, and a GitHub Star badge. Switch between English, Simplified Chinese, Traditional Chinese, Japanese, and Korean without restarting.
 - **Tools menu**: Open batch parsing, bookmark link checks, and cover generation from **Tools** in the main toolbar.
@@ -62,9 +62,9 @@ Firebase support has been removed from the current source. The library still use
 
 ## Versions and limits
 
-The latest GitHub release checked on 2026-12-09 is **v1.15.1**. See the [changelog](CHANGELOG.md) for released changes. This README focuses on the macOS app; iOS source does not imply a published iOS download.
+The latest GitHub release checked on 2026-12-10 is [**v1.16.0**](https://github.com/SSBun/Seahorse/releases/tag/v1.16.0). See the [changelog](CHANGELOG.md) for released changes. This README focuses on the macOS app; iOS source does not imply a published iOS download.
 
-The [Raycast extension](raycast-extension/README.md) is a separate local setup in the current workspace, not a promised feature of the v1.15.1 DMG. Current workspace changes must not be assumed to be in a release.
+The [Raycast extension](raycast-extension/README.md) is installed separately from the repository.
 
 README translations do not guarantee complete app or guide localization. This documentation change does not establish installation, performance, or AI service reliability; no new benchmarks are claimed.
 

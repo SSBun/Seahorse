@@ -29,7 +29,7 @@ GitHub 官方要求参见[自定义仓库社交媒体预览](https://docs.github
 - 旧示例库包含公开链接、项目示例图片和笔记，窗口拍摄及临时应用副本的说明仅适用于历史 `app-window.png`，不适用于用户提供的 `library.png`。
 - CI 徽章读取 `.github/workflows/build.yml` 的实时状态并标记 `CI (release)`；工作流由版本标签或手动触发，不代表每次提交或 PR 均已测试。
 - Swift 6 徽章对应当前工程的 `SWIFT_VERSION=6.0` 语言模式；开发环境要求另以工程和 CI 为准，不能从徽章推断编译器精确版本。
-- 最新发布于 2026-12-09 经公开 API 核对仍为 v1.15.1。十种主 README 的近期更新章节描述当前源码，不能推断它们已包含在该 DMG 中。
+- GitHub 已发布 [v1.16.0](https://github.com/SSBun/Seahorse/releases/tag/v1.16.0)。十种主 README 已同步安装条件与分发说明；展示图沿用上表标注的来源。
 
 ## 维护约定
 

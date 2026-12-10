@@ -23,7 +23,7 @@
 
 ## Instalar y guardar el primer elemento
 
-Requiere macOS 15.2 o posterior. El archivo de v1.15.1 es arm64 (Apple Silicon). No se ha verificado un instalador Intel.
+Requiere macOS 15.2 o posterior. El archivo de v1.16.0 es arm64 (Apple Silicon). No se ha verificado un instalador Intel.
 
 1. Descarga el DMG de [Releases](https://github.com/SSBun/Seahorse/releases/latest), ábrelo y arrastra `Seahorse.app` a Applications.
 2. Abre Seahorse. Pega una URL con ⌘V en su ventana o usa el botón +. Comprueba que el elemento aparece en la biblioteca.
@@ -41,7 +41,7 @@ Si macOS bloquea el inicio, revisa el origen y la información de la versión an
 
 ## Novedades del código fuente actual
 
-Estas funciones describen el estado actual del código. No deben suponerse incluidas en la descarga v1.15.1.
+La versión 1.16.0 elimina Firebase y el instalador de npm. El menú contextual de la barra de menús queda alineado a la izquierda y sin iconos. Descarga el DMG desde GitHub Releases o busca actualizaciones desde la app con Sparkle 2. Apple no ha notarizado el DMG.
 
 - **Interfaz e idiomas**: nuevo icono, ajustes nativos compactos e insignia GitHub Star. Cambia entre inglés, chino simplificado, chino tradicional, japonés y coreano sin reiniciar.
 - **Menú de herramientas**: **Tools**, en la barra principal, reúne el análisis por lotes, la comprobación de enlaces y la generación de portadas.
@@ -62,9 +62,9 @@ El código fuente actual ya no incluye compatibilidad con Firebase. La bibliotec
 
 ## Versiones y límites
 
-La última versión de GitHub comprobada el 2026-12-09 es **v1.15.1**. Consulta el [registro de cambios](../../../CHANGELOG.md). Este README trata la app de macOS; la existencia de código iOS no implica una descarga iOS publicada.
+La última versión de GitHub comprobada el 2026-12-10 es [**v1.16.0**](https://github.com/SSBun/Seahorse/releases/tag/v1.16.0). Consulta el [registro de cambios](../../../CHANGELOG.md). Este README trata la app de macOS; la existencia de código iOS no implica una descarga iOS publicada.
 
-La [extensión Raycast](../../../raycast-extension/README.md) requiere una configuración local independiente desde el espacio de trabajo actual. No se promete su inclusión en el DMG v1.15.1. Los cambios locales no deben considerarse publicados.
+La [extensión Raycast](../../../raycast-extension/README.md) se instala por separado desde el repositorio.
 
 Las traducciones del README no garantizan una localización completa de la app o las guías. Este cambio documental no verifica instalación, rendimiento ni fiabilidad de los servicios AI. No se presentan nuevas mediciones.
 
