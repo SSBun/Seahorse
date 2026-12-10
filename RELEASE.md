@@ -35,6 +35,8 @@
 
 ## Release Steps
 
+GitHub Releases 提供 macOS DMG 下载，Sparkle 2 通过 appcast 提供应用内更新。
+
 ### 1. Create Release Build
 ```bash
 # Clean and build release

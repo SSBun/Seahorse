@@ -4,6 +4,10 @@
 
 ## [Unreleased]
 
+### 变更
+
+- 应用通过 GitHub Releases 提供 DMG 下载，并通过 Sparkle 2 提供应用内更新。移除 npm 安装入口。
+
 ## [1.15.1] - 2026-11-10
 
 ### 修复

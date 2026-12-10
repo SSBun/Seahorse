@@ -8,5 +8,9 @@
 ## Target
 
 - [ ] T1: 从当前 main 准备 1.16.0（构建号 17），更新版本和发布说明，生成并验证签名、公证的 macOS DMG。
-- [ ] T2: 推送发布提交和 v1.16.0 标签，发布带 DMG 的公开 GitHub Release，更新 Sparkle feed，并沿用既有 npm 分发渠道。
-- [ ] T3: 核对 GitHub、Sparkle 和 npm 的公开版本、下载和产物一致性。
+- [ ] T2: 推送发布提交和 v1.16.0 标签，发布带 DMG 的公开 GitHub Release，并更新 Sparkle 2 feed。
+- [ ] T3: 核对 GitHub 和 Sparkle 2 的公开版本、下载和产物一致性。
+
+## Decisions
+
+- 应用分发仅使用 GitHub Releases 与 Sparkle 2。移除根目录 npm 安装包，保留用于构建 MCP Helper 和 Raycast 扩展的 Node.js 项目。
