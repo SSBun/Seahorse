@@ -3,6 +3,16 @@
     <channel>
         <title>Seahorse</title>
         <item>
+            <title>1.16.0</title>
+            <pubDate>Thu, 10 Dec 2026 15:17:58 +0800</pubDate>
+            <link>https://github.com/SSBun/Seahorse</link>
+            <sparkle:version>17</sparkle:version>
+            <sparkle:shortVersionString>1.16.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.2</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <enclosure url="https://github.com/SSBun/Seahorse/releases/download/v1.16.0/Seahorse-1.16.0.dmg" length="84717478" type="application/octet-stream" sparkle:edSignature="jgsskFdAqmwuzT4pyTiMLxSkZhJs5XQm97O+XMex+KCCZluqKcOeW/dNiYIViSUOS/LlKtCNzA/pgWfOpUC3Bg=="/>
+        </item>
+        <item>
             <title>1.15.1</title>
             <pubDate>Tue, 10 Nov 2026 17:50:05 +0800</pubDate>
             <link>https://github.com/SSBun/Seahorse</link>
@@ -21,16 +31,6 @@
             <sparkle:minimumSystemVersion>15.2</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
             <enclosure url="https://github.com/SSBun/Seahorse/releases/download/v1.15.0/Seahorse-1.15.0.dmg" length="84154921" type="application/octet-stream" sparkle:edSignature="hDppFlLWDBe/omnD8i6GHMz4JGR5vwGZhgBFLCI2ywdgS4rLVEKgUrWhiHDzBTaslEpEDSD9OhtFD/CfFiwdAA=="/>
-        </item>
-        <item>
-            <title>1.14.0</title>
-            <pubDate>Tue, 28 Jul 2026 13:56:52 +0800</pubDate>
-            <link>https://github.com/SSBun/Seahorse</link>
-            <sparkle:version>14</sparkle:version>
-            <sparkle:shortVersionString>1.14.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.2</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <enclosure url="https://github.com/SSBun/Seahorse/releases/download/v1.14.0/Seahorse-1.14.0.dmg" length="84151488" type="application/octet-stream" sparkle:edSignature="W+zhNOI/aYa40mFQG3NVgc1XZNRanZF6w2WcDAf9kyOPAtn8j8ebxJiYryRjJ7zwh84v7zUzKKlVTxe+kQYAAQ=="/>
         </item>
     </channel>
 </rss>
