@@ -170,7 +170,8 @@ class StatusBarManager: NSObject {
         
         // App Controls
         menu.addItem(withTitle: Localization.string("Open Seahorse"), action: #selector(openApp), keyEquivalent: "o").target = self
-        menu.addItem(withTitle: Localization.string("Settings..."), action: #selector(openSettings), keyEquivalent: ",").target = self
+        // AppKit adds a gear icon to the openSettings: action on macOS 26.
+        menu.addItem(withTitle: Localization.string("Settings..."), action: #selector(openAppSettings), keyEquivalent: ",").target = self
         menu.addItem(NSMenuItem.separator())
         menu.addItem(withTitle: Localization.string("Quit"), action: #selector(quitApp), keyEquivalent: "q").target = self
         
@@ -214,7 +215,7 @@ class StatusBarManager: NSObject {
         window.level = .normal
     }
     
-    @objc private func openSettings() {
+    @objc private func openAppSettings() {
         NSApp.activate(ignoringOtherApps: true)
         NSApp.sendAction(Selector(("showSettingsWindow:")), to: nil, from: nil)
     }

@@ -1,5 +1,9 @@
 # 任务索引
 
+- [修正菜单栏右键菜单的文字对齐](tasks/fix-status-bar-menu-alignment.md) — Completed (2026-12-10 14:33)
+
+- [发布 Seahorse 1.16.0](tasks/release-seahorse-1-16-0.md) — In Progress (2026-12-10 14:10)
+
 - [移除 Seahorse 的 Firebase 支持](tasks/remove-firebase-support.md) — Completed (2026-12-10 14:07)
 
 - [整理全局设计SOP并新增About页GitHub推广组件规范](tasks/organize-global-design-sops.md) — Blocked (2026-12-10 11:55)
