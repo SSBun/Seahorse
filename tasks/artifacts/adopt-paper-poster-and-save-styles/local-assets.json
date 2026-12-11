@@ -1,0 +1,14 @@
+{
+  "social-preview.png": {
+    "bytes": 1619061,
+    "sha256": "e932de1d3a9b05cfa597bc3f14924a92a38ad575c5f29640343a6603869cf795"
+  },
+  "social-preview.jpg": {
+    "bytes": 554056,
+    "sha256": "74dba3e14bced2e3293a682aa368d2f5b7d427735105254bd32cbd3f2c93efa3"
+  },
+  "social-preview.svg": {
+    "bytes": 2159016,
+    "sha256": "2194ca82b5679a12437b42e119929bf264928bd4c78d90bb15d13665a106213e"
+  }
+}

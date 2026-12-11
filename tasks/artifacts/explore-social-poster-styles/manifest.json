@@ -1,0 +1,56 @@
+[
+  {
+    "style": "01 Minimal",
+    "original": "01-minimal/01a25f56-f31e-72b8-858b-5ce826108a42/ig_021b051c3655380f016b1bb33450b487d2a42c816f10764dde.png",
+    "size": [
+      1774,
+      887
+    ],
+    "sha256": "527167b7653b39c89fda03c20046a53c37fa85b9a6b6eb29d6271ad1086cf33b"
+  },
+  {
+    "style": "02 Swiss Grid",
+    "original": "02-swiss/01a25f56-f31e-72b8-858b-5ce826108a42/ig_07fea6ec905cd518016b1bb362647887d1aef85f93a662706e.png",
+    "size": [
+      1774,
+      887
+    ],
+    "sha256": "20080cb58196a60f3b1c7b57d037af15f8bed3e462e33b724948044c3c4bf1f3"
+  },
+  {
+    "style": "03 Paper Editorial",
+    "original": "03-paper/01a25f56-f31e-72b8-858b-5ce826108a42/ig_04040035283bec1c016b1bb397040887d1badd5f2ca68e6753.png",
+    "size": [
+      1774,
+      887
+    ],
+    "sha256": "8aa44177da39c504d2a108fce8be219fc845ab0fef7cf3401e093901f4e9dc52"
+  },
+  {
+    "style": "04 Deep Ocean",
+    "original": "04-ocean/01a25f56-f31e-72b8-858b-5ce826108a42/ig_08637aa98b8fbebe016b1bb3cff6fc87d2b5387dc53ecbe6bd.png",
+    "size": [
+      1774,
+      887
+    ],
+    "sha256": "949916e261ddad864265a90e64d2d8a252aa05447d3320cff13c86ad274f26e7"
+  },
+  {
+    "style": "05 Retro Print",
+    "original": "05-retro/01a25f56-f31e-72b8-858b-5ce826108a42/ig_0994e51a7fe6c2bf016b1bb4020d7887d1b3e793b58e3ea003.png",
+    "size": [
+      1774,
+      887
+    ],
+    "sha256": "5339ba49f10b42e2f2129000c8cd032baf97520df5b7f0b88c1de0b7ae2b957c"
+  },
+  {
+    "style": "06 3D Materials",
+    "original": "06-material/01a25f56-f31e-72b8-858b-5ce826108a42/ig_0296ce8e4f207ed3016b1bb435190887d29a6708e6d39551ec.png",
+    "size": [
+      1773,
+      887
+    ],
+    "sha256": "1f5c5627ba9e85570c6b8dcd15d66de838c9123088c85bc45243d474278bfd69"
+  }
+]

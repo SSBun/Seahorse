@@ -1,5 +1,29 @@
 # 任务索引
 
+- [提交全部本地改动并推送远程](tasks/commit-and-push-all-local-changes.md) — In Progress (2026-12-11 18:05)
+
+- [保存三款海报风格并采用纸感插画封面](tasks/adopt-paper-poster-and-save-styles.md) — Blocked (2026-12-11 16:42)
+
+- [下载 Corta 分享封面并制作六种海报风格](tasks/explore-social-poster-styles.md) — Completed (2026-12-11 16:31)
+
+- [在 Seahorse 首屏左上角添加 SSBun Apps 入口](tasks/seahorse-ssbun-apps-hero.md) — Completed (2026-12-11 16:37)
+
+- [归档 SSBun Apps 跨项目设计规范与素材](tasks/ssbun-apps-design-sop.md) — Blocked (2026-12-11 16:07)
+
+- [接入 Seahorse 首页的 SSBun Apps 标志链接](tasks/seahorse-ssbun-apps-footer.md) — Completed (2026-12-11 16:04)
+
+- [接入 SSBun Apps 品牌并建立家族设计规范](tasks/ssbun-apps-brand-integration.md) — Blocked (2026-12-11 16:07)
+
+- [评审 SSBun Apps 应用目录标志](tasks/ssbun-apps-logo-review.md) — Completed (2026-12-11 15:46)
+
+- [设计 Seahorse 首屏的四款海洋动态背景](tasks/seahorse-ocean-background-concepts.md) — Completed (2026-12-11 11:41)
+
+- [同步宣传海报中的当前应用图标](tasks/sync-promotion-poster-icon.md) — Completed (2026-12-11 11:12)
+
+- [讨论 Seahorse 深海官网的单页内容](tasks/seahorse-website-content-review.md) — Completed (2026-12-11 12:51)
+
+- [评审 Seahorse 官网的三种视觉方向](tasks/seahorse-website-style-review.md) — Completed (2026-12-10 15:46)
+
 - [修正菜单栏右键菜单的文字对齐](tasks/fix-status-bar-menu-alignment.md) — Completed (2026-12-10 14:33)
 
 - [发布 Seahorse 1.16.0](tasks/release-seahorse-1-16-0.md) — In Progress (2026-12-10 14:10)

@@ -1,0 +1,10 @@
+status: MIRROR_LAYOUT_MISMATCH
+[31m✗[0m [1mStatus[0m [31mfailure[0m
+  [2mCategory          [0mintegrity
+
+[1mIssues (1)[0m
+  [33m![0m [33mMIRROR_LAYOUT_MISMATCH[0m
+    Mirror contains unexpected entries
+
+[1mNext[0m
+  Run backup --dry-run and inspect the mirror configuration

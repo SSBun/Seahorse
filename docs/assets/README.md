@@ -8,18 +8,21 @@
 | --- | --- |
 | [logo.png](logo.png) | 1024 × 1024，直接复制当前应用 `AppIcon.appiconset/icon_512x512@2x.png`。与应用源图字节相同，SHA-256 为 `db25b505642595a8d2f874d0e3726a944b6125438a7d73c10c48ba65fe5bcca2`。各语言 README 和 Raycast README 使用同一文件。 |
 | [library.png](library.png) | 3990 × 2530，用户于 2026-12-02 指定的原始 PNG 展示图。保留字节与路径，不缩放、不重压缩、不合成新界面。它是较早的界面展示，当前工具栏与控件可能不同；十种 README 图注已说明，不标作当前版本截图。 |
-| [social-preview.svg](social-preview.svg) | 1280 × 640，可编辑分享封面。保留既有海蓝背景、名称及定位，仅同步内嵌应用图标。图标直接嵌入，不依赖外部图片地址。 |
-| [social-preview.png](social-preview.png) | 1280 × 640，由当前 SVG 生成的上传副本。当前 SHA-256 为 `81617738908bfca43265d7bc7fc3ba247e625ae06469957f9f62f5ce9ddff163`。 |
+| [social-preview.svg](social-preview.svg) | 1280 × 640，内嵌当前纸感插画 PNG 的自包含 SVG 包装；不包含可单独编辑的文字或插画图层。旧版可编辑排版保存在本次任务备份中。 |
+| [social-preview.png](social-preview.png) | 1280 × 640，用户于 2026-12-11 选定的第 3 款纸感收藏插画，与候选 PNG 字节相同。SHA-256 为 `e932de1d3a9b05cfa597bc3f14924a92a38ad575c5f29640343a6603869cf795`。 |
+| [social-preview.jpg](social-preview.jpg) | 1280 × 640，高质量 JPEG 上传副本，554056 字节，满足 GitHub 页面标示的 1 MB 大小限制。SHA-256 为 `74dba3e14bced2e3293a682aa368d2f5b7d427735105254bd32cbd3f2c93efa3`。 |
 | [app-window.png](app-window.png) | 旧版 2560 × 1520 原始窗口，来自 v1.15.1（build 16）的独立示例库；仅保留供历史验证引用。 |
 | [library.svg](library.svg) | 旧版 1680 × 1120 排版源，引用 `app-window.png`；不用于生成当前 `library.png`，也不随本次更新重写。 |
 
 ## GitHub Social preview
 
-**本地状态**：封面已于 2026-12-09 同步当前应用图标，尺寸为 1280 × 640。
+**本地状态**：封面已于 2026-12-11 改为用户选定的第 3 款纸感收藏插画，尺寸为 1280 × 640。保留完整 PNG，另行导出适合上传的 JPEG。它是品牌插画，图标经模型参考重绘，不是真实应用截图。
 
-**远程状态**：本次没有修改仓库设置，新封面仍待重新上传。2026-12-09 核对公开页面，`og:image` 仍指向[此前上传的封面](https://repository-images.githubusercontent.com/1110304379/5ef399b3-66f4-426a-b3cb-45bb63ef646b)。该远程图片 SHA-256 为 `4ec7e6409913c8aca459cb3317850cb1437a42d7970eadda05a548dd42f2e0e7`，与本地新封面不同。
+**远程状态**：第 3 款已上传。2026-12-11 核对公开仓库，`og:image` 与 `twitter:image` 均指向[纸感插画封面](https://repository-images.githubusercontent.com/1110304379/ec5f5853-5e23-462d-b78f-b74970099d03)。实际返回图片与本地 `social-preview.jpg` 字节相同，SHA-256 为 `74dba3e14bced2e3293a682aa368d2f5b7d427735105254bd32cbd3f2c93efa3`。
 
-后续在仓库 Settings → General → Social preview 上传新的 `social-preview.png` 后，再核对 `og:image`、`twitter:image` 和实际返回图片。更新本地文件或推送仓库不会自动替换 GitHub 托管的 Social preview；第三方缩略图缓存可能还需等待刷新。
+以后更换封面时，需在仓库 Settings → General → Social preview 上传满足当前限制的图片副本，再核对 `og:image`、`twitter:image` 和实际返回图片。更新本地文件或推送仓库不会自动替换 GitHub 托管的 Social preview；第三方缩略图缓存可能还需等待刷新。
+
+本次替换前的 PNG、可编辑 SVG 与说明保存在[旧版备份](../../tasks/artifacts/adopt-paper-poster-and-save-styles/before/)。原始生成图与其他候选继续保存在[六款风格素材](../../tasks/artifacts/explore-social-poster-styles/)。
 
 GitHub 官方要求参见[自定义仓库社交媒体预览](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/customizing-your-repositorys-social-media-preview)。封面使用 2:1 比例，关键信息保留在画面内部。
 

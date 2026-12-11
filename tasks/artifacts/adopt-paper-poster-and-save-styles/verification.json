@@ -1,0 +1,28 @@
+{
+  "sopLinks": [
+    "/Users/caishilin/.csl-agent-kit/sops/design/references/global-image-style/warm-paper-editorial.png",
+    "/Users/caishilin/.csl-agent-kit/sops/design/references/global-image-style/seahorse-paper-editorial.png",
+    "/Users/caishilin/.csl-agent-kit/sops/design/references/global-image-style/seahorse-deep-ocean.png",
+    "/Users/caishilin/.csl-agent-kit/sops/design/references/global-image-style/seahorse-retro-print.png",
+    "/Users/caishilin/.csl-agent-kit/sops/design/global-image-style.md",
+    "/Users/caishilin/.csl-agent-kit/sops/design/references/global-image-style/seahorse-paper-editorial.png",
+    "/Users/caishilin/.csl-agent-kit/sops/design/references/global-image-style/seahorse-deep-ocean.png",
+    "/Users/caishilin/.csl-agent-kit/sops/design/references/global-image-style/seahorse-retro-print.png"
+  ],
+  "references": [
+    {
+      "path": "/Users/caishilin/.csl-agent-kit/sops/design/references/global-image-style/seahorse-paper-editorial.png",
+      "sha256": "e932de1d3a9b05cfa597bc3f14924a92a38ad575c5f29640343a6603869cf795"
+    },
+    {
+      "path": "/Users/caishilin/.csl-agent-kit/sops/design/references/global-image-style/seahorse-deep-ocean.png",
+      "sha256": "2a85c323d753bfc8113b049e9c8714d0ccc5ecb1d4d4a91e895dc571ae7e08f3"
+    },
+    {
+      "path": "/Users/caishilin/.csl-agent-kit/sops/design/references/global-image-style/seahorse-retro-print.png",
+      "sha256": "72b8f514aedd9971ec95ea4731629ca09fe8a271a752c97e8946a8a8d37d48c4"
+    }
+  ],
+  "localAndRemotePoster": "passed",
+  "backup": "failed; see backup.log and backup-status.log"
+}

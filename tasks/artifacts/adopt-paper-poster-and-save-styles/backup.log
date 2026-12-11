@@ -1,0 +1,71 @@
+
+[1mBackup[0m [2m→[0m [36miCloud[0m
+[2m/Users/caishilin/Library/Mobile Documents/com~apple~CloudDocs/RestoreBackup[0m
+
+[1mSources (17)[0m
+┌───────────────────────┬───────────────┬──────────────────────────────────────────────────────────┐
+│ [1mPlugin[0m                │ [1mSource[0m        │ [1mContract / Path[0m                                          │
+├───────────────────────┼───────────────┼──────────────────────────────────────────────────────────┤
+│ [36mcsl-agent-kit (1)[0m     │ configuration │ [2moptional[0m [2m·[0m [33mprivate[0m [2m· directory[0m                           │
+│                       │               │ [2m~/.csl-agent-kit[0m                                         │
+├───────────────────────┼───────────────┼──────────────────────────────────────────────────────────┤
+│ [36mgit (2)[0m               │ config        │ [2moptional[0m [2m·[0m [33mprivate[0m [2m· file[0m                                │
+│                       │               │ [2m~/.gitconfig[0m                                             │
+│                       ├───────────────┼──────────────────────────────────────────────────────────┤
+│                       │ ignore-global │ [2moptional[0m [2m·[0m [33mprivate[0m [2m· file[0m                                │
+│                       │               │ [2m~/.gitignore_global[0m                                      │
+├───────────────────────┼───────────────┼──────────────────────────────────────────────────────────┤
+│ [36mhomebrew (1)[0m          │ brewfile      │ [33mrequired[0m [2m·[0m [2mpublic[0m [2m· file[0m                                 │
+│                       │               │ [2m~/.config/restore/inventory/Brewfile[0m                     │
+├───────────────────────┼───────────────┼──────────────────────────────────────────────────────────┤
+│ [36miterm2 (1)[0m            │ preferences   │ [2moptional[0m [2m·[0m [33mprivate[0m [2m· file[0m                                │
+│                       │               │ [2m~/Library/Preferences/com.googlecode.iterm2.plist[0m        │
+├───────────────────────┼───────────────┼──────────────────────────────────────────────────────────┤
+│ [36mmac-apps (1)[0m          │ applications  │ [33mrequired[0m [2m·[0m [2mpublic[0m [2m· file[0m                                 │
+│                       │               │ [2m~/.config/restore/inventory/mac-apps.json[0m                │
+├───────────────────────┼───────────────┼──────────────────────────────────────────────────────────┤
+│ [36mraycast (2)[0m           │ extensions    │ [33mrequired[0m [2m·[0m [2mpublic[0m [2m· file[0m                                 │
+│                       │               │ [2m~/.config/restore/inventory/raycast-extensions.json[0m      │
+│                       ├───────────────┼──────────────────────────────────────────────────────────┤
+│                       │ preferences   │ [2moptional[0m [2m·[0m [33mprivate[0m [2m· file[0m                                │
+│                       │               │ [2m~/Library/Preferences/com.raycast.macos.plist[0m            │
+├───────────────────────┼───────────────┼──────────────────────────────────────────────────────────┤
+│ [36mrestore-cli (1)[0m       │ config        │ [33mrequired[0m [2m·[0m [33mprivate[0m [2m· file[0m                                │
+│                       │               │ [2m~/.config/restore/config.json5[0m                           │
+├───────────────────────┼───────────────┼──────────────────────────────────────────────────────────┤
+│ [36mvim (2)[0m               │ neovim        │ [2moptional[0m [2m·[0m [33mprivate[0m [2m· directory[0m                           │
+│                       │               │ [2m~/.config/nvim[0m                                           │
+│                       ├───────────────┼──────────────────────────────────────────────────────────┤
+│                       │ vimrc         │ [2moptional[0m [2m·[0m [33mprivate[0m [2m· file[0m                                │
+│                       │               │ [2m~/.vimrc[0m                                                 │
+├───────────────────────┼───────────────┼──────────────────────────────────────────────────────────┤
+│ [36mvscode (2)[0m            │ keybindings   │ [2moptional[0m [2m·[0m [33mprivate[0m [2m· file[0m                                │
+│                       │               │ [2m~/Library/Application Support/Code/User/keybindings.json[0m │
+│                       ├───────────────┼──────────────────────────────────────────────────────────┤
+│                       │ settings      │ [2moptional[0m [2m·[0m [33mprivate[0m [2m· file[0m                                │
+│                       │               │ [2m~/Library/Application Support/Code/User/settings.json[0m    │
+├───────────────────────┼───────────────┼──────────────────────────────────────────────────────────┤
+│ [36mvscode-extensions (1)[0m │ extensions    │ [33mrequired[0m [2m·[0m [2mpublic[0m [2m· file[0m                                 │
+│                       │               │ [2m~/.config/restore/inventory/vscode-extensions.txt[0m        │
+├───────────────────────┼───────────────┼──────────────────────────────────────────────────────────┤
+│ [36mzsh (3)[0m               │ zprofile      │ [2moptional[0m [2m·[0m [33mprivate[0m [2m· file[0m                                │
+│                       │               │ [2m~/.zprofile[0m                                              │
+│                       ├───────────────┼──────────────────────────────────────────────────────────┤
+│                       │ zshenv        │ [2moptional[0m [2m·[0m [33mprivate[0m [2m· file[0m                                │
+│                       │               │ [2m~/.zshenv[0m                                                │
+│                       ├───────────────┼──────────────────────────────────────────────────────────┤
+│                       │ zshrc         │ [2moptional[0m [2m·[0m [33mprivate[0m [2m· file[0m                                │
+│                       │               │ [2m~/.zshrc[0m                                                 │
+└───────────────────────┴───────────────┴──────────────────────────────────────────────────────────┘
+
+[33m![0m [1mReadable mirror[0m [2m— files are not encrypted[0m
+backup: UNSUPPORTED_SOURCE_TYPE
+[31m✗[0m [1mBackup[0m [31mfailure[0m
+  [2mCategory          [0msource
+
+[1mIssues (1)[0m
+  [33m![0m [33mUNSUPPORTED_SOURCE_TYPE[0m
+    Unsupported source: csl-agent-kit:configuration
+
+[1mNext[0m
+  Resolve the reported issue and retry
