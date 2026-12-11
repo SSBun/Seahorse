@@ -1,6 +1,6 @@
 # 任务索引
 
-- [提交全部本地改动并推送远程](tasks/commit-and-push-all-local-changes.md) — In Progress (2026-12-11 18:05)
+- [提交全部本地改动并推送远程](tasks/commit-and-push-all-local-changes.md) — Completed (2026-12-11 18:07)
 
 - [保存三款海报风格并采用纸感插画封面](tasks/adopt-paper-poster-and-save-styles.md) — Blocked (2026-12-11 16:42)
 
