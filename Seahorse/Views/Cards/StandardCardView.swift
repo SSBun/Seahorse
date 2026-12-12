@@ -30,10 +30,10 @@ struct StandardCardView: View {
         self.allowsImageLoading = allowsImageLoading
     }
 
-    // Extract specific item types - O(1) lookup via DataStorage cache
-    private var bookmark: Bookmark? { dataStorage.item(for: item.id)?.asBookmark }
-    private var imageItem: ImageItem? { dataStorage.item(for: item.id)?.asImageItem }
-    private var textItem: TextItem? { dataStorage.item(for: item.id)?.asTextItem }
+    // Prefer live data and keep the collection snapshot available during removal.
+    private var bookmark: Bookmark? { dataStorage.item(for: item.id)?.asBookmark ?? item.asBookmark }
+    private var imageItem: ImageItem? { dataStorage.item(for: item.id)?.asImageItem ?? item.asImageItem }
+    private var textItem: TextItem? { dataStorage.item(for: item.id)?.asTextItem ?? item.asTextItem }
     
     // MARK: - Computed Properties
     

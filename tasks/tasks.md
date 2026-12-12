@@ -2,6 +2,8 @@
 
 - [双击书签时使用系统默认浏览器打开](tasks/open-bookmark-on-double-click.md) — Completed (2026-12-12 10:13)
 
+- [为资料库条目添加入场和移除动画](tasks/animate-bookmark-add-remove.md) — Completed (2026-12-11 23:40)
+
 - [修复双复制本地图片时保存成文件名的问题](tasks/fix-double-copy-local-image.md) — Completed (2026-12-11 23:11)
 
 - [部署 Seahorse 深海官网并绑定自定义域名](tasks/deploy-seahorse-deep-site.md) — Completed (2026-12-11 18:42)

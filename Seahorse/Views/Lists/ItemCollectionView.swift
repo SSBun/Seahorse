@@ -9,6 +9,11 @@
 import SwiftUI
 
 struct ItemCollectionView: View {
+    private static let itemTransition = AnyTransition.asymmetric(
+        insertion: .opacity.combined(with: .offset(y: 8)),
+        removal: .opacity.combined(with: .scale(scale: 0.94))
+    )
+
     let items: [AnyCollectionItem]
     let viewMode: ViewMode
 
@@ -102,6 +107,7 @@ struct ItemCollectionView: View {
                 )
                     .padding(.horizontal, appearanceManager.isAutoColumnCount ? appearanceManager.cardPadding / 2 : 10)
                     .padding(.vertical, appearanceManager.isAutoColumnCount ? appearanceManager.cardPadding / 2 : 10)
+                    .transition(Self.itemTransition)
             }
         }
         .padding(appearanceManager.isAutoColumnCount ? appearanceManager.cardPadding : 16)
@@ -115,6 +121,7 @@ struct ItemCollectionView: View {
                     item: item,
                     allowsImageLoading: !isScrolling
                 )
+                .transition(Self.itemTransition)
             }
         }
         .padding(16)

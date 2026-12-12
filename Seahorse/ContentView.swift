@@ -30,6 +30,7 @@ struct ContentView: View {
     @EnvironmentObject var autoParsingService: AutoParsingService
     @Environment(\.openWindow) private var openWindow
     @Environment(\.locale) private var locale
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     // UI State
     @State private var sidebarSelection: SidebarSelection?
@@ -51,6 +52,7 @@ struct ContentView: View {
     @EnvironmentObject var imageGenerationService: ImageGenerationService
     @StateObject private var pasteHandler = PasteHandler(dataStorage: .shared)
     @State private var cachedItems: [AnyCollectionItem] = []
+    @State private var hasAppliedCurrentFilter = false
     @State private var searchDebounceTask: Task<Void, Never>?
     @State private var filterTask: Task<Void, Never>?
     @State private var filterRequestID = 0
@@ -87,8 +89,11 @@ struct ContentView: View {
         }
     }
 
-    private func recalculateFilteredItems(reason: String) {
+    private func recalculateFilteredItems(reason: String, animateItemChanges: Bool = false) {
         filterTask?.cancel()
+        if !animateItemChanges {
+            hasAppliedCurrentFilter = false
+        }
         guard let sidebarSelection else {
             cachedItems = []
             Log.info("list_perf filter_skip reason=\(reason) cause=no_selection", category: .performance)
@@ -190,7 +195,14 @@ struct ContentView: View {
                 return
             }
             let applyStartedAt = ProcessInfo.processInfo.systemUptime
-            cachedItems = results
+            if animateItemChanges && hasAppliedCurrentFilter && !reduceMotion && membershipChanged(in: results) {
+                withAnimation(.easeInOut(duration: 0.24)) {
+                    cachedItems = results
+                }
+            } else {
+                cachedItems = results
+            }
+            hasAppliedCurrentFilter = true
             let applyMs = max(
                 Int((ProcessInfo.processInfo.systemUptime - applyStartedAt) * 1_000),
                 0
@@ -203,6 +215,13 @@ struct ContentView: View {
                 cancelled: false
             )
         }
+    }
+
+    private func membershipChanged(in results: [AnyCollectionItem]) -> Bool {
+        guard results.count == cachedItems.count else { return true }
+        guard zip(results, cachedItems).contains(where: { $0.id != $1.id }) else { return false }
+        let previousIDs = Set(cachedItems.map(\.id))
+        return results.contains { !previousIDs.contains($0.id) }
     }
 
     private var performanceSelectionName: String {
@@ -410,7 +429,7 @@ struct ContentView: View {
         }
         // Watch for data changes (items added/deleted or updated in-place)
         .onChange(of: dataStorage.itemsVersion) { _, _ in
-            recalculateFilteredItems(reason: "items_version")
+            recalculateFilteredItems(reason: "items_version", animateItemChanges: true)
         }
         .onChange(of: dataStorage.smartCollections) { _, _ in
             recalculateFilteredItems(reason: "smart_collections")
@@ -501,6 +520,7 @@ struct ContentView: View {
                 if filteredItems.isEmpty {
                     emptyStateView
                         .background(Color(NSColor.windowBackgroundColor))
+                        .transition(.opacity)
                 }
             }
         } else {
