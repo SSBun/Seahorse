@@ -1,0 +1,40 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "open-bookmark-on-double-click",
+  "files": [
+    {
+      "path": "Seahorse/Views/Cards/StandardCardView.swift",
+      "sha256": "e96e02ff1d03b944324c6ac6afcd00ba0edb23e45c898828021d39f2143b82d6",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "3f8f88103866d416a678a91e06be4fed7984b282"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "3f8f88103866d416a678a91e06be4fed7984b282",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Lists/StandardListItemView.swift",
+      "sha256": "be768857b2488c99da27079e2ffa33db552e908099c4a53c264ae667fc9d6ffd",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "cb74f32346736e174d665b1ff3dbba396507e97b"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "cb74f32346736e174d665b1ff3dbba396507e97b",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}

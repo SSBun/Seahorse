@@ -444,13 +444,18 @@ struct StandardCardView: View {
         .contextMenu {
             contextMenuContent
         }
-        .onTapGesture {
-            guard NSApp.currentEvent?.type != .leftMouseUp || NSApp.currentEvent?.clickCount == 1 else { return }
-            openDetailWindow(onDoubleClick: handleDoubleTap)
-        }
-        .simultaneousGesture(TapGesture(count: 2).onEnded {
-            handleDoubleTap()
-        })
+        .gesture(
+            TapGesture(count: 2)
+                .exclusively(before: TapGesture(count: 1))
+                .onEnded { gesture in
+                    switch gesture {
+                    case .first:
+                        handleDoubleTap()
+                    case .second:
+                        openDetailWindow()
+                    }
+                }
+        )
         .sheet(isPresented: $showingEditSheet) {
             Group {
                 if let imageItem = imageItem {
