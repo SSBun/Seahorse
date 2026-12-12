@@ -25,7 +25,7 @@ struct MCPBridgeError: Encodable, Sendable {
     let message: String
 }
 
-enum JSONValue: Codable, Sendable {
+enum JSONValue: Codable, Equatable, Sendable {
     case string(String)
     case number(Double)
     case bool(Bool)
@@ -204,6 +204,8 @@ final class MCPBookmarkBridgeService {
             deleteItem(request.payload ?? [:])
         case "delete_tag":
             deleteTag(request.payload ?? [:])
+        case "merge_tags":
+            mergeTags(request.payload ?? [:])
         case "list_tags":
             .success(.array(dataStorage.tags.map(tagJSON)))
         case "search_tags":
@@ -303,6 +305,9 @@ private extension MCPBookmarkBridgeService {
             return .failure(code: "not_found", message: "Item not found")
         }
         let wasAlreadyInTrash = item.isDeleted
+        if let expectedInTrash = payload["expectedInTrash"]?.boolValue, expectedInTrash != wasAlreadyInTrash {
+            return .failure(code: "conflict", message: "The item’s Trash status changed. Review it before deleting.")
+        }
 
         do {
             try dataStorage.deleteItem(item)
@@ -334,6 +339,29 @@ private extension MCPBookmarkBridgeService {
             ]))
         } catch {
             return .failure(code: "delete_failed", message: error.localizedDescription)
+        }
+    }
+
+    func mergeTags(_ payload: [String: JSONValue]) -> MCPBridgeResponse {
+        guard let sourceID = payload["sourceId"]?.stringValue.flatMap(UUID.init(uuidString:)),
+              let targetID = payload["targetId"]?.stringValue.flatMap(UUID.init(uuidString:)),
+              sourceID != targetID else {
+            return .failure(code: "validation_error", message: "sourceId and targetId must be different valid tag IDs")
+        }
+        guard let source = dataStorage.tag(for: sourceID), let target = dataStorage.tag(for: targetID) else {
+            return .failure(code: "not_found", message: "Source or target tag not found")
+        }
+
+        do {
+            let counts = try dataStorage.mergeTag(source, into: target)
+            return .success(.object([
+                "source": tagJSON(source),
+                "target": tagJSON(target),
+                "updatedItems": .number(Double(counts.items)),
+                "updatedSmartCollections": .number(Double(counts.smartCollections))
+            ]))
+        } catch {
+            return .failure(code: "merge_failed", message: error.localizedDescription)
         }
     }
 
@@ -370,9 +398,10 @@ private extension MCPBookmarkBridgeService {
 
     func updateBookmark(_ payload: [String: JSONValue]) async -> MCPBridgeResponse {
         guard let id = payload["id"]?.stringValue.flatMap(UUID.init(uuidString:)),
-              var bookmark = dataStorage.item(for: id)?.asBookmark else {
+              let original = dataStorage.item(for: id)?.asBookmark else {
             return .failure(code: "not_found", message: "Bookmark not found")
         }
+        var bookmark = original
 
         if let value = payload["title"]?.stringValue { bookmark.title = value }
         if let value = payload["url"]?.stringValue { bookmark.url = value }
@@ -394,6 +423,11 @@ private extension MCPBookmarkBridgeService {
         if let value = payload["isFavorite"]?.boolValue { bookmark.isFavorite = value }
         if let response = await updatePosterImage(payload, bookmark: &bookmark) {
             return response
+        }
+        guard dataStorage.item(for: id)?.asBookmark == original,
+              payload["categoryId"] == nil || dataStorage.category(for: bookmark.categoryId) != nil,
+              payload["tagIds"] == nil || bookmark.tagIds.allSatisfy({ dataStorage.tag(for: $0) != nil }) else {
+            return .failure(code: "conflict", message: "The bookmark, its category, or its tags changed. Read it again before editing.")
         }
         bookmark.modifiedDate = Date()
 

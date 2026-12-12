@@ -1,0 +1,217 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "enable-agent-mcp-tools",
+  "files": [
+    {
+      "path": "MCPHelper/src/agentRuntime.ts",
+      "sha256": "551b7c826d403d9630f668dfa0909adf0e7a81b26829f5697f93c4c634f4b460",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "b82d17f56b07b950099f9bc8e918cb9410066375"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "b82d17f56b07b950099f9bc8e918cb9410066375",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "MCPHelper/src/helperServer.ts",
+      "sha256": "3af828c0c905ce69faff8bc02f22432681e7aa54b405e49f700f7a19d82a5021",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "7532de44c5cb5c31a458c63ccf4a2d4bb78c4025"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "7532de44c5cb5c31a458c63ccf4a2d4bb78c4025",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "MCPHelper/src/tools.ts",
+      "sha256": "c39a10125d10c7bad89a83629926cb054e0afc9bc5677d572d905c7be04182e4",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "bc6442166096b10604310adbc1b53825f4ce027c"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "bc6442166096b10604310adbc1b53825f4ce027c",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "MCPHelper/tests/agentRuntime.test.ts",
+      "sha256": "c9e7a077b14fca08730c3c7dde59467fb915db5e6ee7809e1d2cf434571a8267",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "357a070e733fbfbbea34bf54b416b6e591bf7ca6"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "357a070e733fbfbbea34bf54b416b6e591bf7ca6",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "MCPHelper/tests/helperServer.test.ts",
+      "sha256": "5ea8db0daa9400f2195fb8a108e8d4edb96fab78b829e13e5c1ef0be581c81d8",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "bdd5e381f07da1d7a5a9c70ed27fddd044a86c56"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "bdd5e381f07da1d7a5a9c70ed27fddd044a86c56",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Database/JSONStorage.swift",
+      "sha256": "b64eaa7e5ee7f03258df54323cc9ddef0751738b336e378015ed97dd513d3221",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "793805931ddff69a73b6d49e18ed532b6c80557e"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "793805931ddff69a73b6d49e18ed532b6c80557e",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Localizable.xcstrings",
+      "sha256": "2c156b42e445bfdf7c4503c820469ca2054856c4c3b375f91a8a5c9d0c1e90fd",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "1f414216838b4c7784a8519253bf2a148d6d2cf9"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "1f414216838b4c7784a8519253bf2a148d6d2cf9",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Services/AgentService.swift",
+      "sha256": "ebcc00640e611ac561f1bc8f7c05d66fad482f13644f772bbb9bfc88c534f571",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "ce7c0d2b1d683c8f2eea5674169435a24280848c"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "ce7c0d2b1d683c8f2eea5674169435a24280848c",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Services/MCP/MCPBookmarkBridgeService.swift",
+      "sha256": "84ea3b5989ecc7241b95fa442824563eb785619027a52f5b954e974da0c65752",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "2cf158ab668b6b62fb7a5d305b221d994fbb4249"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "2cf158ab668b6b62fb7a5d305b221d994fbb4249",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Storage/DataStorage.swift",
+      "sha256": "75ca7f03a864a0a8f43f80659381182aae4b65394850578d4a9a3e4a2ad32c26",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "cfa3de1082aef265d6213cbbd5c8e0398c2e0b1a"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "cfa3de1082aef265d6213cbbd5c8e0398c2e0b1a",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/AgentPanelView.swift",
+      "sha256": "cc152883cd715fd43bb56ec06a33cc903de1abd7df5bab72139f0d3317f8bace",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "4c765b2d0adfee660d9e49d11d8782bfbd16f113"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "4c765b2d0adfee660d9e49d11d8782bfbd16f113",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "tasks/artifacts/enable-agent-mcp-tools/evidence/merge-preview.png",
+      "sha256": "c29f2b210552aa8d4a2e982a9b749f4bb09a2383104de3cbe29e228abcfdc9bb",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/enable-agent-mcp-tools/evidence/merge-result.png",
+      "sha256": "914855e82899362a590c5329699d6da22530829814e206aa51b896c6fece3aa0",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/enable-agent-mcp-tools/evidence/verification.md",
+      "sha256": "7640d45cc1b1a8df18cecba23656974b1e891a3267a67f8c4d6f9ab361ed2f14",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

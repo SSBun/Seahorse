@@ -13,10 +13,16 @@ private struct AgentChatMessage: Identifiable, Hashable {
     let role: Role
     let text: String
     let results: [Bookmark]
+    var writeOutcomes: [AgentWriteOutcome] = []
     var error: (any Error)? = nil
 
     static func == (lhs: Self, rhs: Self) -> Bool { lhs.id == rhs.id }
     func hash(into hasher: inout Hasher) { hasher.combine(id) }
+}
+
+private struct AgentPendingAction {
+    let confirmation: AgentConfirmation
+    let expectedInTrash: Bool?
 }
 
 struct AgentPanelView: View {
@@ -28,12 +34,17 @@ struct AgentPanelView: View {
 
     @State private var messages: [AgentChatMessage] = []
     @State private var inputText = ""
-    @State private var isSearching = false
+    @State private var isWorking = false
+    @State private var pendingAction: AgentPendingAction?
     @State private var sessionID = UUID()
 
-    private let agentService = AgentService()
+    private let agentService: AgentService
     private let contentWidth: CGFloat = 760
     private let bottomAnchor = "conversation-bottom"
+
+    init(agentService: AgentService = AgentService()) {
+        self.agentService = agentService
+    }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -53,7 +64,7 @@ struct AgentPanelView: View {
                     Label("New Conversation", systemImage: "square.and.pencil")
                 }
                 .help("Start a new conversation")
-                .disabled(messages.isEmpty || isSearching)
+                .disabled(messages.isEmpty || isWorking || pendingAction != nil)
             }
         }
         .onAppear { isInputFocused = true }
@@ -69,9 +80,9 @@ struct AgentPanelView: View {
                         .frame(width: 64, height: 64)
                         .background(Color.accentColor.opacity(0.1), in: RoundedRectangle(cornerRadius: 18))
 
-                    Text("Rediscover your bookmarks")
+                    Text("Manage your collection with Agent")
                         .font(.title2.weight(.semibold))
-                    Text("Describe what you’re looking for.\nSeahorse will help you find it in your collection.")
+                    Text("Find bookmarks, edit saved links, or organize tags.")
                         .font(.callout)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
@@ -81,7 +92,7 @@ struct AgentPanelView: View {
                 VStack(spacing: 8) {
                     suggestion("Find articles about Swift", icon: "chevron.left.forwardslash.chevron.right")
                     suggestion("What did I save recently?", icon: "clock")
-                    suggestion("Find design inspiration", icon: "rectangle.3.group")
+                    suggestion("Suggest tags to merge", icon: "tag")
                 }
                 .frame(maxWidth: 360)
             }
@@ -131,10 +142,13 @@ struct AgentPanelView: View {
                         AgentChatMessageView(message: message, openBookmark: openBookmark)
                             .id(message.id)
                     }
-                    if isSearching {
+                    if let pendingAction {
+                        confirmationCard(pendingAction)
+                    }
+                    if isWorking {
                         HStack(spacing: 10) {
                             ProgressView().controlSize(.small)
-                            Text("Searching your bookmarks…")
+                            Text("Working on your request…")
                                 .font(.callout)
                                 .foregroundStyle(.secondary)
                         }
@@ -162,7 +176,7 @@ struct AgentPanelView: View {
                     .frame(height: 68)
                     .overlay(alignment: .topLeading) {
                         if inputText.isEmpty {
-                            Text("Ask about your bookmarks…")
+                            Text("Ask Agent to find or organize something…")
                                 .foregroundStyle(.tertiary)
                                 .allowsHitTesting(false)
                         }
@@ -190,7 +204,7 @@ struct AgentPanelView: View {
                     }
                     .buttonStyle(.borderedProminent)
                     .buttonBorderShape(.circle)
-                    .disabled(inputText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || isSearching)
+                    .disabled(inputText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || isWorking || pendingAction != nil)
                     .accessibilityLabel("Send message")
                     .help("Send message (⌘Return)")
                 }
@@ -202,7 +216,7 @@ struct AgentPanelView: View {
                     .strokeBorder(isInputFocused ? Color.accentColor.opacity(0.65) : Color(nsColor: .separatorColor), lineWidth: 1)
             }
 
-            Text("Search your collection · ⌘Return to send")
+            Text("⌘Return to send")
                 .font(.caption2)
                 .foregroundStyle(.tertiary)
         }
@@ -226,7 +240,7 @@ struct AgentPanelView: View {
     }
 
     private func newConversation() {
-        guard !isSearching else { return }
+        guard !isWorking, pendingAction == nil else { return }
         messages = []
         inputText = ""
         sessionID = UUID()
@@ -234,24 +248,153 @@ struct AgentPanelView: View {
     }
 
     private func send() {
-        let query = inputText.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !query.isEmpty, !isSearching else { return }
+        let message = inputText.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !message.isEmpty, !isWorking, pendingAction == nil else { return }
 
         inputText = ""
-        messages.append(AgentChatMessage(role: .user, text: query, results: []))
-        isSearching = true
+        messages.append(AgentChatMessage(role: .user, text: message, results: []))
+        submit { try await agentService.send(message, to: sessionID) }
+    }
 
+    private func decide(_ action: AgentPendingAction, approved: Bool) {
+        guard pendingAction?.confirmation.id == action.confirmation.id, !isWorking else { return }
+        pendingAction = nil
+        submit {
+            try await agentService.confirm(
+                action.confirmation,
+                approved: approved,
+                expectedInTrash: action.expectedInTrash,
+                in: sessionID
+            )
+        }
+    }
+
+    private func submit(_ request: @escaping @MainActor () async throws -> AgentSearchResponse) {
+        isWorking = true
         Task { @MainActor in
+            defer { isWorking = false }
             do {
-                let response = try await agentService.send(query, to: sessionID)
-                let bookmarksByID = Dictionary(uniqueKeysWithValues: dataStorage.bookmarks.map { ($0.id, $0) })
-                let results = response.bookmarkIDs.compactMap { bookmarksByID[$0] }
-                messages.append(AgentChatMessage(role: .assistant, text: response.answer, results: results))
+                let response = try await request()
+                let results = response.bookmarkIDs.compactMap { dataStorage.item(for: $0)?.asBookmark }
+                let outcomes = response.writeOutcomes ?? []
+                if !response.answer.isEmpty || !results.isEmpty || !outcomes.isEmpty {
+                    messages.append(AgentChatMessage(
+                        role: .assistant, text: response.answer, results: results, writeOutcomes: outcomes
+                    ))
+                }
+                pendingAction = response.confirmation.map { confirmation in
+                    let itemID = confirmation.arguments["id"]?.stringValue.flatMap(UUID.init(uuidString:))
+                    let inTrash = itemID.flatMap { dataStorage.itemIncludingDeleted(for: $0)?.isDeleted }
+                    return AgentPendingAction(
+                        confirmation: confirmation,
+                        expectedInTrash: confirmation.tool == "delete_item" ? inTrash : nil
+                    )
+                }
             } catch {
                 messages.append(AgentChatMessage(role: .error, text: "", results: [], error: error))
             }
-            isSearching = false
         }
+    }
+
+    private func confirmationCard(_ action: AgentPendingAction) -> some View {
+        let confirmation = action.confirmation
+        let deletesItem = confirmation.tool == "delete_item"
+        return VStack(alignment: .leading, spacing: 12) {
+            Label(actionHeading(action), systemImage: "checkmark.circle")
+                .font(.headline)
+            ForEach(confirmation.arguments.keys.sorted(), id: \.self) { key in
+                if let value = confirmation.arguments[key] {
+                    LabeledContent(argumentLabel(key)) {
+                        Text(argumentValue(value, for: key, tool: confirmation.tool))
+                            .multilineTextAlignment(.trailing)
+                            .textSelection(.enabled)
+                    }
+                }
+            }
+            HStack {
+                Spacer()
+                Button("Skip") { decide(action, approved: false) }
+                Button(action.expectedInTrash == true && deletesItem ? "Delete Permanently" : "Apply") {
+                    decide(action, approved: true)
+                }
+                .buttonStyle(.borderedProminent)
+                .disabled(deletesItem && action.expectedInTrash == nil)
+            }
+        }
+        .padding(14)
+        .background(Color(nsColor: .controlBackgroundColor), in: RoundedRectangle(cornerRadius: 12))
+    }
+
+    private func actionHeading(_ action: AgentPendingAction) -> LocalizedStringKey {
+        guard action.confirmation.tool == "delete_item" else { return toolTitle(action.confirmation.tool) }
+        switch action.expectedInTrash {
+        case true?: return "Permanently Delete Item"
+        case false?: return "Move Item to Trash"
+        case nil: return "Item No Longer Available"
+        }
+    }
+
+    private func argumentLabel(_ key: String) -> LocalizedStringKey {
+        switch key {
+        case "id": "Item"
+        case "sourceId": "Tag to remove"
+        case "targetId": "Tag to keep"
+        case "title": "Title"
+        case "url": "URL"
+        case "notes": "Notes"
+        case "tagIds": "Tags"
+        case "categoryId": "Category"
+        case "isFavorite": "Favorite"
+        case "posterImageURL": "Poster image URL"
+        case "posterImagePath": "Poster image path"
+        default: LocalizedStringKey(key)
+        }
+    }
+
+    private func argumentValue(_ value: JSONValue, for key: String, tool: String) -> String {
+        if let id = value.stringValue.flatMap(UUID.init(uuidString:)) {
+            switch key {
+            case "sourceId", "targetId":
+                return dataStorage.tag(for: id)?.name ?? id.uuidString
+            case "id" where tool == "delete_tag":
+                return dataStorage.tag(for: id)?.name ?? id.uuidString
+            case "categoryId":
+                return dataStorage.category(for: id)?.name ?? id.uuidString
+            case "id":
+                let item = dataStorage.itemIncludingDeleted(for: id)
+                return item?.asBookmark?.title
+                    ?? item?.asImageItem?.imagePath
+                    ?? item?.asTextItem?.contentPreview
+                    ?? id.uuidString
+            default:
+                break
+            }
+        }
+        if key == "tagIds", let ids = value.stringArrayValue {
+            if ids.isEmpty { return Localization.string("None", locale: locale) }
+            return ids.map { id in
+                UUID(uuidString: id).flatMap { dataStorage.tag(for: $0)?.name } ?? id
+            }.formatted(.list(type: .and).locale(locale))
+        }
+        if let string = value.stringValue, !string.isEmpty { return string }
+        if let bool = value.boolValue { return Localization.string(bool ? "Yes" : "No", locale: locale) }
+        switch value {
+        case .string(""), .null:
+            return Localization.string("Clear value", locale: locale)
+        default:
+            return (try? JSONEncoder().encode(value)).flatMap { String(data: $0, encoding: .utf8) } ?? ""
+        }
+    }
+}
+
+private func toolTitle(_ tool: String) -> LocalizedStringKey {
+    switch tool {
+    case "create_bookmark": "Create Bookmark"
+    case "update_bookmark": "Edit Bookmark"
+    case "delete_item": "Delete Item"
+    case "delete_tag": "Delete Tag"
+    case "merge_tags": "Merge Tags"
+    default: LocalizedStringKey(tool)
     }
 }
 
@@ -278,22 +421,29 @@ private struct AgentChatMessageView: View {
                     Text(LocalizedStringKey(message.role == .error ? "Couldn’t complete the request" : "Seahorse"))
                         .font(.callout.weight(.semibold))
                     Spacer(minLength: 0)
-                    Button {
-                        NSPasteboard.general.clearContents()
-                        NSPasteboard.general.setString(displayText, forType: .string)
-                    } label: {
-                        Image(systemName: "doc.on.doc")
+                    if !displayText.isEmpty {
+                        Button {
+                            NSPasteboard.general.clearContents()
+                            NSPasteboard.general.setString(displayText, forType: .string)
+                        } label: {
+                            Image(systemName: "doc.on.doc")
+                        }
+                        .buttonStyle(.borderless)
+                        .foregroundStyle(.secondary)
+                        .help("Copy response")
+                        .accessibilityLabel("Copy response")
                     }
-                    .buttonStyle(.borderless)
-                    .foregroundStyle(.secondary)
-                    .help("Copy response")
-                    .accessibilityLabel("Copy response")
                 }
-                Text(renderedText)
-                    .font(.body)
-                    .textSelection(.enabled)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .fixedSize(horizontal: false, vertical: true)
+                ForEach(Array(message.writeOutcomes.enumerated()), id: \.offset) { _, outcome in
+                    writeOutcomeRow(outcome)
+                }
+                if !displayText.isEmpty {
+                    Text(renderedText)
+                        .font(.body)
+                        .textSelection(.enabled)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
             }
 
             if !message.results.isEmpty {
@@ -323,6 +473,23 @@ private struct AgentChatMessageView: View {
     private var renderedText: AttributedString {
         (try? AttributedString(markdown: displayText, options: .init(interpretedSyntax: .inlineOnlyPreservingWhitespace)))
             ?? AttributedString(displayText)
+    }
+
+    private func writeOutcomeRow(_ outcome: AgentWriteOutcome) -> some View {
+        let status: LocalizedStringKey = switch outcome.status {
+        case .completed: "Completed"
+        case .skipped: "Skipped"
+        case .failed: "Failed"
+        }
+        return VStack(alignment: .leading, spacing: 4) {
+            LabeledContent(toolTitle(outcome.tool)) { Text(status) }
+            if let error = outcome.error {
+                Text(verbatim: error)
+                    .textSelection(.enabled)
+            }
+        }
+        .font(.callout)
+        .foregroundStyle(outcome.status == .failed ? Color.orange : Color.secondary)
     }
 
     private func resultButton(_ bookmark: Bookmark) -> some View {

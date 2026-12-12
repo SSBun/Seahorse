@@ -14,7 +14,6 @@ import type { BridgeClient } from "../src/bridgeClient.js";
 import {
   AgentRuntime,
   createPiAgent,
-  createReadOnlyAgentTools,
   type AgentConfiguration,
   type AgentFactory,
 } from "../src/agentRuntime.js";
@@ -247,18 +246,37 @@ describe("AgentRuntime", () => {
     expect(call).toHaveBeenCalledWith("search_bookmarks", { query: "swift", limit: 5 });
   });
 
-  it("exposes only read-only bookmark metadata tools", () => {
-    const tools = createReadOnlyAgentTools({ call: vi.fn() } as unknown as BridgeClient);
-
-    expect(tools.map((tool) => tool.name)).toEqual([
-      "search_bookmarks",
-      "get_bookmark",
-      "get_bookmarks",
-      "list_tags",
-      "search_tags",
-      "list_categories",
-      "search_categories",
+  it.each([true, false])("waits for the user's merge decision (approved: %s)", async (approved) => {
+    const faux = registerFauxProvider();
+    registrations.push(faux);
+    const args = {
+      sourceId: "00000000-0000-4000-8000-000000000001",
+      targetId: "00000000-0000-4000-8000-000000000002",
+    };
+    faux.setResponses([
+      fauxAssistantMessage(fauxToolCall("merge_tags", args), { stopReason: "toolUse" }),
+      fauxAssistantMessage("Done reviewing the merge."),
     ]);
+    const call = vi.fn(async () => ({ updatedItems: 3 }));
+    const runtime = new AgentRuntime({ call } as unknown as BridgeClient, (_configuration, tools) => new Agent({
+      initialState: { model: faux.getModel(), tools },
+    }));
+    const sessionId = "merge-session";
+    const pending = await runtime.prompt({
+      sessionId,
+      message: "Merge the selected tags",
+      configuration: { provider: "openai-codex", model: "test-model" },
+    });
+    expect(pending.confirmation).toMatchObject({ tool: "merge_tags", arguments: args });
+    expect(call).not.toHaveBeenCalled();
+
+    const decision = { sessionId, confirmationId: pending.confirmation!.id, approved };
+    await expect(runtime.confirm({ ...decision, confirmationId: "stale" })).rejects.toThrow();
+    expect(call).not.toHaveBeenCalled();
+    const result = await runtime.confirm(decision);
+    expect(result.writeOutcomes).toEqual([{ tool: "merge_tags", status: approved ? "completed" : "skipped" }]);
+    expect(call.mock.calls).toEqual(approved ? [["merge_tags", args]] : []);
+    await expect(runtime.confirm(decision)).rejects.toThrow();
   });
 
   it("creates a Codex agent backed by the connected OAuth token", async () => {

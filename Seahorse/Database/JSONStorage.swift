@@ -516,30 +516,25 @@ final class JSONStorage: DatabaseProtocol, @unchecked Sendable {
 
     func updateItems(_ updatedItems: [AnyCollectionItem]) throws {
         try ensureWritable()
-        var previousItems: [AnyCollectionItem] = []
-        try queue.sync(flags: .barrier) {
-            previousItems = items
-            var updatesByID: [UUID: AnyCollectionItem] = [:]
-            for item in updatedItems {
-                guard updatesByID.updateValue(item, forKey: item.id) == nil else {
-                    throw DatabaseError.duplicateEntry
+        try writeQueue.sync {
+            try queue.sync(flags: .barrier) {
+                let existingIDs = Set(items.map(\.id))
+                var updatesByID: [UUID: AnyCollectionItem] = [:]
+                for item in updatedItems {
+                    guard updatesByID.updateValue(item, forKey: item.id) == nil else {
+                        throw DatabaseError.duplicateEntry
+                    }
+                    guard existingIDs.contains(item.id) else { throw DatabaseError.notFound }
                 }
-                guard items.contains(where: { $0.id == item.id }) else {
-                    throw DatabaseError.notFound
-                }
-            }
 
-            let candidate = items.map { updatesByID[$0.id] ?? $0 }
-            try validateUniqueBookmarkURLs(candidate)
-            items = candidate.map(normalizeItemPaths)
-        }
-        do {
-            try writeItemsSynchronously()
-        } catch {
-            queue.sync(flags: .barrier) {
-                items = previousItems
+                let candidate = items.map { updatesByID[$0.id] ?? $0 }
+                try validateUniqueBookmarkURLs(candidate)
+                let normalized = candidate.map(normalizeItemPaths)
+                try writeData(JSONEncoder().encode(normalized), itemsURL)
+                items = normalized
+                itemsSaveGeneration += 1
             }
-            throw error
+            refreshLastGoodSnapshot()
         }
     }
 
@@ -695,13 +690,18 @@ final class JSONStorage: DatabaseProtocol, @unchecked Sendable {
     
     func deleteTag(_ tag: Tag) throws {
         try ensureWritable()
-        try queue.sync(flags: .barrier) {
-            guard let index = tags.firstIndex(where: { $0.id == tag.id }) else {
-                throw DatabaseError.notFound
+        try writeQueue.sync {
+            try queue.sync(flags: .barrier) {
+                guard let index = tags.firstIndex(where: { $0.id == tag.id }) else {
+                    throw DatabaseError.notFound
+                }
+                var updated = tags
+                updated.remove(at: index)
+                try writeData(JSONEncoder().encode(updated), tagsURL)
+                tags = updated
             }
-            tags.remove(at: index)
+            refreshLastGoodSnapshot()
         }
-        saveTagsToDisk()
     }
     
     func fetchAllTags() throws -> [Tag] {
@@ -751,18 +751,23 @@ final class JSONStorage: DatabaseProtocol, @unchecked Sendable {
 
     func updateSmartCollection(_ smartCollection: SmartCollection) throws {
         try ensureWritable()
-        try queue.sync(flags: .barrier) {
-            guard let index = smartCollections.firstIndex(where: { $0.id == smartCollection.id }) else {
-                throw DatabaseError.notFound
+        try writeQueue.sync {
+            try queue.sync(flags: .barrier) {
+                guard let index = smartCollections.firstIndex(where: { $0.id == smartCollection.id }) else {
+                    throw DatabaseError.notFound
+                }
+                guard !smartCollections.contains(where: {
+                    $0.id != smartCollection.id && $0.name.localizedCaseInsensitiveCompare(smartCollection.name) == .orderedSame
+                }) else {
+                    throw DatabaseError.duplicateEntry
+                }
+                var updated = smartCollections
+                updated[index] = smartCollection
+                try writeData(JSONEncoder().encode(updated), smartCollectionsURL)
+                smartCollections = updated
             }
-            guard !smartCollections.contains(where: {
-                $0.id != smartCollection.id && $0.name.localizedCaseInsensitiveCompare(smartCollection.name) == .orderedSame
-            }) else {
-                throw DatabaseError.duplicateEntry
-            }
-            smartCollections[index] = smartCollection
+            refreshLastGoodSnapshot()
         }
-        saveSmartCollectionsToDisk()
     }
 
     func deleteSmartCollection(_ smartCollection: SmartCollection) throws {

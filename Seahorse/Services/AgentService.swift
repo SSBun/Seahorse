@@ -5,11 +5,41 @@ import Foundation
 struct AgentSearchResponse: Codable, Equatable, Sendable {
     let answer: String
     let bookmarkIDs: [UUID]
+    let confirmation: AgentConfirmation?
+    let writeOutcomes: [AgentWriteOutcome]?
+
+    init(
+        answer: String,
+        bookmarkIDs: [UUID],
+        confirmation: AgentConfirmation? = nil,
+        writeOutcomes: [AgentWriteOutcome]? = nil
+    ) {
+        self.answer = answer
+        self.bookmarkIDs = bookmarkIDs
+        self.confirmation = confirmation
+        self.writeOutcomes = writeOutcomes
+    }
 
     private enum CodingKeys: String, CodingKey {
-        case answer
+        case answer, confirmation, writeOutcomes
         case bookmarkIDs = "bookmarkIds"
     }
+}
+
+struct AgentConfirmation: Codable, Equatable, Sendable {
+    let id: String
+    let tool: String
+    let arguments: [String: JSONValue]
+}
+
+struct AgentWriteOutcome: Codable, Equatable, Sendable {
+    enum Status: String, Codable, Sendable {
+        case completed, skipped, failed
+    }
+
+    let tool: String
+    let status: Status
+    let error: String?
 }
 
 struct AgentServiceConfiguration: Sendable {
@@ -116,7 +146,7 @@ actor AgentService {
     func send(_ message: String, to sessionID: UUID) async throws -> AgentSearchResponse {
         let trimmedMessage = message.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmedMessage.isEmpty else {
-            return AgentSearchResponse(answer: "Ask me what bookmarks you want to find.", bookmarkIDs: [])
+            return AgentSearchResponse(answer: "Ask me to find or organize something in your collection.", bookmarkIDs: [])
         }
 
         let configuration = try await configurationProvider()
@@ -125,9 +155,43 @@ actor AgentService {
             message: trimmedMessage,
             configuration: configuration
         )
-        var request = URLRequest(url: configuration.endpoint)
+        return try await sendAgentRequest(
+            body,
+            to: configuration.endpoint,
+            token: configuration.internalToken
+        )
+    }
+
+    /// Continues the current Agent turn after the user reviews its pending action.
+    func confirm(
+        _ confirmation: AgentConfirmation,
+        approved: Bool,
+        expectedInTrash: Bool?,
+        in sessionID: UUID
+    ) async throws -> AgentSearchResponse {
+        let configuration = try await helperConfigurationProvider()
+        let body = AgentDecisionRequest(
+            sessionId: sessionID.uuidString,
+            confirmationId: confirmation.id,
+            approved: approved,
+            expectedInTrash: expectedInTrash
+        )
+        return try await sendAgentRequest(
+            body,
+            to: configuration.endpoint.appendingPathComponent("confirm"),
+            token: configuration.internalToken
+        )
+    }
+
+    private func sendAgentRequest(
+        _ body: some Encodable,
+        to endpoint: URL,
+        token: String
+    ) async throws -> AgentSearchResponse {
+        var request = URLRequest(url: endpoint)
+        request.timeoutInterval = 330
         request.httpMethod = "POST"
-        request.setValue("Bearer \(configuration.internalToken)", forHTTPHeaderField: "Authorization")
+        request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.httpBody = try JSONEncoder().encode(body)
 
@@ -322,6 +386,13 @@ actor AgentService {
 private struct AgentHelperConfiguration: Sendable {
     let endpoint: URL
     let internalToken: String
+}
+
+private struct AgentDecisionRequest: Encodable {
+    let sessionId: String
+    let confirmationId: String
+    let approved: Bool
+    let expectedInTrash: Bool?
 }
 
 private struct AgentPromptRequest: Encodable {

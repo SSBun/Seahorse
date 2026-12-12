@@ -1,7 +1,7 @@
 import { z } from "zod";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { ToolAnnotations } from "@modelcontextprotocol/sdk/types.js";
-import type { BridgeClient } from "./bridgeClient.js";
+import type { BridgeClient, BridgePayload } from "./bridgeClient.js";
 
 export const searchBookmarksShape = {
   query: z.string().default(""),
@@ -49,36 +49,72 @@ const searchNameShape = {
   query: z.string().default(""),
 };
 
-export function registerTools(server: McpServer, bridge: BridgeClient): void {
-  registerBridgeTool(server, bridge, "search_bookmarks", searchBookmarksShape);
-  registerBridgeTool(server, bridge, "get_bookmark", getBookmarkShape);
-  registerBridgeTool(server, bridge, "get_bookmarks", getBookmarksShape);
-  registerBridgeTool(server, bridge, "create_bookmark", createBookmarkShape);
-  registerBridgeTool(server, bridge, "update_bookmark", updateBookmarkShape);
-  registerBridgeTool(server, bridge, "delete_item", deleteItemShape, { destructiveHint: true });
-  registerBridgeTool(server, bridge, "list_tags", {});
-  registerBridgeTool(server, bridge, "search_tags", searchNameShape);
-  registerBridgeTool(server, bridge, "delete_tag", deleteItemShape, { destructiveHint: true });
-  registerBridgeTool(server, bridge, "list_categories", {});
-  registerBridgeTool(server, bridge, "search_categories", searchNameShape);
+const mergeTagsShape = {
+  sourceId: z.string().uuid(),
+  targetId: z.string().uuid(),
+};
+
+interface SeahorseTool {
+  name: string;
+  title: string;
+  description: string;
+  schema: z.AnyZodObject;
+  writes: boolean;
+  destructive: boolean;
+  returnsBookmarks: boolean;
 }
 
-function registerBridgeTool<TShape extends z.ZodRawShape>(
-  server: McpServer,
-  bridge: BridgeClient,
+export const seahorseTools = [
+  tool("search_bookmarks", "Search bookmarks",
+    "Search bookmarks by text, category, tags, or favorite status. Use offset to page through results.",
+    searchBookmarksShape, { returnsBookmarks: true }),
+  tool("get_bookmark", "Get bookmark", "Read full details for one bookmark by ID.",
+    getBookmarkShape, { returnsBookmarks: true }),
+  tool("get_bookmarks", "Get bookmarks", "Read full details for multiple bookmarks by ID.",
+    getBookmarksShape, { returnsBookmarks: true }),
+  tool("create_bookmark", "Create bookmark", "Save a URL as a bookmark, with optional title, notes, category, tags, and favorite status.",
+    createBookmarkShape, { writes: true, returnsBookmarks: true }),
+  tool("update_bookmark", "Update bookmark",
+    "Edit a bookmark by ID. Supplied tag IDs replace its current tags. Null notes clear the notes. Omitted fields stay unchanged.",
+    updateBookmarkShape, { writes: true, returnsBookmarks: true }),
+  tool("delete_item", "Delete item",
+    "Move an item to Trash or permanently delete it if already in Trash.",
+    deleteItemShape, { writes: true, destructive: true }),
+  tool("list_tags", "List tags", "List collection tags and their IDs.", {}),
+  tool("search_tags", "Search tags", "Search collection tags by name.", searchNameShape),
+  tool("delete_tag", "Delete tag", "Delete a tag and remove it from every item that uses it.",
+    deleteItemShape, { writes: true, destructive: true }),
+  tool("merge_tags", "Merge tags",
+    "Move all items and smart collection rules from sourceId to targetId, then remove the source tag. The target tag is kept.",
+    mergeTagsShape, { writes: true, destructive: true }),
+  tool("list_categories", "List categories", "List collection categories and their IDs.", {}),
+  tool("search_categories", "Search categories", "Search collection categories by name.", searchNameShape),
+];
+
+export function registerTools(server: McpServer, bridge: BridgeClient): void {
+  for (const { name, title, description, schema, writes, destructive } of seahorseTools) {
+    const annotations: ToolAnnotations = { readOnlyHint: !writes, destructiveHint: destructive };
+    server.registerTool(name, { title, description, inputSchema: schema, annotations }, async (args) => {
+      const result = await bridge.call(name, args as BridgePayload);
+      return { content: [{ type: "text", text: JSON.stringify(result, null, 2) }] };
+    });
+  }
+}
+
+function tool(
   name: string,
-  shape: TShape,
-  annotations: ToolAnnotations = {},
-): void {
-  server.registerTool(name, { inputSchema: z.object(shape), annotations }, async (args) => {
-    const result = await bridge.call(name, args);
-    return {
-      content: [
-        {
-          type: "text" as const,
-          text: JSON.stringify(result, null, 2),
-        },
-      ],
-    };
-  });
+  title: string,
+  description: string,
+  shape: z.ZodRawShape,
+  options: Partial<Pick<SeahorseTool, "writes" | "destructive" | "returnsBookmarks">> = {},
+): SeahorseTool {
+  return {
+    name,
+    title,
+    description,
+    schema: z.object(shape),
+    writes: options.writes ?? false,
+    destructive: options.destructive ?? false,
+    returnsBookmarks: options.returnsBookmarks ?? false,
+  };
 }

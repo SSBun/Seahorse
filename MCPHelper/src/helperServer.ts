@@ -4,7 +4,13 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { isInitializeRequest } from "@modelcontextprotocol/sdk/types.js";
 import { getBuiltinModels } from "@earendil-works/pi-ai/providers/all";
-import { createPiAgent, type AgentPromptRequest, type AgentPromptResponse } from "./agentRuntime.js";
+import {
+  AgentConflictError,
+  createPiAgent,
+  type AgentDecision,
+  type AgentPromptRequest,
+  type AgentPromptResponse,
+} from "./agentRuntime.js";
 import type { BridgeClient } from "./bridgeClient.js";
 import type { CodexAuthLike } from "./codexAuth.js";
 import type { CodexImageGeneratorLike } from "./codexImage.js";
@@ -12,6 +18,7 @@ import { registerTools } from "./tools.js";
 
 export interface AgentRuntimeLike {
   prompt(request: AgentPromptRequest): Promise<AgentPromptResponse>;
+  confirm(decision: AgentDecision): Promise<AgentPromptResponse>;
 }
 
 interface HelperServerOptions {
@@ -81,6 +88,14 @@ export function createHelperServer(options: HelperServerOptions): http.Server {
     }
 
     const body = await readJSON(req);
+    if (req.url === "/agent/confirm") {
+      if (!isAgentDecision(body)) {
+        sendJSON(res, 400, { error: "Invalid agent decision" });
+        return;
+      }
+      sendJSON(res, 200, await options.agentRuntime.confirm(body));
+      return;
+    }
     if (!isAgentPromptRequest(body)) {
       sendJSON(res, 400, { error: "Invalid agent request" });
       return;
@@ -239,7 +254,7 @@ export function createHelperServer(options: HelperServerOptions): http.Server {
 
   return http.createServer(async (req, res) => {
     try {
-      if (req.url === "/agent") {
+      if (req.url === "/agent" || req.url === "/agent/confirm") {
         await handleAgent(req, res);
         return;
       }
@@ -265,7 +280,7 @@ export function createHelperServer(options: HelperServerOptions): http.Server {
       }
       sendJSON(res, 404, { error: "Not found" });
     } catch (error) {
-      const status = error instanceof SyntaxError ? 400 : 500;
+      const status = error instanceof SyntaxError ? 400 : error instanceof AgentConflictError ? 409 : 500;
       sendJSON(res, status, {
         error: error instanceof Error ? error.message : "Internal server error",
       });
@@ -292,6 +307,17 @@ function isCodexImageRequest(value: unknown): value is {
     (request.referenceImageBase64 === undefined ||
       (typeof request.referenceImageBase64 === "string" &&
         request.referenceImageBase64.length > 0))
+  );
+}
+
+function isAgentDecision(value: unknown): value is AgentDecision {
+  if (!value || typeof value !== "object") return false;
+  const decision = value as Partial<AgentDecision>;
+  return (
+    typeof decision.sessionId === "string" && decision.sessionId.length > 0 &&
+    typeof decision.confirmationId === "string" && decision.confirmationId.length > 0 &&
+    typeof decision.approved === "boolean" &&
+    (decision.expectedInTrash === undefined || typeof decision.expectedInTrash === "boolean")
   );
 }
 

@@ -26,7 +26,7 @@ describe("helper server", () => {
       mcpToken: "external-token",
       internalToken: "internal-token",
       bridge: { call: vi.fn() } as unknown as BridgeClient,
-      agentRuntime: { prompt: vi.fn() },
+      agentRuntime: { prompt: vi.fn(), confirm: vi.fn() },
       codexAuth: codexAuth(),
       codexImageGenerator: codexImageGenerator(),
     });
@@ -60,12 +60,13 @@ describe("helper server", () => {
 
   it("authenticates the internal agent endpoint while MCP is disabled", async () => {
     const prompt = vi.fn(async () => ({ answer: "Found it.", bookmarkIds: ["bookmark-1"] }));
+    const confirm = vi.fn(async () => ({ answer: "Merged the tags.", bookmarkIds: [] }));
     const server = createHelperServer({
       mcpEnabled: false,
       mcpToken: "external-token",
       internalToken: "internal-token",
       bridge: { call: vi.fn() } as unknown as BridgeClient,
-      agentRuntime: { prompt },
+      agentRuntime: { prompt, confirm },
       codexAuth: codexAuth(),
       codexImageGenerator: codexImageGenerator(),
     });
@@ -110,6 +111,19 @@ describe("helper server", () => {
     await expect(authorized.json()).resolves.toEqual({ answer: "Found it.", bookmarkIds: ["bookmark-1"] });
     expect(prompt).toHaveBeenCalledWith(body);
     expect(disabledMCP.status).toBe(404);
+
+    const decision = { sessionId: body.sessionId, confirmationId: "review-1", approved: true };
+    const endpoint = `http://127.0.0.1:${port}/agent/confirm`;
+    const post = { method: "POST", body: JSON.stringify(decision) };
+    const deniedConfirmation = await fetch(endpoint, post);
+    expect(deniedConfirmation.status).toBe(401);
+    expect(confirm).not.toHaveBeenCalled();
+    const confirmation = await fetch(endpoint, {
+      ...post,
+      headers: { authorization: "Bearer internal-token", "content-type": "application/json" },
+    });
+    expect(confirmation.status).toBe(200);
+    expect(confirm).toHaveBeenCalledWith(decision);
   });
 
   it("accepts a Codex Agent request without API key fields", async () => {
@@ -119,7 +133,7 @@ describe("helper server", () => {
       mcpToken: "external-token",
       internalToken: "internal-token",
       bridge: { call: vi.fn() } as unknown as BridgeClient,
-      agentRuntime: { prompt },
+      agentRuntime: { prompt, confirm: vi.fn() },
       codexAuth: codexAuth(),
       codexImageGenerator: codexImageGenerator(),
     });
@@ -155,7 +169,7 @@ describe("helper server", () => {
       mcpToken: "external-token",
       internalToken: "internal-token",
       bridge: { call: vi.fn() } as unknown as BridgeClient,
-      agentRuntime: { prompt },
+      agentRuntime: { prompt, confirm: vi.fn() },
       codexAuth: codexAuth(),
       codexImageGenerator: codexImageGenerator(),
     });
@@ -193,7 +207,7 @@ describe("helper server", () => {
       mcpToken: "external-token",
       internalToken: "internal-token",
       bridge: { call: vi.fn() } as unknown as BridgeClient,
-      agentRuntime: { prompt: vi.fn() },
+      agentRuntime: { prompt: vi.fn(), confirm: vi.fn() },
       codexAuth: auth,
       codexImageGenerator: codexImageGenerator(),
     });
@@ -232,7 +246,7 @@ describe("helper server", () => {
       mcpToken: "external-token",
       internalToken: "internal-token",
       bridge: { call: vi.fn() } as unknown as BridgeClient,
-      agentRuntime: { prompt: vi.fn() },
+      agentRuntime: { prompt: vi.fn(), confirm: vi.fn() },
       codexAuth: codexAuth(),
       codexImageGenerator: imageGenerator,
     });

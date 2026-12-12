@@ -1,5 +1,7 @@
 # 任务索引
 
+- [让 Agent 面板执行 Seahorse 内置 MCP 任务](tasks/enable-agent-mcp-tools.md) — Blocked (2026-12-12 11:05)
+
 - [双击书签时使用系统默认浏览器打开](tasks/open-bookmark-on-double-click.md) — Completed (2026-12-12 10:13)
 
 - [为资料库条目添加入场和移除动画](tasks/animate-bookmark-add-remove.md) — Completed (2026-12-11 23:40)

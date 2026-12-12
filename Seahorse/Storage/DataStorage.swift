@@ -700,6 +700,48 @@ class DataStorage: ObservableObject {
         advanceItemsVersion(reason: "delete_tag")
     }
 
+    /// Moves all references to the destination tag and removes the source tag.
+    func mergeTag(_ source: Tag, into target: Tag) throws -> (items: Int, smartCollections: Int) {
+        guard source.id != target.id else { throw DatabaseError.duplicateEntry }
+        guard tag(for: source.id) != nil, tag(for: target.id) != nil else {
+            throw DatabaseError.notFound
+        }
+
+        func mergedTagIDs(_ tagIDs: [UUID]) -> [UUID] {
+            var result = tagIDs.filter { $0 != source.id && $0 != target.id }
+            let insertionIndex = tagIDs.prefix { $0 != source.id && $0 != target.id }.count
+            result.insert(target.id, at: insertionIndex)
+            return result
+        }
+
+        let modifiedDate = Date()
+        func retag<Item: CollectionItem>(_ item: Item) -> Item {
+            var updated = item
+            updated.tagIds = mergedTagIDs(item.tagIds)
+            updated.modifiedDate = modifiedDate
+            return updated
+        }
+
+        let updatedItems = items.compactMap { item -> AnyCollectionItem? in
+            guard item.tagIds.contains(source.id) else { return nil }
+            switch item.itemType {
+            case .bookmark: return item.asBookmark.map { AnyCollectionItem(retag($0)) }
+            case .image: return item.asImageItem.map { AnyCollectionItem(retag($0)) }
+            case .text: return item.asTextItem.map { AnyCollectionItem(retag($0)) }
+            }
+        }
+        let affectedCollections = smartCollections.filter { $0.tagIds.contains(source.id) }
+
+        // Persist references first so a failed write leaves the source available for a retry.
+        try updateItems(updatedItems)
+        for var collection in affectedCollections {
+            collection.tagIds = mergedTagIDs(collection.tagIds)
+            try updateSmartCollection(collection)
+        }
+        try deleteTag(source)
+        return (updatedItems.count, affectedCollections.count)
+    }
+
     /// Returns the tag whose name matches case-insensitively.
     func tag(named name: String) -> Tag? {
         tags.first { $0.name.lowercased() == name.lowercased() }
