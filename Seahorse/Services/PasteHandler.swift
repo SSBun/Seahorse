@@ -349,7 +349,7 @@ class PasteHandler: ObservableObject {
         }
     }
     
-    private func createImageItemFromLocalPath(_ filePath: String) {
+    func createImageItemFromLocalPath(_ filePath: String) {
         let imagesDirectory = StorageManager.shared.getImagesDirectory()
         let sourceURL = URL(fileURLWithPath: filePath)
         Task { [weak self] in

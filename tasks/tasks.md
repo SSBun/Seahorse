@@ -1,5 +1,7 @@
 # 任务索引
 
+- [修复双复制本地图片时保存成文件名的问题](tasks/fix-double-copy-local-image.md) — Completed (2026-12-11 23:11)
+
 - [部署 Seahorse 深海官网并绑定自定义域名](tasks/deploy-seahorse-deep-site.md) — Completed (2026-12-11 18:42)
 
 - [提交全部本地改动并推送远程](tasks/commit-and-push-all-local-changes.md) — Completed (2026-12-11 18:07)

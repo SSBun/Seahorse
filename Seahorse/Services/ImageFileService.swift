@@ -14,9 +14,13 @@ actor ImageFileService {
         case encodingFailed
     }
 
-    private let validExtensions = Set([
+    private static let supportedExtensions: Set<String> = [
         "jpg", "jpeg", "png", "gif", "heic", "heif", "bmp", "tiff", "webp"
-    ])
+    ]
+
+    static func supportsImageFile(_ url: URL) -> Bool {
+        url.isFileURL && !url.hasDirectoryPath && supportedExtensions.contains(url.pathExtension.lowercased())
+    }
 
     func copyImage(from sourceURL: URL, to directory: URL) throws -> String {
         var isDirectory: ObjCBool = false
@@ -26,13 +30,12 @@ actor ImageFileService {
             throw Error.sourceNotReadable
         }
 
-        let fileExtension = sourceURL.pathExtension.lowercased()
-        guard validExtensions.contains(fileExtension) else {
+        guard Self.supportsImageFile(sourceURL) else {
             throw Error.unsupportedFormat
         }
 
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        let filename = "\(UUID().uuidString).\(fileExtension)"
+        let filename = "\(UUID().uuidString).\(sourceURL.pathExtension.lowercased())"
         try FileManager.default.copyItem(
             at: sourceURL,
             to: directory.appendingPathComponent(filename)

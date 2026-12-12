@@ -235,7 +235,18 @@ class CopyMonitor: ObservableObject {
     
     private func readClipboardContent() -> ClipboardContent? {
         let pasteboard = NSPasteboard.general
-        
+
+        // Finder can provide a file URL alongside the filename as plain text.
+        if let fileURLs = pasteboard.readObjects(
+            forClasses: [NSURL.self],
+            options: [.urlReadingFileURLsOnly: true]
+        ) as? [URL],
+           fileURLs.count == 1,
+           let fileURL = fileURLs.first,
+           ImageFileService.supportsImageFile(fileURL) {
+            return .localImageFile(fileURL)
+        }
+
         // Priority 1: Check for URL
         if let urlString = pasteboard.string(forType: .URL) ?? pasteboard.string(forType: .string),
            let url = URL(string: urlString),
@@ -262,6 +273,8 @@ class CopyMonitor: ObservableObject {
     
     private func saveAsCollectionItem(content: ClipboardContent) async {
         switch content {
+        case .localImageFile(let fileURL):
+            pasteHandler.createImageItemFromLocalPath(fileURL.path)
         case .url(let urlString):
             await saveURL(urlString)
         case .text(let text):
@@ -375,12 +388,16 @@ class CopyMonitor: ObservableObject {
 // MARK: - Clipboard Content
 
 enum ClipboardContent: Equatable {
+    /// A copied local image file identified by its full URL.
+    case localImageFile(URL)
     case url(String)
     case text(String)
     case image(NSImage)
 
     static func == (lhs: ClipboardContent, rhs: ClipboardContent) -> Bool {
         switch (lhs, rhs) {
+        case (.localImageFile(let lhsURL), .localImageFile(let rhsURL)):
+            return lhsURL == rhsURL
         case (.url(let lhsUrl), .url(let rhsUrl)):
             return lhsUrl.lowercased() == rhsUrl.lowercased()
         case (.text(let lhsText), .text(let rhsText)):
