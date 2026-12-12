@@ -1,5 +1,7 @@
 # 任务索引
 
+- [恢复 Seahorse 的本机构建与运行](tasks/trust-equatable-macro-local.md) — Blocked (2026-12-12 13:57)
+
 - [为 Agent 回复接入 SwiftStreamingMarkdown](tasks/integrate-agent-markdown-renderer.md) — Blocked (2026-12-12 12:38)
 
 - [调整模型列表按钮并新增提供方测试](tasks/refine-provider-model-controls.md) — Blocked (2026-12-12 11:37)
