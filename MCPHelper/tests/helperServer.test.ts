@@ -241,21 +241,39 @@ describe("helper server", () => {
 
   it("lists Codex models and generates images behind internal authentication", async () => {
     const imageGenerator = codexImageGenerator();
+    const auth = codexAuth();
+    const accessToken = `header.${Buffer.from(JSON.stringify({
+      "https://api.openai.com/auth": { chatgpt_account_id: "account-1" },
+    })).toString("base64url")}.signature`;
+    auth.getAccessToken = vi.fn(async () => accessToken);
+    const modelFetcher = vi.fn(async () => Response.json({
+      models: [{ slug: "provider-new-model", display_name: "Provider Model" }],
+    }));
     const server = createHelperServer({
       mcpEnabled: false,
       mcpToken: "external-token",
       internalToken: "internal-token",
       bridge: { call: vi.fn() } as unknown as BridgeClient,
       agentRuntime: { prompt: vi.fn(), confirm: vi.fn() },
-      codexAuth: codexAuth(),
+      codexAuth: auth,
       codexImageGenerator: imageGenerator,
+      modelFetcher,
     });
     servers.push(server);
     await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
     const { port } = server.address() as AddressInfo;
     const headers = { authorization: "Bearer internal-token" };
 
-    const models = await fetch(`http://127.0.0.1:${port}/agent/providers/codex/models`, { headers });
+    const catalogEndpoint = `http://127.0.0.1:${port}/agent/providers/models`;
+    const requestBody = JSON.stringify({ provider: "openai-codex", clientVersion: "1.16.0" });
+    const unauthorizedCatalog = await fetch(catalogEndpoint, { method: "POST", body: requestBody });
+    expect(unauthorizedCatalog.status).toBe(401);
+    expect(modelFetcher).not.toHaveBeenCalled();
+    const models = await fetch(catalogEndpoint, {
+      method: "POST",
+      headers: { ...headers, "content-type": "application/json" },
+      body: requestBody,
+    });
     const unauthorized = await fetch(`http://127.0.0.1:${port}/agent/images/codex`, {
       method: "POST",
       headers: { "content-type": "application/json" },
@@ -272,11 +290,8 @@ describe("helper server", () => {
     });
 
     expect(models.status).toBe(200);
-    expect(await models.json()).toEqual(
-      expect.arrayContaining([
-        expect.objectContaining({ id: "gpt-5.4", supportsImageGeneration: true }),
-      ]),
-    );
+    expect(await models.json()).toEqual([{ id: "provider-new-model", name: "Provider Model" }]);
+    expect(modelFetcher).toHaveBeenCalledOnce();
     expect(unauthorized.status).toBe(401);
     await expect(image.json()).resolves.toEqual({ imageBase64: "aW1hZ2U=" });
     expect(imageGenerator.generate).toHaveBeenCalledWith(

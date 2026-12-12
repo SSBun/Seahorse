@@ -13,7 +13,7 @@ describe("CodexImageGenerator", () => {
     const fetcher = vi.fn(async (_input: string | URL | Request, init?: RequestInit) => {
       const request = JSON.parse(String(init?.body)) as Record<string, unknown>;
       expect(request).toMatchObject({
-        model: "gpt-5.4",
+        model: "provider-new-model",
         stream: true,
         tools: [{ type: "image_generation", size: "1024x1536" }],
         tool_choice: { type: "image_generation" },
@@ -38,7 +38,7 @@ describe("CodexImageGenerator", () => {
     });
 
     const result = await new CodexImageGenerator(auth, fetcher).generate(
-      "gpt-5.4",
+      "provider-new-model",
       "A seahorse",
       "cmVmZXJlbmNl",
     );
@@ -47,14 +47,14 @@ describe("CodexImageGenerator", () => {
     expect(auth.getAccessToken).toHaveBeenCalledOnce();
   });
 
-  it("rejects Codex models without image input support before authentication", async () => {
+  it("rejects empty model IDs before authentication", async () => {
     const auth = {
       getAccessToken: vi.fn(),
     } as unknown as CodexAuthLike;
 
     await expect(
-      new CodexImageGenerator(auth, vi.fn()).generate("gpt-5.3-codex-spark", "A seahorse"),
-    ).rejects.toThrow("does not support image generation");
+      new CodexImageGenerator(auth, vi.fn()).generate("  ", "A seahorse"),
+    ).rejects.toThrow("Enter a model ID");
     expect(auth.getAccessToken).not.toHaveBeenCalled();
   });
 });

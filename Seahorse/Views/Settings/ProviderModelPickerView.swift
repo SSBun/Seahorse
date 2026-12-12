@@ -1,16 +1,16 @@
 #if os(macOS)
 import SwiftUI
 
-/// Searches the Codex models available for the current provider purpose.
-struct CodexModelPickerView: View {
+/// Searches models returned by the configured provider.
+struct ProviderModelPickerView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var searchText = ""
 
-    let models: [CodexModelDescriptor]
+    let models: [ProviderModelDescriptor]
     let selectedModelID: String
-    let onSelect: (CodexModelDescriptor) -> Void
+    let onSelect: (ProviderModelDescriptor) -> Void
 
-    private var filteredModels: [CodexModelDescriptor] {
+    private var filteredModels: [ProviderModelDescriptor] {
         guard !searchText.isEmpty else { return models }
         return models.filter {
             $0.name.localizedCaseInsensitiveContains(searchText)
@@ -32,11 +32,6 @@ struct CodexModelPickerView: View {
                                 .foregroundStyle(.secondary)
                         }
                         Spacer()
-                        if model.supportsImageGeneration {
-                            Image(systemName: "photo")
-                                .foregroundStyle(.secondary)
-                                .help("Supports image generation")
-                        }
                         if model.id == selectedModelID {
                             Image(systemName: "checkmark")
                                 .foregroundStyle(.tint)
@@ -46,7 +41,7 @@ struct CodexModelPickerView: View {
                 }
                 .buttonStyle(.plain)
             }
-            .searchable(text: $searchText, prompt: "Search Codex models")
+            .searchable(text: $searchText, prompt: "Search models")
             .navigationTitle("Choose Model")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

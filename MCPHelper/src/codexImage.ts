@@ -1,4 +1,4 @@
-import { getBuiltinModels } from "@earendil-works/pi-ai/providers/all";
+import { extractCodexAccountID } from "./codexAuth.js";
 import type { CodexAuthLike } from "./codexAuth.js";
 
 export interface CodexImageGeneratorLike {
@@ -19,12 +19,8 @@ export class CodexImageGenerator implements CodexImageGeneratorLike {
     prompt: string,
     referenceImageBase64?: string,
   ): Promise<{ imageBase64: string }> {
-    const availableModel = getBuiltinModels("openai-codex").find(
-      (candidate) => candidate.id === model && candidate.input.includes("image"),
-    );
-    if (!availableModel) {
-      throw new Error(`Codex model does not support image generation: ${model}`);
-    }
+    model = model.trim();
+    if (!model) throw new Error("Enter a model ID.");
 
     const accessToken = await this.auth.getAccessToken();
     const content: Array<
@@ -41,7 +37,7 @@ export class CodexImageGenerator implements CodexImageGeneratorLike {
       method: "POST",
       headers: {
         Authorization: `Bearer ${accessToken}`,
-        "chatgpt-account-id": extractAccountID(accessToken),
+        "chatgpt-account-id": extractCodexAccountID(accessToken),
         "OpenAI-Beta": "responses=experimental",
         accept: "text/event-stream",
         "content-type": "application/json",
@@ -71,17 +67,6 @@ export class CodexImageGenerator implements CodexImageGeneratorLike {
     }
     return { imageBase64 };
   }
-}
-
-function extractAccountID(token: string): string {
-  try {
-    const payload = JSON.parse(Buffer.from(token.split(".")[1] ?? "", "base64url").toString("utf8")) as {
-      "https://api.openai.com/auth"?: { chatgpt_account_id?: string };
-    };
-    const accountID = payload["https://api.openai.com/auth"]?.chatgpt_account_id;
-    if (accountID) return accountID;
-  } catch {}
-  throw new Error("Codex authorization is missing its account ID.");
 }
 
 function imageFromSSE(body: string): string | undefined {

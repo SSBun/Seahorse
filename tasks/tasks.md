@@ -2,6 +2,10 @@
 
 - [为 Agent 回复接入 SwiftStreamingMarkdown](tasks/integrate-agent-markdown-renderer.md) — Blocked (2026-12-12 12:38)
 
+- [模型改为提供方列表与手动输入](tasks/provider-model-list-and-manual-input.md) — Blocked (2026-12-12 11:10)
+
+- [排查 Codex 模型列表陈旧](tasks/diagnose-codex-model-catalog.md) — Completed (2026-12-12 10:53)
+
 - [让 Agent 面板执行 Seahorse 内置 MCP 任务](tasks/enable-agent-mcp-tools.md) — Blocked (2026-12-12 11:05)
 
 - [双击书签时使用系统默认浏览器打开](tasks/open-bookmark-on-double-click.md) — Completed (2026-12-12 10:13)

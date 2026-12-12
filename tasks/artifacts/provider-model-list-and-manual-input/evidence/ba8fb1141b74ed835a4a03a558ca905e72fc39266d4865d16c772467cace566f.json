@@ -1,0 +1,274 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "provider-model-list-and-manual-input",
+  "files": [
+    {
+      "path": "MCPHelper/src/agentRuntime.ts",
+      "sha256": "551b7c826d403d9630f668dfa0909adf0e7a81b26829f5697f93c4c634f4b460",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "b82d17f56b07b950099f9bc8e918cb9410066375"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "b82d17f56b07b950099f9bc8e918cb9410066375",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "MCPHelper/src/codexAuth.ts",
+      "sha256": "1354951cadd8ea9c9cd3f8118af66e57e6ed21271c49a15985fa2fa993ae71f2",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "fc10c29904d44e9bc8eb29bcdcaa000fb86d23ec"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "fc10c29904d44e9bc8eb29bcdcaa000fb86d23ec",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "MCPHelper/src/codexImage.ts",
+      "sha256": "20d0f9d6cac88ec2f2f00a4dd884714d893381920b3f92504353bc51e35421e2",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "0c7785344a0a59a6ec8a0159fcdf65e852921da4"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "0c7785344a0a59a6ec8a0159fcdf65e852921da4",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "MCPHelper/src/helperServer.ts",
+      "sha256": "3af828c0c905ce69faff8bc02f22432681e7aa54b405e49f700f7a19d82a5021",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "7532de44c5cb5c31a458c63ccf4a2d4bb78c4025"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "7532de44c5cb5c31a458c63ccf4a2d4bb78c4025",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "MCPHelper/src/providerModels.ts",
+      "sha256": "748fe8358f2ed840ee09fafdc3c3be523b3894a2c8ed535ac675ce6aface5fed",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "MCPHelper/tests/agentRuntime.test.ts",
+      "sha256": "c9e7a077b14fca08730c3c7dde59467fb915db5e6ee7809e1d2cf434571a8267",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "357a070e733fbfbbea34bf54b416b6e591bf7ca6"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "357a070e733fbfbbea34bf54b416b6e591bf7ca6",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "MCPHelper/tests/codexImage.test.ts",
+      "sha256": "63d909354c6932a81802b7415eeed43d0732f0b2a28bc6863b9c7c26de63b7e7",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "aed42d9613ccd6ff0bf364ef2db1c6739ed4c9c7"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "aed42d9613ccd6ff0bf364ef2db1c6739ed4c9c7",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "MCPHelper/tests/helperServer.test.ts",
+      "sha256": "5ea8db0daa9400f2195fb8a108e8d4edb96fab78b829e13e5c1ef0be581c81d8",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "bdd5e381f07da1d7a5a9c70ed27fddd044a86c56"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "bdd5e381f07da1d7a5a9c70ed27fddd044a86c56",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "MCPHelper/tests/providerModels.test.ts",
+      "sha256": "d7870735a491e059fa777d213d485cd56a5450bdb6f6d2e8b6010fcc17ebd0fe",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "Seahorse/Localizable.xcstrings",
+      "sha256": "2c156b42e445bfdf7c4503c820469ca2054856c4c3b375f91a8a5c9d0c1e90fd",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "1f414216838b4c7784a8519253bf2a148d6d2cf9"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "1f414216838b4c7784a8519253bf2a148d6d2cf9",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Services/AgentService.swift",
+      "sha256": "5f7f44d1f72cb50b437ac2b8a319741adf0d766b636dc758acbfd47e9334fe40",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "ce7c0d2b1d683c8f2eea5674169435a24280848c"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "ce7c0d2b1d683c8f2eea5674169435a24280848c",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Settings/AgentProviderEditorView.swift",
+      "sha256": "0b1182a8542fb9511ecf09ffb470dfe506f781d1c760d222d28d12ad1ca3ef37",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "0870880b3bc55c045957997f3e1afec6c322b2e8"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "0870880b3bc55c045957997f3e1afec6c322b2e8",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Settings/CodexModelPickerView.swift",
+      "sha256": null,
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "4b6ee8de446d650abbbedba560ee10f2ec7956a8"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "4b6ee8de446d650abbbedba560ee10f2ec7956a8",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/Settings/ProviderModelPickerView.swift",
+      "sha256": "a6796338aa489c0f3dc0d60dba8a228fcd60175a676c2ac9e5871dd50a5b67be",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "SeahorseTests/AgentServiceTests.swift",
+      "sha256": "5e32713f888ea767e2d8d0c7fc5c71a8f175e8de6ffaec0c6cc779123b7be4b2",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "321875d87f6b585c2a44b5f8a8138ef85072a7af"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "321875d87f6b585c2a44b5f8a8138ef85072a7af",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "tasks/artifacts/provider-model-list-and-manual-input/evidence/existing-runtime-test-types.json",
+      "sha256": "33f63029980fa38a6ec398123be751bcdd74c8daa53d8ab4638e0baf8d0f2fde",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/provider-model-list-and-manual-input/evidence/live-codex-catalog.json",
+      "sha256": "e516a263d1139fe35bcee2fa166b56a1501316b12862baebdf362ad5e0e76a1a",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/provider-model-list-and-manual-input/evidence/pre-existing.diff",
+      "sha256": "42a688333c9d53ae6b8095322178efb1148d0ec1be4c79720c4c83558ffa9ae5",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/provider-model-list-and-manual-input/evidence/route-smoke.json",
+      "sha256": "cb83905fcfa92a426832f34da8c33a0d61f0ff6f580f20a5447113d47f18bd58",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/provider-model-list-and-manual-input/evidence/verification.md",
+      "sha256": "1ea3bee90828835fd28bedc7bed832441da5a5cd6c92ad9c070915efa8297cf4",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

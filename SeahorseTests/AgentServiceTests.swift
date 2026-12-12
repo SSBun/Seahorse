@@ -185,7 +185,7 @@ final class AgentServiceTests: XCTestCase {
         XCTAssertEqual(authorizationURL, URL(string: "https://auth.openai.com/authorize"))
     }
 
-    func testCodexModelsUsesInternalCatalogEndpoint() async throws {
+    func testProviderModelsPostsProviderConfigurationToHelper() async throws {
         let endpoint = try XCTUnwrap(URL(string: "http://127.0.0.1:17373/agent"))
         let configuration = AgentServiceConfiguration(
             endpoint: endpoint,
@@ -197,23 +197,33 @@ final class AgentServiceTests: XCTestCase {
         let urlSession = URLSession(configuration: sessionConfiguration)
 
         AgentURLProtocol.requestHandler = { request in
-            XCTAssertEqual(request.url?.path, "/agent/providers/codex/models")
+            XCTAssertEqual(request.url?.path, "/agent/providers/models")
+            XCTAssertEqual(request.httpMethod, "POST")
+            let body = try XCTUnwrap(JSONSerialization.jsonObject(with: request.bodyData()) as? [String: String])
+            XCTAssertEqual(body["provider"], "openai-compatible")
+            XCTAssertEqual(body["apiBaseURL"], "https://provider.example/v1")
+            XCTAssertEqual(body["apiToken"], "provider-token")
+            XCTAssertNil(body["clientVersion"])
             XCTAssertEqual(request.value(forHTTPHeaderField: "Authorization"), "Bearer internal-token")
             let response = try XCTUnwrap(
                 HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: nil)
             )
             return (
                 response,
-                Data(#"[{"id":"gpt-5.4","name":"GPT-5.4","supportsImageGeneration":true}]"#.utf8)
+                Data(#"[{"id":"provider-new-model","name":"Provider Model"}]"#.utf8)
             )
         }
 
         let service = AgentService(session: urlSession, configurationProvider: { configuration })
-        let models = try await service.codexModels()
+        let models = try await service.providerModels(
+            kind: .openAICompatible,
+            apiBaseURL: "https://provider.example/v1",
+            apiToken: "provider-token"
+        )
 
         XCTAssertEqual(
             models,
-            [CodexModelDescriptor(id: "gpt-5.4", name: "GPT-5.4", supportsImageGeneration: true)]
+            [ProviderModelDescriptor(id: "provider-new-model", name: "Provider Model")]
         )
     }
 

@@ -93,10 +93,10 @@ struct CodexConnectionStatus: Decodable, Equatable, Sendable {
     }
 }
 
-struct CodexModelDescriptor: Decodable, Equatable, Identifiable, Sendable {
+/// A model ID and display name returned by a provider's model-list endpoint.
+struct ProviderModelDescriptor: Decodable, Equatable, Identifiable, Sendable {
     let id: String
     let name: String
-    let supportsImageGeneration: Bool
 }
 
 enum AgentServiceError: LocalizedError {
@@ -249,11 +249,25 @@ actor AgentService {
         )
     }
 
-    func codexModels() async throws -> [CodexModelDescriptor] {
-        try await codexRequest(
-            method: "GET",
-            path: "agent/providers/codex/models",
-            response: [CodexModelDescriptor].self
+    /// Queries the draft provider connection without saving it or restricting manual model IDs.
+    func providerModels(
+        kind: AgentProviderKind,
+        apiBaseURL: String,
+        apiToken: String
+    ) async throws -> [ProviderModelDescriptor] {
+        let body = try JSONEncoder().encode(ProviderModelsRequest(
+            provider: kind,
+            apiBaseURL: kind == .openAICodex ? nil : apiBaseURL.trimmingCharacters(in: .whitespacesAndNewlines),
+            apiToken: kind == .openAICodex ? nil : apiToken.trimmingCharacters(in: .whitespacesAndNewlines),
+            clientVersion: kind == .openAICodex
+                ? Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0.1.0"
+                : nil
+        ))
+        return try await codexRequest(
+            method: "POST",
+            path: "agent/providers/models",
+            body: body,
+            response: [ProviderModelDescriptor].self
         )
     }
 
@@ -381,6 +395,13 @@ actor AgentService {
             )
         }
     }
+}
+
+private struct ProviderModelsRequest: Encodable {
+    let provider: AgentProviderKind
+    let apiBaseURL: String?
+    let apiToken: String?
+    let clientVersion: String?
 }
 
 private struct AgentHelperConfiguration: Sendable {

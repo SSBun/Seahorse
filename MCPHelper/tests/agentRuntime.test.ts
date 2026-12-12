@@ -279,10 +279,10 @@ describe("AgentRuntime", () => {
     await expect(runtime.confirm(decision)).rejects.toThrow();
   });
 
-  it("creates a Codex agent backed by the connected OAuth token", async () => {
+  it("creates a manually configured Codex model backed by the connected OAuth token", async () => {
     const getAccessToken = vi.fn(async () => "codex-access-token");
     const agent = createPiAgent(
-      { provider: "openai-codex", model: "gpt-5.4-mini" },
+      { provider: "openai-codex", model: "provider-new-model" },
       [],
       "codex-session",
       {
@@ -295,7 +295,7 @@ describe("AgentRuntime", () => {
 
     expect(agent.state.model).toMatchObject({
       provider: "openai-codex",
-      id: "gpt-5.4-mini",
+      id: "provider-new-model",
       api: "openai-codex-responses",
     });
     await expect(agent.getApiKey?.("openai-codex")).resolves.toBe("codex-access-token");

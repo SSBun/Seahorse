@@ -1,0 +1,71 @@
+{
+  "observations": [
+    {
+      "scenario": "OpenAI configured base",
+      "status": 200,
+      "body": [
+        {
+          "id": "vendor/new-model",
+          "name": "vendor/new-model"
+        }
+      ]
+    },
+    {
+      "scenario": "Anthropic paginated catalog",
+      "status": 200,
+      "body": [
+        {
+          "id": "first-model",
+          "name": "first-model"
+        },
+        {
+          "id": "second-model",
+          "name": "Second Model"
+        }
+      ]
+    },
+    {
+      "scenario": "Unavailable catalog",
+      "status": 500,
+      "body": {
+        "error": "Could not load provider models (HTTP 404). Enter a model ID manually."
+      }
+    },
+    {
+      "scenario": "Missing internal authentication",
+      "status": 401,
+      "body": {
+        "error": "Unauthorized"
+      }
+    },
+    {
+      "scenario": "Manually supplied model absent from old catalog",
+      "model": "gpt-6.3-astra",
+      "api": "openai-codex-responses",
+      "inferenceSent": false
+    }
+  ],
+  "upstreamRequests": [
+    {
+      "path": "/openai/v1/models",
+      "bearer": true,
+      "apiKey": false
+    },
+    {
+      "path": "/anthropic/v1/models?limit=100",
+      "bearer": false,
+      "apiKey": true
+    },
+    {
+      "path": "/anthropic/v1/models?limit=100&after_id=first-model",
+      "bearer": false,
+      "apiKey": true
+    },
+    {
+      "path": "/missing/models",
+      "bearer": true,
+      "apiKey": false
+    }
+  ],
+  "limitation": "使用真实 Helper 路由及本地兼容 API 诊断服务；未运行单元测试或真实推理。Codex 上游目录见 live-codex-catalog.json。"
+}

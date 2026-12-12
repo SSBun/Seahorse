@@ -9,7 +9,6 @@ import {
   type TSchema,
 } from "@earendil-works/pi-ai";
 import { streamSimple } from "@earendil-works/pi-ai/compat";
-import { getBuiltinModels } from "@earendil-works/pi-ai/providers/all";
 import { toJsonSchemaCompat } from "@modelcontextprotocol/sdk/server/zod-json-schema-compat.js";
 import { randomUUID } from "node:crypto";
 import { setTimeout as delay } from "node:timers/promises";
@@ -435,12 +434,22 @@ export function createPiAgent(
   codexAuth?: CodexAuthLike,
 ): Agent {
   if (configuration.provider === "openai-codex") {
-    const model = getBuiltinModels("openai-codex").find(
-      (candidate) => candidate.id === configuration.model,
-    );
-    if (!model) {
-      throw new Error(`Unsupported Codex model: ${configuration.model}`);
-    }
+    const modelID = configuration.model.trim();
+    if (!modelID) throw new Error("Enter a model ID.");
+    // These are local transport defaults, not an allowlist or advertised model capabilities.
+    // The provider validates the requested model ID when it receives the request.
+    const model: Model<"openai-codex-responses"> = {
+      id: modelID,
+      name: modelID,
+      api: "openai-codex-responses",
+      provider: "openai-codex",
+      baseUrl: "https://chatgpt.com/backend-api",
+      reasoning: true,
+      input: ["text", "image"],
+      cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
+      contextWindow: 128_000,
+      maxTokens: 16_384,
+    };
     if (!codexAuth) {
       throw new Error("Codex authentication is unavailable");
     }

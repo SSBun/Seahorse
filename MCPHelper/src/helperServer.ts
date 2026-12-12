@@ -3,7 +3,7 @@ import http from "node:http";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { isInitializeRequest } from "@modelcontextprotocol/sdk/types.js";
-import { getBuiltinModels } from "@earendil-works/pi-ai/providers/all";
+import { fetchProviderModels, isProviderModelsRequest } from "./providerModels.js";
 import {
   AgentConflictError,
   createPiAgent,
@@ -29,6 +29,7 @@ interface HelperServerOptions {
   agentRuntime: AgentRuntimeLike;
   codexAuth: CodexAuthLike;
   codexImageGenerator: CodexImageGeneratorLike;
+  modelFetcher?: typeof fetch;
 }
 
 /** Creates the local HTTP server shared by the internal Agent and external MCP routes. */
@@ -176,24 +177,21 @@ export function createHelperServer(options: HelperServerOptions): http.Server {
     sendJSON(res, 405, { error: "Method not allowed" });
   }
 
-  async function handleCodexModels(req: http.IncomingMessage, res: http.ServerResponse): Promise<void> {
+  async function handleProviderModels(req: http.IncomingMessage, res: http.ServerResponse): Promise<void> {
     if (req.headers.authorization !== `Bearer ${options.internalToken}`) {
       sendJSON(res, 401, { error: "Unauthorized" });
       return;
     }
-    if (req.method !== "GET") {
+    if (req.method !== "POST") {
       sendJSON(res, 405, { error: "Method not allowed" });
       return;
     }
-    sendJSON(
-      res,
-      200,
-      getBuiltinModels("openai-codex").map((model) => ({
-        id: model.id,
-        name: model.name,
-        supportsImageGeneration: model.input.includes("image"),
-      })),
-    );
+    const body = await readJSON(req);
+    if (!isProviderModelsRequest(body)) {
+      sendJSON(res, 400, { error: "Invalid provider model-list request" });
+      return;
+    }
+    sendJSON(res, 200, await fetchProviderModels(body, options.codexAuth, options.modelFetcher));
   }
 
   async function handleCodexImage(req: http.IncomingMessage, res: http.ServerResponse): Promise<void> {
@@ -266,8 +264,8 @@ export function createHelperServer(options: HelperServerOptions): http.Server {
         await handleCodexAuth(req, res);
         return;
       }
-      if (req.url === "/agent/providers/codex/models") {
-        await handleCodexModels(req, res);
+      if (req.url === "/agent/providers/models") {
+        await handleProviderModels(req, res);
         return;
       }
       if (req.url === "/agent/images/codex") {

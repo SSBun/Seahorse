@@ -1,0 +1,7 @@
+{
+  "source": "https://chatgpt.com/backend-api/codex/models?client_version=1.16.0",
+  "method": "fetchProviderModels with existing Seahorse Codex authentication",
+  "count": 13,
+  "modelIDs": ["gpt-6.3-astra", "gpt-6.2-sol", "gpt-6.2-astra", "gpt-reserve", "gpt-6.1-terra", "gpt-6.1-sol", "gpt-6-astra", "gpt-6-sol", "gpt-6-luna", "gpt-5.6-sol", "gpt-5.6-terra", "gpt-5.6-luna", "codex-auto-review"],
+  "limitation": "仅验证当前账号的实时模型目录，未对每个模型发送推理或图片生成请求。"
+}

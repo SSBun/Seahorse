@@ -167,6 +167,17 @@ async function refreshCodex(credential: OAuthCredential): Promise<OAuthCredentia
   return codexOAuth.refresh(credential);
 }
 
+export function extractCodexAccountID(token: string): string {
+  try {
+    const payload = JSON.parse(Buffer.from(token.split(".")[1] ?? "", "base64url").toString("utf8")) as {
+      "https://api.openai.com/auth"?: { chatgpt_account_id?: string };
+    };
+    const accountID = payload["https://api.openai.com/auth"]?.chatgpt_account_id;
+    if (typeof accountID === "string" && accountID) return accountID;
+  } catch {}
+  throw new Error("Codex authorization is missing its account ID.");
+}
+
 export interface CodexAuthLike {
   status(): Promise<CodexAuthStatus>;
   startLogin(): Promise<{ authorizationURL: string }>;

@@ -9,7 +9,9 @@ struct AgentProviderEditorView: View {
     @Environment(\.locale) private var locale
     @State private var errorMessage: LocalizedMessage = ""
     @State private var codexStatus = CodexConnectionStatus(state: .disconnected, error: nil)
-    @State private var codexModels: [CodexModelDescriptor] = []
+    @State private var providerModels: [ProviderModelDescriptor] = []
+    @State private var isLoadingModels = false
+    @State private var modelListMessage: LocalizedMessage = ""
     @State private var isConnecting = false
     @State private var isShowingModels = false
     @State private var connectionTask: Task<Void, Never>?
@@ -44,10 +46,6 @@ struct AgentProviderEditorView: View {
         )
     }
 
-    private var availableModels: [CodexModelDescriptor] {
-        codexModels.filter { purpose == .agent || $0.supportsImageGeneration }
-    }
-
     var body: some View {
         Form {
             Section {
@@ -58,7 +56,32 @@ struct AgentProviderEditorView: View {
                 } else {
                     TextField("API Base URL", text: $provider.apiBaseURL)
                     SecureField("API Key", text: $token)
-                    TextField(LocalizedStringKey(purpose == .agent ? "Model" : "Image Model"), text: selectedModel)
+                }
+                LabeledContent {
+                    HStack(spacing: 8) {
+                        TextField("", text: selectedModel)
+                            .labelsHidden()
+                            .multilineTextAlignment(.trailing)
+                            .accessibilityLabel(LocalizedStringKey(purpose == .agent ? "Model" : "Image Model"))
+                        Button("Model List") { isLoadingModels = true }
+                            .fixedSize()
+                            .disabled(isLoadingModels || isConnecting
+                                      || (provider.kind == .openAICodex && codexStatus.state != .connected))
+                        if isLoadingModels {
+                            ProgressView().controlSize(.small)
+                        }
+                    }
+                } label: {
+                    Text(LocalizedStringKey(purpose == .agent ? "Model" : "Image Model"))
+                }
+                Text("Choose a model from the provider or enter a model ID manually.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                if !modelListMessage.isEmpty {
+                    LocalizedMessageText(modelListMessage)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .textSelection(.enabled)
                 }
             } footer: {
                 Text(LocalizedStringKey(purpose == .agent
@@ -111,7 +134,6 @@ struct AgentProviderEditorView: View {
                 let status = try await AgentService().codexConnectionStatus()
                 try Task.checkCancellation()
                 updateConnection(status)
-                codexModels = try await AgentService().codexModels()
             } catch is CancellationError {
                 return
             } catch {
@@ -122,9 +144,38 @@ struct AgentProviderEditorView: View {
                 }
             }
         }
+        .task(id: isLoadingModels) {
+            guard isLoadingModels else { return }
+            defer { isLoadingModels = false }
+            modelListMessage = ""
+            let kind = provider.kind
+            let baseURL = provider.apiBaseURL
+            let apiToken = token
+            do {
+                let models = try await AgentService().providerModels(
+                    kind: kind,
+                    apiBaseURL: baseURL,
+                    apiToken: apiToken
+                )
+                try Task.checkCancellation()
+                guard provider.kind == kind, provider.apiBaseURL == baseURL, token == apiToken,
+                      kind != .openAICodex || codexStatus.state == .connected else { return }
+                providerModels = models
+                if models.isEmpty {
+                    modelListMessage = "No models were returned. Enter a model ID manually."
+                } else {
+                    isShowingModels = true
+                }
+            } catch is CancellationError {
+                return
+            } catch {
+                guard !Task.isCancelled else { return }
+                modelListMessage = "Could not load provider models. You can still enter a model ID manually."
+            }
+        }
         .sheet(isPresented: $isShowingModels) {
-            CodexModelPickerView(
-                models: availableModels,
+            ProviderModelPickerView(
+                models: providerModels,
                 selectedModelID: selectedModel.wrappedValue,
                 onSelect: { model in
                     selectedModel.wrappedValue = model.id
@@ -150,16 +201,9 @@ struct AgentProviderEditorView: View {
                     Button(LocalizedStringKey(codexStatus.state == .connected ? "Disconnect" : "Connect")) {
                         changeConnection()
                     }
-                    .disabled(isConnecting)
+                    .disabled(isConnecting || isLoadingModels)
                     .accessibilityLabel(LocalizedStringKey(codexStatus.state == .connected ? "Disconnect ChatGPT" : "Connect ChatGPT"))
                 }
-            }
-            HStack {
-                Text(LocalizedStringKey(purpose == .agent ? "Model" : "Image Model"))
-                Spacer()
-                Button(selectedModel.wrappedValue) { isShowingModels = true }
-                    .disabled(availableModels.isEmpty)
-                    .accessibilityLabel(LocalizedStringKey(purpose == .agent ? "Choose AI Model" : "Choose Image Model"))
             }
         }
     }
@@ -196,7 +240,6 @@ struct AgentProviderEditorView: View {
                     updateConnection(status)
                     switch status.state {
                     case .connected:
-                        codexModels = try await service.codexModels()
                         return
                     case .failed:
                         throw AgentServiceError.helper(status.error ?? "ChatGPT sign-in failed.")
@@ -210,7 +253,6 @@ struct AgentProviderEditorView: View {
             } catch {
                 guard !Task.isCancelled else { return }
                 errorMessage = LocalizedMessage(error)
-                // A model-list failure must not turn an established connection into a failed login.
                 if codexStatus.state != .connected {
                     updateConnection(CodexConnectionStatus(state: .failed, error: error.localizedDescription))
                 }
