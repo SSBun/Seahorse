@@ -1,0 +1,98 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "integrate-agent-markdown-renderer",
+  "files": [
+    {
+      "path": ".github/workflows/build.yml",
+      "sha256": "2dca920d5d7e80071eacac76f4d294975cce947960ec682421ffe1b9b774dd65",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "0e6fcfe09dfea385d286a6db7cbdfcbf88d0a068"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "0e6fcfe09dfea385d286a6db7cbdfcbf88d0a068",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse.xcodeproj/project.pbxproj",
+      "sha256": "8112648d34a916fc2e26dcf4a9cb20af7521721d1ef01bdcbaac040478cc172e",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "078e4076d3c942925c7c99a2499e102cb0d5c93b"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "078e4076d3c942925c7c99a2499e102cb0d5c93b",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "sha256": "4092b71cd6405968cee7130d1bcf5f1ce3d1284c08690647d17be83a8172e0f4",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "dab42c70fdeacd7bebccc4678986a1f6d8fa67b6"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "dab42c70fdeacd7bebccc4678986a1f6d8fa67b6",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Seahorse/Views/AgentPanelView.swift",
+      "sha256": "e5465a8a65182b6d0b2de188be60ed5e462a0af2bdda76da3b250c4b9dfbf332",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "4c765b2d0adfee660d9e49d11d8782bfbd16f113"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "4c765b2d0adfee660d9e49d11d8782bfbd16f113",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "tasks/artifacts/integrate-agent-markdown-renderer/evidence/markdown-blocks.png",
+      "sha256": "3cb5b4aff476b97d9d23775bfcea943d4fe70e4cf0f4d525be5d8d0aaca58a39",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/integrate-agent-markdown-renderer/evidence/markdown-table.png",
+      "sha256": "d35e8fa926ab7cf386acb042fb05c07160b69c9a0d2b04d684cd77047ccd2273",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/integrate-agent-markdown-renderer/evidence/verification.md",
+      "sha256": "44e928fc535b29928db81b175eedc02947b75b805fa69b76ccd6452a085bd1af",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

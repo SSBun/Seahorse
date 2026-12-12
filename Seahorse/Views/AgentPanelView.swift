@@ -1,5 +1,6 @@
 #if os(macOS)
 
+import SwiftStreamingMarkdown
 import SwiftUI
 
 private struct AgentChatMessage: Identifiable, Hashable {
@@ -438,11 +439,17 @@ private struct AgentChatMessageView: View {
                     writeOutcomeRow(outcome)
                 }
                 if !displayText.isEmpty {
-                    Text(renderedText)
-                        .font(.body)
-                        .textSelection(.enabled)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .fixedSize(horizontal: false, vertical: true)
+                    Group {
+                        if message.role == .error {
+                            Text(verbatim: displayText)
+                                .font(.body)
+                                .fixedSize(horizontal: false, vertical: true)
+                        } else {
+                            MarkdownView(text: displayText, config: MarkdownRenderConfig(blockSpacing: 12))
+                        }
+                    }
+                    .textSelection(.enabled)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 }
             }
 
@@ -468,11 +475,6 @@ private struct AgentChatMessageView: View {
 
     private var displayText: String {
         message.error.map { LocalizedMessage($0).string(locale: locale) } ?? message.text
-    }
-
-    private var renderedText: AttributedString {
-        (try? AttributedString(markdown: displayText, options: .init(interpretedSyntax: .inlineOnlyPreservingWhitespace)))
-            ?? AttributedString(displayText)
     }
 
     private func writeOutcomeRow(_ outcome: AgentWriteOutcome) -> some View {

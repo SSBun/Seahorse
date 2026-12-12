@@ -58,6 +58,21 @@ jobs:
         run: |
           brew install create-dmg || echo "create-dmg installation failed, will use hdiutil"
       
+      - name: Trust the pinned Equatable macro
+        run: |
+          macro_security_dir="$HOME/Library/org.swift.swiftpm/security"
+          mkdir -p "$macro_security_dir"
+          # Keep the fingerprint aligned with the resolved Equatable revision.
+          cat > "$macro_security_dir/macros.json" <<'JSON'
+          [
+            {
+              "fingerprint": "597c2bb34af0c51331eb3b5e705f942d8ee20daa",
+              "packageIdentity": "equatable",
+              "targetName": "EquatableMacros"
+            }
+          ]
+          JSON
+
       - name: Build and create DMG
         run: |
           chmod +x scripts/create-dmg.sh

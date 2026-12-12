@@ -1,5 +1,7 @@
 # 任务索引
 
+- [为 Agent 回复接入 SwiftStreamingMarkdown](tasks/integrate-agent-markdown-renderer.md) — Blocked (2026-12-12 12:38)
+
 - [让 Agent 面板执行 Seahorse 内置 MCP 任务](tasks/enable-agent-mcp-tools.md) — Blocked (2026-12-12 11:05)
 
 - [双击书签时使用系统默认浏览器打开](tasks/open-bookmark-on-double-click.md) — Completed (2026-12-12 10:13)

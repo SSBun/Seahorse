@@ -12,6 +12,7 @@
 		C48F0E792F923C3300D6D2E6 /* ZipArchive in Frameworks */ = {isa = PBXBuildFile; productRef = C48F0E782F923C3300D6D2E6 /* ZipArchive */; };
 		C4B4298C2EE00D5600EF6DB2 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = C4B4298B2EE00D5600EF6DB2 /* Kingfisher */; };
 		D20000012EC6C12F007D7FD4 /* CHANGELOG.md in Resources */ = {isa = PBXBuildFile; fileRef = D20000002EC6C12F007D7FD4 /* CHANGELOG.md */; };
+		DF6F136E4334444191B52272 /* SwiftStreamingMarkdown in Frameworks */ = {isa = PBXBuildFile; platformFilters = (macos, ); productRef = E49D27F476AD44759E9169C9 /* SwiftStreamingMarkdown */; };
 		E10000012FDD000100000001 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; platformFilters = (macos, ); productRef = E10000032FDD000100000003 /* Sparkle */; };
 /* End PBXBuildFile section */
 
@@ -56,6 +57,7 @@
 				C4B4298C2EE00D5600EF6DB2 /* Kingfisher in Frameworks */,
 				C404BAF32EC7301C007D7FD4 /* OpenAI in Frameworks */,
 				C48F0E792F923C3300D6D2E6 /* ZipArchive in Frameworks */,
+				DF6F136E4334444191B52272 /* SwiftStreamingMarkdown in Frameworks */,
 				E10000012FDD000100000001 /* Sparkle in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -123,6 +125,7 @@
 				C4B4298B2EE00D5600EF6DB2 /* Kingfisher */,
 				C44392422F7F68FB007B1605 /* Highlightr */,
 				C48F0E782F923C3300D6D2E6 /* ZipArchive */,
+				E49D27F476AD44759E9169C9 /* SwiftStreamingMarkdown */,
 				E10000032FDD000100000003 /* Sparkle */,
 			);
 			productName = Seahorse;
@@ -185,6 +188,7 @@
 				C4B4298A2EE00D5600EF6DB2 /* XCRemoteSwiftPackageReference "Kingfisher" */,
 				C44392412F7F68FB007B1605 /* XCRemoteSwiftPackageReference "Highlightr" */,
 				C48F0E772F923C3300D6D2E6 /* XCRemoteSwiftPackageReference "ZipArchive" */,
+				06384C8129C74D2EBB43CC13 /* XCRemoteSwiftPackageReference "SwiftStreamingMarkdown" */,
 				E10000022FDD000100000002 /* XCRemoteSwiftPackageReference "Sparkle" */,
 			);
 			preferredProjectObjectVersion = 77;
@@ -499,6 +503,14 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		06384C8129C74D2EBB43CC13 /* XCRemoteSwiftPackageReference "SwiftStreamingMarkdown" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/microsoft/SwiftStreamingMarkdown";
+			requirement = {
+				kind = revision;
+				revision = 5f7c04e0558df6146f90d482edb62cb456986bda;
+			};
+		};
 		C404BAF12EC7301C007D7FD4 /* XCRemoteSwiftPackageReference "OpenAI" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/MacPaw/OpenAI.git";
@@ -566,6 +578,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = E10000022FDD000100000002 /* XCRemoteSwiftPackageReference "Sparkle" */;
 			productName = Sparkle;
+		};
+		E49D27F476AD44759E9169C9 /* SwiftStreamingMarkdown */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 06384C8129C74D2EBB43CC13 /* XCRemoteSwiftPackageReference "SwiftStreamingMarkdown" */;
+			productName = SwiftStreamingMarkdown;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
