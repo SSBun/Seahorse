@@ -23,7 +23,7 @@
 
 ## Instalar y guardar el primer elemento
 
-Requiere macOS 15.2 o posterior. El archivo de v1.16.0 es arm64 (Apple Silicon). No se ha verificado un instalador Intel.
+Requiere macOS 15.2 o posterior. El archivo de v1.17.0 es arm64 (Apple Silicon). No se ha verificado un instalador Intel.
 
 1. Descarga el DMG de [Releases](https://github.com/SSBun/Seahorse/releases/latest), ábrelo y arrastra `Seahorse.app` a Applications.
 2. Abre Seahorse. Pega una URL con ⌘V en su ventana o usa el botón +. Comprueba que el elemento aparece en la biblioteca.
@@ -47,7 +47,7 @@ La versión 1.16.0 elimina Firebase y el instalador de npm. El menú contextual 
 - **Menú de herramientas**: **Tools**, en la barra principal, reúne el análisis por lotes, la comprobación de enlaces y la generación de portadas.
 - **Verificación manual de sitios**: completa por tu cuenta las verificaciones o el inicio de sesión en la vista web de la app. **Use this page** permite utilizar el contenido cargado para los metadatos o el análisis AI. Algunos sitios pueden seguir denegando el acceso.
 - **Exportación con búsqueda**: una exportación completa también genera un `index.html` adaptado a pantallas móviles. Busca marcadores en el navegador y filtra por categoría o favoritos. Conserva `Data` e `Images` para restaurar toda la biblioteca.
-- **Agent y MCP**: las herramientas del Agent de marcadores integrado son de solo lectura. Los clientes MCP externos pueden crear, modificar y eliminar datos; proporciona el token MCP solo a clientes de confianza.
+- **Agent y MCP**: el Agent integrado puede buscar y gestionar la biblioteca. Los cambios requieren confirmación. Los clientes MCP externos pueden crear, modificar y eliminar datos; proporciona el token MCP solo a clientes de confianza.
 - **Notas Markdown**: lee y edita notas en la ventana de detalle de un elemento.
 
 ## Configuración y datos
@@ -62,7 +62,7 @@ El código fuente actual ya no incluye compatibilidad con Firebase. La bibliotec
 
 ## Versiones y límites
 
-La última versión de GitHub comprobada el 2026-12-10 es [**v1.16.0**](https://github.com/SSBun/Seahorse/releases/tag/v1.16.0). Consulta el [registro de cambios](../../../CHANGELOG.md). Este README trata la app de macOS; la existencia de código iOS no implica una descarga iOS publicada.
+La última versión de GitHub comprobada el 2026-12-12 es [**v1.17.0**](https://github.com/SSBun/Seahorse/releases/tag/v1.17.0). Consulta el [registro de cambios](../../../CHANGELOG.md). Este README trata la app de macOS; la existencia de código iOS no implica una descarga iOS publicada.
 
 La [extensión Raycast](../../../raycast-extension/README.md) se instala por separado desde el repositorio.
 

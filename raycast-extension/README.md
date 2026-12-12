@@ -28,7 +28,7 @@ npm run dev
 
 看到构建成功后，在 Raycast 中搜索 **Search Bookmarks**，选择副标题为 **Seahorse** 的命令。开发命令会持续监听源码改动，按 `Ctrl+C` 可以停止监听。
 
-Raycast 扩展通过本仓库单独安装。Seahorse 的 macOS DMG 可从 [GitHub Releases](https://github.com/SSBun/Seahorse/releases/tag/v1.16.0) 下载。
+Raycast 扩展通过本仓库单独安装。Seahorse 的 macOS DMG 可从 [GitHub Releases](https://github.com/SSBun/Seahorse/releases/latest) 下载。
 
 ## 资料库位置与刷新
 

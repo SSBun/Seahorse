@@ -23,7 +23,7 @@
 
 ## Installer et enregistrer un premier élément
 
-macOS 15.2 ou ultérieur est requis. Le fichier distribué pour v1.16.0 est arm64 (Apple Silicon). Aucun installateur Intel n’a été vérifié.
+macOS 15.2 ou ultérieur est requis. Le fichier distribué pour v1.17.0 est arm64 (Apple Silicon). Aucun installateur Intel n’a été vérifié.
 
 1. Téléchargez le DMG depuis [Releases](https://github.com/SSBun/Seahorse/releases/latest), ouvrez-le et glissez `Seahorse.app` dans Applications.
 2. Lancez Seahorse. Dans sa fenêtre, collez une URL avec ⌘V ou utilisez le bouton +. Vérifiez que l’élément apparaît dans la bibliothèque.
@@ -47,7 +47,7 @@ La version 1.16.0 retire Firebase et le programme d’installation npm. Le menu 
 - **Menu d’outils** : **Tools**, dans la barre d’outils principale, regroupe l’analyse par lot, la vérification des liens et la génération de couvertures.
 - **Vérification manuelle des sites** : effectuez vous-même les vérifications ou connexions nécessaires dans la vue web de l’app. **Use this page** permet d’utiliser le contenu chargé pour les métadonnées ou l’analyse AI. Certains sites peuvent encore refuser l’accès.
 - **Export consultable** : un export complet crée aussi un `index.html` adapté aux écrans mobiles. Recherchez des favoris dans le navigateur et filtrez par catégorie ou favoris marqués. Gardez `Data` et `Images` pour une restauration complète.
-- **Agent et MCP** : les outils de l’Agent de favoris intégré sont en lecture seule. Les clients MCP externes peuvent créer, modifier et supprimer des données ; ne donnez le jeton MCP qu’à des clients de confiance.
+- **Agent et MCP** : l’Agent intégré peut rechercher et gérer les éléments de la bibliothèque. Les modifications nécessitent une confirmation. Les clients MCP externes peuvent créer, modifier et supprimer des données ; ne donnez le jeton MCP qu’à des clients de confiance.
 - **Notes Markdown** : lisez et modifiez les notes dans la fenêtre de détail d’un élément.
 
 ## Configuration et données
@@ -62,7 +62,7 @@ La prise en charge de Firebase a été retirée du code source actuel. La biblio
 
 ## Versions et limites
 
-La dernière version GitHub vérifiée le 2026-12-10 est [**v1.16.0**](https://github.com/SSBun/Seahorse/releases/tag/v1.16.0). Consultez le [journal des modifications](../../../CHANGELOG.md). Ce README concerne macOS ; la présence de sources iOS ne signifie pas qu’un téléchargement iOS est publié.
+La dernière version GitHub vérifiée le 2026-12-12 est [**v1.17.0**](https://github.com/SSBun/Seahorse/releases/tag/v1.17.0). Consultez le [journal des modifications](../../../CHANGELOG.md). Ce README concerne macOS ; la présence de sources iOS ne signifie pas qu’un téléchargement iOS est publié.
 
 L’[extension Raycast](../../../raycast-extension/README.md) s’installe séparément à partir du dépôt.
 

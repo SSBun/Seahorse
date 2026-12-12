@@ -23,7 +23,7 @@
 
 ## 安裝並儲存第一筆素材
 
-需要 macOS 15.2 或更新版本。v1.16.0 發布套件為 arm64（Apple Silicon），尚未驗證 Intel 安裝套件。
+需要 macOS 15.2 或更新版本。v1.17.0 發布套件為 arm64（Apple Silicon），尚未驗證 Intel 安裝套件。
 
 1. 從 [Releases](https://github.com/SSBun/Seahorse/releases/latest) 下載 DMG，開啟後將 `Seahorse.app` 拖入 Applications。
 2. 啟動 Seahorse，在視窗中按 ⌘V 貼上網址，或用 + 按鈕新增素材。確認新項目出現在資料庫中。
@@ -47,7 +47,7 @@
 - **工具選單**：主工具列的「工具」集中提供批次解析、檢查書籤連結與封面生成。
 - **網頁手動驗證**：遇到需要驗證或登入的網頁，可在應用程式內的網頁檢視中自行完成，再按「使用此網頁」，將已載入內容用於中繼資料或 AI 解析。部分網站仍可能拒絕存取。
 - **可搜尋匯出**：完整匯出會額外產生適合手機螢幕的 `index.html`，可在瀏覽器中搜尋書籤，依分類或收藏篩選。完整還原仍須保留 `Data` 與 `Images`。
-- **Agent 與 MCP**：內建書籤 Agent 的工具唯讀；外部 MCP 用戶端可建立、更新及刪除資料，只向信任的用戶端提供 MCP 權杖。
+- **Agent 與 MCP**：內建 Agent 可搜尋及管理收藏，修改前會要求確認。外部 MCP 用戶端可建立、更新及刪除資料，只向信任的用戶端提供 MCP 權杖。
 - **Markdown 筆記**：在項目詳細資訊視窗閱讀與編輯筆記。
 
 ## 設定與資料
@@ -62,7 +62,7 @@
 
 ## 版本與限制
 
-截至 2026-12-10 核對的 GitHub 最新版本為 [**v1.16.0**](https://github.com/SSBun/Seahorse/releases/tag/v1.16.0)，已發布變更見[更新日誌](../../../CHANGELOG.md)。本 README 以 macOS 應用程式為主；存在 iOS 原始碼不代表已有公開的 iOS 下載。
+截至 2026-12-12 核對的 GitHub 最新版本為 [**v1.17.0**](https://github.com/SSBun/Seahorse/releases/tag/v1.17.0)，已發布變更見[更新日誌](../../../CHANGELOG.md)。本 README 以 macOS 應用程式為主；存在 iOS 原始碼不代表已有公開的 iOS 下載。
 
 [Raycast 擴充功能](../../../raycast-extension/README.md) 需從儲存庫另外安裝。
 
