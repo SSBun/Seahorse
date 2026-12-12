@@ -1,0 +1,71 @@
+{
+  "observations": [
+    {
+      "scenario": "OpenAI 草稿文本请求",
+      "status": 200,
+      "body": {
+        "scope": "inference"
+      }
+    },
+    {
+      "scenario": "Anthropic 草稿文本请求",
+      "status": 200,
+      "body": {
+        "scope": "inference"
+      }
+    },
+    {
+      "scenario": "错误凭据",
+      "status": 500,
+      "body": {
+        "error": "401: {\"message\":\"Diagnostic key rejected\",\"type\":\"authentication_error\"}"
+      }
+    },
+    {
+      "scenario": "图片模型访问检查",
+      "status": 200,
+      "body": {
+        "scope": "model-access"
+      }
+    },
+    {
+      "scenario": "缺少本地认证",
+      "status": 401,
+      "body": {
+        "error": "Unauthorized"
+      }
+    },
+    {
+      "scenario": "实际 Codex 账号最小文本请求",
+      "status": 200,
+      "body": {
+        "scope": "inference"
+      }
+    }
+  ],
+  "localUpstreamRequests": [
+    {
+      "path": "/v1/chat/completions",
+      "model": "draft-model",
+      "maxTokens": 16,
+      "tools": 0
+    },
+    {
+      "path": "/v1/messages",
+      "model": "anthropic-draft",
+      "maxTokens": 16,
+      "tools": 0
+    },
+    {
+      "path": "/v1/chat/completions",
+      "model": "draft-model",
+      "maxTokens": 16,
+      "tools": 0
+    },
+    {
+      "path": "/v1/models/image-probe",
+      "tools": 0
+    }
+  ],
+  "limitation": "兼容提供方使用本地诊断服务；仅显式启用时调用真实 Codex；不保存应用配置、不访问资料库、不生成图片、未运行单元测试。"
+}

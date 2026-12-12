@@ -4,6 +4,7 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { isInitializeRequest } from "@modelcontextprotocol/sdk/types.js";
 import { fetchProviderModels, isProviderModelsRequest } from "./providerModels.js";
+import { testProvider, type ProviderTestRequest } from "./providerTest.js";
 import {
   AgentConflictError,
   createPiAgent,
@@ -177,6 +178,38 @@ export function createHelperServer(options: HelperServerOptions): http.Server {
     sendJSON(res, 405, { error: "Method not allowed" });
   }
 
+  async function handleProviderTest(req: http.IncomingMessage, res: http.ServerResponse): Promise<void> {
+    if (req.headers.authorization !== `Bearer ${options.internalToken}`) {
+      sendJSON(res, 401, { error: "Unauthorized" });
+      return;
+    }
+    if (req.method !== "POST") {
+      sendJSON(res, 405, { error: "Method not allowed" });
+      return;
+    }
+    const body = await readJSON(req);
+    if (!isProviderTestRequest(body)) {
+      sendJSON(res, 400, { error: "Invalid provider test request" });
+      return;
+    }
+    const controller = new AbortController();
+    const timeout = AbortSignal.timeout(30_000);
+    const signal = AbortSignal.any([controller.signal, timeout]);
+    const abort = () => controller.abort();
+    res.once("close", abort);
+    try {
+      sendJSON(res, 200, await testProvider(body, options.codexAuth, signal));
+    } catch (error) {
+      if (timeout.aborted) {
+        sendJSON(res, 504, { error: "Provider test timed out. Please try again." });
+      } else if (!controller.signal.aborted) {
+        throw error;
+      }
+    } finally {
+      res.off("close", abort);
+    }
+  }
+
   async function handleProviderModels(req: http.IncomingMessage, res: http.ServerResponse): Promise<void> {
     if (req.headers.authorization !== `Bearer ${options.internalToken}`) {
       sendJSON(res, 401, { error: "Unauthorized" });
@@ -264,6 +297,10 @@ export function createHelperServer(options: HelperServerOptions): http.Server {
         await handleCodexAuth(req, res);
         return;
       }
+      if (req.url === "/agent/providers/test") {
+        await handleProviderTest(req, res);
+        return;
+      }
       if (req.url === "/agent/providers/models") {
         await handleProviderModels(req, res);
         return;
@@ -284,6 +321,17 @@ export function createHelperServer(options: HelperServerOptions): http.Server {
       });
     }
   });
+}
+
+function isProviderTestRequest(value: unknown): value is ProviderTestRequest {
+  if (!value || typeof value !== "object") return false;
+  const request = value as Partial<ProviderTestRequest>;
+  return (request.purpose === "agent" || request.purpose === "imageGeneration")
+    && isAgentPromptRequest({
+      sessionId: "provider-test",
+      message: "Connection check",
+      configuration: request.configuration,
+    });
 }
 
 function isCodexImageRequest(value: unknown): value is {

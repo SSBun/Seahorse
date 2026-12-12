@@ -2,6 +2,8 @@
 
 - [为 Agent 回复接入 SwiftStreamingMarkdown](tasks/integrate-agent-markdown-renderer.md) — Blocked (2026-12-12 12:38)
 
+- [调整模型列表按钮并新增提供方测试](tasks/refine-provider-model-controls.md) — Blocked (2026-12-12 11:37)
+
 - [模型改为提供方列表与手动输入](tasks/provider-model-list-and-manual-input.md) — Blocked (2026-12-12 11:10)
 
 - [排查 Codex 模型列表陈旧](tasks/diagnose-codex-model-catalog.md) — Completed (2026-12-12 10:53)

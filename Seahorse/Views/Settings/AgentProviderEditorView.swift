@@ -15,6 +15,9 @@ struct AgentProviderEditorView: View {
     @State private var isConnecting = false
     @State private var isShowingModels = false
     @State private var connectionTask: Task<Void, Never>?
+    @State private var providerTestRequestID: UUID?
+    @State private var providerTestMessage: LocalizedMessage = ""
+    @State private var providerTestSucceeded = false
 
     private let purpose: AgentProviderPurpose
     private let onConnectionChange: (CodexConnectionStatus) -> Void
@@ -112,22 +115,14 @@ struct AgentProviderEditorView: View {
             }
         }
         .formStyle(.grouped)
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            providerActions
+        }
         .frame(width: 480, height: 440)
         .navigationTitle(String(
             format: Localization.string("Configure %@", locale: locale),
             Localization.string(provider.kind.displayName, locale: locale)
         ))
-        .toolbar {
-            ToolbarItem(placement: .cancellationAction) {
-                Button("Cancel", action: dismiss.callAsFunction)
-                    .keyboardShortcut(.cancelAction)
-            }
-            ToolbarItem(placement: .confirmationAction) {
-                Button("Save", action: save)
-                    .keyboardShortcut(.defaultAction)
-                    .disabled(isConnecting || (provider.kind == .openAICodex && codexStatus.state != .connected))
-            }
-        }
         .task {
             guard provider.kind == .openAICodex else { return }
             do {
@@ -173,6 +168,39 @@ struct AgentProviderEditorView: View {
                 modelListMessage = "Could not load provider models. You can still enter a model ID manually."
             }
         }
+        .task(id: providerTestRequestID) {
+            guard let requestID = providerTestRequestID else { return }
+            defer {
+                if providerTestRequestID == requestID { providerTestRequestID = nil }
+            }
+            do {
+                let result = try await AgentService().testProvider(
+                    kind: provider.kind,
+                    apiBaseURL: provider.apiBaseURL,
+                    apiToken: token,
+                    model: selectedModel.wrappedValue,
+                    purpose: purpose
+                )
+                try Task.checkCancellation()
+                guard providerTestRequestID == requestID else { return }
+                providerTestSucceeded = true
+                if result.scope == .modelAccess {
+                    providerTestMessage = "Model access verified. Image generation was not tested."
+                } else if purpose == .imageGeneration {
+                    providerTestMessage = "Text request succeeded. Image generation was not tested."
+                } else {
+                    providerTestMessage = "Provider test succeeded."
+                }
+            } catch is CancellationError {
+                return
+            } catch {
+                guard !Task.isCancelled, providerTestRequestID == requestID else { return }
+                providerTestSucceeded = false
+                providerTestMessage = LocalizedMessage(error, prefix: "Provider test failed: %@")
+            }
+        }
+        .onChange(of: provider) { _, _ in resetProviderTest() }
+        .onChange(of: token) { _, _ in resetProviderTest() }
         .sheet(isPresented: $isShowingModels) {
             ProviderModelPickerView(
                 models: providerModels,
@@ -185,6 +213,53 @@ struct AgentProviderEditorView: View {
             .liveAppLanguage()
         }
         .onDisappear { connectionTask?.cancel() }
+    }
+
+    private var providerActions: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Divider()
+            VStack(alignment: .leading, spacing: 10) {
+                if providerTestRequestID != nil {
+                    HStack(spacing: 8) {
+                        ProgressView().controlSize(.small)
+                        Text("Testing provider…")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                } else if !providerTestMessage.isEmpty {
+                    LocalizedMessageText(providerTestMessage)
+                        .font(.caption)
+                        .foregroundStyle(providerTestSucceeded ? Color.green : Color.red)
+                        .textSelection(.enabled)
+                }
+                HStack(spacing: 12) {
+                    Button("Test Provider") {
+                        providerTestMessage = ""
+                        providerTestRequestID = UUID()
+                    }
+                    .buttonStyle(.bordered)
+                    .disabled(providerTestRequestID != nil || isConnecting
+                              || (provider.kind == .openAICodex && codexStatus.state != .connected))
+                    Spacer(minLength: 12)
+                    Button("Cancel", action: dismiss.callAsFunction)
+                        .buttonStyle(.bordered)
+                        .keyboardShortcut(.cancelAction)
+                    Button("Save", action: save)
+                        .buttonStyle(.borderedProminent)
+                        .keyboardShortcut(.defaultAction)
+                        .disabled(isConnecting || (provider.kind == .openAICodex && codexStatus.state != .connected))
+                }
+                .controlSize(.regular)
+            }
+            .padding(16)
+        }
+        .background(.bar)
+    }
+
+    private func resetProviderTest() {
+        providerTestRequestID = nil
+        providerTestMessage = ""
+        providerTestSucceeded = false
     }
 
     private var codexConfiguration: some View {
@@ -201,7 +276,7 @@ struct AgentProviderEditorView: View {
                     Button(LocalizedStringKey(codexStatus.state == .connected ? "Disconnect" : "Connect")) {
                         changeConnection()
                     }
-                    .disabled(isConnecting || isLoadingModels)
+                    .disabled(isConnecting || isLoadingModels || providerTestRequestID != nil)
                     .accessibilityLabel(LocalizedStringKey(codexStatus.state == .connected ? "Disconnect ChatGPT" : "Connect ChatGPT"))
                 }
             }
@@ -209,6 +284,7 @@ struct AgentProviderEditorView: View {
     }
 
     private func updateConnection(_ status: CodexConnectionStatus) {
+        if status.state != codexStatus.state { resetProviderTest() }
         codexStatus = status
         onConnectionChange(status)
     }

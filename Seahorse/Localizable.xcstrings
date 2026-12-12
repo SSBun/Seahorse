@@ -6239,6 +6239,76 @@
         "ko": { "stringUnit": { "state": "translated", "value": "모델 목록" } }
       }
     },
+    "Test Provider": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Test Provider" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "测试提供方" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "測試供應商" } },
+        "ja": { "stringUnit": { "state": "translated", "value": "接続をテスト" } },
+        "ko": { "stringUnit": { "state": "translated", "value": "제공업체 테스트" } }
+      }
+    },
+    "Testing provider…": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Testing provider…" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "正在测试提供方…" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "正在測試供應商…" } },
+        "ja": { "stringUnit": { "state": "translated", "value": "接続をテスト中…" } },
+        "ko": { "stringUnit": { "state": "translated", "value": "제공업체 테스트 중…" } }
+      }
+    },
+    "Provider test succeeded.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Provider test succeeded." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "提供方测试成功。" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "供應商測試成功。" } },
+        "ja": { "stringUnit": { "state": "translated", "value": "接続テストに成功しました。" } },
+        "ko": { "stringUnit": { "state": "translated", "value": "제공업체 테스트에 성공했습니다." } }
+      }
+    },
+    "Provider test failed: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Provider test failed: %@" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "提供方测试失败：%@" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "供應商測試失敗：%@" } },
+        "ja": { "stringUnit": { "state": "translated", "value": "接続テストに失敗しました：%@" } },
+        "ko": { "stringUnit": { "state": "translated", "value": "제공업체 테스트 실패: %@" } }
+      }
+    },
+    "Model access verified. Image generation was not tested.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Model access verified. Image generation was not tested." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "模型访问验证成功。尚未验证图片生成。" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "模型存取驗證成功。尚未驗證圖片生成。" } },
+        "ja": { "stringUnit": { "state": "translated", "value": "モデルへのアクセスを確認しました。画像生成は未検証です。" } },
+        "ko": { "stringUnit": { "state": "translated", "value": "모델 접근을 확인했습니다. 이미지 생성은 확인하지 않았습니다." } }
+      }
+    },
+    "Text request succeeded. Image generation was not tested.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Text request succeeded. Image generation was not tested." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "文本请求成功。尚未验证图片生成。" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "文字請求成功。尚未驗證圖片生成。" } },
+        "ja": { "stringUnit": { "state": "translated", "value": "テキストリクエストに成功しました。画像生成は未検証です。" } },
+        "ko": { "stringUnit": { "state": "translated", "value": "텍스트 요청에 성공했습니다. 이미지 생성은 확인하지 않았습니다." } }
+      }
+    },
+    "Provider test timed out. Please try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Provider test timed out. Please try again." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "提供方测试超时。请重试。" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "供應商測試逾時。請重試。" } },
+        "ja": { "stringUnit": { "state": "translated", "value": "接続テストがタイムアウトしました。もう一度お試しください。" } },
+        "ko": { "stringUnit": { "state": "translated", "value": "제공업체 테스트 시간이 초과되었습니다. 다시 시도하세요." } }
+      }
+    },
     "Choose Model": {
       "localizations": {
         "en": {

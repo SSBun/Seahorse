@@ -99,6 +99,18 @@ struct ProviderModelDescriptor: Decodable, Equatable, Identifiable, Sendable {
     let name: String
 }
 
+/// The operation verified by a lightweight draft-provider request.
+struct ProviderTestResult: Decodable, Equatable, Sendable {
+    enum Scope: String, Decodable, Sendable {
+        /// A text inference request returned an assistant response.
+        case inference
+        /// The provider confirmed access to the selected image model.
+        case modelAccess = "model-access"
+    }
+
+    let scope: Scope
+}
+
 enum AgentServiceError: LocalizedError {
     case invalidResponse
     case helper(String)
@@ -249,6 +261,42 @@ actor AgentService {
         )
     }
 
+    /// Tests the supplied draft without saving it or using the selected saved provider.
+    func testProvider(
+        kind: AgentProviderKind,
+        apiBaseURL: String,
+        apiToken: String,
+        model: String,
+        purpose: AgentProviderPurpose
+    ) async throws -> ProviderTestResult {
+        let model = model.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !model.isEmpty else { throw AgentServiceError.helper("Enter a model name.") }
+        let baseURL = apiBaseURL.trimmingCharacters(in: .whitespacesAndNewlines)
+        let token = apiToken.trimmingCharacters(in: .whitespacesAndNewlines)
+        if kind != .openAICodex {
+            guard let url = URL(string: baseURL), ["http", "https"].contains(url.scheme?.lowercased() ?? ""),
+                  url.host != nil else {
+                throw AgentServiceError.helper("Enter a valid HTTP or HTTPS API Base URL.")
+            }
+            guard !token.isEmpty else { throw AgentServiceError.helper("Enter an API key.") }
+        }
+        let body = try JSONEncoder().encode(ProviderTestRequest(
+            configuration: AgentAPIConfiguration(
+                provider: kind.rawValue,
+                apiToken: kind == .openAICodex ? nil : token,
+                apiBaseURL: kind == .openAICodex ? nil : baseURL,
+                model: model
+            ),
+            purpose: purpose.rawValue
+        ))
+        return try await codexRequest(
+            method: "POST",
+            path: "agent/providers/test",
+            body: body,
+            response: ProviderTestResult.self
+        )
+    }
+
     /// Queries the draft provider connection without saving it or restricting manual model IDs.
     func providerModels(
         kind: AgentProviderKind,
@@ -309,6 +357,8 @@ actor AgentService {
         var request = URLRequest(url: endpoint)
         if path == "agent/images/codex" {
             request.timeoutInterval = 330
+        } else if path == "agent/providers/test" {
+            request.timeoutInterval = 40
         }
         request.httpMethod = method
         request.httpBody = body
@@ -395,6 +445,11 @@ actor AgentService {
             )
         }
     }
+}
+
+private struct ProviderTestRequest: Encodable {
+    let configuration: AgentAPIConfiguration
+    let purpose: String
 }
 
 private struct ProviderModelsRequest: Encodable {
