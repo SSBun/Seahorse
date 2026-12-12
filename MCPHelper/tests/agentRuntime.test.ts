@@ -1,5 +1,6 @@
 import http from "node:http";
 import type { AddressInfo } from "node:net";
+import { zstdDecompressSync } from "node:zlib";
 import { Agent } from "@earendil-works/pi-agent-core";
 import {
   createAssistantMessageEventStream,
@@ -244,6 +245,102 @@ describe("AgentRuntime", () => {
     });
     expect(second.answer).toBe("The first result was retained.");
     expect(call).toHaveBeenCalledWith("search_bookmarks", { query: "swift", limit: 5 });
+  });
+
+  it("sends the previous merge proposal with an 'all 11' Codex follow-up and executes approved tool calls", async () => {
+    const merges = Array.from({ length: 11 }, (_, index) => ({
+      sourceId: `00000000-0000-4000-8000-${String(index + 1).padStart(12, "0")}`,
+      targetId: "00000000-0000-4000-8000-000000000099",
+    }));
+    const proposal = [
+      "| Merge from | Keep |",
+      "| --- | --- |",
+      ...merges.map((_, index) => `| Source ${index + 1} | Keep |`),
+      "",
+      "Should I apply all 11?",
+    ].join("\n");
+    const assistantMessage = (id: string, text: string) => ({
+      id, type: "message", role: "assistant", status: "completed",
+      content: [{ type: "output_text", text, annotations: [] }],
+    });
+    const replies = [
+      [assistantMessage("msg_proposal", proposal)],
+      merges.map((args, index) => ({
+        id: `fc_${index}`, type: "function_call", name: "merge_tags", call_id: `call_${index}`,
+        status: "completed", arguments: JSON.stringify(args),
+      })),
+      [assistantMessage("msg_result", "Merged 11 tags.")],
+    ];
+    const requests: Array<Record<string, unknown>> = [];
+    const server = http.createServer(async (request, response) => {
+      const chunks: Buffer[] = [];
+      for await (const chunk of request) chunks.push(Buffer.from(chunk));
+      const output = replies[requests.length];
+      if (!output) {
+        response.writeHead(400).end();
+        return;
+      }
+      const buffer = Buffer.concat(chunks);
+      const body = request.headers["content-encoding"] === "zstd" ? zstdDecompressSync(buffer) : buffer;
+      requests.push(JSON.parse(body.toString("utf8")));
+      const events = output.flatMap((item, output_index) => [
+        { type: "response.output_item.added", output_index, item },
+        { type: "response.output_item.done", output_index, item },
+      ]);
+      const completed = {
+        type: "response.completed",
+        response: { id: `resp_${requests.length}`, status: "completed", output },
+      };
+      response.writeHead(200, { "content-type": "text/event-stream" });
+      response.end([...events, completed].map((event) => `data: ${JSON.stringify(event)}\n\n`).join(""));
+    });
+    await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+    const { port } = server.address() as AddressInfo;
+    const account = Buffer.from(JSON.stringify({
+      "https://api.openai.com/auth": { chatgpt_account_id: "fixture" },
+    })).toString("base64url");
+    const call = vi.fn(async (_name: string, _args: unknown) => ({ updatedItems: 1 }));
+    const runtime = new AgentRuntime({ call } as unknown as BridgeClient, (configuration, tools, sessionId) => {
+      const agent = createPiAgent(configuration, tools, sessionId, {
+        getAccessToken: async () => `e30.${account}.x`,
+        status: vi.fn(), startLogin: vi.fn(), disconnect: vi.fn(),
+      });
+      agent.state.model = { ...agent.state.model, baseUrl: `http://127.0.0.1:${port}` };
+      agent.transport = "sse";
+      return agent;
+    });
+    const sessionId = "merge-follow-up";
+    const configuration = { provider: "openai-codex", model: "gpt-6.2-sol" } as const;
+
+    try {
+      const first = await runtime.prompt({ sessionId, configuration, message: "Suggest similar tags to merge" });
+      expect(first.answer).toBe(proposal);
+      expect(call).not.toHaveBeenCalled();
+
+      let step = await runtime.prompt({ sessionId, configuration, message: "all 11" });
+      expect(requests[1]).toMatchObject({
+        input: expect.arrayContaining([
+          expect.objectContaining({ role: "assistant", content: expect.arrayContaining([expect.objectContaining({ text: proposal })]) }),
+          expect.objectContaining({ role: "user", content: expect.arrayContaining([expect.objectContaining({ text: "all 11" })]) }),
+        ]),
+        tools: expect.arrayContaining([expect.objectContaining({ name: "merge_tags", type: "function" })]),
+      });
+      for (const [index, args] of merges.entries()) {
+        expect(call).toHaveBeenCalledTimes(index);
+        expect(step.confirmation).toMatchObject({ tool: "merge_tags", arguments: args });
+        expect(step.writeOutcomes ?? []).toEqual(index === 0 ? [] : [{ tool: "merge_tags", status: "completed" }]);
+        step = await runtime.confirm({ sessionId, confirmationId: step.confirmation!.id, approved: true });
+      }
+      expect(call.mock.calls).toEqual(merges.map((args) => ["merge_tags", args]));
+      expect(step).toMatchObject({ answer: "Merged 11 tags.", writeOutcomes: [{ tool: "merge_tags", status: "completed" }] });
+      expect(step.confirmation).toBeUndefined();
+      const lastInput = requests[2].input as Array<{ type: string }>;
+      expect(lastInput.filter((item) => item.type === "function_call_output")).toHaveLength(11);
+    } finally {
+      await new Promise<void>((resolve, reject) => {
+        server.close((error) => (error ? reject(error) : resolve()));
+      });
+    }
   });
 
   it.each([true, false])("waits for the user's merge decision (approved: %s)", async (approved) => {

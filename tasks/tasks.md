@@ -1,5 +1,7 @@
 # 任务索引
 
+- [修复 Agent 回复排版和标签合并续接](tasks/fix-agent-merge-followup-and-style.md) — In Progress (2026-12-12 15:13)
+
 - [恢复 Seahorse 的本机构建与运行](tasks/trust-equatable-macro-local.md) — Blocked (2026-12-12 13:57)
 
 - [为 Agent 回复接入 SwiftStreamingMarkdown](tasks/integrate-agent-markdown-renderer.md) — Blocked (2026-12-12 12:38)
