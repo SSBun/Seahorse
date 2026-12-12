@@ -1,5 +1,7 @@
 # 任务索引
 
+- [部署 Seahorse 深海官网并绑定自定义域名](tasks/deploy-seahorse-deep-site.md) — Completed (2026-12-11 18:42)
+
 - [提交全部本地改动并推送远程](tasks/commit-and-push-all-local-changes.md) — Completed (2026-12-11 18:07)
 
 - [保存三款海报风格并采用纸感插画封面](tasks/adopt-paper-poster-and-save-styles.md) — Blocked (2026-12-11 16:42)
