@@ -1,0 +1,65 @@
+{
+  "schema": "task/v2",
+  "id": "commit-task-records",
+  "title": "提交任务记录",
+  "version": 11,
+  "updatedAt": "2026-12-17T06:06:33.703Z",
+  "status": "completed",
+  "createdAt": "2026-12-17T06:05:50.110Z",
+  "scope": "核查旧记录价值并提交任务文件",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "保留独有内容，提交任务记录并核对范围"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "inspect",
+      "description": "核查旧任务"
+    },
+    {
+      "id": "commit",
+      "description": "提交并复核"
+    }
+  ],
+  "startedAt": "2026-12-17T06:05:50.186Z",
+  "states": {
+    "inspect": {
+      "status": "completed",
+      "startedAt": "2026-12-17T06:06:11.795Z",
+      "result": "旧库已跟踪 91 份任务文档，有未完成事项和独有发布证据，保留。",
+      "finishedAt": "2026-12-17T06:06:23.523Z"
+    },
+    "commit": {
+      "status": "completed",
+      "startedAt": "2026-12-17T06:06:23.593Z",
+      "result": "24445a8 提交 8 项任务文件，剩余项目标识与当前任务记录。",
+      "finishedAt": "2026-12-17T06:06:33.335Z"
+    }
+  },
+  "results": {
+    "t1": "24445a8 仅提交任务记录，旧目录有91份已跟踪任务文档，未删除。git diff --cached --check 通过。"
+  },
+  "childVersions": {},
+  "summary": "已提交任务和独有发布资料，排除项目标识。",
+  "review": {
+    "grade": "R0",
+    "reason": "只提交既有工作区内容，没有编辑交付文件，新增内容仅为任务生命周期记录。",
+    "status": "passed",
+    "files": [],
+    "planRevision": 1,
+    "fingerprint": "579fd6d135dcbf25dcd0fe2eee8a0e3b8fc49b9c090d3901fb70ee328753f92e",
+    "snapshot": "snapshot:commit-task-records:579fd6d135dcbf25dcd0fe2eee8a0e3b8fc49b9c090d3901fb70ee328753f92e"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "git show --check 通过，提交范围仅任务，未推送。",
+    "at": "2026-12-17T06:06:33.633Z"
+  },
+  "completedAt": "2026-12-17T06:06:33.703Z"
+}
