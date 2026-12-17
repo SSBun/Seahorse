@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "review-local",
+  "title": "审查本地改动",
+  "version": 7,
+  "updatedAt": "2026-12-17T05:46:43.894Z",
+  "status": "completed",
+  "createdAt": "2026-12-17T05:46:02.248Z",
+  "scope": "只读反馈",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "核查未提交文件并反馈问题"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [],
+  "startedAt": "2026-12-17T05:46:02.334Z",
+  "results": {
+    "t1": "HEAD 64ad9a6，原始改动仅任务记录与项目标识。快照16项哈希、标签和更新源匹配。未复验远端。"
+  },
+  "childVersions": {},
+  "summary": "未发现需修复的问题，历史发布记录保留独立审核阻塞。",
+  "review": {
+    "grade": "R0",
+    "reason": "只读反馈，无交付文件变更",
+    "status": "passed",
+    "files": [],
+    "planRevision": 1,
+    "fingerprint": "edbdb5d688a0f29d3c91e244e67fcca61542072651613af61d5b79254924d726",
+    "snapshot": "snapshot:review-local:edbdb5d688a0f29d3c91e244e67fcca61542072651613af61d5b79254924d726"
+  },
+  "verification": {
+    "status": "passed",
+    "evidence": "git diff --check HEAD 通过，复核工作区范围和快照。",
+    "at": "2026-12-17T05:46:43.819Z"
+  },
+  "completedAt": "2026-12-17T05:46:43.894Z"
+}
