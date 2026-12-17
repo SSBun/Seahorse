@@ -1,0 +1,38 @@
+{
+  "schema": "task/v2",
+  "id": "rename-anthropic-provider-label",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "将Claude兼容提供方显示名改为Anthropic Compatible",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "提供方类型显示为Anthropic Compatible，现有内部标识和连接方式保持兼容。"
+    }
+  ],
+  "scope": "仅修改用户截图所指的提供方类型显示名称；不改持久化标识、模型ID、凭据或连接协议，不覆盖前置未提交改动。无需构建或运行测试。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/rename-anthropic-provider-label.md",
+    "sourceRoot": "tasks",
+    "sha256": "2aca09b576c2dab5104741e8663280a3572592549c5d666d3617e163f1cd9837",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-03 12:59)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: displayName为Anthropic Compatible，添加菜单/配置标题/卡片类型及新建默认名读取同一属性；原有claudeCompatible及claude-compatible不变。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 当前快照中的类型显示名正确、原始持久化值保留；未运行构建或测试。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

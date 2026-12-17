@@ -1,0 +1,38 @@
+{
+  "schema": "task/v2",
+  "id": "add-mit-license",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "为 Seahorse 添加 MIT 许可证",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Seahorse 提供标准 MIT 许可证，现有项目授权声明与其一致。"
+    }
+  ],
+  "scope": "用户已确认：添加标准 MIT LICENSE，依据仓库署名填写版权声明，同步根包元数据与十种语言 README 的授权说明；不修改应用行为、第三方许可证，不提交、推送或发布。标准法律正文保留英文原文。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/add-mit-license.md",
+    "sourceRoot": "tasks",
+    "sha256": "c9c751b45352bbea06527d9c436b21faa24a29b4e2ec0015ca717c10dffe235d",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-02 10:21)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 已完成标准 MIT 正文与项目声明同步；交付前核对实际文件内容与打包清单。",
+    "result": "- T1: 标准MIT LICENSE已添加，SPDX正文比较通过；根包与锁文件为MIT，十种README和素材授权说明同步且许可证链接正确；npm pack干运行包含LICENSE，git diff --check通过。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 当前14份文件已绑定快照；法律正文、元数据及链接一致，npm分发清单包含LICENSE；第三方许可证和应用行为未改，未运行测试或构建，未提交推送发布。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

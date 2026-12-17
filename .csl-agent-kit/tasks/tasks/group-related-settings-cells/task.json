@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "group-related-settings-cells",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "设置项改为相关选项分区卡片",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "设置页将相关选项放入同一分区卡片，组内使用清晰行布局与分隔，组间留白，整体效果参照用户提供的macOS系统设置截图。"
+    },
+    {
+      "id": "t2",
+      "description": "保留顶部标签、普通控件左对齐、About居中、自动高度动画与800pt最大窗口高度，现有设置功能不变。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/group-related-settings-cells.md",
+    "sourceRoot": "tasks",
+    "sha256": "a297d0dca7c998492600773aed6bc62d8b5c8ab74276cf6002bd68aaecbc4e00",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-02 20:33)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. 将基础、AI、高级和分类标签管理页的相关选项组合为统一分区卡片。\n2. 使用同一分组背景、圆角、内容边距和组内分隔，保留原操作和绑定。\n3. 构建并查看明暗外观、所有入口和滚动边界，复核自动高度及800pt上限。",
+    "result": "- T1: 最终产物逐页实拍确认基础、AI、高级、分类标签采用相关选项分区卡片，组内细分隔、组间留白；深浅外观均已查看。见evidence下*-dark.png、*-light.png与task-source.diff。\n- T2: 顶部五标签及About居中保留，普通控件左对齐；Basic/AI/Advanced800pt、Category759pt、Tag655pt、About447pt，宽600。About→Basic采样18个不同高度且最大800，长页底部控件可滚动访问。事件/服务方法与任务起点对照保持不变，System外观已恢复。见window-sizes.json、layout-checks.json、height-animation.csv。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 当前源码语法和空白检查通过；当前产物已实测分组样式、800pt上限和动画，所有证据与源码快照绑定，自评仍适用。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

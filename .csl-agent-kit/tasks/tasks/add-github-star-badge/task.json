@@ -1,0 +1,43 @@
+{
+  "schema": "task/v2",
+  "id": "add-github-star-badge",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "关于页面增加 GitHub Star 引导徽章",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "关于页面的简单GitHub链接改为与现有界面协调、明确引导用户为Seahorse点Star的徽章入口；点击仍打开原项目GitHub仓库，保留原生链接交互与可访问名称，兼容现有五语及深浅外观"
+    },
+    {
+      "id": "t2",
+      "description": "提供一个可直接打开的单页HTML，并列展示四种简洁的GitHub Star入口设计，便于用户选方向"
+    }
+  ],
+  "scope": "只改关于页的GitHub入口及其本地化文案，保留更新菜单、版本和现有工作区改动。用户已选择四方案中的C：单行GitHub／Star分段徽章，避免重复显示项目名和外链箭头。保留原Link目标，不提交、推送或发布，不运行测试套件。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/add-github-star-badge.md",
+    "sourceRoot": "tasks",
+    "sha256": "c1258b1cbb66909bfdbc4ebb9a15f23bce8e42bc41ac2f3fb8f2df501e59daaf",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-09 00:09)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. 使用原生Link与bordered按钮样式承载徽章标签；补齐五语Star提示与辅助功能名称，删除该入口失效的旧文案。\n2. 用户已选择C；将单行分段徽章应用到原生关于页，核查深浅外观、五语辅助名称和截获的原生Link目标。\n3. 保留四方案HTML作为已交付设计参考，完成当前原生实现的自检、风险分级和最终验收。",
+    "result": "- T1: 已应用用户选择C的GitHub/Star紧凑分段徽章。build-c通过；浅深截图已看；五语均AXLink且enabled，约144.5×27pt。实际openURL截获原仓库，其他关于内容和原有翻译对照一致。限制见evidence/verification.md。\n- T2: 单文件HTML四方案已交付，浏览器验证深浅主题、四href/图标、选择反馈及390px无溢出，结果页保留；用户已选择C并完成原生落地。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 冻结33文件快照与当前产物对应；原生C截图、五语AX角色和截获URL已查，源绑定未改、无已知验收缺口；自评分级与最终观察一致，预览已停止，未运行测试套件或重启主应用。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

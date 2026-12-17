@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "fix-double-copy-local-image",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "修复双复制本地图片时保存成文件名的问题",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "连续两次复制同一个本地图片文件后，Seahorse 将图片内容保存到资料库，并显示为可打开的图片条目。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/fix-double-copy-local-image.md",
+    "sourceRoot": "tasks",
+    "sha256": "30104ed12ffa7f44690d4f13277e1d005b13341d778b84df65ea63302ed4c47b",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-11 23:11)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 用同时提供文件 URL 和文件名的 macOS 剪贴板内容复现现有行为。\n2. 在双复制入口识别本地图片文件，并沿用现有图片导入链路。\n3. 构建 macOS 应用，在临时资料库验证双复制、持久化和详情打开。",
+    "result": "- T1: 临时资料库中，修复前两次复制生成文件名笔记，修复后首次无项目、第二次生成一条图片记录。JSON 与磁盘文件匹配，JPEG 原始字节一致且详情窗口实际加载 320×200 图片。运行覆盖实际复制处理方法，输入来自独立 AppKit 剪贴板。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 最终源码差异哈希匹配。重复核对修复前后报告、探针与生产逻辑一致性、JPEG 字节、持久化 JSON 和详情加载回调，均通过。未发送 Finder 实体按键或运行项目测试套件。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

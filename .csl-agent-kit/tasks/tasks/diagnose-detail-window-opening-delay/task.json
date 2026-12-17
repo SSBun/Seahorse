@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "diagnose-detail-window-opening-delay",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "排查点击卡片后详情窗口打开延迟",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "追踪点击卡片到详情窗口可见的实际路径，用源码和可获取的运行证据定位可感知延迟的原因及触发条件。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/diagnose-detail-window-opening-delay.md",
+    "sourceRoot": "tasks",
+    "sha256": "32877aca7b929b964145eb3ed91a1d475d7a51a76456c0c1245ab2b1b71dbe4f",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-07 19:47)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 用现有性能日志定位从点击回调到窗口出现的耗时。\n2. 对照首次打开、再次打开及进入网页导航的时机，核对与网格和列表手势的关系。",
+    "result": "- T1: 本地 Debug 进程的两次今日热榜触发分别在 840.2 ms 出现详情根视图和 718.0 ms 更新现有详情，WKWebView 创建段为 60.5 与 49.3 ms，网页导航随后才开始。主线程采样证实开窗焦点切换、SwiftUI 图更新和卡片重算，源码确认新条目使详情整棵视图重建。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 核对五组实时网格点击日志、采样帧、运行二进制 UUID 及相关源码调用顺序。另一次切换非今日热榜也有同类延迟，重复点同一条只记录 34.6 ms 的开窗返回。计时始于回调，未拆出各主线程操作的独立耗时。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "seahorse-ssbun-apps-hero",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "在 Seahorse 首屏左上角添加 SSBun Apps 入口",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "在本地深海首页截图标注的首屏左侧面板左上角新增可点击的 SSBun Apps 标志，和页脚共用标志并链接目录，保持宽窄布局及主要操作可用。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/seahorse-ssbun-apps-hero.md",
+    "sourceRoot": "tasks",
+    "sha256": "74525e0a26d09c4bc739adbd8f2111edef07553e9b1c22d9eed3316ac38f2507",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-11 16:37)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: Chromium 在 1440、390 与 320 px 显示左上角无箭头的 SSBun Apps 标志，链接目标与之前一致，点击区域 47 px，页面没有横向溢出。页脚继续显示共用标志。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: HTML 摘要一致，git diff --check 通过，未运行应用测试。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

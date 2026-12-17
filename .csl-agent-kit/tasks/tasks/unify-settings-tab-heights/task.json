@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "unify-settings-tab-heights",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "前四个设置标签统一800pt高度",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "前四个设置标签统一800pt窗口总高度，屏幕不足时受屏幕限制；About继续自适应，保留动画与滚动。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/unify-settings-tab-heights.md",
+    "sourceRoot": "tasks",
+    "sha256": "645d77ef53b0c61a85b6eca7efc11468b10b43627dc369284b8b2282451a4755",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-03 16:21)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 最终Debug产物实测Basic、Organization、AI、Advanced窗口总高度均800pt，About354pt，宽度均600；About切到Organization采样20个不同高度且最大800，长页滚动后Export可见。见evidence/window-sizes.json、height-animation.csv、animation-summary.json及organization.png。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 当前文件通过语法和空白检查；最终运行尺寸及动画证据与当前源码快照绑定，自评仍有效。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

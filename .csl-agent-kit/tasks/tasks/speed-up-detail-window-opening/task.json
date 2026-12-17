@@ -1,0 +1,57 @@
+{
+  "schema": "task/v2",
+  "id": "speed-up-detail-window-opening",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "将卡片详情窗口打开延迟降到 100 ms 以内",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "在本机实际点击 macOS 网格卡片和列表行，从鼠标松开到可见详情显示正确条目小于 100 ms，覆盖应用启动后首次打开和已有窗口切换条目。"
+    },
+    {
+      "id": "t2",
+      "description": "保留单击打开详情和双击动作，书签网页在窗口显示后可继续异步加载。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/speed-up-detail-window-opening.md",
+    "sourceRoot": "tasks",
+    "sha256": "e01b9a501cb4475a1fef487d823a4ea2d8754a5a0824c2f9a5a845e0dceedfa3",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-07 20:45)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/speed-up-detail-window-opening/reviews/round-01.md",
+        "hash": "473742f0b9f1a9393061cada474c106539da756140d6d36d4ab34afa11681275",
+        "snapshot": "artifacts/speed-up-detail-window-opening/evidence/dc4076b97474576424c4711db7e7061577a881bbe2b7f8fae8e03beb106a0455.json",
+        "digest": "dc4076b97474576424c4711db7e7061577a881bbe2b7f8fae8e03beb106a0455",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/speed-up-detail-window-opening/reviews/round-02.md",
+        "hash": "bbd9d04c0f6d2f5c480d76be3dcb95573f6ccac8176f2105b1b54a7eacfe464a",
+        "snapshot": "artifacts/speed-up-detail-window-opening/evidence/52e672233b234c0bc9c39fdb66c7092d7212b65e8053996c47ae2cd82a6795f1.json",
+        "digest": "52e672233b234c0bc9c39fdb66c7092d7212b65e8053996c47ae2cd82a6795f1",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 隔离卡片对详情状态的观察，减少开窗时的网格重算，并将网页创建移出详情首次布局。\n2. 在运行中的应用核对开窗、条目切换、单击及双击路径。以实际输入时间和窗口显示为准，按结果继续收敛。",
+    "result": "- T1: 修复后 Debug arm64（dylib UUID 21AE8887-00E5-34BD-B377-F6123B32E97D）合成帧实测。网格首开 56.55 ms、网格切换 61.11 ms、列表首开 37.28 ms、列表切换 46.44 ms、关闭后重开 42.43 ms。以窗口源码和最小替身复现快速 A→B→A，修复前失败、修复后立即恢复且稳定。\n- T2: 当前构建的真实鼠标路径中，网格和列表书签双击分别触发一次原浏览动作回调。网页开始晚于首个可见标题。⌘W 关闭后主窗口仍显示，再打开复用同一窗口编号。未验证图片、文本双击和完整多语言组合。\n- Review gate: Passed — 第二轮独立审查无发现。TR-1 已核对，取消旧挂载并同步恢复原视图，精确序列对照复现与当前源码一致。父会话机械校验通过。",
+    "verification": "- Passed: 对当前审查快照及两份反馈执行完整机械校验。复算五个显示时延均低于 100 ms。四种网格和列表入口场景及关闭后重开已使用本机 Debug 构建采样，核对网页创建顺序与两个双击回调。快速切回诊断新旧状态与复审相符。未运行项目测试套件。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

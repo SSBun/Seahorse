@@ -1,0 +1,43 @@
+{
+  "schema": "task/v2",
+  "id": "organize-global-design-sops",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "整理全局设计SOP并新增About页GitHub推广组件规范",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "全局design目录集中保存现有设计类用户SOP，保留内容和有效资源引用，能够被嵌套发现。"
+    },
+    {
+      "id": "t2",
+      "description": "新增以Seahorse截图为参考的About页GitHub与Star分段推广组件设计SOP，明确视觉、交互、适配和验收规范，并同步全局SOP存储。"
+    }
+  ],
+  "scope": "仅整理用户级视觉设计 SOP；保留工程、代码风格、资源加载规范原位，不移动内置 SOP，不修改 Seahorse 产品实现。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/organize-global-design-sops.md",
+    "sourceRoot": "tasks",
+    "sha256": "9c6c333fb4c9901934e19d6c4aba5e9dd4d5551602c57503517e08903ee3d2f3",
+    "kind": "task",
+    "status": "blocked",
+    "original": "Blocked (2026-12-10 11:55)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "pending"
+    },
+    "reports": [],
+    "plan": "1. 已完成三份设计 SOP 及关联 references 迁入全局 design。\n2. 已完成 About GitHub / Star 规范与用户原始截图归档，检查发现、匹配、链接与文件身份。\n3. 待既有 Restore 同步器支持配置源后重新 dry-run、backup、status，核对本次 23 个文件与旧路径删除，再刷新证据和完成门禁。",
+    "result": "- T1: 21个既有SOP及参考文件移动前后SHA256一致，旧路径不存在；全部本地链接有效；真实loadSops发现四份design下SOP。见moves.json与design-manifest.json。",
+    "verification": "",
+    "block": "Reason: Restore dry-run 报 UNSUPPORTED_SOURCE_TYPE: csl-agent-kit:configuration（exit 13），本次全局 SOP 尚未确认同步。\nUnblock when: 既有 Restore CLI 能接受当前 csl-agent-kit:configuration 源，使用原配置成功完成 dry-run、backup、status，并核实全部 design 文件与旧路径删除无剩余差异。"
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

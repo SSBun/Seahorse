@@ -1,0 +1,49 @@
+{
+  "schema": "task/v2",
+  "id": "merge-sparkle-sops",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "合并 Sparkle 2 集成与发布 SOP",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "将 Sparkle 2 集成及 GitHub 发布流程合并为唯一 SOP，保留现有安全要求与适用边界"
+    },
+    {
+      "id": "t2",
+      "description": "更新相关活动引用，验证 SOP 可发现并同步至已配置存储"
+    }
+  ],
+  "scope": "只合并用户级 Sparkle 2 集成及 GitHub Release SOP，并更新活动 SOP 中的旧名引用；不修改 App、构建／发布脚本，不修改历史任务或记忆中的旧路径，不执行发布或安装。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/merge-sparkle-sops.md",
+    "sourceRoot": "tasks",
+    "sha256": "494369d7ace24bd6e1112949dd16cf8e363529e445225bb4c9b07a2fd5e5af63",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-10 18:27)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/merge-sparkle-sops/reviews/round-01.md",
+        "hash": "fab3332ff6bea10692680c2d183994fdfdeb97b651598f192704c1f71cc7f604",
+        "integrity": "unverified"
+      }
+    ],
+    "plan": "1. 合并要求并验证唯一发现入口与活动引用。\n2. 同步用户 SOP 到现有存储，执行独立只读审查。\n3. 核对最终文件与同步状态后完成。",
+    "result": "T1：唯一活动入口 /Users/caishilin/.csl-agent-kit/sops/sparkle2-macos.md，保留原集成与发布要求，增加清晰路径和三种签名/信任机制说明；两份旧文件不再存在。源文件hash和原文临时比较路径见 evidence/sop-merge-verification.json。\nT2：活动引用指向新名称；发现脚本仅列出新 SOP，YAML可解析；按既定 restore-cli 流程完成 iCloud 同步，新文档和相邻引用文件逐字节一致，旧路径两端不存在，status显示已同步。\n- T1: sparkle2-macos.md覆盖原集成和GitHub发布要求并删除原两份入口；保留公钥/签名/远端资产优先feed/双版本验收及恢复边界，见外部内容manifest\n- T2: Ruby YAML检查、sop-summaries唯一入口、活动旧引用搜索通过；restore-cli dry-run/backup/status成功，源和iCloud两份新/更新文件逐字节一致，旧文件两端不存在\n- Review gate: Passed — 独立Reviewer7169b241-9e61-4045-9a04-57116974fcdd完整对比原两文及合并文，无发现；round-01已保存。主Agent最终重算manifest及外部SOP哈希均匹配，源/镜像新文和引用文件字节一致，旧路径均不存在",
+    "verification": "- Passed: 终验manifest和2个外部文件SHA256不变，新文/引用文件源与iCloud镜像逐字节一致，2旧路径两端不存在；审查报告完整性通过。restore status曾报MIRROR_LAYOUT_MISMATCH，重新dry-run/backup/status后成功且Already in sync，未改配置或用replace。YAML/唯一发现/活动旧引用检查通过；文档任务未运行测试或发布。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

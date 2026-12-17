@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "fix-agent-merge-followup-and-style",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "修复 Agent 回复排版和标签合并续接",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Agent 回复的普通正文与用户消息使用一致的字号和颜色，表格、列表、代码块仍按 Markdown 呈现。"
+    },
+    {
+      "id": "t2",
+      "description": "Agent 给出标签合并方案后，同一会话的「all 11」等明确选择会对应上一条方案，进入实际合并确认流程。确认后对选中的标签执行合并并报告实际结果。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/fix-agent-merge-followup-and-style.md",
+    "sourceRoot": "tasks",
+    "sha256": "7994681361e43ec900317d0f5ed3aff18b8b383f41f603728d7ea7cdce148918",
+    "kind": "task",
+    "status": "in_progress",
+    "original": "In Progress (2026-12-12 15:13)",
+    "steps": {},
+    "targetStates": {
+      "t1": "pending",
+      "t2": "pending"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,43 @@
+{
+  "schema": "task/v2",
+  "id": "ssbun-apps-design-sop",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "归档 SSBun Apps 跨项目设计规范与素材",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "用户级 SOP 具备可定位的品牌原稿、favicon、家族图标、配色和官网及原生界面的设计规则，引用均有效。"
+    },
+    {
+      "id": "t2",
+      "description": "按配置同步新 SOP 和本次新增素材，状态核对无剩余差异。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/ssbun-apps-design-sop.md",
+    "sourceRoot": "tasks",
+    "sha256": "fd5c556b13b49377973df83260245282b1e3c4e4bf2eb88a98b1f49d36d37fcc",
+    "kind": "task",
+    "parent": "ssbun-apps-brand-integration",
+    "status": "blocked",
+    "original": "Blocked (2026-12-11 16:07)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "pending"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 新 SOP 可发现，15 个引用可解析，两份标志经 Chromium 解码，归档 Favicon 与获选版本字节相同，两个网页截图可解码。",
+    "verification": "",
+    "block": "- Reason: Restore CLI 备份预检拒绝现有数据目录中的运行时套接字，状态检查发现 iCloud 镜像含额外清单副本，新 SOP 及六份素材未同步。\n- Unblock when: 现有 Restore 配置的备份预检能够安全列出本次七个文件，镜像状态检查可以通过。"
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

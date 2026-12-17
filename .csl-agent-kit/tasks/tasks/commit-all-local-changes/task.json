@@ -1,0 +1,38 @@
+{
+  "schema": "task/v2",
+  "id": "commit-all-local-changes",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "提交全部本地改动",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "将当前Seahorse仓库全部本地改动提交到本地Git，保留改动内容，不推送或发布，并核对提交后工作区状态"
+    }
+  ],
+  "scope": "提交当前main分支所有Git可见的已修改及未跟踪文件，包括图标、元数据解析优化与新增解析器、任务证据和记忆，以及用户确认保留的default.profraw。仓库外全局SOP不属于本次Git范围。不推送、发布、运行测试套件或修改现有实现。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/commit-all-local-changes.md",
+    "sourceRoot": "tasks",
+    "sha256": "d3c63ccc027dad68a08f4dfcc47df3baad2b5b30386fee67bb770d8e801de559",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-08 12:46)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 检查实际全部改动、冲突和文件大小，完成暂存与提交保护检查。\n2. 创建本地提交，核对其包含的实际文件及工作区状态。\n3. 保存验收记录并提交任务收尾变更，最终确认工作区和分支状态。",
+    "result": "- T1: 全部57份Git可见改动已提交为36a2ae23f43ea438eb42fc118ef9072b02f50592，HEAD与暂存树一致，主提交后工作区干净。提交保护、解析器语法及工程配置检查通过，未推送或发布。任务自身验收元数据会独立收尾提交后再次检查工作区；未运行构建或测试套件。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 主提交存在且包含全部暂存内容，树c5a359103d669215c6e90089fa1fb97058efac82核对一致；当前仅新增本任务验收记录，随后独立提交并再核对工作区，不重新修改产品文件。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

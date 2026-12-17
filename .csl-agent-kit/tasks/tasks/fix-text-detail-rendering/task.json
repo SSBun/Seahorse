@@ -1,0 +1,56 @@
+{
+  "schema": "task/v2",
+  "id": "fix-text-detail-rendering",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "修复文本详情页渲染与长行布局",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "修复截图所示文本详情页的长行换行、横向溢出及相关布局异常，使内容在合理窗口宽度内可完整阅读"
+    },
+    {
+      "id": "t2",
+      "description": "保留文本原文、既有编辑保存及详情交互，按文本类型保持正确显示"
+    },
+    {
+      "id": "t3",
+      "description": "构建通过，并对长文本、Markdown及窗口调整进行适当验证，明确未覆盖范围"
+    }
+  ],
+  "scope": "仅修复macOS文本详情及必要编辑器组件；保留原文、编辑保存和详情交互，不改变Markdown源码编辑模式。保留工作区其他翻译、Cloudflare等未提交改动，不运行测试套件，不提交、推送或发布。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/fix-text-detail-rendering.md",
+    "sourceRoot": "tasks",
+    "sha256": "ddbae59837367535c1d8e8bfb2d3358886f173630ce8c4240638afa9f1fe9bbe",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-08 15:24)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/fix-text-detail-rendering/reviews/round-01.md",
+        "hash": "f405b34f737df075b20bc3ac0a08bb6628437c85d80b952dac755e3483492349",
+        "snapshot": "artifacts/fix-text-detail-rendering/evidence/17e7b65ad3377d44a1fab8f652fff2e8fb16ec3c8bed793faed9225c3c0504ba.json",
+        "digest": "17e7b65ad3377d44a1fab8f652fff2e8fb16ec3c8bed793faed9225c3c0504ba",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 复现长行布局，测量NSScrollView、NSTextView、文本容器与外层详情布局，定位根因。\n2. 最小修正宽度约束与换行，复核共享组件在新增文本入口的行为。\n3. 构建并隔离验证长文本、Markdown、窗口缩放、编辑保存及必要回归，记录限制；完成独立审查和最终校验。",
+    "result": "- T1: 正式开窗基线24439 pt；降低占位标题水平抗压缩优先级后，最终实际模块在601/650/900/1200 pt保持指定宽度，正文自动换行且侧栏在窗口内；AX要求500 pt独立读回601，深浅与最小宽度截图已查。见layout-window-before、layout-actual、minimum-window-readback及截图。\n- T2: 生产修改仅ItemDetailWindow布局优先级与最小宽度，编辑器／保存／双击／挂载未改；四种宽度原文一致，九项实际交互通过，关闭前编辑已在隔离JSON落盘。误写旧目录7条测试记录精确撤回，清理前后其余23条及恢复其他字段一致，后续隔离运行旧文件哈希不变；没有误写前完整字节快照。\n- T3: 最终build-macos-04完整Debug构建成功；verify-evidence零错误，实际源码空白检查通过。独立AppKit应用链接实际完整模块，使用正式详情链路和经目录身份核验的临时JSONStorage，长文本／Markdown／缩放／保存重开通过。未重启用户主实例，未运行测试套件、iOS、全部显示器／IME／真实双击时序；详见verification.md。\n- Review gate: Passed — round-01独立只读审查Findings none，未见新增目标阻断缺口。父会话核对单一源文件差异、四宽度／9项交互及隔离事件撤回边界，审查后check-evidence verified；保留主实例未重启、未测场景和无误写前完整快照限制。",
+    "verification": "- Passed: 独立round-01无确认问题；终态前51文件快照及审查报告check-evidence verified，源文件与实际Debug模块SHA-256逐项回读一致，当前源码空白检查通过；四宽度、9项交互、601下限、隔离落盘和撤回摘要回读通过，自评及限制不变。用户主实例未重启，测试探针已停止，无测试套件、提交推送发布。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "task/v2",
+  "id": "seahorse-firebase-sync",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "接入 Seahorse Firebase 云同步",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Seahorse macOS 客户端提供可选的 Firebase 同步服务，通过 Firebase Authentication 登录，通过 Cloud Firestore 同步书签条目信息。现有存储位置方式仍可使用。"
+    },
+    {
+      "id": "t2",
+      "description": "使用合成书签验证同账号跨 Mac 同步、账号隔离、离线保存与恢复联网后继续同步。"
+    },
+    {
+      "id": "t3",
+      "description": "首次启用时由用户主动将现有书签条目信息导入当前 Firebase 账号，并保留原资料库。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/seahorse-firebase-sync.md",
+    "sourceRoot": "tasks",
+    "sha256": "40ed8353f65e9512878d10ba42529360771acebc4876c3e3ba0440f3929d4523",
+    "kind": "task",
+    "status": "in_progress",
+    "original": "In Progress (2026-11-23 12:57)",
+    "steps": {},
+    "targetStates": {
+      "t1": "pending",
+      "t2": "pending",
+      "t3": "pending"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

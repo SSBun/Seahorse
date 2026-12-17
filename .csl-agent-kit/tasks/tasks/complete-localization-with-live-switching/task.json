@@ -1,0 +1,70 @@
+{
+  "schema": "task/v2",
+  "id": "complete-localization-with-live-switching",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "补全应用多语言并支持全局即时切换",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Seahorse 应用仅提供英语、简体中文、繁体中文、日语和韩语五种界面语言，所有自有面板及关联界面文案翻译完整，包括近期新增页面与聊天面板"
+    },
+    {
+      "id": "t2",
+      "description": "切换界面语言后所有自有窗口与界面即时更新且无需重启，选择持久化并保留当前用户状态"
+    },
+    {
+      "id": "t3",
+      "description": "构建通过，五语翻译覆盖、格式占位符、长文案和主要面板及多窗口即时切换完成适当验证"
+    }
+  ],
+  "scope": "用户将界面语言范围明确调整为英语、简体中文、繁体中文、日语和韩语。补齐全部应用自有面板、菜单、提示与辅助功能文案；保留无需重启的全局切换要求。用户收藏内容、AI 输出语言设置和 README 独立保留，系统拥有的对话框文案由 macOS 控制。不提交、推送或发布，不运行单元测试或项目测试套件。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/complete-localization-with-live-switching.md",
+    "sourceRoot": "tasks",
+    "sha256": "05ba956a64077d8c46e0436bb156f6ef114b371526ec6fe6c499ba77cf646c2c",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-03 17:59)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/complete-localization-with-live-switching/reviews/round-01.md",
+        "hash": "577bc6a6c68ab1c860beab641dc0dc1c11d305063a75bee5883f6ade79880aad",
+        "snapshot": "artifacts/complete-localization-with-live-switching/evidence/c02d0e867a49cec1ff3f0ad4292cefa28f70a6106ace5b34b2281d7835b8aff9.json",
+        "digest": "c02d0e867a49cec1ff3f0ad4292cefa28f70a6106ace5b34b2281d7835b8aff9",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/complete-localization-with-live-switching/reviews/round-02.md",
+        "hash": "30453fb3670883e5dd41501718e1d8d9c3fb3477f530e1266d9f2870c340fde6",
+        "snapshot": "artifacts/complete-localization-with-live-switching/evidence/50bffd4857ec8afa7543c1503a84701ff7cfcd6bdd1b9c5e4e151ed528113ac4.json",
+        "digest": "50bffd4857ec8afa7543c1503a84701ff7cfcd6bdd1b9c5e4e151ed528113ac4",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/complete-localization-with-live-switching/reviews/round-03.md",
+        "hash": "500725aeebf0e702de91b82fd32c34793eb39456c5b6f58d20c7eb83ed6d111f",
+        "snapshot": "artifacts/complete-localization-with-live-switching/evidence/8b533efa138f17917084d0a852a9b85406c6f1e3a5da079bf70a32439124681d.json",
+        "digest": "8b533efa138f17917084d0a852a9b85406c6f1e3a5da079bf70a32439124681d",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 补齐五语资源与动态文案入口，完成原生菜单和各窗口的即时切换接线。\n2. 检查翻译覆盖与格式参数，构建并验证主要面板、多窗口切换和输入状态保留。\n3. 自检实际结果，完成独立只读审查与最终验证。",
+    "result": "- T1: 五种 UI 语言与独立 AILanguage 保留；error-storage/catalog-audit.json 核对 799 键，缺失、空值和参数位置类型错误为零。呈现层、历史与详情证据见 remediation；error-storage 新证据覆盖稳定错误身份、旧格式及带参数错误和当前 locale 的单位。\n- T2: 既有弹窗与五窗口保留见 remediation。error-storage-matrix-results：简中真实生成缺少服务商失败、旧中文和日文错误、带参数错误随五语更新；五份 JSON 语义不变。reloaded-error-matrix-results：正常退出重开后同一真实错误 ID 仍保存 code=missingProvider 并随五语更新。byte-count-detail-matrix-results：大小单位与日期按当前 locale 显示，用户元数据保留。\n- T3: error-storage/build-results.json：最终 macOS 和 iOS Simulator Debug 构建通过；799 键审计通过，真实失败的无服务商前置条件与落盘、旧格式、新参数、重开和五语单位对照均有原始证据。无在线 AI/测试套件；iOS 仅构建，生产签名公证未验证。\n- Review gate: Passed — 独立只读 round-03 Findings none，明确 TR-1 至 TR-4 均 resolved 且无 Target 阻断风险；主会话审查后 check-evidence verified，并复核实际运行代码和五语资源与证据一致。报告已登记；当前自评与限制无变化。",
+    "verification": "- Passed: 第三轮报告无 findings 并确认全部既有问题解决；审查后受管快照、报告、实际运行 dylib 和五语资源身份复核一致；799 键审计复跑通过。当前 Result T1–T3 的双平台构建、真实失败/旧格式/参数/重开、多窗口弹窗草稿与单位证据均有效，自评与覆盖限制未变化。未运行测试套件或在线 AI，未提交推送发布。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

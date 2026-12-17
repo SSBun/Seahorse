@@ -1,0 +1,63 @@
+{
+  "schema": "task/v2",
+  "id": "fix-and-recheck-all-translations",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "修正并全面复核应用五语翻译",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "修正截图中的不自然译文及应用生成的中英文混杂错误提示，并全面复核英语、简体中文、繁体中文、日语和韩语界面翻译的完整性、准确性及一致性"
+    },
+    {
+      "id": "t2",
+      "description": "修正发现的本地化接线与语言切换问题，保留用户收藏内容、业务行为和数据兼容性"
+    },
+    {
+      "id": "t3",
+      "description": "完成翻译资源与格式检查、适当构建及主要界面和错误场景验证，并明确未覆盖范围"
+    }
+  ],
+  "scope": "复核应用英语、简体中文、繁体中文、日语、韩语；修正自有界面与错误显示，保留收藏内容、业务行为与数据兼容性。不运行单元测试或项目测试套件，不提交、推送或发布。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/fix-and-recheck-all-translations.md",
+    "sourceRoot": "tasks",
+    "sha256": "6f4bd15249ff435b909fc5fbe45baf9c67711335420c0bac8e55416dc2e9fa59",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-08 13:43)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/fix-and-recheck-all-translations/reviews/round-01.md",
+        "hash": "87a3e09c6b8ad2c664815592859e33140c556246428e6fd31e6900b0d2ff6352",
+        "snapshot": "artifacts/fix-and-recheck-all-translations/evidence/a1a42d458c2c100477acd023db256a89f732b3083d26e8fefbcfe62a7dee1b4f.json",
+        "digest": "a1a42d458c2c100477acd023db256a89f732b3083d26e8fefbcfe62a7dee1b4f",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/fix-and-recheck-all-translations/reviews/round-02.md",
+        "hash": "bbd19431d1edb8a6885d15740171b7c2bd79dd0a89b5f880b08421fcca0a1936",
+        "snapshot": "artifacts/fix-and-recheck-all-translations/evidence/94d2291e6a95e7eb4bb8966399f937376a8287ddd3bcc1921881810460da64ac.json",
+        "digest": "94d2291e6a95e7eb4bb8966399f937376a8287ddd3bcc1921881810460da64ac",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 全量阅读五语资源，检查动态文案、格式参数和错误显示入口。\n2. 修正译文和错误本地化，兼容已有失败记录及即时语言切换。\n3. 资源审计、构建与隔离运行验证，记录覆盖边界；完成独立只读审查和最终校验。",
+    "result": "- T1: 当前823键五语全量复核；资源审计缺失、格式、广告污染为零，202键554值调整。TR-1修正后旧HTTP及新AIError HTTP403/429的canonical往返、直接消息、队列恢复、实际七记录同窗五语均通过；诊断五语通过。见verification.md及verification-summary.json，非专业母语审校。\n- T2: final-05实际模块：六种队列错误（四种URLError和AIError HTTP403/429）编码恢复及五语通过，HTTP保存值保留原始detail，原始标题URL保留；七记录实际列表同窗五语逐行核对通过。未改Bookmark结构、诊断分类或按钮动作，未知原文保留；证据见queue-error-matrix、gui-language-matrix与verification-summary。\n- T3: build-macos-final-05.log完整构建成功；823键审计、418编译键覆盖、当前源码空白检查通过；final-05模块七记录五语、25设置组合、诊断五语与六种队列恢复均复跑。无测试套件、iOS、正式整体端到端或全部错误实触发；边界见verification.md。\n- Review gate: Passed — round-02独立只读复审无新finding，TR-1 resolved；父会话核对canonical保留原始HTTP detail及六种队列／七记录五语证据，审查后check-evidence verified。未测边界不变。",
+    "verification": "- Passed: round-02复审确认TR-1 resolved且无新finding，父会话终态前再次check-evidence：87文件快照verified、两份审查报告checked；当前源代码空白检查通过。最终只读复核823键审计、六种队列恢复及七记录／25设置／诊断五语矩阵通过，自评观察和未测边界不变。已关闭本任务独立预览，无测试套件、提交、推送或发布。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

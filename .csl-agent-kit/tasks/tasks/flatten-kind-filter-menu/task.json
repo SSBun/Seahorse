@@ -1,0 +1,38 @@
+{
+  "schema": "task/v2",
+  "id": "flatten-kind-filter-menu",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "移除类型筛选二级菜单",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "点击工具栏类型筛选按钮直接显示全部、书签、图片、笔记选项，移除Kind二级菜单并保留筛选和选中状态行为"
+    }
+  ],
+  "scope": "仅调整macOS主工具栏类型筛选菜单的层级，保留原筛选绑定、选中状态、本地化及其他工具栏控件。不运行测试套件，不提交推送。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/flatten-kind-filter-menu.md",
+    "sourceRoot": "tasks",
+    "sha256": "71b6554bf1bd7153e41f6149f28f1794ee25a4cbd6dd2df823f7637aae5f0331",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-07 19:41)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 确认实际工具栏入口及筛选绑定。\n2. 使用SwiftUI原生inline Picker消除菜单嵌套。\n3. 构建并核对改动边界，记录验证限制。",
+    "result": "- T1: 实际主工具栏Kind Picker设置inline样式，四个选项直接内联外层Menu；其余操作前源码逐字节未变，保留筛选、选中绑定与五语本地化。Debug构建通过，未做GUI点击验证。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 最终源码与操作前仅一行差异，构建成功标记存在，证据SHA-256一致，自评与最终观察一致。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

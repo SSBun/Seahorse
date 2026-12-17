@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "fix-organization-switcher-alignment",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "修正分类标签切换栏左侧对齐",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "分类标签切换控件的可见左边缘与下方搜索框和列表左边缘对齐，不改变管理行为。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/fix-organization-switcher-alignment.md",
+    "sourceRoot": "tasks",
+    "sha256": "ae026f11b137f086821d1e761d4fc0f2bf6f5c109e8cb80075a4a939d2199edf",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-03 16:19)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 原生预览前后AX坐标：切换栏x856→812，列表x812不变，偏差44→0pt；截图目视三者左边缘一致。完整Debug构建通过，未运行测试；见 evidence/before.json、after.json、after.png、verification.json。\n- Review gate: Skipped — R1四项依据均成立，本次单行对齐修正无独立审查要求。",
+    "verification": "- Passed: 交付前7文件快照核对通过；源码仅固定框alignment改动，前后偏移44→0pt，完整Debug构建通过。未运行测试；隔离预览限制已记录。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

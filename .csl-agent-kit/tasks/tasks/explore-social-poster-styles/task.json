@@ -1,0 +1,43 @@
+{
+  "schema": "task/v2",
+  "id": "explore-social-poster-styles",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "下载 Corta 分享封面并制作六种海报风格",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "下载并展示 Corta 当前社交分享原图，保留来源"
+    },
+    {
+      "id": "t2",
+      "description": "展示六张风格明显不同的 Seahorse 社交分享海报，保存可查看的图片，不替换线上封面"
+    }
+  ],
+  "scope": "下载 Corta 分享原图并生成六种 Seahorse 海报风格候选。保留当前名称与定位，不修改已有品牌素材、线上封面或全局 SOP。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/explore-social-poster-styles.md",
+    "sourceRoot": "tasks",
+    "sha256": "abb5706283df7a2b5bc0d873df534ecd2db5aa7b0b96ff9d4718bb7163002ec4",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-11 16:31)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. 获取公开仓库 og:image 指向的原图并记录来源。\n2. 使用当前 AppIcon 参考生成六种风格，保存原件。\n3. 检查图片、尺寸、文字，制作统一尺寸副本和六款对照图。",
+    "result": "- T1: 已下载 Corta 公开 og:image 原图并展示，source.json 保存仓库与图片来源。\n- T2: 六次图片生成已完成并逐张展示，原件、六张1280×640副本、六款对照图和尺寸散列清单均保存，未替换线上封面。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: Corta原图来源和六张候选均已保存并展示；已披露图标重绘细节偏差，未运行测试或上线。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

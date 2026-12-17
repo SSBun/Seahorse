@@ -1,0 +1,47 @@
+{
+  "schema": "task/v2",
+  "id": "enable-agent-mcp-tools",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "让 Agent 面板执行 Seahorse 内置 MCP 任务",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "用户可在 Agent 面板中用自然语言调用 Seahorse 内置 MCP 工具，执行需要多步的任务，并看到实际执行结果或错误。"
+    },
+    {
+      "id": "t2",
+      "description": "截图中的相似标签请求可得到合并建议，并按选定方案执行合并。原标签关联的书签、图片和文本归入保留的标签。"
+    },
+    {
+      "id": "t3",
+      "description": "现有书签搜索仍可使用，面板输入提示和执行状态能反映通用任务能力。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/enable-agent-mcp-tools.md",
+    "sourceRoot": "tasks",
+    "sha256": "b53ea7753ade6a743b92ec49ed0b49d23e1ab9cef32d52fcb666e3fd529eb88d",
+    "kind": "task",
+    "status": "blocked",
+    "original": "Blocked (2026-12-12 11:05)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [],
+    "plan": "1. 共用 MCP 工具定义、参数校验与 Swift 数据桥，保留书签结果卡片。\n2. 在面板中展示实际写入参数并等待用户选择。合并先迁移素材关联和智能收藏规则，再删除来源标签。\n3. 构建 helper 与 macOS 应用，核对搜索、写入、跳过和重试。独立审查通过后再关闭任务。",
+    "result": "- T1: 最终 Debug 动态库、实际 Node helper 路由和临时 JSON 资料库使用本地脚本化模型，观察到内外入口共用 12 工具，搜索后继续书签编辑、确认后返回实际结果，缺失来源标签时返回数据桥错误，外部 MCP 关闭时 Agent 可用。详见验证证据。\n- T2: 隔离 SwiftUI 窗口实测标签建议、选定来源和保留标签、跳过和应用。磁盘验证书签、图片、废纸篓文本及智能收藏迁移，去重且保留其他关联。故障模拟确认来源标签在写入失败后保留，重试可完成。模型用本地脚本化响应。\n- T3: 实际 /agent 仍返回书签 ID，面板按当前存储解析结果卡片。隔离原生窗口直接观察到通用欢迎文案和输入提示、合并确认及跳过/完成状态。忙碌时 Working on your request… 由同一提交状态渲染。",
+    "verification": "",
+    "block": "- Reason: 当前 Pi 会话未提供可启动全新只读子代理的工具，无法发起必需的独立审查。实现、构建和隔离验证均已保存，审查快照校验通过。\n- Unblock when: Pi 会话提供能启动全新子代理、限制为只读并访问当前工作区快照的工具。届时复核快照并执行独立审查。\n- Review gate: Required — 共享工具发布写能力，标签合并涉及多类记录及落盘顺序，需独立只读审查。"
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

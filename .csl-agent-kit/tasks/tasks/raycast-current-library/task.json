@@ -1,0 +1,38 @@
+{
+  "schema": "task/v2",
+  "id": "raycast-current-library",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "Raycast 跟随 Seahorse 当前资料库",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Raycast 自动读取当前 Seahorse 资料库，包括自定义和 iCloud 目录，无需另选目录，当前426个有效书签可搜索，并保留海报及现有操作，不修改书签数据。"
+    }
+  ],
+  "scope": "仅调整 Raycast 插件资料库定位与相关配置、错误提示及文档；保留先前海报改动，不修改或迁移资料库数据。当前工程未启用 App Sandbox，读取 com.csl.cool.Seahorse 应用偏好。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/raycast-current-library.md",
+    "sourceRoot": "tasks",
+    "sha256": "a820df9adaf08a60ae9f2ca07f4b09092c364b97e236ff81509461071c6fb315",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-09 15:52)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 读取 Seahorse 持久化存储目录配置，移除插件独立目录设置。\n2. 核对实际读取结果与当前资料库，执行类型检查和构建。",
+    "result": "- T1: 实际readBookmarks读取应用配置指向的iCloud库426项，与全部有效书签ID一致；searchBookmarks空查询426项，320项携带海报。独立目录设置已移除，既有动作保留，未写入资料库。类型检查和Raycast构建成功，已安装构建确认新入口；GUI未观察。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 最终四文件SHA256与记录一致，git diff --check通过；当前库426项读取和ID对照成功，未运行单元测试或测试套件，未进行GUI验证。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

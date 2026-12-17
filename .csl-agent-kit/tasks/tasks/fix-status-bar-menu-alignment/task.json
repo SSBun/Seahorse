@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "fix-status-bar-menu-alignment",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "修正菜单栏右键菜单的文字对齐",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "右键点击 Seahorse 菜单栏图标时，所有菜单项标题从同一列开始，包含解析运行时的进度项。"
+    },
+    {
+      "id": "t2",
+      "description": "保留菜单动作、快捷键、分组和状态，构建并验证实际菜单的对齐。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/fix-status-bar-menu-alignment.md",
+    "sourceRoot": "tasks",
+    "sha256": "7fe0a62fc710a90f6c0a99eee3b55a403d0ea36bafa8e40fc1e2d140d031fd60",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-10 14:33)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 原生状态栏探针使用实际菜单方法，修复后空闲和解析中所有标题起点一致。\n- T2: Debug 构建和 git diff --check 通过，验证截图保留快捷键、分组和设置图标，源码中动作未改。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: macOS Debug 构建通过，菜单对照与工作区空白检查通过，未运行测试套件。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

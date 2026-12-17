@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "diagnose-codex-model-catalog",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "排查 Codex 模型列表陈旧",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "查明设置页 Codex 模型列表的数据来源、刷新及筛选路径，解释只显示旧模型的原因与证据限制。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/diagnose-codex-model-catalog.md",
+    "sourceRoot": "tasks",
+    "sha256": "86515fb90d48b2356d86fac52f8bfd189c0c6cd001cb92353c06a1f0da22fffa",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-12 10:53)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 已追踪设置页到本地helper路由、固定0.80.7依赖静态目录和最终运行校验。目录七项与截图一致；没有上游目录请求。未核对安装包或账号服务端实际目录。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 重新核对 helperServer 179-196、agentRuntime 438-442、providers/all.js 48 和设置筛选；未运行测试或上游调用。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

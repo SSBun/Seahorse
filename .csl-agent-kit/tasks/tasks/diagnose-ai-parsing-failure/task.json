@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "diagnose-ai-parsing-failure",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "诊断 Codex 已连接时 AI 解析失败",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "确认书签 AI 解析的服务路由及失败原因，区分源码证据和未验证的运行状态"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/diagnose-ai-parsing-failure.md",
+    "sourceRoot": "tasks",
+    "sha256": "14b136139728c20cc6474ea20ec45befc0cc0a2431d460b557d1b1ee8b7d9682",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-10 15:39)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "AIManager.swift:94、132、328 证明书签解析仍使用旧 API 配置；AgentService.swift:222 证明 Agent 使用独立 provider 路由。若旧 apiToken 为空，createClient 在发送请求前抛出 missingAPIKey；旧配置其他故障同样不会由 Codex 登录解决。截图没有具体错误文本，未读取运行日志或用户配置，不能断言所有条目均为 missingAPIKey。未执行测试、远端请求或修改产品代码。\n- T1: 已确认书签解析仍使用旧 API 配置，Codex 选择仅用于独立 Agent 路由；截图未提供具体错误，不能确定每条失败的异常\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 已核对 getSettings/createClient/parseBookmarkContent 和 liveConfiguration 的实际调用路径；未运行测试或远端请求。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

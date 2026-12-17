@@ -1,0 +1,202 @@
+{
+  "schema": "task/v2",
+  "id": "migrate-history",
+  "title": "迁移旧任务",
+  "version": 25,
+  "updatedAt": "2026-12-17T06:32:40.505Z",
+  "status": "completed",
+  "createdAt": "2026-12-17T06:07:20.124Z",
+  "scope": "Seahorse 历史任务安全迁移",
+  "intent": "execute",
+  "required": true,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "导入历史并保留现有任务与证据"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "check",
+      "description": "检查迁移兼容性"
+    },
+    {
+      "id": "import",
+      "description": "迁移并验证"
+    }
+  ],
+  "startedAt": "2026-12-17T06:07:20.201Z",
+  "states": {
+    "check": {
+      "status": "completed",
+      "startedAt": "2026-12-17T06:28:09.281Z",
+      "result": "重复预览检测277个已占用文件，阻止覆盖。",
+      "finishedAt": "2026-12-17T06:28:09.683Z"
+    },
+    "import": {
+      "status": "completed",
+      "startedAt": "2026-12-17T06:28:09.759Z",
+      "result": "复验通过；92任务、1223来源与备份、277输出均已核对。",
+      "finishedAt": "2026-12-17T06:28:10.001Z"
+    }
+  },
+  "results": {
+    "t1": "seahorse-history 复验通过，原文一致，旧库与已有任务git diff为空。独立检查摘要见audit.json。"
+  },
+  "notes": [
+    {
+      "at": "2026-12-17T06:07:48.579Z",
+      "kind": "block",
+      "text": "预览拒绝无迁移标记的已初始化目标，目录迁移拒绝已有目标。需要支持现有 v2 库的合并迁移及支持存储切换的 Pi 焦点工具。未改动历史。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-17T06:27:48.966Z",
+      "kind": "reset",
+      "text": "首次复核缺少存储依赖。补齐依赖和全量文件核对摘要，重新验证。",
+      "planRevision": 1
+    },
+    {
+      "at": "2026-12-17T06:32:39.753Z",
+      "kind": "review",
+      "text": "复核无阻断。TR-1 为准备阶段采用新编号重试的已知限制，未发生。",
+      "planRevision": 1
+    }
+  ],
+  "childVersions": {},
+  "summary": "保留旧原件并导入92个历史任务，1份报告缺少可验证快照。未执行测试。",
+  "review": {
+    "grade": "R2",
+    "reason": "复核工具修复及实际导入，audit.json 绑定完整清单和所有输出，外部依赖已补充供查阅。",
+    "status": "passed",
+    "files": [
+      {
+        "file": ".csl-agent-kit/migrations/seahorse-history/review/audit.json",
+        "sha256": "de526d2017c8cc1e8693ace795e1546864efeba28642aa7be7541b1a1cff881f",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/migrations/seahorse-history/review/legacy.js",
+        "sha256": "00d0d828e6c8ded9db996353fb1c11632aa50bce8a72db695fde0fe74c9365f1",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/migrations/seahorse-history/review/migrate.js",
+        "sha256": "476f35b0b4d41dea420c01be5b2f664803cd7b1f35378b3651369eb7f530de6f",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/migrations/seahorse-history/review/task-storage-v2.test.js",
+        "sha256": "e1413024ee65ecfb83b25079da9240738b13b20a87db8f78bafa2515d45ffb5f",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      },
+      {
+        "file": ".csl-agent-kit/migrations/seahorse-history/state.json",
+        "sha256": "fc5f0f236ec60b4427b2d57dee5d0d4109c4fc74f34420e106a8f06c3e4a1c4e",
+        "git": "439083f38956ba51ece90631552c6ea23c5c29570d3d5710e408e77e01ba7375"
+      }
+    ],
+    "planRevision": 1,
+    "fingerprint": "bc80b559af1c6ced9c2119c5b70303ee49809c0e87011fac70550a6aa2485eaf",
+    "snapshot": "snapshot:migrate-history:bc80b559af1c6ced9c2119c5b70303ee49809c0e87011fac70550a6aa2485eaf",
+    "extra": [
+      {
+        "file": ".csl-agent-kit/migrations/seahorse-history/review/historical-import.md",
+        "sha256": "cef1df9e6a31bb6473ef57d5212ab98e5dd6c728c47ee63deb4c06942d11a262"
+      },
+      {
+        "file": ".csl-agent-kit/migrations/seahorse-history/review/compare.py",
+        "sha256": "4d81fc72a712b8d07c8960c1c95ecb7fa491fc90814241170bbffdc943643049"
+      },
+      {
+        "file": ".csl-agent-kit/migrations/seahorse-history/review/bin/tasks/files.js",
+        "sha256": "145676744506152f692435898749ba6902bc53421f81a0c2f25c7bd57d4d9242"
+      },
+      {
+        "file": ".csl-agent-kit/migrations/seahorse-history/review/skills/meta/task-core-lib/shared/lib/task-storage.js",
+        "sha256": "45f3af6a2fa49c51be8e1ac0dc152f124dd035fe31fb90a6fa3a594016fe6603"
+      },
+      {
+        "file": ".csl-agent-kit/migrations/seahorse-history/manifest.json",
+        "sha256": "2293c093716bf5592bc2d4252e00bd41e8c2ce021552e65d66e58e8d1a4b1529"
+      },
+      {
+        "file": ".csl-agent-kit/migrations/seahorse-history/review/bin/csl-agent-kit.js",
+        "sha256": "c31d099ca05354d6dba5cc14cca6bd0925d03bec45dbd037401d597344032961"
+      },
+      {
+        "file": ".csl-agent-kit/migrations/seahorse-history/review/bin/tasks/checkpoint.js",
+        "sha256": "81e73295931ac66992f1f8ba1455690d3cd1e1f28f89639904eba96c69c9b860"
+      },
+      {
+        "file": ".csl-agent-kit/migrations/seahorse-history/review/bin/tasks/cli.js",
+        "sha256": "688469b32e153bb81bd6c75051424ffc927752f014ded5b084098725d5077710"
+      },
+      {
+        "file": ".csl-agent-kit/migrations/seahorse-history/review/bin/tasks/legacy.js",
+        "sha256": "00d0d828e6c8ded9db996353fb1c11632aa50bce8a72db695fde0fe74c9365f1"
+      },
+      {
+        "file": ".csl-agent-kit/migrations/seahorse-history/review/bin/tasks/lifecycle.js",
+        "sha256": "8e87726cf0299517cd1ac29be5849286969f0018a57ac5b5c4e675acc39be0ff"
+      },
+      {
+        "file": ".csl-agent-kit/migrations/seahorse-history/review/bin/tasks/migrate.js",
+        "sha256": "476f35b0b4d41dea420c01be5b2f664803cd7b1f35378b3651369eb7f530de6f"
+      },
+      {
+        "file": ".csl-agent-kit/migrations/seahorse-history/review/bin/tasks/model.js",
+        "sha256": "00fbfd9d94d42c78162a09ad41b28bb1db46e7c8f79e9c5746b0812aed49ebd9"
+      },
+      {
+        "file": ".csl-agent-kit/migrations/seahorse-history/review/bin/tasks/proposal-migration.js",
+        "sha256": "de4d03f13d24468343c8a58fb6ba7cf703f5f6204f9d647a099265d33ed0b0f0"
+      },
+      {
+        "file": ".csl-agent-kit/migrations/seahorse-history/review/bin/tasks/proposals.js",
+        "sha256": "4ab40786ed3a4821a35030c15a3db950b92e74d589521f62f21f89db57086a9a"
+      },
+      {
+        "file": ".csl-agent-kit/migrations/seahorse-history/review/bin/tasks/record.js",
+        "sha256": "19ce9d5060be05f933c6f5d4a81a4ad60e6ba972473a67eb614159c30b58fb23"
+      },
+      {
+        "file": ".csl-agent-kit/migrations/seahorse-history/review/bin/tasks/store.js",
+        "sha256": "5f25157054dd1605ec19baaeb80fda2f4a24d1add83a94383122c6c9f5067d88"
+      },
+      {
+        "file": ".csl-agent-kit/migrations/seahorse-history/review/skills/meta/task-core-lib/shared/lib/topic-core.js",
+        "sha256": "696b33ad35e69a9b554a869a84fa0172987500be82ed981d94f65a186d1e190e"
+      },
+      {
+        "file": ".csl-agent-kit/tasks/tasks/configure-github-sponsors/task.json",
+        "sha256": "7c1138faf04bdf0c4f7ac45515f70bbf445d29223bf772ae7c390699d8a289d3"
+      },
+      {
+        "file": "tasks/tasks/configure-github-sponsors.md",
+        "sha256": "cb379e4c952eae7f44c5f0f5bfc1b3f813e2181639d04cb7eab1d862f56b43af"
+      }
+    ]
+  },
+  "reviewLedger": {
+    "entries": [],
+    "pass": 1,
+    "nextFinding": 1
+  },
+  "reports": [
+    {
+      "runId": "b5d08571-6ee3-421f-b7af-29eb09165453",
+      "snapshot": "snapshot:migrate-history:bc80b559af1c6ced9c2119c5b70303ee49809c0e87011fac70550a6aa2485eaf",
+      "outcome": "no blocking findings",
+      "archiveHash": "c52752bd83fd6225f1950761b5dfec8e45df5f8628d2c67363dc6b3665cd93ae"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "evidence": "复验源不变，92记录、1223源与备份、277输出均匹配，CLI列表、上下文、图和焦点可读。未运行单元测试，未操作Pi界面。",
+    "at": "2026-12-17T06:32:40.319Z"
+  },
+  "completedAt": "2026-12-17T06:32:40.505Z"
+}

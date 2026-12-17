@@ -1,0 +1,63 @@
+{
+  "schema": "task/v2",
+  "id": "refactor-readme-with-guide",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "按 README 指南重构项目文档入口",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "README 按指南重组，项目定位、安装、功能、限制和导航与可核实事实一致。"
+    },
+    {
+      "id": "t2",
+      "description": "品牌素材、真实产品展示及十种语言文档按指南交付，无法完成项明确说明。"
+    },
+    {
+      "id": "t3",
+      "description": "文档链接与呈现经过检查，保持应用行为和现有品牌不变。"
+    }
+  ],
+  "scope": "重构根目录 README 与品牌展示素材，沿用 README_ZH.md 作为简体中文权威入口；用户已确认十种语言交付，作为本次多语言文档的明确语言例外。保持应用、网站和既有品牌不变，不发布、不修改远程仓库设置，不覆盖工作区既有产品改动。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/refactor-readme-with-guide.md",
+    "sourceRoot": "tasks",
+    "sha256": "e8a85d453feaca4e0ce451ad8f4c569163db017ad7620be65e71ebfea681a3c3",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-01 20:37)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/refactor-readme-with-guide/reviews/round-01.md",
+        "hash": "2a90578f065e372e5e35ceeea7a244aa3872c3f79d0c892a586f66881caff581",
+        "snapshot": "artifacts/refactor-readme-with-guide/evidence/99749aec8026212de40c751a5d24eb76ae9ca2793509a15d54415dd6b5e735eb.json",
+        "digest": "99749aec8026212de40c751a5d24eb76ae9ca2793509a15d54415dd6b5e735eb",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/refactor-readme-with-guide/reviews/round-02.md",
+        "hash": "7aeeb6502dcb29e0b1f2876985116a21701d99c0155c76cd98ead53ad3869c4f",
+        "snapshot": "artifacts/refactor-readme-with-guide/evidence/846e3d85205eaaed563dd2f03ec05732abb4d6cd97d6db7aa6f074f7897aaed2.json",
+        "digest": "846e3d85205eaaed563dd2f03ec05732abb4d6cd97d6db7aa6f074f7897aaed2",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 核对发布版与当前工作区事实，形成一致的安装、使用和限制说明。\n2. 沿用海马图标，准备经过隐私检查的截图及可编辑分享封面，同步十种语言。\n3. 检查路径、外部入口与实际呈现，记录限制并按实际风险完成审查及交付。",
+    "result": "- T2: 十种完整语言、原 Logo、安全裁剪历史截图和1280×640 SVG/PNG已交付；Social preview待配置及截图版本不可追溯已明确披露。 证据：tasks/artifacts/refactor-readme-with-guide/reports/verification.md\n- T1: 十语项目事实与源码核对；TR-1已修正为先辅助功能授权、再返回高级设置确认开关开启。最终GitHub Markdown API及路径结构检查通过。证据：tasks/artifacts/refactor-readme-with-guide/reports/verification.md\n- T3: 最终十份路径、结构、GFM渲染与git diff --check通过。浏览器390px及明暗截图为修正步骤前的排版证据，局限已披露。无应用行为或品牌变化；未构建或运行测试。证据：tasks/artifacts/refactor-readme-with-guide/reports/verification.md\n- Review gate: Passed — round-02 独立只读审查未发现问题，TR-1 resolved；主Agent复核十语步骤与源码一致，报告和当前快照机械核对通过。",
+    "verification": "- Passed: 最终21文件快照与两轮审查报告检查通过，git diff --check通过，TR-1十语修正已独立复核；最终GFM及路径结构检查有效，浏览器证据仅用于排版初稿。未构建或测试应用；历史截图版本与Social preview待配置限制已披露。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "restore-top-tab-settings-layout",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "恢复设置顶部标签与纵向布局",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "设置窗口恢复顶部标签导航及各页纵向内容布局，撤销左右双栏。"
+    },
+    {
+      "id": "t2",
+      "description": "保留控件左对齐、分类标签合并和 About 的图标、版本、GitHub 链接及更新入口。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/restore-top-tab-settings-layout.md",
+    "sourceRoot": "tasks",
+    "sha256": "b515c837a1641828ed3afbc46ec6b7b8ad0783df517ee37705ffb30883bb90ff",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-02 16:52)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. 恢复顶部标签容器和原 About 纵向左对齐布局。\n2. 构建运行，核对顶部导航、分类标签切换和 About 内容。",
+    "result": "- T1: 最终 Debug 产物实际窗口恢复五个顶部标签与600×500纵向内容区，逐页切换成功；见 evidence 中 basic.png、organization.png、ai.png、advanced.png、about.png。\n- T2: About 实拍显示图标、版本、GitHub链接及更新菜单；普通控件保持左对齐，分类标签仍在同页且切换Tag出现Tag name输入；原绑定及动作未改。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 最终源码语法和空白检查通过，构建成功，实际运行窗口显示与当前文件快照一致。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,50 @@
+{
+  "schema": "task/v2",
+  "id": "fix-codex-bookmark-parsing",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "修复书签解析未使用 Codex",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "自动与批量书签 AI 解析使用所选 Provider，选择 Codex 时通过其 OAuth 授权完成解析"
+    },
+    {
+      "id": "t2",
+      "description": "保留现有解析结果格式与非 Codex Provider 支持，并通过编译验证"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/fix-codex-bookmark-parsing.md",
+    "sourceRoot": "tasks",
+    "sha256": "04c1502e66dfdccb7df53e5b9ce578dfb46ab65101952c444d48f74d43bf12fc",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-10 15:51)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/fix-codex-bookmark-parsing/reviews/round-01.md",
+        "hash": "ff2b0b30344fca1cac5052d09ad21c1b2a9ddb76bd58b075beb7fffa739ac3ba",
+        "snapshot": "artifacts/fix-codex-bookmark-parsing/evidence/471b4cad657db68a593b7ffdfe62d10f7cef95f8fccdf9380fde753534d46ab6.json",
+        "digest": "471b4cad657db68a593b7ffdfe62d10f7cef95f8fccdf9380fde753534d46ab6",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 完成解析 Provider 路由及隔离请求入口。\n2. 编译与本地 HTTP 冒烟检查后进行独立审查。\n3. 修复审查发现并执行最终验证。",
+    "result": "T1：AutoParsingService 与 BatchParsingService 均调用 AIManager.parseBookmarkContent；其 macOS 分支现在调用 AgentService.parseBookmark，并由现有 liveConfiguration 读取所选 Provider。Helper 通过现有 createPiAgent 获取 Codex access token，无须旧 API Key。本地 HTTP 冒烟验证 Codex OAuth 路径确实被调用，未发送真实远端请求。\nT2：原提示、ParsedBookmarkData 解码及 BookmarkParsingPolicy 保持，OpenAI Compatible 保留 JSON mode。Claude Compatible 复用现有 anthropic-messages 适配；非 macOS 使用原 OpenAI 路径。Helper 编译、Xcode Debug build 及本地兼容 Provider 响应检查成功。真实 Codex/Claude 服务可用性未验证。\n- T1: 自动及批量共用 AIManager 入口已接到 selectedAgentProvider；本地 HTTP 冒烟确认 Codex 请求无旧 Token 时调用 OAuth；真实远端响应未验证\n- T2: TypeScript 编译及 Xcode Debug macOS build 成功；本地 HTTP 冒烟确认兼容 Provider JSON 返回与 JSON mode，原解码和策略保留；未运行测试套件\n- Review gate: Passed — 独立只读 Reviewer af2b1fd6-51a9-40b3-b23c-05b48c7ee03d 无发现、无阻断风险；round-01 已保存；check-evidence 验证三个源码文件快照与报告未漂移",
+    "verification": "- Passed: 最终源码快照和 round-01 报告哈希核验通过，git diff --check 通过；现有 TypeScript/macOS Debug 编译及本地 HTTP 冒烟证据对应未变源码。独立审查无发现。未运行测试或真实远端调用，未安装或重启应用。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

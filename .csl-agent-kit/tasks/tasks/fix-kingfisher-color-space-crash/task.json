@@ -1,0 +1,38 @@
+{
+  "schema": "task/v2",
+  "id": "fix-kingfisher-color-space-crash",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "修复图片颜色空间导致的 Kingfisher 崩溃",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "修复日志所示 Kingfisher 图片上下文创建失败导致的崩溃，保留正常图片展示行为，并完成构建及适当的非测试验证"
+    }
+  ],
+  "scope": "优先升级至 Kingfisher 最新稳定版；仅在升级仍不能修复时增加最小防护。不运行单元测试或项目测试套件，不提交、推送或发布。不覆盖工作区既有应用及本地化改动。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/fix-kingfisher-color-space-crash.md",
+    "sourceRoot": "tasks",
+    "sha256": "63c49c67373041744b8f08a1cc1e5e46e5232409657ef989a4d5aa5255eb2673",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-07 19:15)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 对照实际崩溃栈、依赖锁文件与上游实现定位原因。\n2. 更新 Kingfisher 版本约束及锁文件，保留其他依赖版本。\n3. 完成 Debug 构建和独立图片解码复现验证，记录结果及限制。",
+    "result": "- T1: Kingfisher已升级并解析为8.17.1，Debug构建成功；同一Lab图片8.6.2崩溃、8.17.1成功；实际库四类图片直接及磁盘后台解码尺寸一致且RGBA最大差0。见tasks/artifacts/fix-kingfisher-color-space-crash/verification.md。未取得原始触发图片或验证GUI，未运行测试套件。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 最终SHA-256清单逐项匹配，工程语法与差异空白检查通过，锁文件仅Kingfisher改变，构建成功及最新解码记录有效。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

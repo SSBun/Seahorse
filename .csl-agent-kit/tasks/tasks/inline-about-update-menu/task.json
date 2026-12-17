@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "inline-about-update-menu",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "更新菜单移至关于页版本号左侧",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "About更新菜单位于版本号左侧同一行，移除独立更新分区，保留原菜单功能和居中布局。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/inline-about-update-menu.md",
+    "sourceRoot": "tasks",
+    "sha256": "db4b9d5131458f6d74972229da44779e7bfbcbfcc77df6b9945e6ef8b250bf60",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-03 13:10)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 构建并启动新产物，查看版本行与更新菜单。\n2. 核对菜单项、居中显示与移除独立分区的结果。",
+    "result": "- T1: 新Debug产物About截图及边界数据确认更新图标位于版本号左侧同一行，移除独立分区且整体居中。菜单展开包含检查更新与日志，实际打开当前版本日志sheet。见evidence/about.png、layout.json、menu.json、changelog-sheet.json。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 当前源码检查通过，最终截图与菜单证据绑定到当前快照，布局与功能入口满足目标。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

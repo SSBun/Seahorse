@@ -1,0 +1,53 @@
+{
+  "schema": "task/v2",
+  "id": "handle-cloudflare-protected-pages",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "改善受Cloudflare验证保护网页的元数据解析",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "对受Cloudflare验证保护而无法直接抓取的网页提供可恢复流程，支持用户正常完成网页验证后提取实际页面元数据；不将验证页当作收藏内容，保留普通网页解析行为，并对仍无法访问的页面给出明确提示"
+    }
+  ],
+  "scope": "覆盖macOS截图中的详情AI解析、新增书签的AI解析与Fetch Info入口；普通抓取入口也应拒绝Cloudflare验证页。用户亲自在应用内完成网站正常验证后，显式选择使用当前页，读取页面可见文本及元数据；不规避验证、不复制外部浏览器凭据、不收集cookie或表单。不改变收藏数据格式或用户已有内容，不运行测试套件，不提交、推送或发布。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/handle-cloudflare-protected-pages.md",
+    "sourceRoot": "tasks",
+    "sha256": "2a3c22592a6c39b3814eeb6f5722c6505c854821a7276706ad35914e05a0fcec",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-08 15:18)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/handle-cloudflare-protected-pages/reviews/round-01.md",
+        "hash": "7f749fc6bacf3288770e2d2f5961d2c46d488c1c5a38c3aa5087addcaac5dde8",
+        "snapshot": "artifacts/handle-cloudflare-protected-pages/evidence/e3dd2d76be9aa8426bad1212090d5807b416b8645a4c2b9d2509e4263b985f3b.json",
+        "digest": "e3dd2d76be9aa8426bad1212090d5807b416b8645a4c2b9d2509e4263b985f3b",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/handle-cloudflare-protected-pages/reviews/round-02.md",
+        "hash": "6dd5c517224000d0bd9078422bb43ea005cf139f66f0c1202a3f8fb764325a12",
+        "snapshot": "artifacts/handle-cloudflare-protected-pages/evidence/b91bade49355803a7536c5c5fb13c93db0583a23da3d760470084b7c7823e216.json",
+        "digest": "b91bade49355803a7536c5c5fb13c93db0583a23da3d760470084b7c7823e216",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 追踪抓取和WebKit入口，保存含既有翻译改动的实际基线，复现报告站点响应并明确验证页识别条件。\n2. 增加共享访问检查与只读页面快照；给会话提供已加载页面输入，避免验证后再次走被拦截的正文／元数据网络请求。\n3. 以最小WKWebView桥接创建应用内验证面板，接入详情和新增书签入口，校验URL及异步生命周期并补齐五语文案。\n4. 通过确定性诊断、独立Debug构建、受控网页验证场景和普通页面比较完成自检；按实际结果进行R2独立只读审查及最终快照核对。",
+    "result": "- T1: verification.md：build-07通过；实际Debug服务／会话、原生WebKit、实际新增获取信息界面验证挑战拒绝、恢复、取消及源保护，快照零重复抓取，15项五语齐全。TR-1生产保存方法时序诊断修正前丢失草稿，修正后立即及450ms后保留标题／笔记并更新metadata。真实第三方人工验证、在线模型及完整详情GUI未实测，不保证任意站点接受WebKit。\n- Review gate: Passed — round-02独立复审Findings none，TR-1 resolved；主会话确认草稿合并及成功保存后取消旧任务，时序诊断符合，最终快照及当前产物SHA-256已核对。",
+    "verification": "- Passed: 最终72文件快照机械校验通过，build-07产物SHA-256一致；Debug构建成功，浏览器／实际模块／新增界面证据有效，TR-1时序修复及round-02无新问题，自评与限制适用。真实第三方人工验证、在线模型、完整详情GUI和磁盘恢复未测；未运行测试套件、提交推送发布。终验CLI超时留下的写锁已确认拥有进程退出并备份清除，终态操作随后正常继续。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

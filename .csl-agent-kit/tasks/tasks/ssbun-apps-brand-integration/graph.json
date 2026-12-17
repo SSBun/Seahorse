@@ -1,0 +1,19 @@
+{
+  "nodes": [
+    {
+      "id": "n1",
+      "taskId": "seahorse-ssbun-apps-footer"
+    },
+    {
+      "id": "n2",
+      "taskId": "ssbun-apps-design-sop"
+    }
+  ],
+  "edges": [
+    {
+      "from": "n1",
+      "to": "n2",
+      "kind": "after"
+    }
+  ]
+}

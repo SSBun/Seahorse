@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "cap-settings-window-height",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "设置窗口最大高度限制为800pt",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "设置窗口自动调整高度时，窗口总高度不超过800pt；保留动画和长内容滚动。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/cap-settings-window-height.md",
+    "sourceRoot": "tasks",
+    "sha256": "54fd9c71450f7e973aed099f916d4be6b984815175f559d9f8745d81484068ce",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-02 20:00)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 新Debug产物实测Basic、AI、Advanced窗口总高度800pt，Organization752pt，About447pt，宽度均600pt；Basic滚动后Export可见。动画setFrame调用保持不变。见evidence/window-sizes.json与截图。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 当前源码检查通过，实际窗口高度均不超过800pt，证据与当前快照绑定。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

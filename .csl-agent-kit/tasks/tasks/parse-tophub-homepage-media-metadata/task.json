@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "parse-tophub-homepage-media-metadata",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "解析今日热榜首页媒体元数据",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "提供用户给定首页的媒体元数据，涵盖页面声明的分享卡片、结构化数据、图标和可发现的媒体资源，并标明来源与核验范围。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/parse-tophub-homepage-media-metadata.md",
+    "sourceRoot": "tasks",
+    "sha256": "f1ca74a3c43615e7b0346004ce2975d8381ac563844c140a70dcc7c7e68142cb",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-07 19:26)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 获取公开首页响应，确认返回的页面身份。\n2. 提取并核对媒体相关声明及资源，注明来源和动态加载范围。",
+    "result": "- T1: 完成首页初始 HTML、Manifest 和 OpenSearch 的解析。核对四个 Open Graph 字段、14 个 meta、19 个 link、127 个 img 元素及其 92 个唯一地址。完整清单标明 CDN 和脚本执行范围。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 三份首页响应的元数据和图片清单一致。以独立的 Node.js 解析核对清单的 JSON、首页摘要、全部图片 URL 与出现次数、Manifest 及实测 ICO 尺寸。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

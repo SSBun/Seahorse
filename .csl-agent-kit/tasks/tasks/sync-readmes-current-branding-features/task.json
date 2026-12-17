@@ -1,0 +1,43 @@
+{
+  "schema": "task/v2",
+  "id": "sync-readmes-current-branding-features",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "同步全部 README 的当前图标与功能",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "所有受维护README与当前项目图标和已实现功能一致，现有多语言版本完整同步，不将规划或未发布能力写为已发布"
+    },
+    {
+      "id": "t2",
+      "description": "各README的导航、图标图片、文档、下载和使用入口准确，保留各自用途与语言；其他代码和历史报告保持"
+    }
+  ],
+  "scope": "用户确认12份受维护README：根目录英文/简中、docs/i18n八种语言，以及Raycast和素材目录说明。现有语言与路径保持，只改这些README与必要的文档logo/分享封面；不改应用、扩展运行资源、历史报告或远程设置，不提交/推送，不运行测试套件。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/sync-readmes-current-branding-features.md",
+    "sourceRoot": "tasks",
+    "sha256": "c6b707b58bd8bf5c977719dd3fd79053973f5fee60604442f4e26c654645b57e",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-09 11:25)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. 核对当前源码、发布API和图标，保存基线及证据；沿调用路径确认待新增的功能描述。\n2. 同步十种主README：当前图标、近期源码能力、五语UI、工具菜单、手动网页验证、HTML导出与Agent/MCP区别；修正设置导航及版本核对日期。\n3. 同步Raycast和素材README，替换文档logo与封面中的内嵌图标，保留用户原始展示图。明确新封面未上传远程。\n4. 校验十二份文档的语义对齐、路径、导航、图片与来源，检查本地渲染和已知远程入口；记录限制并按实际风险完成验收。",
+    "result": "- T1: 12份README已更新，10种主语言同步6项当前源码能力、五语UI与设置导航、当前图标及发布边界；文档logo/封面图标与当前AppIcon字节相同。来源链和限制见feature-facts.md/verification.md，未将新能力写成v1.15.1已发布。\n- T2: 12份本地路径、锚点、导航、图片及主文档构建命令检查通过，13个去重外链HTTP200，浏览器逐份无缺图/横向溢出并检查英中浅色/中文深色。保留library原字节，148代码/config散列不变；本地封面已更新，远程未上传且明确说明。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 冻结69文件快照与当前15交付文件散列一致；148代码散列再次确认未变，所有目标有当前证据，Scorecard与最终观察一致。浏览器已关闭，未运行构建/测试或安装命令，未提交/推送/改远程；新Social preview待上传、旧应用MCP提示未改均为已披露范围外事项。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

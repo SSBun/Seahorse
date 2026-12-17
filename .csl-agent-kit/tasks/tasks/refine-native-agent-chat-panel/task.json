@@ -1,0 +1,51 @@
+{
+  "schema": "task/v2",
+  "id": "refine-native-agent-chat-panel",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "使用原生 macOS 组件改进 Agent 聊天面板",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Agent 聊天面板参考用户指定的 shadcn Chat 示例改善布局与交互，使用原生 macOS 组件实现"
+    },
+    {
+      "id": "t2",
+      "description": "现有聊天与书签结果操作保持可用，改动通过构建及适当界面验证"
+    }
+  ],
+  "scope": "仅修改原生 Agent 面板和必要窗口尺寸，保留现有 AgentService 请求及书签详情路由。不扩展 AI 后端能力，不提交、推送或发布，不运行测试套件。工作区既有 Provider 配置、设置布局和其他任务记录由并行任务持有，保持其内容。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/refine-native-agent-chat-panel.md",
+    "sourceRoot": "tasks",
+    "sha256": "e0b3f54eddc5ea22c8142c1fe71dc47c1dfd77661510081f27adac812eb7d7d3",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-03 12:28)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/refine-native-agent-chat-panel/reviews/round-01.md",
+        "hash": "952f6c66fe5d5a3265a8d94b8b05089d4b361fa94291d5eda5e36360471c788f",
+        "snapshot": "artifacts/refine-native-agent-chat-panel/evidence/41908ecdc8963c68dfd060e112369097dd2b773082fd31508145657c42e02232.json",
+        "digest": "41908ecdc8963c68dfd060e112369097dd2b773082fd31508145657c42e02232",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 依据参考页面整理原生对话、空状态及输入布局。\n2. 构建并检查实际窗口在深浅外观、窄宽尺寸和请求状态下的表现。\n3. 自查请求与结果路由、记录验证边界并完成相应审查。",
+    "result": "- T1: 已参考指定shadcn Chat页面，以SwiftUI和NSTextView实现原生面板、空状态、建议问题、消息与结果卡片、多行输入和请求反馈；最终界面截图见evidence，未引入Web界面或依赖。\n- T2: build-10.log构建成功；独立Bundle ID的相同二进制副本实测键盘发送/换行、错误路径、重置、历史滚动、宽窄和深浅外观；AgentService与书签详情路由静态保留。真实模型成功回复和结果点击等未端到端实测，详见evidence/verification.log。\n- Review gate: Passed — 独立只读Reviewer 50091d84第01轮Findings none；主会话审查后check-evidence确认13文件快照一致、报告身份有效，补足Reviewer不能独立计算哈希的机械覆盖限制。其余成功路径与强制浅色启动验证限制保留，不声称运行通过。",
+    "verification": "- Passed: 最终源码与证据快照未漂移，独立报告已保存且校验通过；任务范围diff空白检查通过，build-10构建及T2界面证据保持适用，Self Assessment无变化。未运行测试、真实模型或发布操作；既有验证限制仍按记录公开。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

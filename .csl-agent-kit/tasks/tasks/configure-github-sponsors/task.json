@@ -1,0 +1,38 @@
+{
+  "schema": "task/v2",
+  "id": "configure-github-sponsors",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "使用 caishilin 浏览器配置设置 GitHub Sponsors",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "在caishilin浏览器配置中打开用户的GitHub账户并完成可授权的Sponsors配置，所需个人信息、身份验证或收款步骤明确交接。"
+    }
+  ],
+  "scope": "用户要求使用caishilin浏览器配置打开其GitHub页面并配置Sponsors。浏览器实际配置名为CaiShilin（Profile 3），当前GitHub账户为SSBun。只操作该账户的Sponsors流程，不操作其他配置或账户；没有用户提供的真实居住地及收款选择时不推测填写，不代做身份验证或填写未知银行/税务信息。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/configure-github-sponsors.md",
+    "sourceRoot": "tasks",
+    "sha256": "cb379e4c952eae7f44c5f0f5bfc1b3f813e2181639d04cb7eab1d862f56b43af",
+    "kind": "task",
+    "status": "in_progress",
+    "original": "In Progress (2026-12-02 15:12)",
+    "steps": {},
+    "targetStates": {
+      "t1": "pending"
+    },
+    "reports": [],
+    "plan": "1. 等待用户确认实际居住国家/地区及Bank account或Fiscal Host收款方式。\n2. 根据真实信息继续Sponsors表单，核对下一步要求；涉及身份验证或收款资料时交由用户在官方页面处理。\n3. 仅在账户配置结果可观察时核对状态；未完成时明确剩余条件。",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

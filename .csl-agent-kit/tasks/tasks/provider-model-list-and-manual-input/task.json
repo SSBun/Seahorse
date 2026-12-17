@@ -1,0 +1,38 @@
+{
+  "schema": "task/v2",
+  "id": "provider-model-list-and-manual-input",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "模型改为提供方列表与手动输入",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "移除内置模型目录，允许从对应提供方模型列表选择或手动输入模型 ID；列表不可用时仍能保存，运行时不因模型未收录而拒绝。"
+    }
+  ],
+  "scope": "覆盖 Codex、OpenAI Compatible、Anthropic Compatible 的模型配置，以及 Codex AI/解析和图片请求的本地目录校验。保留认证方式、已有配置和当前工作区无关改动。不提交或发布，不运行测试套件。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/provider-model-list-and-manual-input.md",
+    "sourceRoot": "tasks",
+    "sha256": "a1aa74b6db2ab1445654ef7834050ed1884a00bf448841c21fae3120cfccb84c",
+    "kind": "task",
+    "status": "blocked",
+    "original": "Blocked (2026-12-12 11:10)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 核对提供方模型目录协议与输入、保存和请求路径。\n2. 添加提供方目录查询，统一可输入模型字段与可选目录选择。\n3. 移除 AI/图片运行时内置目录校验，保留空值与认证检查。\n4. 执行 TypeScript 与 macOS 构建、定向非测试诊断；更新必要的既有测试契约但不运行测试。\n5. 等待可启动的独立只读 Reviewer 完成 R2 复核；当前会话未提供该能力，保留 Required 审查义务并阻塞完成门禁。",
+    "result": "- T1: 实现三类提供方的手动模型字段和目录查询；列表失败不改变输入或保存条件，Codex AI/图片请求不再查内置目录。实时账号目录返回13模型，Helper诊断覆盖分页/认证/失败，手动gpt-6.3-astra构造成功，TS与macOS Debug构建通过。未运行GUI、推理或测试套件；独立复核尚缺能力，详见evidence/verification.md。\n- Review gate: Required — R2；当前会话没有独立只读 Reviewer 启动能力，尚未派发，不能记录 Passed。",
+    "verification": "",
+    "block": "- Reason: 已实现并完成主 Agent 自检，但当前会话没有可启动的独立只读 Reviewer 工具，不能执行跨 Swift/Helper 认证目录与模型接纳改动所需的 R2 复核。\n- Unblock when: 获得可启动的全新独立子 Agent、真实只读工具限制和当前快照访问能力后，按原目标执行 task-review；解决发现并完成最终验证。"
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

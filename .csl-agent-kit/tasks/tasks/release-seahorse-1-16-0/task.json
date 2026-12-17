@@ -1,0 +1,47 @@
+{
+  "schema": "task/v2",
+  "id": "release-seahorse-1-16-0",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "发布 Seahorse 1.16.0",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "从当前 main 准备 1.16.0（构建号 17），更新版本和发布说明，使用现有 Apple Development 签名生成并验证未公证的 macOS DMG。"
+    },
+    {
+      "id": "t2",
+      "description": "推送发布提交和 v1.16.0 标签，发布带 DMG 的公开 GitHub Release，并更新 Sparkle 2 feed。"
+    },
+    {
+      "id": "t3",
+      "description": "核对 GitHub 和 Sparkle 2 的公开版本、下载和产物一致性。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/release-seahorse-1-16-0.md",
+    "sourceRoot": "tasks",
+    "sha256": "2782767f795505465b22b857a81f7f264c41194fe6130c25d0184cf2531bd599",
+    "kind": "task",
+    "status": "in_progress",
+    "original": "In Progress (2026-12-10 14:10)",
+    "steps": {},
+    "targetStates": {
+      "t1": "pending",
+      "t2": "pending",
+      "t3": "pending"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "",
+    "verification": "",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

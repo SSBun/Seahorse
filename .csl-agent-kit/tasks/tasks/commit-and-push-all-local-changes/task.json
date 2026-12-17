@@ -1,0 +1,38 @@
+{
+  "schema": "task/v2",
+  "id": "commit-and-push-all-local-changes",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "提交全部本地改动并推送远程",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Seahorse仓库全部当前本地改动统一提交并推送origin当前分支，核对远程提交与本地一致"
+    }
+  ],
+  "scope": "按用户明确要求提交当前 Seahorse 仓库全部本地改动，包括图片、设计预览和任务记录，并推送 origin/main。不提交仓库外的用户级 SOP；不运行测试，不改变其他任务状态，不修复备份配置。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/commit-and-push-all-local-changes.md",
+    "sourceRoot": "tasks",
+    "sha256": "bad523379c76c589a985a56bfcf7146abc1c1d54d450d8a779f741c049269da4",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-11 18:07)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 核对工作区、分支、远程与全部待提交文件。\n2. 全部暂存，检查暂存差异并提交，推送 origin/main。\n3. 记录提交与远程一致性证据，完成任务记录后提交记录更新并再次推送，保持工作区干净。",
+    "result": "- T1: 全部60文件已提交为70994fb5fb1c52b77f9fdf0586d5ecc3f6c8f983并推送origin/main；ls-remote返回相同散列，核对时工作区干净。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 全部当前改动已推送，暂存diff检查通过；仅后续任务完成记录需补交，不运行测试，用户级SOP备份阻塞不变。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

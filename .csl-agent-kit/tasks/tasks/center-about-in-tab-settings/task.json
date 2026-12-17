@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "center-about-in-tab-settings",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "顶部标签布局下居中关于页",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "保留设置顶部标签布局，About内容水平和垂直居中，其余设置页保持原布局。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/center-about-in-tab-settings.md",
+    "sourceRoot": "tasks",
+    "sha256": "383786a4352604675b50e0269eea116250978d2bced33959a8547a560b1783cd",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-02 17:03)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 新Debug产物的About实拍及布局摘要确认图标、名称、版本、GitHub链接和更新菜单居中，顶部五个标签保留；其余设置页源码未改。见 evidence/about.png、about-layout.json。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 最终文件通过语法与空白检查，实际显示与快照一致，顶部标签保持原状。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

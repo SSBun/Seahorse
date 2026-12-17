@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "show-bookmark-posters-during-scroll",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "滚动中显示书签海报",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "macOS 书签网格中，新进入视野且有海报的卡片在拖动和惯性滚动期间可以开始加载并显示图片，不依赖停滚。"
+    },
+    {
+      "id": "t2",
+      "description": "用同一套滚动场景复测滚动中画面出现的海报、缓存加载结果和画面更新间隔，报告实际效果。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/show-bookmark-posters-during-scroll.md",
+    "sourceRoot": "tasks",
+    "sha256": "0282b5c2b4bfae8b359f83502d610c6a5ffd8e0b1719d2dc6e42248976ab9e0e",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-30 20:58)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 网格书签从入场起可加载海报。最终 Release 构建的两张滚动中截图已验证本地和远程海报。惯性阶段共用加载逻辑，合成输入未触发真实惯性。\n- T2: 四组首轮和三组后台解码前后对照已保留并复算。最终同轮原版到改动版的滚动中完成次数中位数为 0 到 176，P95 为 52.56 到 65.72 毫秒，超过 50 毫秒的间隔为 10 到 17 次。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 复核最终构建源码、对照 CSV 逐行与原始日志、两张最终截图以及 git diff --check。已披露惯性阶段和长间隔限制。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

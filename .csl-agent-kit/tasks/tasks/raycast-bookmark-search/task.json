@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "raycast-bookmark-search",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "在 Raycast 中搜索 Seahorse 书签",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "在 Raycast 中输入关键词后，可以看到 Seahorse 已收藏的匹配书签。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/raycast-bookmark-search.md",
+    "sourceRoot": "tasks",
+    "sha256": "b697c78fcc1e42449f442965de4ee6bc403b03de4616d538974935a08d9d785c",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-28 20:05)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 在 Raycast 2.14.1 中验证默认资料库的真实书签匹配、无关书签排除及无结果提示。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 复核交付文件、Raycast 实测结果及构建，未运行测试套件，未实测自定义资料库和浏览器打开动作。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

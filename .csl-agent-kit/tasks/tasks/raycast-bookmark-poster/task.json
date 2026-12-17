@@ -1,0 +1,38 @@
+{
+  "schema": "task/v2",
+  "id": "raycast-bookmark-poster",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "Raycast 书签显示海报图片",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Raycast 插件中的书签在有海报图片时显示海报图片，替代默认书签图标。"
+    }
+  ],
+  "scope": "仅修改 Raycast 插件图片展示。无海报或加载失败时显示默认书签图标，保留搜索、打开、复制及刷新操作。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/raycast-bookmark-poster.md",
+    "sourceRoot": "tasks",
+    "sha256": "5250863e91e29aff60b93de163252234ff6dd49c59d3e008a2c30f8754ed3de6",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-09 10:58)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 确认书签海报来源，调整解析与网格展示。\n2. 执行类型检查、构建和差异检查，记录验证边界。",
+    "result": "- T1: 静态确认 items.json 的 metadata.imageURL 经 HTTP/HTTPS 校验写入 poster 并传至 Grid.Item.source；缺失或加载失败回退 Icon.Bookmark。插件类型检查和构建成功，搜索和动作无变动；未进行宿主 GUI 验证。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 最终差异仅包含两个插件源文件；已核对 SHA256 和构建结果，无后续源文件修改。未运行测试或 GUI 验证。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

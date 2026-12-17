@@ -1,0 +1,62 @@
+{
+  "schema": "task/v2",
+  "id": "redesign-organization-settings",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "重新设计分类与标签设置布局",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "分类和标签管理采用清晰紧凑的布局，已有条目成为主要浏览区域"
+    },
+    {
+      "id": "t2",
+      "description": "分类和标签页面消除内外嵌套滚动造成的手势竞争，保留新增、编辑、删除和排序能力"
+    },
+    {
+      "id": "t3",
+      "description": "参考 shadcn/ui 的紧凑视觉，固定切换栏和搜索框，列表在有限高度内滚动，新增与编辑使用弹窗；保留其他设置页与窗口高度调整能力"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/redesign-organization-settings.md",
+    "sourceRoot": "tasks",
+    "sha256": "de3b5758dc1b8184c2a9d4905b4d3adcf196d7b5c9366c73d230909c15d20417",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-03 14:25)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/redesign-organization-settings/reviews/round-01.md",
+        "hash": "d2f052e40920ef07e3f34f49b4b02369769ff1a2625f782e5a4caeb0e0da1bea",
+        "snapshot": "artifacts/redesign-organization-settings/evidence/333872232c9b30a1c98c6a3b5b8e9b89f3d8cb00430279490f0f77cee138ef51.json",
+        "digest": "333872232c9b30a1c98c6a3b5b8e9b89f3d8cb00430279490f0f77cee138ef51",
+        "integrity": "matched"
+      },
+      {
+        "report": "artifacts/redesign-organization-settings/reviews/round-02.md",
+        "hash": "ff8fb7ae320b036bd2330428e68c6369667083c84f8fd9b6d6e23ceda547fe68",
+        "snapshot": "artifacts/redesign-organization-settings/evidence/e71640752dc3ebc5c7013fab8614c85a3e9e2882b19d813126c0a6ef062441e8.json",
+        "digest": "e71640752dc3ebc5c7013fab8614c85a3e9e2882b19d813126c0a6ef062441e8",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 重构分类与标签页为固定工具栏、搜索框和单一受约束列表，保留现有数据操作入口。\n2. 用弹窗承载新增和编辑，验证搜索、默认分类保护、排序及取消行为。\n3. 构建并检查实际界面、深浅外观和滚动边界，完成独立只读审查及最终核对。",
+    "result": "- T1: 当前三视图完整 Debug 构建通过；164分类与160标签隔离原生预览显示受约束列表、轻量行与操作菜单。见 evidence/verification.md、settings-categories-dark.png、categories-light.png。\n- T2: 两页均移除外层 ScrollView，仅 List 负责滚动；已观察语义滚动、分类新增重复保护、标签编辑删除、取消重置。排序复用原接口并禁止筛选时移动，物理拖拽及惯性未测。见 evidence/verification.md。\n- T3: 参考官方 Tabs/Scroll Area/Dialog；固定切换和新增栏、搜索框、有限视口及弹窗，实际 Settings scene 中保留顶部五标签与尺寸桥接。未改其他设置页或高度桥接。详见 evidence/verification.md 与 task-source.diff。\n- Review gate: Passed — 独立只读审查 round-02 Findings none，无 Target 阻断风险；主会话返回后 check-evidence verified，32文件与新快照一致，关联本地化接口复查完毕。",
+    "verification": "- Passed: 交付前当前32文件快照及两轮审查报告机械校验通过，三个任务源文件空白检查通过；T1-T3 界面证据及最新完整 Debug 构建成功仍适用。独立 round-02 无 finding，已复核自评无新缺口；未运行测试，物理拖拽惯性及真实磁盘写入未实测。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

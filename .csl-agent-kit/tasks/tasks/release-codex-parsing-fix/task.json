@@ -1,0 +1,51 @@
+{
+  "schema": "task/v2",
+  "id": "release-codex-parsing-fix",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "提交本地改动并发布解析修复补丁版本",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "提交当前本地改动及补丁版本元数据，保留版本与提交范围的可核对记录"
+    },
+    {
+      "id": "t2",
+      "description": "构建并验证补丁发布产物，发布 GitHub Release 并更新和验证 Sparkle 更新源"
+    }
+  ],
+  "scope": "提交用户要求的全部现有本地改动，包括本次排查、修复、审查和项目记忆记录；发布 1.15.1 (16) 的 GitHub 安装包及 Sparkle 更新。不扩展修复图片生成、登录或第三方依赖，不覆盖本机已安装应用。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/release-codex-parsing-fix.md",
+    "sourceRoot": "tasks",
+    "sha256": "9c0ab1e26ea26e39229da14bfa32a723c2fbd6440c4d6018c5f03fd66fbddd2f",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-10 18:05)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/release-codex-parsing-fix/reviews/round-01.md",
+        "hash": "68ec59029d2aba57c7eb0ccf19b49b4fef0a8eb8a04eb27c1554becac8a353f8",
+        "snapshot": "artifacts/release-codex-parsing-fix/evidence/5a9a069053149d3c718be9bf81c5907060fb8acf1fb291f072bd9f8b8e955e01.json",
+        "digest": "5a9a069053149d3c718be9bf81c5907060fb8acf1fb291f072bd9f8b8e955e01",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 独立审查发布版本、资产、公开更新源与可访问验证证据。\n2. 最终核验后提交并推送发布记录，保持本地改动已提交。",
+    "result": "T1：全部初始本地改动和 1.15.1 (16) 元数据已纳入 612d937，原解析修复为 95eaa89；等待期间新增的记忆及发布记录纳入后续 bookkeeping 提交，不改变 tag 或安装包。Xcode、npm manifest/lockfile、CHANGELOG 与 appcast 一致。用户明确确认完整资产及动作后才进行远端写入。\nT2：GitHub 稳定 Release v1.15.1 已发布；资产独立下载后摘要和长度与本地一致，公开 DMG 和校验文件均为 HTTP 200。资产验证后才推送 main 发布 appcast；Pages 成功，公开 XML 与本地一致，远端 DMG 的 EdDSA 签名通过验证。详见本地和远端 evidence。签名、公证、测试和 npm 等限制已获明确接受，未宣称已验证真实 AI 服务或客户端升级。\n- T1: 612d937 提交初始全部18个文件并同步版本 1.15.1 (16)，tag包含95eaa89解析修复；生命周期及后台记忆通过后续记录提交纳入\n- T2: GitHub Release v1.15.1稳定公开；远端资产84,158,101 bytes及SHA256与本地一致、HTTP200；公开Sparkle首项1.15.1(16)逐字节匹配且远端EdDSA验证通过。见local/remote-release-verification.json；开发签名等限制已明确接受\n- Review gate: Passed — 独立只读 Reviewer eb292758-69b4-4dd7-9101-935fbcfc55b5 无发现及无Target阻断风险；round-01已保存；主Agent复核18个初始文件清单与后续记录提交，并完成快照、提交祖先、公开feed及Release资产新鲜度核验",
+    "verification": "- Passed: check-evidence确认12个文件快照及独立审查报告未漂移；终验公开feed仍逐字节匹配，稳定Release仍仅有已核对2个资产、DMG摘要与长度不变；tag包含95eaa89且HEAD包含发布提交612d937。后续仅提交生命周期/审查记录及后台记忆并推送main，不改变已发布资产和元数据；已接受的签名、公证、依赖、测试及npm限制不变。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

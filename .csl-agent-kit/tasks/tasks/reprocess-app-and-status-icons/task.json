@@ -1,0 +1,38 @@
+{
+  "schema": "task/v2",
+  "id": "reprocess-app-and-status-icons",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "重新处理应用图标和状态栏图标",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "使用用户提供的两张图片更新应用图标和状态栏图标，应用图标清理外围多余背景并生成完整尺寸，状态栏图标清理杂点并输出适配深浅菜单栏的透明模板素材，保留既有图标点击行为"
+    }
+  ],
+  "scope": "使用用户提供的两张原图，保留原文件；更新当前Xcode应用图标及seahorse_icon状态栏素材，不重新设计品牌、不更改状态栏交互。不运行测试套件，不提交、推送或发布。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/reprocess-app-and-status-icons.md",
+    "sourceRoot": "tasks",
+    "sha256": "9b5182633075c0a12f564ce5ea8b14f782aa88ab97b2e97198a516c5e573bcf5",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-08 11:27)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 检查原图alpha及当前图标消费入口。\n2. 本地清理原图并生成候选母版、各尺寸及明暗背景预览，检查边缘和小尺寸可辨识度。\n3. 更新现有asset catalog资源，以独立构建目录验证图标编译，记录证据和限制。",
+    "result": "- T1: 两张用户原图已处理并替换11份应用图标及3份状态栏素材，原图SHA-256未变；macOS透明圆角和留白、iOS不透明、状态栏轮廓和眼睛镂空均检查通过。完整Debug构建通过，AppKit加载实际18pt模板图与AppIcon成功，Assets.car包含16至1024px全部10个macOS尺寸。未重启实际应用或逐一检查Dock/Finder/菜单栏，未运行测试套件、提交或推送。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 最终资源与证据清单逐项SHA-256一致，原始图片身份未变，构建成功及实际模板加载记录有效，自评与最终观察一致。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

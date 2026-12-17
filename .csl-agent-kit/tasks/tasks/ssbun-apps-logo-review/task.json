@@ -1,0 +1,52 @@
+{
+  "schema": "task/v2",
+  "id": "ssbun-apps-logo-review",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "评审 SSBun Apps 应用目录标志",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "交付一个可离线打开的单页 HTML，比较三款面向 apps.ssbun.com 的 SSBun Apps 品牌标志，以包子作为品牌意象，并沿用海洋应用家族的圆润轮廓和多色柔光。"
+    },
+    {
+      "id": "t2",
+      "description": "在浅深网页、目录页头和 Seahorse 页脚原型中比较品牌组合，使用适用家族参考图做同页对照。"
+    },
+    {
+      "id": "t3",
+      "description": "将用户选定的「柔光包子」设为默认方案，在同页展示实际尺寸的 Favicon，并提供可复用的图标文件。"
+    },
+    {
+      "id": "t4",
+      "description": "使用 SVG 作为评审页的 Favicon 和原尺寸预览，改善小尺寸下的清晰度，并提供独立 SVG。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/ssbun-apps-logo-review.md",
+    "sourceRoot": "tasks",
+    "sha256": "c813ecfed441d35bca2e057346d5b9a40aea1473374902baf68e08312c6161b1",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-11 15:46)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done",
+      "t4": "done"
+    },
+    "reports": [],
+    "plan": "在[单页评审稿](../artifacts/ssbun-apps-logo-review/discussions/ssbun-apps-logo-review.html)比较三种品牌组合，把海洋家族参考与目录页头、Seahorse 页脚预览放在同一页。将选定的包子图形绘制为 SVG Favicon，在同一主题切换下预览，并从 SVG 生成兼容用 ICO。",
+    "result": "- T1: Chromium 渲染三款完整的 SSBun Apps 品牌组合及五张家族参考图，HTML 打开时无外部 HTTP 请求。\n- T2: 可切换浅深网页样式，目录页头和 Seahorse 页脚原型均显示，320 px 与 390 px 无横向溢出。\n- T3: 默认选中柔光包子，16 px 与 32 px 原尺寸预览均渲染。提供独立 SVG 和含三个透明尺寸的 ICO。\n- T4: rel=icon 声明 SVG，两个原尺寸预览引用同一份内嵌 SVG，与独立文件文本一致。Chromium 目视核对 1 倍及 2 倍像素密度下的清晰度。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 最终 HTML、SVG 与 ICO 的 SHA-256 已核对，git diff --check 通过，未运行应用测试。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "task/v2",
+  "id": "open-bookmark-on-double-click",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "双击书签时使用系统默认浏览器打开",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "双击书签单元格时，在系统默认浏览器打开该书签网址，不再打开详情页。"
+    }
+  ],
+  "scope": "调整 macOS 网格与列表的单击/双击竞争；沿用原有网址打开和详情动作。保护工作区已有改动，不提交、不发布。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/open-bookmark-on-double-click.md",
+    "sourceRoot": "tasks",
+    "sha256": "1c9e02b8eb4ff0cd50986fcce22ff0328e7aca8cd56602184f89ba5a73dd3b03",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-12 10:13)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 核对网格、列表、详情窗口的输入与打开路径。\n2. 使用 SwiftUI 互斥手势，双击优先，单击仅在双击失败后执行。\n3. 完成 Debug 构建、调用链和差异检查。",
+    "result": "- T1: 网格和列表双击优先的互斥手势静态确认：first 只执行 handleDoubleTap，书签分支使用 NSWorkspace.shared.open(url)；second 才打开详情。macOS Debug BUILD SUCCEEDED；未实测 GUI，未运行测试。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 最终两文件快照已保存，Debug BUILD SUCCEEDED，git diff --check 通过；未执行测试或 GUI 自动化。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,46 @@
+{
+  "schema": "task/v2",
+  "id": "unify-ai-provider-configuration",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "统一AI与图片生成Provider的添加配置和卡片展示",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "AI Provider与图片生成均通过添加入口打开对应Provider配置面板，配置完成后显示已添加Provider卡片，并保留现有可用配置与功能。"
+    }
+  ],
+  "scope": "用户已确认AI和图片生成使用统一的“添加Provider→选择类型→配置面板→保存显示卡片”流程，并明确取消Codex专属入口与固定展开区域。保留已有登录和密钥；兼容API继续使用Keychain，Codex继续使用现有OAuth服务。用途各自选择当前Provider和模型；共享连接从一个用途移除不影响另一用途。保留已有设置分组、左对齐和窗口高度行为。此次不提交推送，不运行单元测试或项目测试套件。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/unify-ai-provider-configuration.md",
+    "sourceRoot": "tasks",
+    "sha256": "b405d659b33fb82c17847c5753910a88b6d290c88f11f610e2aea30a4030649a",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-03 12:20)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/unify-ai-provider-configuration/reviews/round-01.md",
+        "hash": "d8675313d536302871bf31c5b8112339275436816283bc1ec6c5610faa7576f5",
+        "snapshot": "artifacts/unify-ai-provider-configuration/evidence/ecd1bcfdbf53fed8297c208438bda08b8d41fd9f18fd45800a020faee6277de4.json",
+        "digest": "ecd1bcfdbf53fed8297c208438bda08b8d41fd9f18fd45800a020faee6277de4",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 实现、配置兼容与隔离界面检查已完成；不再重复已通过场景。\n2. 对当前冻结源码做独立只读静态审查，不运行测试、额外构建或GUI。\n3. 核对当前快照及审查结果，完成交付；此任务不提交推送。",
+    "result": "- T1: 两区复用统一Add菜单、卡片与配置sheet，Codex无固定专属区域；旧配置兼容、用途独立模型和选择、共享/最后移除、空列表重启及明暗外观已由隔离GUI和落盘数据核对。最终Debug编译成功，未执行单元测试或项目套件。Codex真实授权/模型目录及生成请求未端到端验证；最后未知连接回退补丁仅编译与静态核对。详见evidence/verification-notes.md。\n- Review gate: Passed — 独立只读Reviewer round-01无finding；当前评估快照ecd1bcfdbf53fed8297c208438bda08b8d41fd9f18fd45800a020faee6277de4经主Agent分派前后check-evidence确认36文件无漂移，补核Reviewer哈希/结束复查限制。报告身份已核对，真实OAuth/生成及末次补丁GUI限制保留。",
+    "verification": "- Passed: 当前36文件快照与报告一致。最终Debug编译、既有隔离GUI新增/保存/选择/移除/重启/明暗记录支持T1；末次选择回退补丁静态/编译通过。自评依据未变，示例账号和偏好已清理。0次单元/项目测试。真实OAuth/生成未端到端验证，未提交推送。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

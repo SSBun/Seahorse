@@ -1,0 +1,38 @@
+{
+  "schema": "task/v2",
+  "id": "push-all-local-updates",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "提交并推送当前全部本地改动",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "当前全部本地改动已提交并推送到origin/main，远程与本地提交一致。"
+    }
+  ],
+  "scope": "用户明确要求提交当前全部本地改动并推送远程，覆盖此前各任务留下的代码、文档、图片与任务记录；此任务负责原样提交与传输，不把尚在进行的Swift6或双栏设置任务标为已完工，也不发布版本或改写远程历史。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/push-all-local-updates.md",
+    "sourceRoot": "tasks",
+    "sha256": "df0e6316acb08f4cd0c1239d61b0ccd204196c1771a157ff76d210915ac3e9d3",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-02 16:02)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 检查当前暂存范围、远程分支和提交保护，统一提交全部当前改动。\n2. 推送origin/main并核对远程提交；保存完成记录后同步记录提交，最终检查分支一致性及剩余工作区变化。",
+    "result": "- T1: 82文件已提交为ade61308eba51cf170c1f658ed1c4bd99c81211f并成功推送origin/main；git ls-remote返回相同SHA。后续记忆和任务完成记录以补充提交同步，最终聊天记录末次远程核对结果。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 首次实际推送后远程SHA与本地均为ade61308eba51cf170c1f658ed1c4bd99c81211f。产品内容已全量上传；完成记录和后台新记忆随后补充同步，再核对最终远程及工作区。未运行构建或测试。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

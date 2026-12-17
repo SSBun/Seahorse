@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "rank-seahorse-performance-opportunities",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "分析 Seahorse 性能优化收益",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "根据当前活跃代码路径和可用的运行记录，给出按预期提升幅度排序的优化点，并明确说明影响范围、证据和待验证事项"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/rank-seahorse-performance-opportunities.md",
+    "sourceRoot": "tasks",
+    "sha256": "086fbcc82741e01ba08d1b7cc281d3cf3127715cf9e64003ef3a4582b6a0fb26",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-30 19:33)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 优先优化滚动期间的缩略图调度与同步磁盘读取，其次测量和减少每张网格卡片的工作量。其他优化点依次为侧栏计数、冷启动与批量持久化、搜索快照。区分直接证据、可触发条件与待量化收益。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 源码路径与运行日志的含义一致。159 毫秒仅为滚动回调间隔，未外推帧率或改动后提速。已对照 Kingfisher 默认同步磁盘读取和仅非缓存结果默认淡入的实现。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

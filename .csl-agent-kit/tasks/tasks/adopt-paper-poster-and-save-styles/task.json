@@ -1,0 +1,43 @@
+{
+  "schema": "task/v2",
+  "id": "adopt-paper-poster-and-save-styles",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "保存三款海报风格并采用纸感插画封面",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "第3、4、5款作为全局SOP可访问的参考图保存，记录可复用风格并完成配置同步"
+    },
+    {
+      "id": "t2",
+      "description": "Seahorse本地分享海报及GitHub Social preview采用已选第3款，保留其内容并验证线上图片"
+    }
+  ],
+  "scope": "保存第 3、4、5 款为用户级 SOP 参考，维护可复用风格说明和分享封面 SOP 入口；采用现有第 3 款替换本地与 GitHub 封面，不重新生成，不修改应用图标。不改备份配置、不删除 socket、不使用 --replace。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/adopt-paper-poster-and-save-styles.md",
+    "sourceRoot": "tasks",
+    "sha256": "d609f58e3b2280b65b1b3206ef58fb683e29862f8df053af836c32cb5ac2229c",
+    "kind": "task",
+    "status": "blocked",
+    "original": "Blocked (2026-12-11 16:42)",
+    "steps": {},
+    "targetStates": {
+      "t1": "pending",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. 保存旧封面及 SOP 备份，将三张已选参考图复制到用户 SOP 参考目录。\n2. 完善风格库和分享封面 SOP 的参考入口，校验本地链接与参考图。\n3. 采用第 3 款 PNG，导出符合 GitHub 大小限制的 JPEG，更新 SVG 包装及素材说明，上传并核对远程内容。\n4. 完成配置同步。当前阻塞：恢复 restore-cli 的正常扫描及镜像状态后，重新运行 dry-run、backup 和 status，并核对本次 5 个 SOP 文件无差异。",
+    "result": "- T2: 本地PNG与第3款候选相同；GitHub og:image、twitter:image 均指向 ec5f5853-5e23-462d-b78f-b74970099d03；下载JPEG与上传副本字节一致，散列74dba3e14bced2e3293a682aa368d2f5b7d427735105254bd32cbd3f2c93efa3。verification.json与remote-verification.json记录。",
+    "verification": "",
+    "block": "Reason: 用户级 SOP 的配置同步失败：backup 为 UNSUPPORTED_SOURCE_TYPE，status 为 MIRROR_LAYOUT_MISMATCH。本地两份 SOP 和三张参考 PNG 尚未确认进入有效备份。\nUnblock when: restore-cli 能正常处理当前配置与镜像，重新执行 dry-run、backup、status 成功，且核对本次五个文件在备份中与本地一致；不擅自修改存储配置或删除运行时 socket。"
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

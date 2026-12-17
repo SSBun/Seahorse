@@ -1,0 +1,47 @@
+{
+  "schema": "task/v2",
+  "id": "adopt-sidebar-settings-layout",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "设置页改用左右双栏并居中关于内容",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "设置窗口采用左侧分类导航与右侧内容区，能够切换基础、分类与标签、AI、高级和关于页面。"
+    },
+    {
+      "id": "t2",
+      "description": "About 页的图标、应用名、版本、GitHub 链接和更新入口在右侧内容区居中排列。"
+    },
+    {
+      "id": "t3",
+      "description": "保留已有设置、分类标签管理和更新功能，其余设置内容保持左对齐。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/adopt-sidebar-settings-layout.md",
+    "sourceRoot": "tasks",
+    "sha256": "524ef6e2a3d94fec1daf0328e551b76a1c6400b0e701b796bb0d8c3ad4429320",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-02 16:10)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [],
+    "plan": "1. 改用原生侧栏与内容区，保留现有设置页入口。\n2. 居中关于内容，保留原生设置窗口行为。\n3. 构建运行，检查五个导航项、管理切换、关于布局和更新入口，保存显示证据。",
+    "result": "- T1: 最终 Debug 产物中依次操作原生 Sidebar 的 Basic、Organization、AI、Advanced、About，均切换到对应右栏；见 evidence 中五个 *-dark 截图与布局摘要。\n- T2: 最终 About 深浅色实拍及布局摘要确认图标、名称、版本、GitHub 链接和更新菜单居中；图标与菜单水平中心均为右栏中心，整体内容也垂直居中。见 about-dark.png、about-light.png 及对应布局 JSON。\n- T3: 原设置子页及其绑定和管理动作未在本任务修改；分类/标签切换和实际列表显示通过，基础与其他普通设置仍左对齐，更新菜单和当前版本日志 sheet 已观察。见 categories-dark.png、tags-dark.png、updates-menu.json、changelog-sheet.json。未实际执行管理增删、升级或测试套件。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 最终源码再次通过 Swift 语法与空白检查，最终 Debug 构建成功；运行产物的截图及布局证据与当前快照绑定，System 外观已恢复，窗口停在 About。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

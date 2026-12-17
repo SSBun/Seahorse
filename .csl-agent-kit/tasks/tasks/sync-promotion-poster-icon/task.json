@@ -1,0 +1,38 @@
+{
+  "schema": "task/v2",
+  "id": "sync-promotion-poster-icon",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "同步宣传海报中的当前应用图标",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "宣传海报使用当前应用图标，现有宣传内容和布局保持一致"
+    }
+  ],
+  "scope": "同步 GitHub 仓库 SSBun/Seahorse 的 Social preview，保留现有宣传文案和布局。不修改应用图标，不提交或推送代码。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/sync-promotion-poster-icon.md",
+    "sourceRoot": "tasks",
+    "sha256": "d9b236ed93dee8d6c23b8195e9f1ccae22166587417772dfa112ef08598d906a",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-11 11:12)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 核对本地封面、内嵌图标和 GitHub 实际使用的图片。\n2. 在用户确认远程替换后，将已准备好的本地 PNG 上传到 GitHub Social preview。\n3. 核对线上图片及分享元数据，更新素材状态说明并完成验收。",
+    "result": "- T1: 公开 og:image 和 twitter:image 均指向 7b78a456-c014-46d5-9728-e994a388da33；下载 PNG 与本地新版海报 SHA-256 同为 81617738908bfca43265d7bc7fc3ba247e625ae06469957f9f62f5ce9ddff163，目视检查当前图标、原文案与布局一致。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 线上 PNG 与本地封面完全相同；素材文档已同步；任务 check 和 diff 检查通过。第三方缓存未验证，未运行测试，未提交推送。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "task/v2",
+  "id": "refine-settings-and-about",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "优化设置布局并新增关于页面",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "设置页所有控件统一左对齐。"
+    },
+    {
+      "id": "t2",
+      "description": "分类和标签合并在同一个设置标签页，保留两者管理功能。"
+    },
+    {
+      "id": "t3",
+      "description": "新增关于 Seahorse 页面，显示应用图标、项目 GitHub 链接、当前版本与更新入口。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/refine-settings-and-about.md",
+    "sourceRoot": "tasks",
+    "sha256": "622299bdb81d2cd0c25eaa6ab8eafd2d78152fccc5e83ebb94f6215c2b51dd2f",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-02 15:40)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [],
+    "plan": "1. 统一各设置页控件的左侧布局。\n2. 合并分类与标签入口，新增关于页并复用现有更新服务。\n3. 构建并检查各标签页、关于信息及更新入口。",
+    "result": "- T1: 最终 Debug 构建运行中逐页观察基础、AI、高级、整理及关于页；截图与安全布局摘要确认控件从内容左侧开始，浅色基础/关于页亦核对，随后恢复 System。见 evidence/basic.png、ai.png、advanced.png 及 *-layout.json。\n- T2: Organization 页 Category/Tag 分段切换显示对应输入区与既有列表；截图 categories.png、tags.png，原 CRUD/排序调用保持不变；未执行真实增删或重排。\n- T3: 关于页实际显示应用图标、SSBun/Seahorse GitHub 链接、Version 1.15.1 (16) 与 Updates 菜单；检查更新返回最新版本提示，Show Changelog sheet 显示当前版本内容。见 about.png、about-light.png、update-check.png、changelog-sheet.json。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 最终源码再次通过 swiftc 语法解析及 git diff --check；最终 Debug 构建成功，32 文件快照绑定源码及显示证据，运行窗口已核对且外观恢复 System。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

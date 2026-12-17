@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "release-seahorse-1-17-0",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "发布 Seahorse 1.17.0",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "本地准备并核对 Seahorse 1.17.0（构建 18）安装包、校验文件、更新日志及 Sparkle 签名。"
+    },
+    {
+      "id": "t2",
+      "description": "在 SSBun/Seahorse 发布稳定 GitHub Release v1.17.0，验证下载和摘要后公开 Sparkle 更新，远端版本、资产和签名一致。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/release-seahorse-1-17-0.md",
+    "sourceRoot": "tasks",
+    "sha256": "9a9832a9d3342baef5158caa401f012d8229a113cdea7d9245fd13a139eb29e0",
+    "kind": "task",
+    "status": "blocked",
+    "original": "Blocked (2026-12-12 22:43)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. 从当前 main 的源码构建 Apple Silicon Release 安装包，核对包内应用与 Sparkle 签名。\n2. 列出已验证资产、签名限制、远端命令和发布顺序，取得对本次公开发布的授权。\n3. 推送标签并验证 GitHub 资产后提交和推送 Sparkle 更新源，再核对线上 feed。",
+    "result": "- T1: 候选 1.17.0 (18) 的 Release 构建、挂载、DMG 校验、arm64、应用及 helper 签名、归档 SHA-256、Sparkle 签名和应用公钥验签均通过。资产、摘要与签名限制见 evidence/release-candidate.md。\n- T2: GitHub 最新稳定 v1.17.0，tag 指向 01053e7。两项公开资产独立下载均 HTTP 200，长度、SHA-256 和本地候选一致。main 更新源提交 64ad9a6，Pages 48986813488 成功。两域名 XML 字节一致，首项 1.17.0 (18)，arm64、macOS 15.2。应用内公钥实测通过远端 DMG 的 Ed25519 验签。",
+    "verification": "",
+    "block": "- Reason: GitHub Release 和 Sparkle 已公开且终验通过。当前会话缺少可启动全新只读 Reviewer 的工具，任务记录的独立审查尚未执行。\n- Unblock when: 可启动具备实际只读限制的全新独立 Reviewer，访问已核对的发布快照和远端验证结果。\n- Review gate: Required — 需要对公开发布资产、版本和更新签名的独立只读核对。"
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

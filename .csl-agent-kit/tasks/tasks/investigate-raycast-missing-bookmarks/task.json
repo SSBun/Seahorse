@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "investigate-raycast-missing-bookmarks",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "调查 Raycast 本地书签缺失",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "查明 Raycast 未展示全部本地书签的原因，并说明证据及影响范围。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/investigate-raycast-missing-bookmarks.md",
+    "sourceRoot": "tasks",
+    "sha256": "5eaeb5f94d2fdac72f0c260972d3e67a0728699584dcbec482df3dff2b9d0cb7",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-09 11:01)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 对比插件默认路径、主应用自定义路径和两份资料库的书签数量。",
+    "result": "- T1: 默认库只有9个书签，偏好指定的iCloud库有426个有效书签，均符合插件解析条件；源码及安装构建未设置libraryFolder时只读默认库。未确认Raycast当前偏好，故运行路径原因有此限制。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 对比确认无数量截断，iCloud有效书签426个均符合解析条件，默认库9个；未修改任何库或配置，未运行测试，未观察GUI。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

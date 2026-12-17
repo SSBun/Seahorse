@@ -1,0 +1,53 @@
+{
+  "schema": "task/v2",
+  "id": "align-settings-switches-trailing",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "统一设置面板开关右侧布局方案",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "macOS应用内switch样式控件统一为左侧标题与说明、右侧开关，在所属面板内容右缘对齐；覆盖设置全量及其他面板同类开关，五语长文案可正常换行"
+    },
+    {
+      "id": "t2",
+      "description": "保留开关绑定、禁用和权限反馈、原生键盘及辅助功能行为，并验证相关设置页布局"
+    },
+    {
+      "id": "t3",
+      "description": "本轮涉及的控件优先采用SwiftUI／AppKit内建原生控件，移除强制靠左的自定义开关样式，不自绘开关或扩大为无关页面重构"
+    },
+    {
+      "id": "t4",
+      "description": "移除AI子选项左侧缩进，标题和说明统一左对齐；13个相关开关统一采用原生small控件尺寸，保留右侧对齐"
+    }
+  ],
+  "scope": "用户已确认实施方案，并补充本轮控件尽可能采用内建原生控件。实施范围为macOS设置页全部开关，并核查新增条目、详情、智能收藏等面板的同类控件。开关对齐所属卡片或面板的内容右缘，沿用现有内边距；复选框、分段选择、滑杆和下拉菜单保留各自交互，不机械转换为开关。不改业务绑定、持久化、权限请求及服务启停逻辑，不修改iOS。",
+  "intent": "plan",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/align-settings-switches-trailing.md",
+    "sourceRoot": "tasks",
+    "sha256": "bffbf5219f4b139c89a851624c28d8969770081c7d5d5edec515f7398d687f2a",
+    "kind": "plan",
+    "status": "blocked",
+    "original": "Blocked (2026-12-08 22:46)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done",
+      "t4": "done"
+    },
+    "reports": [],
+    "plan": "1. 统一行结构与样式：检查并替换LeadingSettingsToggleStyle及SettingsView全局强制靠左设置，将分离的标题／说明与开关合并为统一行；先覆盖截图的启用复制检测和保存成功反馈，再覆盖高级页其他开关、基础页登录启动、自动列数、AI自动解析／新标签和MCP开关。\n2. 处理复合项：自动列数的开关放在标题行右侧，关闭自动时手动列数选择另起一行；权限状态与授权按钮留在复制检测项下方左侧；AI依赖项展开后保持文本层级和右边缘对齐。保留禁用条件、onChange、权限提示与绑定。\n3. 全应用核查：检查新增书签／图片／文本及详情中的收藏开关，核查智能收藏编辑器的默认Toggle呈现；只对实际switch控件按相同规则调整。复选框不在迁移范围。\n4. 验证：macOS构建与静态绑定／回调对照；600 pt设置窗口、五语长说明、深浅外观，检查文字换行、开关不挤压和每卡右缘一致。以隔离偏好与内存资料库验证开关状态和依赖项；权限未授予／已授予和MCP重启中按可控状态验证，不为布局检查修改系统权限或启动真实服务。保留VoiceOver名称／提示及原生键盘操作。若涉及真实存储，必须在DataStorage初始化前核验StorageManager真实根目录，禁止仅以StoragePathManager.customPath作为隔离证据。",
+    "result": "- T1: 当前compact-revision：设置9项五语15组合及其他4项，共49次AX观察均为44×20pt原生AXSwitch，所属面板右缘对齐；AI截图目视标题/说明左边线一致。旧54×24为历史证据。\n- T2: 当前compact-revision：13绑定/状态声明及权限/通知/MCP回调静态对照一致；复制/AI依赖、自动列数、权限不足保留值、MCP禁用均通过受控检查。MCP已用确定性夹具模型Restarting与新AX enabled=false交叉确认；不宣称真实外部服务或完整键盘审计。\n- T3: 当前compact-revision：13项显式原生small，未缩放/自绘；未对整个设置页设置controlSize，其他控件和业务绑定保持；当前Debug构建与verify-evidence通过。\n- T4: compact-only.diff逐字检查差异仅13处controlSize(.small)与AI一处padding删除。ai-small-aligned.png已目视同一左边线，49次AX框44×20pt、右缘一致，安全交互全部通过。未重启用户主应用，Required独立审查仍因工具缺失阻塞。\n- Review gate: Required — R2独立只读审查。",
+    "verification": "",
+    "block": "- Reason: 当前会话缺少可调用的subagent／subagents_enable工具，无法执行Required的fresh只读独立审查；代码、构建和自检已完成，但审查未启动。\n- Unblock when: 宿主恢复能创建fresh只读Reviewer的子代理工具；为当前compact-revision与相关源码生成新的正式快照，再执行独立审查、处理反馈并完成最终核验。旧33575a71快照不涵盖small修正，不得用于当前版本通过。"
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

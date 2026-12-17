@@ -1,0 +1,38 @@
+{
+  "schema": "task/v2",
+  "id": "refine-provider-model-controls",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "调整模型列表按钮并新增提供方测试",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "Model List 按钮与模型输入框同行；提供方配置窗口左下角提供 Test Provider，使用当前草稿配置发起轻量请求并显示成功或失败，不保存配置。"
+    }
+  ],
+  "scope": "仅调整提供方编辑窗口及新增轻量诊断入口，不改变提供方保存、登录或模型列表逻辑。保留已有工作区修改，不提交或发布，不运行测试套件。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/refine-provider-model-controls.md",
+    "sourceRoot": "tasks",
+    "sha256": "a4cd45348cf7579a42fd6b97517bb73d602e71eb034296b861627b9aea2c41c6",
+    "kind": "task",
+    "status": "blocked",
+    "original": "Blocked (2026-12-12 11:37)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 模型输入与 Model List 同行；用固定底部操作区明确左侧测试和右侧取消/保存。\n2. 使用当前草稿测试提供方，显示结果并随配置编辑清除过期结果；关闭窗口取消请求。\n3. AI 和 Codex 路由模型发送最小文本请求；OpenAI 图片模型检查模型访问，明确不等同于图片生成验证。\n4. 两端构建、实际 HTTP 诊断和隔离原生界面检查已完成；下一步为当前快照的 R2 独立复核，等待真实可用的只读 Reviewer 启动能力。",
+    "result": "- T1: 生产编辑器在隔离原生窗口中确认输入与Model List同行、左下Test Provider和右侧Cancel/Save；测试中、成功、失败状态可见。真实Helper路由的草稿文本、图片访问及认证错误诊断通过，Codex真实最小文本请求成功。两端构建通过；未运行单元测试，未操作真实配置保存。详见evidence/verification.md；独立复核待可用工具。\n- Review gate: Required — R2；当前无独立只读Reviewer启动工具，未派发复核。",
+    "verification": "",
+    "block": "- Reason: 实现与主 Agent 检查已完成，但当前会话未提供独立子 Agent 启动和真实只读工具限制能力，无法执行跨 Swift/Helper 的 R2 复核。\n- Unblock when: 获得全新独立 Reviewer 的启动、只读隔离与当前快照访问能力后执行 task-review，解决发现并完成最终验证。"
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

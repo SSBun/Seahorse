@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "deploy-seahorse-deep-site",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "部署 Seahorse 深海官网并绑定自定义域名",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "通过现有 GitHub Actions 发布获选的 Seahorse 深海首页，线上可见无箭头的首屏 SSBun Apps 入口。"
+    },
+    {
+      "id": "t2",
+      "description": "通过 Cloudflare CNAME 将 seahorse.ssbun.com 绑定到该 GitHub Pages 站点，验证自定义域名的 HTTPS 和新版页面。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/deploy-seahorse-deep-site.md",
+    "sourceRoot": "tasks",
+    "sha256": "b77c3156373c221aedc3e87cd208de0b6fad46e88270fa1c1c0a7ec97d5dc2a5",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-11 18:42)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 新版首页以提交 d94213f 发布，两次 Actions 部署成功，线上内容与提交一致。\n- T2: 已保存 Cloudflare DNS only CNAME，GitHub Pages 证书为 approved，强制 HTTPS 已开启。核对域名证书、HTTP 重定向、新版首页和 appcast.xml 的内容。旧 CDN 缓存可能先跳一次 HTTP，再回 HTTPS。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: HTTPS 新首页和旧更新地址最终响应均为 200，内容与仓库一致，git diff --check 通过。未运行应用测试。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

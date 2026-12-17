@@ -1,0 +1,55 @@
+{
+  "schema": "task/v2",
+  "id": "migrate-project-to-swift-6",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "将整个项目迁移到 Swift 6",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "项目所有自有 Swift target 使用 Swift 6 语言模式，所需源码与依赖兼容性修改完成"
+    },
+    {
+      "id": "t2",
+      "description": "项目在 Swift 6 模式下构建通过，主要功能完成适当验证，验证限制明确记录"
+    },
+    {
+      "id": "t3",
+      "description": "README 各语言版本及相关项目文档准确反映 Swift 6"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/migrate-project-to-swift-6.md",
+    "sourceRoot": "tasks",
+    "sha256": "0d586a25d60b96158533ed2042410f055e34c7538ce338877d69e5210d37aef1",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-02 16:15)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/migrate-project-to-swift-6/reviews/round-01.md",
+        "hash": "09b2c5868318287d456ffef463c1256eb4a212443cab4c29199a3a81bc355e7b",
+        "snapshot": "artifacts/migrate-project-to-swift-6/evidence/fe01dfeec6dde31f55b26f313feed4d4b3dc5ed7d660380b0e63c166bd6f3d67.json",
+        "digest": "fe01dfeec6dde31f55b26f313feed4d4b3dc5ed7d660380b0e63c166bd6f3d67",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 确认自有 target、工具链和当前 Swift 6 编译诊断。\n2. 按状态所有权解决隔离与跨任务传值问题，同步工程和文档。\n3. 构建并验证相关入口，记录结果和限制，再评估审查要求。",
+    "result": "- T1: 两个自有 target 的 Debug/Release 四处 SWIFT_VERSION 均为 6.0；模型、队列存储、网络回调与界面隔离迁移完成；未改依赖锁文件，未降低并发检查。见 evidence/migration.diff 与 verification.log。\n- T2: build-09.log TEST BUILD SUCCEEDED、release-03.log BUILD SUCCEEDED、ios-03.log BUILD SUCCEEDED，均无自有源码并发警告；隔离 GUI 验证新增、收藏、搜索命中/无结果、重开持久化和详情。未执行测试、外部集成或分发签名验证；摘要见 tasks/artifacts/migrate-project-to-swift-6/evidence/verification.log。\n- T3: 脚本逐一核对十语 README，均含 Swift-6 徽章、Swift 6 alt 文本及 Swift 6.2 / Xcode 26 要求；AGENTS.md 与 CI 工具链同步，git diff --check 和 plutil 配置语法检查通过。\n- Review gate: Passed — 独立只读 Reviewer f1ad7ead 第01轮 Findings none；审查后主会话 check-evidence 返回 snapshot verified，43个文件内容与Git身份未漂移，报告摘要和SHA校验通过，已补足Reviewer工具不支持的机械身份核验。外部集成未实测范围按记录保留，不作通过声明。",
+    "verification": "- Passed: 独立审查后43文件快照与报告校验通过，当前工程plutil与任务范围git diff --check通过；重读最终三份日志均构建成功且无自有并发警告，未改动受审源码，GUI与未验证边界同T2；Self Assessment结论保持适用。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

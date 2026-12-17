@@ -1,0 +1,152 @@
+{
+  "taskId": "migrate-history",
+  "snapshot": "snapshot:migrate-history:bc80b559af1c6ced9c2119c5b70303ee49809c0e87011fac70550a6aa2485eaf",
+  "model": "magpie/codex/gpt-6.1-sol:low",
+  "fingerprint": "bc80b559af1c6ced9c2119c5b70303ee49809c0e87011fac70550a6aa2485eaf",
+  "files": [
+    ".csl-agent-kit/migrations/seahorse-history/review/audit.json",
+    ".csl-agent-kit/migrations/seahorse-history/review/legacy.js",
+    ".csl-agent-kit/migrations/seahorse-history/review/migrate.js",
+    ".csl-agent-kit/migrations/seahorse-history/review/task-storage-v2.test.js",
+    ".csl-agent-kit/migrations/seahorse-history/state.json"
+  ],
+  "structured": {
+    "outcome": "no blocking findings",
+    "findings": [],
+    "evidence": [
+      {
+        "requirement": "Preserve existing v2 tasks while importing project legacy tasks.",
+        "location": ".csl-agent-kit/migrations/seahorse-history/review/migrate.js:46-89,159-190; review/bin/tasks/files.js:46-63",
+        "observed": "The CLI dispatches migration commands to migrate(). Structured storage opens independently of Markdown pointers. The project source is selected explicitly, existing output paths are rejected before preparation, and publication uses exclusive hard links. A competing structured caller B cannot commit between caller A's conflict check and publication because A holds the same structured lock throughout. The supplied coexistence test covers a native task surviving import, but was read rather than executed."
+      },
+      {
+        "requirement": "Retain private preparation evidence and recover according to the documented interruption boundary.",
+        "location": ".csl-agent-kit/migrations/seahorse-history/review/historical-import.md:9; review/migrate.js:90-118,177-200",
+        "observed": "An interruption while moving preparation files into the migration directory can leave that ID without state.json, so retrying the same ID can fail. Step 3 explicitly directs operators to retain private files and preview with a fresh ID when preparation stops before publication. No import marker or output publication occurs during this preparation window. This counterexample therefore does not violate the supplied recovery requirement."
+      },
+      {
+        "requirement": "Prevent callers from consuming partially published imports and support pinned publication recovery.",
+        "location": ".csl-agent-kit/migrations/seahorse-history/review/migrate.js:76-81,112-117,139-200; review/bin/tasks/files.js:310-325; review/bin/tasks/store.js:351-356",
+        "observed": "The structured lock excludes separate supported callers during migration; there are no await points in the synchronous critical section. The persistent import marker precedes publication and blocks normal store operations after an interruption releases or strands the lock. Resume validates the manifest identity, staging hashes, source inventory and existing outputs. Publication scratch cleanup handles an interruption between linking an output and removing its extra hard link. Completion removes the marker only after verification and recording completed state."
+      },
+      {
+        "requirement": "Preserve legacy content and status as historical observations.",
+        "location": ".csl-agent-kit/migrations/seahorse-history/review/legacy.js:64-110,121-127,152-178; tasks/tasks/configure-github-sponsors.md; .csl-agent-kit/tasks/tasks/configure-github-sponsors/task.json",
+        "observed": "Conversion saves original Markdown, source identity, previous status, target marks and unstructured plan text while assigning historical status and an empty execution list. The spot-checked Sponsors task retains its In Progress observation as origin.status=in_progress, preserves the pending target and plan text, and exposes status=historical. The unchecked narrative plan is preserved as text rather than inferred execution steps, consistent with the procedure."
+      },
+      {
+        "requirement": "Rollback must preserve sources and refuse removal of modified imports or referenced Topics.",
+        "location": ".csl-agent-kit/migrations/seahorse-history/review/migrate.js:132-175,180-200",
+        "observed": "Rollback checks proposal and native-task Topic references, validates staged identities and all existing output hashes before removal, and deletes only manifest-listed outputs. The structured lock prevents a supported caller B from adding a reference between A's reference check and deletion. Interrupted rollback retains the marker and rolling-back state; subsequent recovery tolerates already removed files. Source and backup deletion is absent."
+      },
+      {
+        "requirement": "Distinguish owner comparison evidence from independent review checks.",
+        "location": ".csl-agent-kit/migrations/seahorse-history/review/compare.py:3-17; review/audit.json:1-5; state.json:1-4; manifest.json:1-30",
+        "observed": "The supplied executed owner procedure checks manifest identity, every listed output hash, source and backup hashes and permissions, historical task identities and original content, tracked-tree differences, and supplied dependency copies. Audit reports 1223 sources and 277 outputs; the manifest records 92 historical tasks, one queue, no Topics, and one explicitly excluded DerivedData directory. State records completed and the same manifest identity reported by the audit. Independent checks were static tracing and a representative record comparison; the procedure was not rerun."
+      }
+    ],
+    "risks": [
+      "Independent verification did not recompute the complete snapshot fingerprint or all 1500 file hashes. Full inventory equality relies on the supplied executed owner comparison evidence; no observed drift was established.",
+      "The supplied five-file snapshot was read completely. Supporting dependency and data inspection was selective. Runtime list/context, Pi views, and current focus behavior were not independently exercised, and the owner comparison procedure does not establish those UI observations.",
+      "The manifest explicitly excludes one DerivedData build directory and records one unverified review report. These are disclosed evidence limitations, not demonstrated import defects."
+    ],
+    "previous": [
+      "TR-1 — resolved as a blocking concern against the supplied requirements: the previously raised same-ID preparation interruption is covered by historical-import.md step 3, which requires retaining private preparation files and using a fresh ID before publication. Same-ID recovery is not promised at that boundary. The supplied ledger contains no open entries."
+    ],
+    "authorEvidence": "Examined audit.json, completed state.json, manifest summary, the supplied executed compare.py procedure, and the complete task-storage-v2.test.js source. The comparison's 1223-source/277-output coverage is inherited owner evidence. Test source demonstrates intended cases but is not treated as an independently observed test result.",
+    "limits": "Read-only static review of the supplied snapshot and relevant supporting callers. No tests, commands executing repository code, file changes, or task-state changes were performed. No blocking defect was demonstrated within this scope; Findings: none."
+  },
+  "runId": "b5d08571-6ee3-421f-b7af-29eb09165453",
+  "mode": "independent subagent",
+  "workspaceEvidence": [
+    {
+      "file": ".csl-agent-kit/migrations/seahorse-history/review/historical-import.md",
+      "sha256": "cef1df9e6a31bb6473ef57d5212ab98e5dd6c728c47ee63deb4c06942d11a262"
+    },
+    {
+      "file": ".csl-agent-kit/migrations/seahorse-history/review/compare.py",
+      "sha256": "4d81fc72a712b8d07c8960c1c95ecb7fa491fc90814241170bbffdc943643049"
+    },
+    {
+      "file": ".csl-agent-kit/migrations/seahorse-history/review/bin/tasks/files.js",
+      "sha256": "145676744506152f692435898749ba6902bc53421f81a0c2f25c7bd57d4d9242"
+    },
+    {
+      "file": ".csl-agent-kit/migrations/seahorse-history/review/skills/meta/task-core-lib/shared/lib/task-storage.js",
+      "sha256": "45f3af6a2fa49c51be8e1ac0dc152f124dd035fe31fb90a6fa3a594016fe6603"
+    },
+    {
+      "file": ".csl-agent-kit/migrations/seahorse-history/manifest.json",
+      "sha256": "2293c093716bf5592bc2d4252e00bd41e8c2ce021552e65d66e58e8d1a4b1529"
+    },
+    {
+      "file": ".csl-agent-kit/migrations/seahorse-history/review/bin/csl-agent-kit.js",
+      "sha256": "c31d099ca05354d6dba5cc14cca6bd0925d03bec45dbd037401d597344032961"
+    },
+    {
+      "file": ".csl-agent-kit/migrations/seahorse-history/review/bin/tasks/checkpoint.js",
+      "sha256": "81e73295931ac66992f1f8ba1455690d3cd1e1f28f89639904eba96c69c9b860"
+    },
+    {
+      "file": ".csl-agent-kit/migrations/seahorse-history/review/bin/tasks/cli.js",
+      "sha256": "688469b32e153bb81bd6c75051424ffc927752f014ded5b084098725d5077710"
+    },
+    {
+      "file": ".csl-agent-kit/migrations/seahorse-history/review/bin/tasks/legacy.js",
+      "sha256": "00d0d828e6c8ded9db996353fb1c11632aa50bce8a72db695fde0fe74c9365f1"
+    },
+    {
+      "file": ".csl-agent-kit/migrations/seahorse-history/review/bin/tasks/lifecycle.js",
+      "sha256": "8e87726cf0299517cd1ac29be5849286969f0018a57ac5b5c4e675acc39be0ff"
+    },
+    {
+      "file": ".csl-agent-kit/migrations/seahorse-history/review/bin/tasks/migrate.js",
+      "sha256": "476f35b0b4d41dea420c01be5b2f664803cd7b1f35378b3651369eb7f530de6f"
+    },
+    {
+      "file": ".csl-agent-kit/migrations/seahorse-history/review/bin/tasks/model.js",
+      "sha256": "00fbfd9d94d42c78162a09ad41b28bb1db46e7c8f79e9c5746b0812aed49ebd9"
+    },
+    {
+      "file": ".csl-agent-kit/migrations/seahorse-history/review/bin/tasks/proposal-migration.js",
+      "sha256": "de4d03f13d24468343c8a58fb6ba7cf703f5f6204f9d647a099265d33ed0b0f0"
+    },
+    {
+      "file": ".csl-agent-kit/migrations/seahorse-history/review/bin/tasks/proposals.js",
+      "sha256": "4ab40786ed3a4821a35030c15a3db950b92e74d589521f62f21f89db57086a9a"
+    },
+    {
+      "file": ".csl-agent-kit/migrations/seahorse-history/review/bin/tasks/record.js",
+      "sha256": "19ce9d5060be05f933c6f5d4a81a4ad60e6ba972473a67eb614159c30b58fb23"
+    },
+    {
+      "file": ".csl-agent-kit/migrations/seahorse-history/review/bin/tasks/store.js",
+      "sha256": "5f25157054dd1605ec19baaeb80fda2f4a24d1add83a94383122c6c9f5067d88"
+    },
+    {
+      "file": ".csl-agent-kit/migrations/seahorse-history/review/skills/meta/task-core-lib/shared/lib/topic-core.js",
+      "sha256": "696b33ad35e69a9b554a869a84fa0172987500be82ed981d94f65a186d1e190e"
+    },
+    {
+      "file": ".csl-agent-kit/tasks/tasks/configure-github-sponsors/task.json",
+      "sha256": "7c1138faf04bdf0c4f7ac45515f70bbf445d29223bf772ae7c390699d8a289d3"
+    },
+    {
+      "file": "tasks/tasks/configure-github-sponsors.md",
+      "sha256": "cb379e4c952eae7f44c5f0f5bfc1b3f813e2181639d04cb7eab1d862f56b43af"
+    }
+  ],
+  "outcome": "no blocking findings",
+  "findings": [],
+  "risks": [
+    "Independent verification did not recompute the complete snapshot fingerprint or all 1500 file hashes. Full inventory equality relies on the supplied executed owner comparison evidence; no observed drift was established.",
+    "The supplied five-file snapshot was read completely. Supporting dependency and data inspection was selective. Runtime list/context, Pi views, and current focus behavior were not independently exercised, and the owner comparison procedure does not establish those UI observations.",
+    "The manifest explicitly excludes one DerivedData build directory and records one unverified review report. These are disclosed evidence limitations, not demonstrated import defects."
+  ],
+  "previous": [
+    "TR-1 — resolved as a blocking concern against the supplied requirements: the previously raised same-ID preparation interruption is covered by historical-import.md step 3, which requires retaining private preparation files and using a fresh ID before publication. Same-ID recovery is not promised at that boundary. The supplied ledger contains no open entries."
+  ],
+  "checks": "Preserve existing v2 tasks while importing project legacy tasks. (.csl-agent-kit/migrations/seahorse-history/review/migrate.js:46-89,159-190; review/bin/tasks/files.js:46-63): The CLI dispatches migration commands to migrate(). Structured storage opens independently of Markdown pointers. The project source is selected explicitly, existing output paths are rejected before preparation, and publication uses exclusive hard links. A competing structured caller B cannot commit between caller A's conflict check and publication because A holds the same structured lock throughout. The supplied coexistence test covers a native task surviving import, but was read rather than executed.\nRetain private preparation evidence and recover according to the documented interruption boundary. (.csl-agent-kit/migrations/seahorse-history/review/historical-import.md:9; review/migrate.js:90-118,177-200): An interruption while moving preparation files into the migration directory can leave that ID without state.json, so retrying the same ID can fail. Step 3 explicitly directs operators to retain private files and preview with a fresh ID when preparation stops before publication. No import marker or output publication occurs during this preparation window. This counterexample therefore does not violate the supplied recovery requirement.\nPrevent callers from consuming partially published imports and support pinned publication recovery. (.csl-agent-kit/migrations/seahorse-history/review/migrate.js:76-81,112-117,139-200; review/bin/tasks/files.js:310-325; review/bin/tasks/store.js:351-356): The structured lock excludes separate supported callers during migration; there are no await points in the synchronous critical section. The persistent import marker precedes publication and blocks normal store operations after an interruption releases or strands the lock. Resume validates the manifest identity, staging hashes, source inventory and existing outputs. Publication scratch cleanup handles an interruption between linking an output and removing its extra hard link. Completion removes the marker only after verification and recording completed state.\nPreserve legacy content and status as historical observations. (.csl-agent-kit/migrations/seahorse-history/review/legacy.js:64-110,121-127,152-178; tasks/tasks/configure-github-sponsors.md; .csl-agent-kit/tasks/tasks/configure-github-sponsors/task.json): Conversion saves original Markdown, source identity, previous status, target marks and unstructured plan text while assigning historical status and an empty execution list. The spot-checked Sponsors task retains its In Progress observation as origin.status=in_progress, preserves the pending target and plan text, and exposes status=historical. The unchecked narrative plan is preserved as text rather than inferred execution steps, consistent with the procedure.\nRollback must preserve sources and refuse removal of modified imports or referenced Topics. (.csl-agent-kit/migrations/seahorse-history/review/migrate.js:132-175,180-200): Rollback checks proposal and native-task Topic references, validates staged identities and all existing output hashes before removal, and deletes only manifest-listed outputs. The structured lock prevents a supported caller B from adding a reference between A's reference check and deletion. Interrupted rollback retains the marker and rolling-back state; subsequent recovery tolerates already removed files. Source and backup deletion is absent.\nDistinguish owner comparison evidence from independent review checks. (.csl-agent-kit/migrations/seahorse-history/review/compare.py:3-17; review/audit.json:1-5; state.json:1-4; manifest.json:1-30): The supplied executed owner procedure checks manifest identity, every listed output hash, source and backup hashes and permissions, historical task identities and original content, tracked-tree differences, and supplied dependency copies. Audit reports 1223 sources and 277 outputs; the manifest records 92 historical tasks, one queue, no Topics, and one explicitly excluded DerivedData directory. State records completed and the same manifest identity reported by the audit. Independent checks were static tracing and a representative record comparison; the procedure was not rerun.",
+  "authorEvidence": "Examined audit.json, completed state.json, manifest summary, the supplied executed compare.py procedure, and the complete task-storage-v2.test.js source. The comparison's 1223-source/277-output coverage is inherited owner evidence. Test source demonstrates intended cases but is not treated as an independently observed test result.",
+  "limits": "Read-only static review of the supplied snapshot and relevant supporting callers. No tests, commands executing repository code, file changes, or task-state changes were performed. No blocking defect was demonstrated within this scope; Findings: none."
+}

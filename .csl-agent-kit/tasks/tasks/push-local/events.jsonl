@@ -1,0 +1,5 @@
+{"id":"push-local","version":1,"type":"task.created","at":"2026-12-17T06:48:11.239Z","change":{"status":"pending","planRevision":1}}
+{"id":"push-local","version":2,"type":"task.start","at":"2026-12-17T06:48:11.308Z","change":{"status":"in_progress","planRevision":1}}
+{"id":"push-local","version":3,"type":"task.node","at":"2026-12-17T06:48:32.246Z","change":{"status":"in_progress","planRevision":1,"nodeId":"check","nodeStatus":"in_progress"}}
+{"id":"push-local","version":4,"type":"task.node","at":"2026-12-17T06:49:58.402Z","change":{"status":"in_progress","planRevision":1,"nodeId":"check","nodeStatus":"completed"}}
+{"id":"push-local","version":5,"type":"task.node","at":"2026-12-17T06:49:58.480Z","change":{"status":"in_progress","planRevision":1,"nodeId":"push","nodeStatus":"in_progress"}}

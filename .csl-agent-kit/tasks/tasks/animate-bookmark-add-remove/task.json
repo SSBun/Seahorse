@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "animate-bookmark-add-remove",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "为资料库条目添加入场和移除动画",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "主资料库以网格或列表显示新加入的书签时，书签以入场动画出现。"
+    },
+    {
+      "id": "t2",
+      "description": "在网格或列表使用右键菜单移除条目后，条目以退场动画消失，其余条目自然补位。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/animate-bookmark-add-remove.md",
+    "sourceRoot": "tasks",
+    "sha256": "fafdf9c9cfa1abc97692ba7a57aea3ab36928dbb334aa45092fbf0e86690db14",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-11 23:40)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. 在主资料库应用异步筛选结果时，为条目成员变化添加动画事务。\n2. 为网格、列表和空状态添加过渡，尊重系统减少动态效果设置。\n3. 构建并在独立应用验证新增、右键移除、补位及空状态。",
+    "result": "- T1: 在隔离应用通过新增书签表单分别添加到网格和列表。逐帧观察两种布局中首位新书签均淡入并上移，原条目平滑排开。空筛选结果首次加入匹配书签时实际观察到空状态淡出和卡片淡入。新增记录已写入临时资料库。\n- T2: 在网格和列表右键选择移到废纸篓。录屏逐帧观察到目标条目缩小淡出、其余条目平滑补位，最终网格退场保留原始标题。最后一条可见书签退场时空状态淡入。废纸篓状态已落盘。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 最终源码哈希匹配。重新核对生产构建、运行用源码、窗口录屏和三份隔离资料库的持久化结果，均通过。未运行项目测试套件。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

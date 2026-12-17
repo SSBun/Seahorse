@@ -1,0 +1,38 @@
+{
+  "schema": "task/v2",
+  "id": "diagnose-detail-language",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "排查详情页切换中文后仍显示英文",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "确认详情页系统文案仍显示英文的原因，区分界面文案与收藏内容，并报告证据与修复方向"
+    }
+  ],
+  "scope": "仅诊断详情页语言显示问题，不修改应用实现、用户语言偏好或运行实例；不运行测试套件。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/diagnose-detail-language.md",
+    "sourceRoot": "tasks",
+    "sha256": "a4bf363ce184f7722737538f88fded23ac841d66b48d1403b27da88187521f35",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-07 20:08)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 核查截图中的固定界面词条、本地化资源及详情窗口入口。\n2. 将截图绑定到实际运行实例及构建，确认是旧窗口语言未更新还是启动后依然错误。\n3. 根据可复现链路报告根因及最小修复方向；当前不把假设当成已确认根因。",
+    "result": "- T1: 当前代码的详情locale注入及本地化键完整；真实进程曾在原app及资源路径消失后继续运行。独立使用实际语言代码与资源复现：完整资源切中文显示中文，仅移除诊断自身翻译资源后locale仍zh-Hans但五个标签全部英文，定位资源缺失导致回退机制。原截图时资源状态及实际清理来源无法回溯，未声称恢复了用户实例。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 两组均记录locale从en变zh-Hans，渲染图已分别目视确认中文和英文；诊断及当前检查源码哈希匹配。真实进程最后复查已退出，此限制保留。未运行测试套件或修改产品代码。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

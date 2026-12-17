@@ -1,0 +1,123 @@
+{
+  "schema": "task/v2",
+  "id": "seahorse-website-content-review",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "讨论 Seahorse 深海官网的单页内容",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "沿用用户选中的深海视觉方向，在一个可本地打开的 HTML 中展示单页官网的信息顺序、示例文案与界面素材。"
+    },
+    {
+      "id": "t2",
+      "description": "内容草案区分主叙事、进阶入口与家族归属，功能和下载说明有来源，保留供用户讨论的内容决策。"
+    },
+    {
+      "id": "t3",
+      "description": "在同一份深海单页中给出更现代、专业的设计稿，首屏聚焦应用和下载，核心说明使用具体文案及产品视觉，并适配桌面和窄屏。"
+    },
+    {
+      "id": "t4",
+      "description": "参考 Rex 的产品展示顺序和图文比重调整深海单页，首屏可并列看到短介绍和完整 Seahorse 窗口，后续围绕原生功能的局部画面讲解。"
+    },
+    {
+      "id": "t5",
+      "description": "单页默认显示英文，首屏和后续各段减少文案，用较大的 Seahorse 产品画面、简短功能描述和明确下载入口组织页面。"
+    },
+    {
+      "id": "t6",
+      "description": "桌面两栏在窄边距内铺满首屏，完整 Mac 窗口与下载入口在可视区内，手机采用自然纵向布局。"
+    },
+    {
+      "id": "t7",
+      "description": "首屏右侧展示用户提供的静态 Seahorse 截图，正文使用第二张图展示 AI 解析完成后的书签卡片，首屏采用静态素材。"
+    },
+    {
+      "id": "t8",
+      "description": "英文功能区使用本轮提供的两张截图，展示用自然语言查找已收藏的书签，以及为书签分析和封面生成分别选择 AI 服务商。"
+    },
+    {
+      "id": "t9",
+      "description": "英文单页加入链接检查说明和状态卡。用户提供的 Enrichment Issues 图仅保留原生面板，准确说明链接诊断、无法验证与补充资料失败。"
+    },
+    {
+      "id": "t10",
+      "description": "用用户提供的条目详情纯窗口截图更新 Find what you saved，提炼图中独特的应用能力，配简短英文标题与说明。"
+    },
+    {
+      "id": "t11",
+      "description": "使用现有首屏和解析结果截图展示同一条书签保存后、解析完成两个阶段，正文以简短英文和双复制按键提示衔接。"
+    },
+    {
+      "id": "t12",
+      "description": "存储段突出整个资料库默认保存在 Mac、本地副本可控，并以简短英文说明云同步、网络访问及可选 AI/MCP 的数据边界。"
+    },
+    {
+      "id": "t13",
+      "description": "下载后提供简短英文故障排查，包括 macOS 阻止打开、双复制未保存、AI 解析失败及找不到资料库的解决步骤。下载和双复制介绍可直达相应说明。"
+    },
+    {
+      "id": "t14",
+      "description": "下载区入口和帮助区标题统一为 Need help?，保留四个问题及原有跳转。"
+    },
+    {
+      "id": "t15",
+      "description": "页脚原应用图标列表位置展示未来全量应用目录 apps.ssbun.com，明确目录尚未上线。"
+    },
+    {
+      "id": "t16",
+      "description": "完整首页的首屏采用用户确认的深色海藻带动态背景，移除播放和暂停按钮，保留系统减少动态效果支持。"
+    },
+    {
+      "id": "t17",
+      "description": "点击 Features 平滑滚动至功能区，系统减少动态效果开启时直接跳转。首屏系统要求下方展示已核实的个人 GitHub、X、开源许可证与 Seahorse GitHub Star 入口。"
+    },
+    {
+      "id": "t18",
+      "description": "首页以 MIT License 徽章链接项目许可证，并核实从官网点击一次即可替访客加星的可行性。"
+    }
+  ],
+  "scope": "沿用第二个方向「深海」，讨论首页的信息结构和文案。本轮交付独立内容草案，作为正式网站内容的评审材料。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/seahorse-website-content-review.md",
+    "sourceRoot": "tasks",
+    "sha256": "bf60798b3f08cf6f940480498b1b5d2b9a52f99bd132b3df3728ab0e61d02cc4",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-11 12:51)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done",
+      "t4": "done",
+      "t5": "done",
+      "t6": "done",
+      "t7": "done",
+      "t8": "done",
+      "t9": "done",
+      "t10": "done",
+      "t11": "done",
+      "t12": "done",
+      "t13": "done",
+      "t14": "done",
+      "t15": "done",
+      "t16": "done",
+      "t17": "done",
+      "t18": "done"
+    },
+    "reports": [],
+    "plan": "1. 观察 [Rex 官网](https://www.superlogical.com/rex)首屏和后续功能区，在[单页内容稿](../artifacts/seahorse-website-content-review/discussions/seahorse-content-review.html)沿用产品优先的构图、短文案和界面细节讲解。\n2. 核对桌面完整窗口、窄屏顺序、下载及页面锚点、说明开合和本地文件加载。",
+    "result": "- T1: Chromium 本地加载深海单文件与全部使用的嵌入图像。\n- T2: 主线、进阶、下载与海洋家族说明在同页，页脚预告全量目录。\n- T3: 新页脚在桌面和手机宽度无溢出。\n- T4: 首屏和产品截图保持原构图。\n- T5: 新目录说明为简短英文。\n- T6: 首屏结构和样式未改。\n- T7: 解析中与解析完成截图均解码。\n- T8: 助手和服务商设置截图均解码。\n- T9: 链接检查和补充资料问题说明保留。\n- T10: 详情窗口图和亮点保留。\n- T11: 保存到解析完成流程保留。\n- T12: 本机存储和隐私保留。\n- T13: 四项帮助和锚点保持。\n- T14: Need help? 标题和入口保持一致。\n- T15: Chromium 核对 Explore all apps 与 apps.ssbun.com · Coming soon，两个现有项目链接仍可用，目录未绑定跳转。\n- T16: Chromium 显示完整首页和深色海藻带。观测到两层动画循环，减少动态效果时动画数为零，首屏右侧无播放控件。桌面和窄屏下应用窗口与海马完整，Features 跳到双复制功能。\n- T17: Chromium 点击 Features 后观察到连续滚动，开启减少动态效果后直接跳到原锚点；徽章位于系统要求下方，匹配已核实的个人 GitHub、X、仓库 Star 入口和 MIT 许可。320px、390px 及 1280×460 均可见。\n- T18: Chromium 桌面及 320px 视口均显示 MIT License 徽章，链接指向已核实的 MIT 许可证。GitHub REST 文档和外部 Star 徽章源码确认加星需要访客授权。\n- Review gate: Skipped — 当前 R1 评估适用。",
+    "verification": "- Passed: 最终 HTML 摘要与 Chromium 核对版本一致，git diff --check 通过。未运行项目测试。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

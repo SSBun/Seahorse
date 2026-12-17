@@ -1,0 +1,55 @@
+{
+  "schema": "task/v2",
+  "id": "speed-up-bookmark-metadata-parsing",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "复查并加速书签元数据解析",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "追踪 Seahorse 的书签元数据解析入口，分别量化网页请求、从 HTML 提取元数据以及 AI 补全的耗时，确认瓶颈。"
+    },
+    {
+      "id": "t2",
+      "description": "对相同的代表性 HTML，在同等构建和缓存条件下比较现有版与优化版，从 HTML 提取元数据的耗时降至原来的 1/100 或更低，并核对字段与现有回退行为。"
+    },
+    {
+      "id": "t3",
+      "description": "通过应用的书签解析入口验证优化生效，并报告端到端的实际加速比。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/speed-up-bookmark-metadata-parsing.md",
+    "sourceRoot": "tasks",
+    "sha256": "2aca253ea5aa7113d4bfb0299f4b86a7883ab7441c81fc17c605a6c05b3c3692",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-08 11:44)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/speed-up-bookmark-metadata-parsing/reviews/round-01.md",
+        "hash": "56328abe4cc594eff6690802d9e5194d8e5abfcfad1a42dce707f7b78b722105",
+        "snapshot": "artifacts/speed-up-bookmark-metadata-parsing/evidence/e94625024dbecf3b0f0c5074f4e50e1d965a797640b519ed982eb020ca3f27c3.json",
+        "digest": "e94625024dbecf3b0f0c5074f4e50e1d965a797640b519ed982eb020ca3f27c3",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 复查手动抓取、批量与自动补全的实际入口，记录各阶段和既有字段优先级。\n2. 使用同一份 HTML 的 Release 优化编译基准核对字段、回退与提速。对照原有和新版 HTTP 后处理，区分解析、下载和 AI 服务等待。\n3. 构建 macOS 应用，用隔离资料库核对抓取入口和输出，保存可复算的证据。",
+    "result": "- T1: 分段对照显示旧版各字段重复扫描整份 HTML。今日热榜样本 HTTP 84–87 ms，解码加解析 153.23→0.54 ms。应用会话本地 AgentService 替身 257–267 ms。运行证据和自动补全入口见 Execution Log 001、003 与 measurements.json。\n- T2: 同进程同优化级别的九组线程 CPU 采样，五站提速比的中位数 298.59 倍，单页 90.15–29,368.68 倍。五份实际网页结果逐字段相同，五组特制 HTML 覆盖了原优先级、回退和乱序属性，全部得到预期值。\n- T3: macOS Debug 构建通过。实际添加界面的 Fetch Info 与保存步骤验证标题、简介、图标及缺失海报状态。实际服务 fetchMetadata 的固定 HTTP 对照总耗时 236.26→87.18 ms（2.71 倍），链接应用会话及固定延时 AI 的总耗时 598.37→427.82 ms（1.40 倍）。\n- Review gate: Passed — 当前快照的独立审查无发现。父会话核对两份源码、五份证据及审查报告快照，复算站点和整段链路数据，与逐条 Result 一致。",
+    "verification": "- Passed: 复算五份 HTML 的线程 CPU 时间中位数、分站提速、HTTP 及书签会话中位数；两份源码摘要与测量记录一致。核对 macOS 构建、相关 iOS 类型检查及隔离应用保存证据；独立报告与源码快照均通过一致性检查。五站等权中位数 298.59 倍，shadcn/ui 90.15 倍，线上 AI 未计时。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

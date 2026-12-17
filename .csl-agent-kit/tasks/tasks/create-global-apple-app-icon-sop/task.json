@@ -1,0 +1,38 @@
+{
+  "schema": "task/v2",
+  "id": "create-global-apple-app-icon-sop",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "创建全局Apple应用图标制作SOP（macOS首版）",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "创建跨项目的macOS/iOS应用图标生成与处理全局SOP，首版完整整理macOS流程、参数选择和验证方法，明确iOS待后续补充，并同步到已配置备份存储"
+    }
+  ],
+  "scope": "在用户级SOP目录创建apple-app-icon-workflow及必要参考文档；首版覆盖macOS应用图标与状态栏模板，iOS明确待补充。本次不修改Seahorse图标或运行时代码，不改通用create-app-icon及其他现有SOP，不生成新图，不运行测试套件、不提交推送。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/create-global-apple-app-icon-sop.md",
+    "sourceRoot": "tasks",
+    "sha256": "fc006e2b08b221a364f38c08a7465de5941b88599cdd8678d84785edbe4400b5",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-08 11:56)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 核查现有SOP、已验证处理参数及Apple官方依据，明确平台和流程边界。\n2. 编写全局SOP和可复用macOS处理参考，完成结构、链接、参数和示例语法检查。\n3. 确认SOP可被运行时发现；执行既有存储dry-run、backup和status，核对本次文件一致性。",
+    "result": "- T1: 已创建用户级apple-app-icon-workflow及macos-recipes参考，完整覆盖确认的macOS生成/加工、864+80与824+100及Icon Composer区别、状态栏模板、接入验证与例外，iOS明确待补充。真实加载器发现及5个入口匹配、文档链接和命令语法检查通过。最终标准restore-cli backup/status均成功且drift=0，两文件与iCloud镜像及manifest哈希一致。未改Seahorse图标或运行时代码，未生成新图、运行应用构建或测试套件。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 最终正文、参考和验证证据SHA-256逐项一致；再次核对两份iCloud副本未漂移，标准backup成功和status drift=0记录有效，自评与交付一致。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

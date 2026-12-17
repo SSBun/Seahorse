@@ -1,0 +1,38 @@
+{
+  "schema": "task/v2",
+  "id": "simplify-toolbar-batch-menu",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "调整批量解析菜单并移除移动端书签同步",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "截图菜单首项显示批量解析并进入对应批量解析功能；删除同步移动端书签页菜单及其专属逻辑，保留其他功能。"
+    }
+  ],
+  "scope": "仅修改工具菜单、批量解析面板标题及对应翻译，移除移动端书签页独立同步用例。保留正常导出、备份共用的 HTML 书签页生成器及 Firebase 同步。不运行测试套件，不提交或推送。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/simplify-toolbar-batch-menu.md",
+    "sourceRoot": "tasks",
+    "sha256": "4be38db89940fa28924524705f47ae3ce89c1bfd0a84e04d370bf55b1147a6d7",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-08 14:51)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 追踪菜单、批量解析面板与同步调用链。\n2. 完成局部改动，核对五语、专属同步残留和共享导出路径。\n3. 构建 Debug，保存当前文件身份与检查结果后交付。",
+    "result": "- T1: 首项及面板标题统一为批量解析，两种状态五语完整；同步菜单、独立状态、执行及通知方法和四项译文已移除。共享导出实现逐字一致，面板开始暂停动作保留。macOS Debug构建通过，未运行GUI或测试。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 复核四文件当前SHA256、构建成功标记及限定diff检查；与源码检查清单一致，未运行测试、提交或推送。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

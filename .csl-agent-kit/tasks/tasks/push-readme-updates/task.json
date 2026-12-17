@@ -1,0 +1,38 @@
+{
+  "schema": "task/v2",
+  "id": "push-readme-updates",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "提交并推送全部 README 与展示素材改动",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "当前全部可提交改动已提交并推送到origin/main，远程与本地提交一致，剩余工作区状态明确。"
+    }
+  ],
+  "scope": "用户要求将当前全部本地改动推送远程。沿用已确认的origin/main及普通提交/推送方式，包含十语README、指定原始展示图、Funding配置、素材和审查/任务/记忆记录。遵守忽略规则，不强推、不改远程历史、不发布版本，不运行测试套件。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/push-readme-updates.md",
+    "sourceRoot": "tasks",
+    "sha256": "5e2d2e22a3f31bf71202327bf90734b088cb90a3486730767d1846fd279703f8",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-02 14:46)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 检查全部可提交内容、文件大小、凭据模式和远程分歧。\n2. 暂存并通过提交保护，提交全部改动后普通推送origin/main。\n3. 核对实际远程SHA与本地一致，保存完成记录并同步剩余生命周期文件。",
+    "result": "- T1: 全部41份本地改动已提交为af1041ca7a977c83cf78d68513c44a3e120a4ebd并普通推送origin/main；远程SHA与本地一致，检查时工作区干净，提交内PNG摘要与用户原图相同。最后仅同步完成状态。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: af1041c已推送且远程SHA相同、工作区干净；当前仅补写本任务完成状态和索引，随后普通提交推送这些生命周期记录，不改交付文件。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

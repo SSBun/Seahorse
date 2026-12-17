@@ -1,0 +1,56 @@
+{
+  "schema": "task/v2",
+  "id": "improve-readme-badges-and-showcase",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "完善 README 徽章、赞助入口与应用展示图",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "十种语言 README 提供准确的编程语言、MIT许可证和真实CI状态徽章。"
+    },
+    {
+      "id": "t2",
+      "description": "README提供SSBun的GitHub Sponsors入口，并如实说明核对到的可用状态。"
+    },
+    {
+      "id": "t3",
+      "description": "README以更有吸引力且真实的应用展示图替换现有狭长裁剪截图，并核对各语言呈现。"
+    }
+  ],
+  "scope": "用户已确认：补齐Swift、MIT及真实工作流动态CI徽章，加入SSBun的GitHub Sponsors入口并核对可用性，以真实完整应用窗口和公开示例内容改善展示，十种语言同步并检查明暗/窄屏。沿用海马品牌，不改应用行为或用户资料，不提交、推送或发布。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/improve-readme-badges-and-showcase.md",
+    "sourceRoot": "tasks",
+    "sha256": "8c015f73583e58538599467aa04a7c8142b7e90f453fd6db0157158134b0bdeb",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-02 12:22)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/improve-readme-badges-and-showcase/reviews/round-01.md",
+        "hash": "009dfc5d108cea313c53be06e36eee234e0a742a38e78949ec291578456a71d2",
+        "snapshot": "artifacts/improve-readme-badges-and-showcase/evidence/b412d7a87167b7a3703c5aff29d5045393535688599a0c0ffc259747024c45b2.json",
+        "digest": "b412d7a87167b7a3703c5aff29d5045393535688599a0c0ffc259747024c45b2",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 准备真实发布版应用的隔离示例资料库与截图，核对图片来源和版本。\n2. 同步十种README的徽章、GitHub Sponsors状态和新版展示素材。\n3. 核对路径、真实徽章响应和页面呈现，记录GitHub Sponsors未开通等限制，完成必要审查。",
+    "result": "- T1: 十份README新增Swift5、MIT及实际build.yml工作流动态徽章；四种新徽章返回200，CI当前服务标题failing如实保留，版本和触发范围已说明。 详情：tasks/artifacts/improve-readme-badges-and-showcase/reports/verification.md\n- T2: FUNDING.yml配置SSBun，首屏Sponsors入口进入本地支持说明；GraphQL确认hasSponsorsListing=false，十份文档与徽章均明确未开通，不声称可收款。 详情：tasks/artifacts/improve-readme-badges-and-showcase/reports/verification.md\n- T3: v1.15.1实际发布DMG与截图源应用校验一致，临时隔离库实拍2560×1520完整窗口，排版1680×1120 PNG与可编辑SVG；十语GFM及图片/路径检查、明暗桌面和390px窄屏检查通过。 详情：tasks/artifacts/improve-readme-badges-and-showcase/reports/verification.md\n- Review gate: Passed — round-01独立只读审查无确认问题或Target阻断；主Agent复核原请求、赞助未开通的明确状态、截图来源和当前31文件快照均一致。",
+    "verification": "- Passed: 最终31文件快照与独立审查报告一致；十语GFM、路径、9/9图片、明暗桌面与390px检查通过，git diff --check通过；无Swift/工程/工作流改动。Sponsors未开通和CI真实动态结果已披露；未构建或运行测试，未提交推送。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

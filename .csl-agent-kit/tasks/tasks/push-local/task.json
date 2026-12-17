@@ -1,0 +1,45 @@
+{
+  "schema": "task/v2",
+  "id": "push-local",
+  "title": "提交并推送两个仓库",
+  "version": 5,
+  "updatedAt": "2026-12-17T06:49:58.480Z",
+  "status": "in_progress",
+  "createdAt": "2026-12-17T06:48:11.239Z",
+  "scope": "Seahorse 和 csl-agent-kit 全部本地变更",
+  "intent": "execute",
+  "required": false,
+  "targets": [
+    {
+      "id": "t1",
+      "description": "提交两个仓库全部本地变更并核对远端"
+    }
+  ],
+  "planRevision": 1,
+  "executions": [],
+  "steps": [
+    {
+      "id": "check",
+      "description": "核对范围和远端"
+    },
+    {
+      "id": "push",
+      "description": "提交推送核验"
+    }
+  ],
+  "startedAt": "2026-12-17T06:48:11.308Z",
+  "states": {
+    "check": {
+      "status": "completed",
+      "startedAt": "2026-12-17T06:48:32.246Z",
+      "result": "已抓取两端 main。Kit 远端两个提交的 Guard 已进入本地1952a46，文档已按Pi更新；保留本地版本并合并远端历史。",
+      "finishedAt": "2026-12-17T06:49:58.402Z"
+    },
+    "push": {
+      "status": "in_progress",
+      "startedAt": "2026-12-17T06:49:58.480Z"
+    }
+  },
+  "results": {},
+  "childVersions": {}
+}

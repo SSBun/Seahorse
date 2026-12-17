@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "recheck-codex-integration",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "复查 Codex 集成",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "根据截图及当前实现，给出 Codex 集成的可证实问题、影响与验证限制"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/recheck-codex-integration.md",
+    "sourceRoot": "tasks",
+    "sha256": "cc782421655fda5a4a88bf8ba93a0ee43c36c25ceabd122f538beae067ddb1f5",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-10 15:33)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "静态证据：MCPHelper/src/helperServer.ts:129 将 input.includes(\"image\") 映射为 supportsImageGeneration；MCPHelper/src/codexImage.ts:23 重复使用该条件。输入图片能力不足以证明图片生成可用。MCPHelper/src/codexAuth.ts:29 的 status 只读取凭据，不验证有效性；刷新失败不清理凭据，故状态仍可能显示 connected。disconnect 仅串行删除文件，startLogin 的完成回调仍能写回凭据，存在断开后重新连接的竞态。模型目录命令证实截图中的两个模型 ID 存在，不应判定为无效模型。未做真实授权、Agent 请求及图片生成验证，不能断言远端请求必定失败。\n- T1: 已复核截图模型在本地目录存在，确认图片能力映射、连接状态及登录断开竞态三个问题；见 Result 的源码证据与远端验证限制\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 已对照源码确认三项发现；模型 ID 存在已通过本地目录查询确认。未运行测试，未调用远端或生成图片。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

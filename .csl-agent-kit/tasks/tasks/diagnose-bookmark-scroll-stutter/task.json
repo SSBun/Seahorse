@@ -1,0 +1,37 @@
+{
+  "schema": "task/v2",
+  "id": "diagnose-bookmark-scroll-stutter",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "排查书签网格滚动卡顿",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "追踪滚动时的海报加载路径，区分可确认的行为和仍待验证的掉帧原因"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/diagnose-bookmark-scroll-stutter.md",
+    "sourceRoot": "tasks",
+    "sha256": "640bd7bd8f47d203a04b3492a3dea1e6c831cf84a79db38e5e9ba24d16d4aaa6",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-11-30 19:29)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 滚动期间新卡片延后加载。19:28:06 停止后统计显示 22 次磁盘命中、1 次内存命中和 2 次失败。滚动采样最大间隔 159 毫秒，尚无调用栈定位掉帧原因。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 以同一进程的滚动结束和随后图片统计交叉核对，图片耗时不等于磁盘读取时间。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

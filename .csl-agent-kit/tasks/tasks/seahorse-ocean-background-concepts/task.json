@@ -1,0 +1,53 @@
+{
+  "schema": "task/v2",
+  "id": "seahorse-ocean-background-concepts",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "设计 Seahorse 首屏的四款海洋动态背景",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "用一个本地对比预览页展示四款自然海洋风格的首屏背景，四案有不同的海水配色与可见的循环动效，画面融入海马，并可用同一张 Seahorse 应用窗口截图比较。"
+    },
+    {
+      "id": "t2",
+      "description": "复核对比稿及四张可独立打开的设计原图，记录与交付文件对应的内容摘要。"
+    },
+    {
+      "id": "t3",
+      "description": "提供四款非写实海洋动态背景比较稿，使用同一张 Seahorse 窗口截图对比两款矢量插画与两款纯海洋渐变。"
+    },
+    {
+      "id": "t4",
+      "description": "将选中的第二款矢量海藻带调整成深色，在 Seahorse 官网讨论稿的完整首屏布局中展示与现有墨蓝、薄荷青配色的搭配。"
+    }
+  ],
+  "scope": "交付首屏右侧产品展示区的设计对比稿。以前一轮官网讨论稿中的 Seahorse 应用窗口为前景。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/seahorse-ocean-background-concepts.md",
+    "sourceRoot": "tasks",
+    "sha256": "d5feb616a9723fa0efa661ca01e847e4f92fd0f55313817567f7a086db89582d",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-11 11:41)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done",
+      "t3": "done",
+      "t4": "done"
+    },
+    "reports": [],
+    "plan": "1. 设计浅湾、海藻林、暮光礁、月下海四张背景。\n2. 把四案的循环动效、同一张应用截图、放大及动效开关集中到本地预览页。\n3. 核对离线访问、四案动效、窗口可见性、窄屏和减少动态效果偏好。\n4. 将新方向落实到独立预览稿，复用前景截图和对比操作，并核对背景显隐与循环动效。\n5. 以截图对应的双栏官网首屏为参照，在同一构图下验证深色海藻带。",
+    "result": "- T1: 写实版四案的 Chromium 画面、循环和统一窗口已核对，文件摘要一致。\n- T2: 写实版 HTML 和四张原图的内容摘要与已验证版本一致。\n- T3: 非写实版两款矢量与两款渐变已在 Chromium 核对并验证互动，文件摘要一致。\n- T4: 新版深色海藻带在双栏首屏显示。墨蓝、薄荷青及杏色与截图对应的官网讨论稿一致。实测五种视口，应用窗口完整，海马显示于窗口下方。两层矢量动效可暂停与恢复，减少动态效果生效。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 最终文件摘要与验证版本一致，git diff --check 通过。未运行项目测试。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

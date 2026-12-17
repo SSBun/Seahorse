@@ -1,0 +1,43 @@
+{
+  "schema": "task/v2",
+  "id": "commit-and-push-local-changes",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "提交全部本地改动并推送远程",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "当前全部可提交的本地改动已提交，并推送到现有远程对应分支；敏感信息与无法提交项明确说明。"
+    },
+    {
+      "id": "t2",
+      "description": "社交分享封面符合 README SOP，GitHub Social preview 已更新并核对实际分享图片；如因权限或平台条件无法完成，明确说明。"
+    }
+  ],
+  "scope": "用户已确认提交全部本地可提交改动到现有 origin/main，并追加授权按 README SOP 更新社交分享封面与 GitHub Social preview，核对实际分享元数据。不得强制推送、覆盖远程历史、公开凭据或发布新版本；不运行测试套件。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/commit-and-push-local-changes.md",
+    "sourceRoot": "tasks",
+    "sha256": "8af99807edb138b5ef128a32e04255422f4b834722a08c7ecd034bfaa3797135",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-02 11:26)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "1. Social preview上传、公开元数据及实际图片检查已完成，配置状态说明和证据已推送。\n2. 保存最终任务状态并同步剩余记录，交付前核对origin/main与本地提交一致及工作区干净。",
+    "result": "- T1: 04bb74f/a349a01/11c25a8已普通推送origin/main；302份原改动及后续6份配置/记录均在远程，11c25a8与ls-remote一致；仅最终生命周期记录待同步。\n- T2: GitHub Social preview已配置；og:image/twitter:image同指已上传海马封面，896337字节PNG与本地完整字节和SHA256一致且目视正确，素材说明已同步。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 11c25a8推送后工作区干净且远程SHA相等；再次抓取og:image/twitter:image与PNG核对一致。当前3文件快照绑定素材状态及图片证据；最终任务完成状态随后单独提交推送，不改封面及产品文件。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

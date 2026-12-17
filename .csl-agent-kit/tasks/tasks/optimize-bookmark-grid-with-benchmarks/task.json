@@ -1,0 +1,47 @@
+{
+  "schema": "task/v2",
+  "id": "optimize-bookmark-grid-with-benchmarks",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "实测并优化书签网格滚动性能",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "在同一台机器和可重复的 macOS 书签网格滚动场景下采集优化前基线，记录帧时间、长帧和主线程耗时。"
+    },
+    {
+      "id": "t2",
+      "description": "根据运行数据定位热点，逐轮优化并用相同条件复测，检查书签网格交互和海报显示是否退化。"
+    },
+    {
+      "id": "t3",
+      "description": "交付优化前后实测数据、每轮改动效果、最终提升幅度和适用范围，并保留可复核的实验记录。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/optimize-bookmark-grid-with-benchmarks.md",
+    "sourceRoot": "tasks",
+    "sha256": "b7cd092544f6ba5c5227a7a3a2562bfdb9e3b3ca3c685c920f4a79c0405e1b6f",
+    "kind": "task",
+    "status": "blocked",
+    "original": "Blocked (2026-11-30 20:31)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "pending",
+      "t3": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 五次正式基线均移动 9560 点，P95 画面间隔中位数 45.46 毫秒，主线程 CPU 中位数 2125.86 毫秒。另有同场景 Time Profiler 调用栈。\n- T3: 已交付 28 组有效前后对照、六张汇总、报告和样本。最终结论为未获得可交付的提速。",
+    "verification": "- Failed: 六轮试验均未验证出可采纳的体验提升。数据重算和基线交互冒烟通过，产品性能目标未通过。",
+    "block": "- Reason: 六个候选方案均未在当前对照中验证出可采纳的滚动流畅度改善。不能把 CPU 用时下降作为替代验收。\n- Unblock when: 新的、可隔离的候选在相同基准中降低长间隔与尾部延迟，并验证海报和网格交互符合预期。"
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

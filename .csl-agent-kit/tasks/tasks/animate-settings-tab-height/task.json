@@ -1,0 +1,50 @@
+{
+  "schema": "task/v2",
+  "id": "animate-settings-tab-height",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "设置标签切换时自动动画调整窗口高度",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "切换设置顶部标签时，窗口根据当前页内容自动调整高度，并呈现平滑的尺寸过渡动画。"
+    },
+    {
+      "id": "t2",
+      "description": "保留顶部标签、现有设置功能、普通设置左对齐及 About 内容居中。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/animate-settings-tab-height.md",
+    "sourceRoot": "tasks",
+    "sha256": "fd2f5fc0ca2b87b0a2adee5b2c691843799b724e174b4756d9a116de346436f4",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-02 17:43)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [
+      {
+        "report": "artifacts/animate-settings-tab-height/reviews/round-01.md",
+        "hash": "7218d9148bf975db47e6d2f2016a9f8f7677a7e8931f96de859fcc837f604b71",
+        "snapshot": "artifacts/animate-settings-tab-height/evidence/4c2355e9ca7b8ea5e3a512ff957ae802d3a8726ec6366c090a5fec6d6c671e9b.json",
+        "digest": "4c2355e9ca7b8ea5e3a512ff957ae802d3a8726ec6366c090a5fec6d6c671e9b",
+        "integrity": "matched"
+      }
+    ],
+    "plan": "1. 读取各页自然内容高度，区分分类和标签的当前内容。\n2. 移除统一固定高度，通过最小原生窗口桥接按当前内容调整高度并动画过渡；长页限制在屏幕可用高度内滚动。\n3. 构建并实际采样切换期间的窗口尺寸，验证短页、长页、分类标签切换和 About 居中。\n4. 自检后执行独立只读审查及最终验证。",
+    "result": "- T1: 最终Debug产物四组真实窗口采样确认尺寸过渡：About447→Basic1321及反向分别32/23个不同高度；Category752→Tag648及反向11/3个不同高度。宽度均600，顶边y均49。小屏长页上限933且可滚动到底部。证据见 evidence/animation-summary.json、四份CSV、small-screen-sizes.json、scroll-boundaries.json。\n- T2: 最终实际窗口保留五个顶部标签、普通设置左对齐及About居中，截图见 evidence/basic.png、organization.png、tags.png、ai.png、advanced.png、about.png；改动不改变业务绑定、权限条件或更新动作。Debug构建及空白检查通过，未运行测试套件或执行真实管理写操作。\n- Review gate: Passed — 独立只读Reviewer run ea4ad35f-1459-4ce8-ac82-ab47a86b0308 未发现confirmed finding或Target阻断风险，反馈已保存round-01。主会话check-evidence验证26个快照文件匹配，补齐Reviewer自身无法执行的哈希绑定检查。",
+    "verification": "- Passed: 最终源码Swift语法与空白检查通过；check-evidence再次确认26文件快照及独立审查报告匹配。构建、真实双向窗口高度动画、固定宽度顶边、小屏高度上限与底部滚动证据仍有效；Self Assessment无需修改。未运行测试套件，Tag→Category采样不能证明逐帧流畅度，Reduce Motion未运行切换验证。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

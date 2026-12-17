@@ -1,0 +1,42 @@
+{
+  "schema": "task/v2",
+  "id": "trust-equatable-macro-local",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "恢复 Seahorse 的本机构建与运行",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "本机按项目锁文件中的指纹启用 EquatableMacros，原有宏的信任记录保留。"
+    },
+    {
+      "id": "t2",
+      "description": "venom-cli build --run --debug 通过宏校验，完成 Seahorse Debug 构建并启动。"
+    }
+  ],
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/trust-equatable-macro-local.md",
+    "sourceRoot": "tasks",
+    "sha256": "387f2f4f2e9ca843004aada36dc0cc3477273a6761d2bcd779bde9a2fd6de61c",
+    "kind": "task",
+    "status": "blocked",
+    "original": "Blocked (2026-12-12 13:57)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done",
+      "t2": "done"
+    },
+    "reports": [],
+    "plan": "",
+    "result": "- T1: 本机 SwiftPM 宏信任记录加入 EquatableMacros 指纹 597c2bb34af0c51331eb3b5e705f942d8ee20daa。锁文件与干净 checkout 一致，写后读取确认原 7 条记录全部保留，新增正好一条。\n- T2: 使用 Venom CLI 2.4.1 重跑原命令，Seahorse 和 My Mac (arm64) 与报错一致。收到 Build succeeded、链接产物启动、日志监听开始；停止本次监听后命令退出 0，Seahorse 进程继续运行。未运行单元测试。",
+    "verification": "",
+    "block": "- Reason: 当前会话缺少可启动全新只读子代理的工具。修复及原命令验证已完成，独立审查待执行。\n- Unblock when: 可启动具备实际只读限制的全新 Reviewer，并向其提供锁文件、授权记录与构建证据。\n- Review gate: Required — 该条目涉及本机编译期执行信任，需独立只读审查。"
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

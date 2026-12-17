@@ -1,0 +1,38 @@
+{
+  "schema": "task/v2",
+  "id": "replace-readme-showcase-image",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "使用用户提供的清晰图片替换 README 展示图",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "README使用用户指定图片的原始字节与分辨率，各语言图注及素材来源说明与新图一致。"
+    }
+  ],
+  "scope": "用户明确指定一张3990×2530 PNG作为README展示图，直接使用原始文件。仅替换共享图片、同步十语图注和素材来源说明；不重新拍摄或渲染，不改徽章/赞助配置，不提交、推送或发布。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/replace-readme-showcase-image.md",
+    "sourceRoot": "tasks",
+    "sha256": "8916b981632ceb618841f31e53d9616e3ea8bd40d9fc870695b23fe2d4e807bb",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-02 14:37)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 原样复制指定PNG，核对完整字节与分辨率。\n2. 同步十种语言图注和来源说明，检查共享路径与最终呈现。",
+    "result": "- T1: 用户指定PNG已原样替换共享library.png，完整字节及SHA256一致，3990×2530、6018167字节；十语图注和素材说明同步，所有共享路径正确，GFM实际预览9/9图片加载且无横向溢出，git diff --check通过。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 最终重新核对用户原始PNG与目标文件完整字节及SHA256一致；当前13文件快照覆盖图片、十语图注、来源说明及页面预览，未构建测试或提交推送。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

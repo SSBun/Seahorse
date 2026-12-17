@@ -1,0 +1,38 @@
+{
+  "schema": "task/v2",
+  "id": "metadata-bookmark-placeholder",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "为缺少图片的书签提供元数据占位封面",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "书签缺少海报和分享媒体图片时，展示基于其元数据设计的美观占位封面，已有图片的书签保持正常展示。"
+    }
+  ],
+  "scope": "macOS 书签网格以及新增／编辑书签预览的缺图展示。保留现有图片优先级、抓取、缓存、保存和滚动加载机制。设计原图只保存在设计目录，不打包进应用；应用使用独立衍生标记。不修改 Raycast、iOS、列表或其他类型卡片。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/metadata-bookmark-placeholder.md",
+    "sourceRoot": "tasks",
+    "sha256": "edf879de1065019f598437834e3d7c627474c9692f38a227676cb976b9fdd651",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-10 10:42)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 四种样式的单页可交互预览已交付，用户已选择第一种品牌渐变。\n2. 原生占位组件已接入书签网格和新增／编辑预览。\n3. 构建、原生组件渲染、图片分支对照、素材原图和打包边界检查已完成，执行最终验收。",
+    "result": "- T1: 第一种品牌渐变已接入 macOS 网格和新增／编辑预览；metadata.imageURL 优先分支保持，nil及空白路径和Kingfisher加载占位使用共享原生组件。最终Debug构建、五种原生渲染、编译资源及原图摘要检查通过，详见 evidence/verification.md；未实测完整应用与网络、未运行测试套件。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 最终交付8文件SHA256已保存，完成后无相关源码漂移；最终Debug BUILD SUCCEEDED，语法与diff空白检查通过，资源JSON与原图SHA256正确；原生渲染标记清晰且紧凑标题不覆盖域名。未运行测试套件、未启动完整应用。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}

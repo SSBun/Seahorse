@@ -1,0 +1,38 @@
+{
+  "schema": "task/v2",
+  "id": "add-detail-toolbar-hover-tips",
+  "version": 1,
+  "updatedAt": "2026-12-17T06:25:36.109Z",
+  "title": "为详情工具栏图标添加悬停提示",
+  "targets": [
+    {
+      "id": "t1",
+      "description": "为截图红线标出的四个详情工具栏图标添加准确的鼠标悬停提示，沿用应用当前语言，不改变按钮操作和布局"
+    }
+  ],
+  "scope": "仅覆盖截图红线标出的浏览器、刷新／停止、快照和复制链接按钮；不修改前进后退按钮、操作行为、工具栏布局或其他未提交改动。不运行测试套件，不提交推送。",
+  "intent": "execute",
+  "steps": [],
+  "origin": {
+    "format": "markdown",
+    "migrationId": "seahorse-history",
+    "source": "tasks/add-detail-toolbar-hover-tips.md",
+    "sourceRoot": "tasks",
+    "sha256": "98292e5a3cc4a2b27c3ffd08ae3d89f5258acb4cb6c6edbaf7f2b0cb2a48336b",
+    "kind": "task",
+    "status": "completed",
+    "original": "Completed (2026-12-07 19:32)",
+    "steps": {},
+    "targetStates": {
+      "t1": "done"
+    },
+    "reports": [],
+    "plan": "1. 核对实际详情窗口入口及四个按钮的动作和本地化。\n2. 保留原生help提示，将完整28×28区域放入按钮标签并补齐可访问名称。\n3. 执行Debug构建、动作／布局差异核对及本地化检查，记录验证限制。",
+    "result": "- T1: 四个图标均保留原生help，完整28×28标签区域加入contentShape和本地化可访问名称，动态状态条件保留；Debug构建、动作/布局及五语文案检查通过。未实测新版本提示气泡的弹出时机和位置，未运行测试套件。\n- Review gate: Skipped — See Review Assessment for the recorded exemption",
+    "verification": "- Passed: 最终源文件及构建和静态检查证据SHA-256核对通过，构建成功标记存在；自评与最终观察一致。",
+    "block": ""
+  },
+  "status": "historical",
+  "planRevision": 1,
+  "executions": []
+}
